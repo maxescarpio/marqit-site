@@ -5487,6 +5487,8 @@
   // Subject photos and face-offs: loaded after the cards are drawn, so a missing
   // photo (or no visuals set up yet) never blocks the questions.
   async function mqApplyVisuals(container){
+    // The iPhone app shows no third-party photos (player photos, posters); the website keeps them.
+    try{ if(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) return; }catch(e){}
     try{
       var cards = Array.prototype.slice.call(container.querySelectorAll('.predict-card[data-question-id]'));
       if(!cards.length) return;
