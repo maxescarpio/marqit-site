@@ -5488,7 +5488,12 @@
   // photo (or no visuals set up yet) never blocks the questions.
   async function mqApplyVisuals(container){
     // The iPhone app shows no third-party photos (player photos, posters); the website keeps them.
-    try{ if(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) return; }catch(e){}
+    try{
+      if(window.__mqInApp || document.documentElement.classList.contains('mq-in-app')) return;
+      if(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) return;
+      var ua = navigator.userAgent;
+      if(/iPhone|iPad|iPod/.test(ua) && !/Safari|CriOS|FxiOS/.test(ua) && !navigator.standalone && !window.matchMedia('(display-mode: standalone)').matches) return;
+    }catch(e){}
     try{
       var cards = Array.prototype.slice.call(container.querySelectorAll('.predict-card[data-question-id]'));
       if(!cards.length) return;

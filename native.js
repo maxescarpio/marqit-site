@@ -1,7 +1,14 @@
 /* Native app helpers. Does nothing in a normal browser; runs only inside the Marqit iOS/Android app (Capacitor). */
 (function(){
-  var C = window.Capacitor;
-  if(!C || !C.isNativePlatform || !C.isNativePlatform()) return;
+  var C = window.Capacitor || {};
+  // In the Marqit iOS app (WKWebView) the user agent has no "Safari" token and the page is not a home-screen web app.
+  var uaApp = false;
+  try{ uaApp = /iPhone|iPad|iPod/.test(navigator.userAgent) && !/Safari|CriOS|FxiOS/.test(navigator.userAgent) && !navigator.standalone && !window.matchMedia('(display-mode: standalone)').matches; }catch(e){}
+  var capApp = false;
+  try{ capApp = !!(C.isNativePlatform && C.isNativePlatform()); }catch(e){}
+  if(!capApp && !uaApp) return;
+  window.__mqInApp = true;
+  document.documentElement.classList.add('mq-in-app');
   var P = C.Plugins || {};
 
   // App-store rules: no web-paid subscription (Marqit+), no Google sign-in, no "bets" wording inside the app.
