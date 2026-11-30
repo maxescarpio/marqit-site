@@ -13,7 +13,7 @@
 
   // App-store rules: no web-paid subscription (Marqit+), no Google sign-in, no "bets" wording inside the app.
   var st = document.createElement('style');
-  st.textContent = '#google-auth-btn, #hamburger-plus-btn, .pagenav-tab[data-page="plus"], #page-plus, #hamburger-handshake-btn { display:none !important; }';
+  st.textContent = '#google-auth-btn, #hamburger-plus-btn, .pagenav-tab[data-page="plus"], #page-plus, #hamburger-handshake-btn { display:none !important; } details.cmt .cmt-body, details.cmt .cmt-chev, details.cmt .cmt-sum > span:first-child { display:none !important; }';
   document.head.appendChild(st);
 
   // No third-party images in the app: drop real team logos (ESPN) and posters (TMDB); the made-up letter badges show instead.
