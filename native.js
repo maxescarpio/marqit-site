@@ -16,6 +16,23 @@
   st.textContent = '#google-auth-btn, #hamburger-plus-btn, .pagenav-tab[data-page="plus"], #page-plus, #hamburger-handshake-btn { display:none !important; }';
   document.head.appendChild(st);
 
+  // No third-party images in the app: drop real team logos (ESPN) and posters (TMDB); the made-up letter badges show instead.
+  // Push notifications are not part of v1, so the "Turn on push notifications" row is hidden too.
+  function stripThirdParty(){
+    document.querySelectorAll('img.mq-tlg, img[src*="espncdn.com"], img[src*="image.tmdb.org"]').forEach(function(im){
+      var p = im.parentNode; im.remove();
+      if(p && p.classList) p.classList.remove('has-logo');
+    });
+    var pb = document.getElementById('notify-push-btn');
+    if(pb && pb.style.display !== 'none'){
+      var prev = pb.previousElementSibling;
+      if(prev && /^\s*notifications\s*$/i.test(prev.textContent || '')) prev.style.display = 'none';
+      pb.style.display = 'none';
+    }
+  }
+  try{ new MutationObserver(stripThirdParty).observe(document.documentElement, { childList: true, subtree: true }); }catch(e){}
+  stripThirdParty();
+
   // The "peek" teaser under each question is a Marqit+ upsell. Hide the whole teaser block (the card's direct child holding the peek button).
   function hideUpsells(){
     document.querySelectorAll('.mqp-peek-btn').forEach(function(b){
