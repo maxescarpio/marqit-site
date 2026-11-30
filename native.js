@@ -1,18 +1,6 @@
 /* Native app helpers. Does nothing in a normal browser; runs only inside the Marqit iOS/Android app (Capacitor). */
 (function(){
   var C = window.Capacitor || {};
-  // TEMP DEBUG (remove): show what the app reports, only in app-like webviews (never in normal Safari/Chrome).
-  try{
-    var dua = navigator.userAgent;
-    if(window.Capacitor || (/iPhone|iPad|iPod/.test(dua) && !/Safari|CriOS|FxiOS/.test(dua))){
-      var dbg = document.createElement('div');
-      dbg.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#fff;color:#000;font:11px/1.3 monospace;padding:6px;word-break:break-all;';
-      dbg.textContent = 'cap=' + !!window.Capacitor + ' native=' + (window.Capacitor && window.Capacitor.isNativePlatform ? window.Capacitor.isNativePlatform() : 'n/a') + ' platform=' + (window.Capacitor && window.Capacitor.getPlatform ? window.Capacitor.getPlatform() : 'n/a') + ' standalone=' + navigator.standalone + ' ua=' + dua;
-      dbg.onclick = function(){ dbg.remove(); };
-      document.addEventListener('DOMContentLoaded', function(){ document.body.appendChild(dbg); });
-      if(document.readyState !== 'loading') document.body.appendChild(dbg);
-    }
-  }catch(e){}
   // In the Marqit iOS app (WKWebView) the user agent has no "Safari" token and the page is not a home-screen web app.
   var uaApp = false;
   try{ uaApp = /iPhone|iPad|iPod/.test(navigator.userAgent) && !/Safari|CriOS|FxiOS/.test(navigator.userAgent) && !navigator.standalone && !window.matchMedia('(display-mode: standalone)').matches; }catch(e){}
