@@ -23,6 +23,8 @@ const SETS=[
  {k:'S',name:'Shai Gilgeous-Alexander (Thunder)',cat:'Category:Shai Gilgeous-Alexander'},
  {k:'D',name:'Daniel Ek (Spotify)',cat:'Category:Daniel Ek'}
 ];
+const ppl=(new URLSearchParams(location.search).get('people')||'').split('|').map(s=>s.trim()).filter(Boolean);
+if(ppl.length){SETS.length=0;ppl.forEach((n,i)=>SETS.push({k:'ABCDEFGHIJKLMNOP'[i],name:n,cat:'Category:'+n}));}
 const out=document.getElementById('out');
 async function load(s){
   const h=document.createElement('h2');h.textContent=s.name;out.appendChild(h);
