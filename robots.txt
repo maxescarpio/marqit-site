@@ -3,5 +3,6 @@ Allow: /
 Disallow: /post
 Disallow: /video
 Disallow: /howto
+Disallow: /photo-picks
 
 Sitemap: https://playmarqit.com/sitemap.xml

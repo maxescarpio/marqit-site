@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Photo picks</title>
+<style>
+body{font-family:-apple-system,Helvetica,Arial,sans-serif;background:#111;color:#eee;margin:0;padding:14px}
+h1{font-size:18px;margin:0 0 6px}
+h2{font-size:15px;margin:22px 0 4px}
+p.s{font-size:12px;color:#aaa;margin:0 0 10px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.c{background:#1b1b22;border-radius:10px;padding:8px}
+.c img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 0;border-radius:8px;background:#222}
+.n{font-weight:700;font-size:15px;margin-top:6px}
+.f{font-size:10px;color:#888;word-break:break-all}
+</style></head><body>
+<h1>Pick photos for Wed Dec 2</h1>
+<p class="s">Tell me the number for each person, like J3, S5, D1. Prefer still, face-forward shots in the right team jersey.</p>
+<div id="out"></div>
+<script>
+const SETS=[
+ {k:'J',name:'Nikola Jokić (Nuggets)',cat:'Category:Nikola Jokić'},
+ {k:'S',name:'Shai Gilgeous-Alexander (Thunder)',cat:'Category:Shai Gilgeous-Alexander'},
+ {k:'D',name:'Daniel Ek (Spotify)',cat:'Category:Daniel Ek'}
+];
+const out=document.getElementById('out');
+async function load(s){
+  const h=document.createElement('h2');h.textContent=s.name;out.appendChild(h);
+  const g=document.createElement('div');g.className='g';out.appendChild(g);
+  const u='https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=categorymembers&gcmtitle='+encodeURIComponent(s.cat)+'&gcmtype=file&gcmlimit=40&prop=imageinfo&iiprop=url|mime&iiurlwidth=360';
+  try{
+    const j=await (await fetch(u)).json();
+    const pages=Object.values((j.query||{}).pages||{}).filter(p=>p.imageinfo&&/jpeg|png/.test(p.imageinfo[0].mime)).sort((a,b)=>a.title.localeCompare(b.title));
+    pages.forEach((p,i)=>{
+      const c=document.createElement('div');c.className='c';
+      c.innerHTML='<img loading="lazy" src="'+p.imageinfo[0].thumburl+'"><div class="n">'+s.k+(i+1)+'</div><div class="f">'+p.title.replace('File:','')+'</div>';
+      g.appendChild(c);
+    });
+    if(!pages.length)g.textContent='No photos found';
+  }catch(e){g.textContent='Could not load';}
+}
+SETS.reduce((p,s)=>p.then(()=>load(s)),Promise.resolve());
+</script>
+</body></html>
