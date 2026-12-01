@@ -11079,6 +11079,8 @@
     var t = String(headline || '');
     if(!t) return false;
     if(/\brehab\b/i.test(t) && /\b(death|deaths|died|dies|dead|dying)\b/i.test(t)) return false;
+    // Shopping and promo headlines are ads, not news.
+    if(/\b(deals?|coupons?|promo codes?|discounts?|cyber monday|black friday|gift guide|where to buy|on sale|holiday sale|\d+% off)\b|\bonly \$\d|\$\d+(\.\d\d)? (with|at|for) (this|the|a) /i.test(t)) return false;
     return !MQ_NEWS_BLOCK.test(t.replace(MQ_NEWS_OK_PHRASES, ''));
   }
 

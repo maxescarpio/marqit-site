@@ -37,14 +37,14 @@
   var st2 = document.createElement('style');
   st2.textContent =
     '.mq-lg-host{background-image:linear-gradient(145deg,rgba(255,255,255,.26),rgba(0,0,0,.26)) !important;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.32) !important;}' +
-    '.sched-today{padding-top:0 !important;}.q-heart{display:none !important;}' +
+    '#sched-today,.sched-today{display:none !important;}.q-heart{display:none !important;}' +
     '.mq-lg-host u{font-weight:800;text-shadow:0 1px 1px rgba(0,0,0,.35);}';
   document.head.appendChild(st2);
   // People photos in the app come only from Wikimedia Commons (free licenses, credited under Menu > Photo credits).
   // The website stores its own photo per question; when that photo is not from Commons, look the person up on Wikipedia.
-  var wikiNames = {}, wikiBusy = false, wikiTimer = null;
-  function wikiCacheGet(name){ try{ var v = JSON.parse(localStorage.getItem('mqWiki:' + name) || 'null'); if(v && v.t > Date.now() - 7 * 864e5) return v; }catch(e){} return null; }
-  function wikiCacheSet(name, url){ try{ localStorage.setItem('mqWiki:' + name, JSON.stringify({ u: url, t: Date.now() })); }catch(e){} }
+  var wikiNames = {}, wikiHas = {}, wikiBusy = false, wikiTimer = null;
+  function wikiCacheGet(name){ try{ var v = JSON.parse(localStorage.getItem('mqWiki2:' + name) || 'null'); if(v && v.t > Date.now() - 7 * 864e5) return v; }catch(e){} return null; }
+  function wikiCacheSet(name, url){ try{ localStorage.setItem('mqWiki2:' + name, JSON.stringify({ u: url, t: Date.now() })); }catch(e){} }
   async function wikiPhoto(name){
     var c = wikiCacheGet(name); if(c) return c.u;
     var url = '';
@@ -56,17 +56,6 @@
       // Only freely licensed Commons files (Wikipedia's own logos and posters are not free).
       if(src && /^https:\/\/(?:upload|thumb)\.wikimedia\.org\/wikipedia\/commons\//i.test(src)) url = src;
     }catch(e){ return ''; }
-    if(!url){
-      try{
-        var r2 = await fetch('https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=6&gsrsearch=' + encodeURIComponent(name + ' filetype:bitmap') + '&prop=imageinfo&iiprop=url|mime&iiurlwidth=500&format=json&origin=*');
-        var j2 = await r2.json(), pgs = j2 && j2.query && j2.query.pages || {};
-        var last = name.split(/\s+/).pop().toLowerCase();
-        var best = Object.keys(pgs).map(function(k){ return pgs[k]; }).sort(function(a, b){ return a.index - b.index; }).filter(function(p){
-          var ii = p.imageinfo && p.imageinfo[0]; return ii && /jpeg/.test(ii.mime || '') && (p.title || '').toLowerCase().indexOf(last) >= 0 && !/(logo|signature|autograph|stats|card)/i.test(p.title);
-        })[0];
-        if(best) url = best.imageinfo[0].thumburl || '';
-      }catch(e){}
-    }
     wikiCacheSet(name, url);
     return url;
   }
@@ -83,11 +72,12 @@
       if(need.length){
         var res = await sb.rpc('get_question_visuals', { p_ids: need });
         need.forEach(function(id){ wikiNames[id] = null; });
-        if(res && res.data) res.data.forEach(function(v){ wikiNames[v.question_id] = v.subject_name || null; });
+        if(res && res.data) res.data.forEach(function(v){ wikiNames[v.question_id] = v.subject_name || null; wikiHas[v.question_id] = /^https:\/\/((upload|thumb)\.wikimedia\.org\/|playmarqit\.com\/question-photos\/cc-)/i.test(v.subject_image_url || ''); });
       }
       for(var i = 0; i < cards.length; i++){
         var card = cards[i], row = card.querySelector('.mq-qrow');
         var name = wikiNames[card.getAttribute('data-question-id')];
+        if(wikiHas[card.getAttribute('data-question-id')]) continue;
         if(!row || !name || row.querySelector('.mq-photo')) continue;
         row.setAttribute('data-wiki', '1');
         var url = await wikiPhoto(name);
