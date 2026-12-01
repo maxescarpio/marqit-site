@@ -3,3 +3,15 @@
 
 # Verified record links: playmarqit.com/u/<username> shows that player's public record
 /u/* /record.html 200
+
+# Keep held-back and internal files off the live site (the .assetsignore list is not honored by this deploy)
+/launch-hold /404 302
+/launch-hold/* /404 302
+/scripts/* /404 302
+/supabase/* /404 302
+/CLAUDE.md /404 302
+/APP-STORE.md /404 302
+/capacitor.config.json /404 302
+/package.json /404 302
+/package-lock.json /404 302
+/wrangler.jsonc /404 302
