@@ -33,54 +33,68 @@
   try{ new MutationObserver(stripThirdParty).observe(document.documentElement, { childList: true, subtree: true }); }catch(e){}
   stripThirdParty();
 
-  // Our own look in place of photos and logos: a clean monogram circle (initials) on each question about a person,
-  // and glossy made-up team badges. No third-party images.
+  // Glossy made-up team badges in place of team logos (real logos are trademarks).
   var st2 = document.createElement('style');
   st2.textContent =
-    '.mq-mono{flex:none;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:16px;letter-spacing:.03em;' +
-      'background-image:linear-gradient(145deg,rgba(255,255,255,.24),rgba(0,0,0,.28));box-shadow:0 0 0 2px var(--line, #2B3140), inset 0 0 0 2px rgba(255,255,255,.16);text-shadow:0 1px 1px rgba(0,0,0,.35);}' +
     '.mq-lg-host{background-image:linear-gradient(145deg,rgba(255,255,255,.26),rgba(0,0,0,.26)) !important;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.32) !important;}' +
     '.mq-lg-host u{font-weight:800;text-shadow:0 1px 1px rgba(0,0,0,.35);}';
   document.head.appendChild(st2);
-  var MONO_COLORS = ['#C8553D','#2E86AB','#3C9D6B','#8E5BB5','#D9962A','#C2456B','#4A6FA5','#2F9C95'];
-  function monoText(name){
-    var w = String(name || '').replace(/[^A-Za-z0-9 \-']/g, '').trim().split(/\s+/).filter(Boolean);
-    if(!w.length) return '';
-    if(w.length === 1) return w[0].slice(0, 2).toUpperCase();
-    return (w[0].charAt(0) + w[w.length - 1].charAt(0)).toUpperCase();
+  // People photos in the app come only from Wikimedia Commons (free licenses, credited under Menu > Photo credits).
+  // The website stores its own photo per question; when that photo is not from Commons, look the person up on Wikipedia.
+  var wikiNames = {}, wikiBusy = false, wikiTimer = null;
+  function wikiCacheGet(name){ try{ var v = JSON.parse(localStorage.getItem('mqWiki:' + name) || 'null'); if(v && v.t > Date.now() - 7 * 864e5) return v; }catch(e){} return null; }
+  function wikiCacheSet(name, url){ try{ localStorage.setItem('mqWiki:' + name, JSON.stringify({ u: url, t: Date.now() })); }catch(e){} }
+  async function wikiPhoto(name){
+    var c = wikiCacheGet(name); if(c) return c.u;
+    var url = '';
+    try{
+      var r = await fetch('https://en.wikipedia.org/w/api.php?action=query&redirects=1&prop=pageimages&piprop=thumbnail&pithumbsize=240&format=json&origin=*&titles=' + encodeURIComponent(name));
+      var j = await r.json();
+      var pages = j && j.query && j.query.pages; var pg = pages && pages[Object.keys(pages)[0]];
+      var src = pg && pg.thumbnail && pg.thumbnail.source;
+      // Only freely licensed Commons files (Wikipedia's own logos and posters are not free).
+      if(src && /^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\//i.test(src)) url = src;
+    }catch(e){ return ''; }
+    wikiCacheSet(name, url);
+    return url;
   }
-  function monoColor(name){ var h = 0; for(var i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) >>> 0; return MONO_COLORS[h % MONO_COLORS.length]; }
-  var monoNames = {}, monoBusy = false, monoTimer = null;
-  async function applyMono(){
-    if(monoBusy) return;
-    monoBusy = true;
+  async function applyWikiPhotos(){
+    if(wikiBusy) return;
+    wikiBusy = true;
     try{
       var sb = window.mqSb; if(!sb) return;
       var cards = [].slice.call(document.querySelectorAll('.predict-card[data-question-id]')).filter(function(c){
-        var r = c.querySelector('.mq-qrow'); return r && !r.querySelector('.mq-mono') && !r.querySelector('.mq-photo') && !c.querySelector('.mq-matchup');
+        var r = c.querySelector('.mq-qrow'); return r && !r.querySelector('.mq-photo') && !r.getAttribute('data-wiki') && !c.querySelector('.mq-matchup');
       });
       if(!cards.length) return;
-      var need = cards.map(function(c){ return c.getAttribute('data-question-id'); }).filter(function(id){ return !(id in monoNames); });
+      var need = cards.map(function(c){ return c.getAttribute('data-question-id'); }).filter(function(id){ return !(id in wikiNames); });
       if(need.length){
         var res = await sb.rpc('get_question_visuals', { p_ids: need });
-        need.forEach(function(id){ monoNames[id] = null; });
-        if(res && res.data) res.data.forEach(function(v){ monoNames[v.question_id] = v.subject_name || null; });
+        need.forEach(function(id){ wikiNames[id] = null; });
+        if(res && res.data) res.data.forEach(function(v){ wikiNames[v.question_id] = v.subject_name || null; });
       }
-      cards.forEach(function(card){
-        var name = monoNames[card.getAttribute('data-question-id')];
-        var row = card.querySelector('.mq-qrow');
-        if(!name || !row || row.querySelector('.mq-mono')) return;
-        var text = monoText(name); if(!text) return;
-        var tile = row.querySelector('.mq-tile'); if(tile) tile.remove();
-        var m = document.createElement('div');
-        m.className = 'mq-mono'; m.textContent = text; m.style.backgroundColor = monoColor(name);
-        row.insertBefore(m, row.firstChild);
-      });
-    }catch(e){} finally { monoBusy = false; }
+      for(var i = 0; i < cards.length; i++){
+        var card = cards[i], row = card.querySelector('.mq-qrow');
+        var name = wikiNames[card.getAttribute('data-question-id')];
+        if(!row || !name || row.querySelector('.mq-photo')) continue;
+        row.setAttribute('data-wiki', '1');
+        var url = await wikiPhoto(name);
+        if(!url || row.querySelector('.mq-photo')) continue;
+        var tile = row.querySelector('.mq-tile');
+        var d = document.createElement('div');
+        d.className = 'mq-photo is-left';
+        d.innerHTML = '<div class="mq-photo-img"><img alt="" loading="lazy" referrerpolicy="no-referrer"></div>';
+        var im = d.querySelector('img');
+        im.addEventListener('error', function(){ var p = this.closest('.mq-photo'); if(p){ var t = p.parentNode && p.parentNode.querySelector('.mq-tile'); if(t) t.style.display = ''; p.remove(); } });
+        im.src = url;
+        if(tile) tile.style.display = 'none';
+        row.insertBefore(d, row.firstChild);
+      }
+    }catch(e){} finally { wikiBusy = false; }
   }
-  function queueMono(){ clearTimeout(monoTimer); monoTimer = setTimeout(applyMono, 250); }
-  try{ new MutationObserver(queueMono).observe(document.documentElement, { childList: true, subtree: true }); }catch(e){}
-  queueMono();
+  function queueWiki(){ clearTimeout(wikiTimer); wikiTimer = setTimeout(applyWikiPhotos, 400); }
+  try{ new MutationObserver(queueWiki).observe(document.documentElement, { childList: true, subtree: true }); }catch(e){}
+  queueWiki();
 
   // The "peek" teaser under each question is a Marqit+ upsell. Hide the whole teaser block (the card's direct child holding the peek button).
   function hideUpsells(){
