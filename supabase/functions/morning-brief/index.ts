@@ -96,7 +96,7 @@ Deno.serve(async (req: Request) => {
       const html = `<div style="font-family:sans-serif;max-width:520px;margin:0 auto;color:#17191D;">
         <p>Good morning${p.username ? ' ' + esc(p.username) : ''}. ${intro}</p>${blocks}
         <p><a href="https://playmarqit.com">Make today&rsquo;s calls</a></p>
-        <p style="font-size:12px;color:#8B8D93;">Based on historical data, not betting lines. For information only, not betting or financial advice. Marqit+ is always ad-free.</p>
+        <p style="font-size:12px;color:#8B8D93;">Based on historical data, not betting lines. For information only, not betting or financial advice.</p>
         <p style="margin-top:20px;font-size:12px;color:#8B8D93;"><a href="${unsub}" style="color:#8B8D93;">Unsubscribe from the morning brief</a></p></div>`;
       const r = await fetch('https://api.resend.com/emails', {
         method: 'POST',
