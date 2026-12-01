@@ -295,6 +295,11 @@
     b.style.cssText = 'display:block; width:100%; text-align:left; background:none; border:none; padding:10px; font-size:14px; font-weight:600; color:inherit; cursor:pointer; border-radius:8px;';
     b.addEventListener('click', function(){ openCredits(); });
     menu.appendChild(b);
+    var vl = document.createElement('div'); vl.id = 'mq-ver';
+    var vm = /native\.js\?v=([^&"']+)/.exec(document.documentElement.innerHTML);
+    vl.textContent = 'App version ' + (vm ? vm[1] : '?');
+    vl.style.cssText = 'padding:6px 10px 10px;font-size:11px;color:#6B7280;';
+    menu.appendChild(vl);
   }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(addCreditsButton, 600); });
   else setTimeout(addCreditsButton, 600);
