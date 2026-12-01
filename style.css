@@ -1792,3 +1792,8 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;height:env(safe-area
 #mq-install-ask .mq-push-text span{color:var(--ink-soft);font-size:12.5px;}
 #mq-install-ask .mq-push-yes{width:100%;padding:12px 14px;border:none;border-radius:10px;background:var(--yes);color:#06210f;font-weight:700;font-size:14.5px;cursor:pointer;}
 #mq-install-ask .mq-push-no{align-self:center;padding:2px 8px;border:none;background:none;color:var(--ink-soft);font-weight:500;font-size:12px;text-decoration:underline;cursor:pointer;opacity:.8;}
+
+/* Person photos: always zoomed in on the face, same on the website and in the app. */
+.mq-photo-img{width:54px;height:54px}
+.mq-photo:not(.is-poster) .mq-photo-img img{object-position:50% 0;transform:scale(1.6);transform-origin:50% 9%}
+.mq-photo:not(.is-poster) .mq-photo-img img[src*="/question-photos/cc-"]{object-position:center;transform:none}
