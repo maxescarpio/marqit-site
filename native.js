@@ -179,6 +179,19 @@
   try{ new MutationObserver(queueCity).observe(document.documentElement, { childList: true, subtree: true }); }catch(e){}
   queueCity();
 
+  // Guard against doubled top spacing on iPhone: the ticker should sit just under the status bar.
+  function fixTopGap(){
+    try{
+      var t = document.getElementById('sched-today') || document.querySelector('.sched-today');
+      if(!t) return;
+      t.style.marginTop = '0px';
+      var top = t.getBoundingClientRect().top + (window.scrollY || 0);
+      if(top > 66) t.style.marginTop = (-(top - 56)) + 'px';
+    }catch(e){}
+  }
+  window.addEventListener('load', function(){ setTimeout(fixTopGap, 300); setTimeout(fixTopGap, 1500); });
+  window.addEventListener('orientationchange', function(){ setTimeout(fixTopGap, 400); });
+
   // The "peek" teaser under each question is a Marqit+ upsell. Hide the whole teaser block (the card's direct child holding the peek button).
   function hideUpsells(){
     document.querySelectorAll('.mqp-peek-btn').forEach(function(b){
