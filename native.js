@@ -33,6 +33,55 @@
   try{ new MutationObserver(stripThirdParty).observe(document.documentElement, { childList: true, subtree: true }); }catch(e){}
   stripThirdParty();
 
+  // Our own look in place of photos and logos: a clean monogram circle (initials) on each question about a person,
+  // and glossy made-up team badges. No third-party images.
+  var st2 = document.createElement('style');
+  st2.textContent =
+    '.mq-mono{flex:none;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:16px;letter-spacing:.03em;' +
+      'background-image:linear-gradient(145deg,rgba(255,255,255,.24),rgba(0,0,0,.28));box-shadow:0 0 0 2px var(--line, #2B3140), inset 0 0 0 2px rgba(255,255,255,.16);text-shadow:0 1px 1px rgba(0,0,0,.35);}' +
+    '.mq-lg-host{background-image:linear-gradient(145deg,rgba(255,255,255,.26),rgba(0,0,0,.26)) !important;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.32) !important;}' +
+    '.mq-lg-host u{font-weight:800;text-shadow:0 1px 1px rgba(0,0,0,.35);}';
+  document.head.appendChild(st2);
+  var MONO_COLORS = ['#C8553D','#2E86AB','#3C9D6B','#8E5BB5','#D9962A','#C2456B','#4A6FA5','#2F9C95'];
+  function monoText(name){
+    var w = String(name || '').replace(/[^A-Za-z0-9 \-']/g, '').trim().split(/\s+/).filter(Boolean);
+    if(!w.length) return '';
+    if(w.length === 1) return w[0].slice(0, 2).toUpperCase();
+    return (w[0].charAt(0) + w[w.length - 1].charAt(0)).toUpperCase();
+  }
+  function monoColor(name){ var h = 0; for(var i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) >>> 0; return MONO_COLORS[h % MONO_COLORS.length]; }
+  var monoNames = {}, monoBusy = false, monoTimer = null;
+  async function applyMono(){
+    if(monoBusy) return;
+    monoBusy = true;
+    try{
+      var sb = window.mqSb; if(!sb) return;
+      var cards = [].slice.call(document.querySelectorAll('.predict-card[data-question-id]')).filter(function(c){
+        var r = c.querySelector('.mq-qrow'); return r && !r.querySelector('.mq-mono') && !c.querySelector('.mq-matchup');
+      });
+      if(!cards.length) return;
+      var need = cards.map(function(c){ return c.getAttribute('data-question-id'); }).filter(function(id){ return !(id in monoNames); });
+      if(need.length){
+        var res = await sb.rpc('get_question_visuals', { p_ids: need });
+        need.forEach(function(id){ monoNames[id] = null; });
+        if(res && res.data) res.data.forEach(function(v){ monoNames[v.question_id] = v.subject_name || null; });
+      }
+      cards.forEach(function(card){
+        var name = monoNames[card.getAttribute('data-question-id')];
+        var row = card.querySelector('.mq-qrow');
+        if(!name || !row || row.querySelector('.mq-mono')) return;
+        var text = monoText(name); if(!text) return;
+        var tile = row.querySelector('.mq-tile'); if(tile) tile.remove();
+        var m = document.createElement('div');
+        m.className = 'mq-mono'; m.textContent = text; m.style.backgroundColor = monoColor(name);
+        row.insertBefore(m, row.firstChild);
+      });
+    }catch(e){} finally { monoBusy = false; }
+  }
+  function queueMono(){ clearTimeout(monoTimer); monoTimer = setTimeout(applyMono, 250); }
+  try{ new MutationObserver(queueMono).observe(document.documentElement, { childList: true, subtree: true }); }catch(e){}
+  queueMono();
+
   // The "peek" teaser under each question is a Marqit+ upsell. Hide the whole teaser block (the card's direct child holding the peek button).
   function hideUpsells(){
     document.querySelectorAll('.mqp-peek-btn').forEach(function(b){
