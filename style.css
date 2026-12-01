@@ -1800,3 +1800,7 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;height:env(safe-area
 
 /* Photos that are already cropped to the face: no extra zoom. */
 .mq-photo:not(.is-poster) .mq-photo-img img[src*="Gugu_Mbatha"]{transform:none;object-position:center 15%}
+
+/* Comments and likes are not part of the look: no empty space where they used to be (site and app). */
+details.cmt,.cmt{display:none !important}
+.q-heart{display:none !important}
