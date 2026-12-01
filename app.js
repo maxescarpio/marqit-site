@@ -5498,7 +5498,7 @@
         if(/iPhone|iPad|iPod/.test(ua) && !/Safari|CriOS|FxiOS/.test(ua) && !navigator.standalone && !window.matchMedia('(display-mode: standalone)').matches) inApp = true;
       }
     }catch(e){}
-    var okUrl = function(u){ return /^https:\/\//i.test(u || '') && (!inApp || /^https:\/\/(upload|thumb)\.wikimedia\.org\//i.test(u)); };
+    var okUrl = function(u){ return /^https:\/\//i.test(u || '') && (!inApp || (/^https:\/\/(upload|thumb)\.wikimedia\.org\//i.test(u) || /^https:\/\/playmarqit\.com\/question-photos\/cc-/i.test(u))); };
     try{
       var cards = Array.prototype.slice.call(container.querySelectorAll('.predict-card[data-question-id]'));
       if(!cards.length) return;

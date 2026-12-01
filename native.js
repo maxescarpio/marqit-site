@@ -235,6 +235,9 @@
 
   // Photo credits (Wikimedia Commons photos are freely licensed; most ask for a credit and a link to the file page).
   function commonsFile(src){
+    var CC = { 'cc-josh-hart-2023.jpg': 'Josh Hart - 52977163784 (cropped).jpg' };
+    var cm = /\/question-photos\/(cc-[a-z0-9-]+\.jpg)/i.exec(src || '');
+    if(cm && CC[cm[1].toLowerCase()]){ var nm = CC[cm[1].toLowerCase()]; return { name: nm + ' (cropped; CC BY 2.0)', url: 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(nm.replace(/ /g, '_')) }; }
     var m = /^https:\/\/(?:upload|thumb)\.wikimedia\.org\/wikipedia\/commons\/(?:thumb\/)?[0-9a-f]\/[0-9a-f]{2}\/([^\/?#]+)/i.exec(src || '');
     if(!m) return null;
     var name; try{ name = decodeURIComponent(m[1]); }catch(e){ name = m[1]; }
