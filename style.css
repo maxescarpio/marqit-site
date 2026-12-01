@@ -1797,3 +1797,6 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;height:env(safe-area
 .mq-photo-img{width:54px;height:54px}
 .mq-photo:not(.is-poster) .mq-photo-img img{object-position:50% 0;transform:scale(1.6);transform-origin:50% 9%}
 .mq-photo:not(.is-poster) .mq-photo-img img[src*="/question-photos/cc-"]{object-position:center;transform:none}
+
+/* Photos that are already cropped to the face: no extra zoom. */
+.mq-photo:not(.is-poster) .mq-photo-img img[src*="Gugu_Mbatha"]{transform:none;object-position:center 15%}
