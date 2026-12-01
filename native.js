@@ -192,6 +192,34 @@
   window.addEventListener('load', function(){ setTimeout(fixTopGap, 300); setTimeout(fixTopGap, 1500); });
   window.addEventListener('orientationchange', function(){ setTimeout(fixTopGap, 400); });
 
+  // Self-update: when the app comes back to the front, reload if the site has newer scripts or styles.
+  (function(){
+    var NAMES = ['native.js', 'app.min.js', 'style.css', 'refresh.css'];
+    function versions(text){
+      var o = {};
+      NAMES.forEach(function(n){
+        var i = text.indexOf('/' + n + '?v=');
+        if(i < 0) return;
+        var rest = text.slice(i + n.length + 4);
+        o[n] = rest.split(/["'&\s]/)[0];
+      });
+      return o;
+    }
+    var loaded = versions(document.documentElement.outerHTML), busy = false;
+    async function check(){
+      if(busy) return; busy = true;
+      try{
+        var r = await fetch('/?cb=' + Date.now(), { cache: 'no-store' });
+        var now = versions(await r.text());
+        var changed = Object.keys(loaded).some(function(k){ return now[k] && now[k] !== loaded[k]; });
+        if(changed) location.reload();
+      }catch(e){} finally { busy = false; }
+    }
+    document.addEventListener('visibilitychange', function(){ if(document.visibilityState === 'visible') check(); });
+    window.addEventListener('pageshow', function(){ check(); });
+    setTimeout(check, 2500);
+  })();
+
   // The "peek" teaser under each question is a Marqit+ upsell. Hide the whole teaser block (the card's direct child holding the peek button).
   function hideUpsells(){
     document.querySelectorAll('.mqp-peek-btn').forEach(function(b){
