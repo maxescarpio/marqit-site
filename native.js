@@ -37,6 +37,7 @@
   var st2 = document.createElement('style');
   st2.textContent =
     '.mq-lg-host{background-image:linear-gradient(145deg,rgba(255,255,255,.26),rgba(0,0,0,.26)) !important;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.32) !important;}' +
+    '.sched-today{padding-top:0 !important;}.q-heart{display:none !important;}' +
     '.mq-lg-host u{font-weight:800;text-shadow:0 1px 1px rgba(0,0,0,.35);}';
   document.head.appendChild(st2);
   // People photos in the app come only from Wikimedia Commons (free licenses, credited under Menu > Photo credits).
