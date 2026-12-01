@@ -5576,12 +5576,12 @@
         '<div class="mqp-lean-bar" role="img" aria-label="' + leanYes + ' percent chance of yes"><i style="width:' + leanYes + '%"></i></div>' +
         '<p class="mqp-lean-basis"></p></div>';
     }
-    return '<details class="mqp-details"><summary><span class="mqp-badge">' + mqIcon('star') + 'Marqit+</span><span class="mqp-title">History &amp; lean</span>' +
+    return '<details class="mqp-details"><summary><span class="mqp-title">History &amp; lean</span>' +
       '<svg class="mqp-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>' +
       leanHtml +
       '<ul class="mqp-list"></ul>' +
       ((q.resolved && row.result_explanation) ? '<div class="mqp-why"><b>Why it went this way</b><p></p></div>' : '') +
-      '<p class="mqp-note">Based on historical data, not betting lines. For information only, not betting or financial advice. Marqit+ is always ad-free.</p></details>';
+      '<p class="mqp-note">Based on historical data, not betting lines. For information only, not betting or financial advice.</p></details>';
   }
 
   // Fills in the parts of a panel that hold text from the database (set as text, never as HTML).
@@ -5598,12 +5598,12 @@
     var small = btn.querySelector('small');
     if(!__mqPeek.signedIn){ btn.setAttribute('data-act', 'signup'); small.textContent = 'Sign up free to peek once a day'; }
     else if(__mqPeek.left > 0){ btn.setAttribute('data-act', 'peek'); small.textContent = '1 free peek today. Tap to use it.'; }
-    else { btn.setAttribute('data-act', 'plus'); small.textContent = "Today's free peek is used. Marqit+ unlocks every question."; }
+    else { btn.setAttribute('data-act', 'used'); small.textContent = "Today's free peek is used. Come back tomorrow."; }
   }
 
   function mqPeekTeaserHtml(){
     if(!__mqPeek.gated) return '';
-    return '<div class="mqp-peek"><button type="button" class="mqp-peek-btn"><span class="mqp-badge">' + mqIcon('star') + 'Marqit+</span><span class="mqp-title">History &amp; lean</span><small></small></button></div>';
+    return '<div class="mqp-peek"><button type="button" class="mqp-peek-btn"><span class="mqp-title">History &amp; lean</span><small></small></button></div>';
   }
 
   function mqRefreshPeekButtons(){
@@ -5613,7 +5613,7 @@
   async function mqHandlePeek(btn, q){
     var act = btn.getAttribute('data-act');
     if(act === 'signup'){ openAuthPanel('signup'); return; }
-    if(act === 'plus'){ mqOpenHiddenTab('plus'); return; }
+    if(act === 'used'){ return; }
     btn.disabled = true;
     var res = await sb.rpc('peek_question_insight', { p_question_id: q.id });
     var d = res && res.data;
@@ -6795,7 +6795,7 @@
       let isPlusMember = false;
       try{ const pr = await sb.rpc('is_marqit_plus'); isPlusMember = pr && pr.data === true; }catch(e){}
       const EDIT_LIMIT = isPlusMember ? Infinity : 3;
-      const EDIT_LIMIT_TEXT = 'You’ve used all 3 edits for today’s predictions. Marqit+ members can edit as often as they like until lock.';
+      const EDIT_LIMIT_TEXT = 'You’ve used all 3 edits for today’s predictions.';
       let editsUsed = 0;
       const { data: editCountRow } = await sb.from('prediction_edit_counts').select('edit_count').eq('user_id', session.user.id).eq('question_date', today).maybeSingle();
       if(editCountRow){ editsUsed = editCountRow.edit_count; }
@@ -8468,7 +8468,7 @@
       if(!r || !panel || !Array.isArray(r.bullets)) return;
       var box = document.createElement('div'); box.className = 'mqp-ev';
       var head = document.createElement('div'); head.className = 'mqp-ev-head';
-      head.innerHTML = '<span class="mqp-badge">' + mqIcon('star') + 'Marqit+</span><span class="mqp-title">History &amp; lean</span>';
+      head.innerHTML = '<span class="mqp-title">History &amp; lean</span>';
       box.appendChild(head);
       if(r.lean_yes_pct && r.lean_basis){
         var yes = r.lean_yes_pct, side = yes > 50 ? 'yes' : (yes < 50 ? 'no' : 'even'), shown = yes >= 50 ? yes : 100 - yes;
@@ -8482,7 +8482,7 @@
       var ul = document.createElement('ul'); ul.className = 'mqp-list';
       r.bullets.forEach(function(b){ var li = document.createElement('li'); li.textContent = b; ul.appendChild(li); });
       box.appendChild(ul);
-      var note = document.createElement('p'); note.className = 'mqp-note'; note.textContent = 'Based on historical data, not betting lines. For information only, not betting or financial advice. Marqit+ is always ad-free.'; box.appendChild(note);
+      var note = document.createElement('p'); note.className = 'mqp-note'; note.textContent = 'Based on historical data, not betting lines. For information only, not betting or financial advice.'; box.appendChild(note);
       panel.appendChild(box);
     }catch(e){}
   }
@@ -11017,7 +11017,7 @@
   })();
   (function(){
     var pb = document.getElementById('hamburger-plus-btn');
-    if(pb) pb.addEventListener('click', function(){ hamburgerMenu.style.display = 'none'; mqOpenHiddenTab('plus'); });
+    if(pb) pb.parentNode.removeChild(pb);
   })();
   document.getElementById('hamburger-about-btn').addEventListener('click', function(){
     document.querySelectorAll('.pagenav-tab').forEach(function(t){ t.classList.remove('active'); });
