@@ -57,7 +57,7 @@
     try{
       var sb = window.mqSb; if(!sb) return;
       var cards = [].slice.call(document.querySelectorAll('.predict-card[data-question-id]')).filter(function(c){
-        var r = c.querySelector('.mq-qrow'); return r && !r.querySelector('.mq-mono') && !c.querySelector('.mq-matchup');
+        var r = c.querySelector('.mq-qrow'); return r && !r.querySelector('.mq-mono') && !r.querySelector('.mq-photo') && !c.querySelector('.mq-matchup');
       });
       if(!cards.length) return;
       var need = cards.map(function(c){ return c.getAttribute('data-question-id'); }).filter(function(id){ return !(id in monoNames); });
@@ -122,6 +122,51 @@
   }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(addDeleteButton, 500); });
   else setTimeout(addDeleteButton, 500);
+
+  // Photo credits (Wikimedia Commons photos are freely licensed; most ask for a credit and a link to the file page).
+  function commonsFile(src){
+    var m = /^https:\/\/(?:upload|thumb)\.wikimedia\.org\/wikipedia\/commons\/(?:thumb\/)?[0-9a-f]\/[0-9a-f]{2}\/([^\/?#]+)/i.exec(src || '');
+    if(!m) return null;
+    var name; try{ name = decodeURIComponent(m[1]); }catch(e){ name = m[1]; }
+    return { name: name.replace(/_/g, ' '), url: 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(name.replace(/ /g, '_')) };
+  }
+  function openCredits(){
+    if(document.getElementById('mq-credits')) return;
+    var seen = {}, items = [];
+    document.querySelectorAll('.mq-photo img').forEach(function(im){
+      var f = commonsFile(im.getAttribute('src')); if(f && !seen[f.url]){ seen[f.url] = 1; items.push(f); }
+    });
+    var ov = document.createElement('div'); ov.id = 'mq-credits';
+    ov.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:20px;';
+    var box = document.createElement('div');
+    box.style.cssText = 'background:#1B1E24;color:#E4E7EC;border-radius:16px;max-width:420px;width:100%;max-height:80vh;overflow:auto;padding:20px;font:500 14px/1.45 Barlow,system-ui,sans-serif;';
+    var h = document.createElement('div'); h.textContent = 'Photo credits'; h.style.cssText = 'font-weight:700;font-size:18px;margin-bottom:8px;';
+    var p = document.createElement('p'); p.style.cssText = 'margin:0 0 12px;color:#9AA1AD;';
+    p.textContent = 'Photos of people come from Wikimedia Commons and are shared under free licenses. Tap a photo for its author and license.';
+    box.appendChild(h); box.appendChild(p);
+    if(!items.length){ var none = document.createElement('p'); none.textContent = 'No photos on this screen right now.'; none.style.color = '#9AA1AD'; box.appendChild(none); }
+    items.forEach(function(f){
+      var a = document.createElement('a'); a.href = f.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = f.name;
+      a.style.cssText = 'display:block;padding:8px 0;color:#F6C430;text-decoration:none;border-top:1px solid #2B3140;word-break:break-word;';
+      box.appendChild(a);
+    });
+    var close = document.createElement('button'); close.type = 'button'; close.textContent = 'Close';
+    close.style.cssText = 'margin-top:14px;width:100%;padding:11px;border-radius:10px;border:1px solid #3A4152;background:#262A31;color:#E4E7EC;font-weight:600;font-size:15px;';
+    close.addEventListener('click', function(){ ov.remove(); });
+    ov.addEventListener('click', function(e){ if(e.target === ov) ov.remove(); });
+    box.appendChild(close); ov.appendChild(box); document.body.appendChild(ov);
+  }
+  function addCreditsButton(){
+    var menu = document.getElementById('hamburger-menu');
+    if(!menu || document.getElementById('photo-credits-btn')) return;
+    var b = document.createElement('button');
+    b.type = 'button'; b.id = 'photo-credits-btn'; b.textContent = 'Photo credits';
+    b.style.cssText = 'display:block; width:100%; text-align:left; background:none; border:none; padding:10px; font-size:14px; font-weight:600; color:inherit; cursor:pointer; border-radius:8px;';
+    b.addEventListener('click', function(){ openCredits(); });
+    menu.appendChild(b);
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(addCreditsButton, 600); });
+  else setTimeout(addCreditsButton, 600);
 
   // Native share sheet (the Android WebView has no navigator.share).
   if(P.Share){

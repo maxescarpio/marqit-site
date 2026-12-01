@@ -5487,13 +5487,18 @@
   // Subject photos and face-offs: loaded after the cards are drawn, so a missing
   // photo (or no visuals set up yet) never blocks the questions.
   async function mqApplyVisuals(container){
-    // The iPhone app shows no third-party photos (player photos, posters); the website keeps them.
+    // The iPhone app shows only freely licensed Wikimedia photos (credited under Menu > Photo credits);
+    // posters and other sources are left out. The website shows every photo.
+    var inApp = false;
     try{
-      if(window.__mqInApp || document.documentElement.classList.contains('mq-in-app')) return;
-      if(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) return;
-      var ua = navigator.userAgent;
-      if(/iPhone|iPad|iPod/.test(ua) && !/Safari|CriOS|FxiOS/.test(ua) && !navigator.standalone && !window.matchMedia('(display-mode: standalone)').matches) return;
+      if(window.__mqInApp || document.documentElement.classList.contains('mq-in-app')) inApp = true;
+      else if(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) inApp = true;
+      else {
+        var ua = navigator.userAgent;
+        if(/iPhone|iPad|iPod/.test(ua) && !/Safari|CriOS|FxiOS/.test(ua) && !navigator.standalone && !window.matchMedia('(display-mode: standalone)').matches) inApp = true;
+      }
     }catch(e){}
+    var okUrl = function(u){ return /^https:\/\//i.test(u || '') && (!inApp || /^https:\/\/(upload|thumb)\.wikimedia\.org\//i.test(u)); };
     try{
       var cards = Array.prototype.slice.call(container.querySelectorAll('.predict-card[data-question-id]'));
       if(!cards.length) return;
@@ -5507,14 +5512,15 @@
       }
       cards.forEach(function(card){
         var v = by[card.getAttribute('data-question-id')];
-        if(!v || !/^https:\/\//i.test(v.subject_image_url || '')) return;
+        if(!v || !okUrl(v.subject_image_url)) return;
         var row = card.querySelector('.mq-qrow'); if(!row) return;
         if(row.querySelector('.mq-photo')) return;
         var old = card.querySelector('.mq-subject, .mq-matchup, .mq-photos'); if(old) old.remove();
         var tile = row.querySelector('.mq-tile'); if(tile) tile.remove();
+        var mono = row.querySelector('.mq-mono'); if(mono) mono.remove();
         row.insertAdjacentHTML('afterbegin', photo(v.subject_image_url, 'is-left'));
         // A face-off puts one side on each end of the question.
-        if(/^https:\/\//i.test(v.vs_image_url || '')){
+        if(okUrl(v.vs_image_url)){
           row.classList.add('has-vs');
           row.insertAdjacentHTML('beforeend', photo(v.vs_image_url, 'is-right'));
         }
