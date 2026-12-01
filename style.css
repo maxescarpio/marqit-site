@@ -1806,4 +1806,4 @@ details.cmt,.cmt{display:none !important}
 .q-heart{display:none !important}
 
 /* Mariah Carey Dec 3: tighter zoom centred on her face */
-.mq-photo:not(.is-poster) .mq-photo-img img[src*="Christmastime_2026"]{object-position:50% 0;transform:scale(2.2);transform-origin:54% 48%}
+.mq-photo:not(.is-poster) .mq-photo-img img[src*="Christmastime_2026"]{object-position:50% 0;transform:translateY(13px) scale(2.1);transform-origin:54% 48%}
