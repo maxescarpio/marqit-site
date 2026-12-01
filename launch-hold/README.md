@@ -1,7 +1,7 @@
 # NEW PLAN (Dec 1): Weekly Group Prize replaces the mail-in drawing
 
 The held pack is now: `official-rules-weekly-group.html`, `LAWYER-BRIEF.md`, `STRIPE-NOTE.md`,
-`SITE-CHANGES-READY.md` and `supabase/launch/20261201_weekly_group_prize_LAUNCH.sql`.
+`SITE-CHANGES-READY.md` and `launch-hold/weekly_group_prize_LAUNCH.sql`.
 Nothing is live and no dates are set. The mail-in drawing files below are superseded
 (Marqit+ is not launching for 4-6 months, so no automatic entry and no free-entry route is needed).
 

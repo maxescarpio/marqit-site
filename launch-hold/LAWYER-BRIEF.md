@@ -8,7 +8,7 @@ Sponsor: Grand Media Group LLC. Product: Marqit, a free daily prediction game (w
 - Points come only from correct calls on public daily questions (skill and knowledge, no randomness in who wins).
 - Tie-break: earliest average time of day the Group's members submitted calls, then random.
 - Prize: one $100 Visa e-gift card per week, sent to one person (the Group Captain), who shares it. Alternative: four $25 cards.
-- Draft rules: `launch-hold/official-rules-weekly-group.html`. Standings logic: `supabase/launch/20261201_weekly_group_prize_LAUNCH.sql`.
+- Draft rules: `launch-hold/official-rules-weekly-group.html`. Standings logic: `launch-hold/weekly_group_prize_LAUNCH.sql`.
 
 ## Questions for counsel
 1. Is this a lawful contest of skill in every state we plan to include? Which states to exclude (Rhode Island, Arizona, Arkansas, others)?

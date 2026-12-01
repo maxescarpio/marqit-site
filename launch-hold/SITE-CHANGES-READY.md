@@ -3,7 +3,7 @@
 Order, when the lawyer approves and the owner picks a start date:
 
 1. Fill the yellow `[...]` items in `official-rules-weekly-group.html`, `git mv` it to `/official-rules.html`, remove its `noindex`, link it in the footer next to Terms.
-2. Run `supabase/launch/20261201_weekly_group_prize_LAUNCH.sql` in the Supabase SQL editor.
+2. Run `launch-hold/weekly_group_prize_LAUNCH.sql` in the Supabase SQL editor.
 3. Replace these lines (all currently say no prizes and mention Marqit+):
    - `index.html` ~667 FAQ "Is money involved?": "Playing is free. No wagering and no purchase necessary. Each week the top group of 2-4 players wins a $100 gift card. See the official rules."
    - `index.html` ~885 and ~932: "Free to play. No wagering. Weekly $100 group prize." / "Three calls a day, the same three for everyone. Free to play, no wagering."
