@@ -53,7 +53,7 @@
       var pages = j && j.query && j.query.pages; var pg = pages && pages[Object.keys(pages)[0]];
       var src = pg && pg.thumbnail && pg.thumbnail.source;
       // Only freely licensed Commons files (Wikipedia's own logos and posters are not free).
-      if(src && /^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\//i.test(src)) url = src;
+      if(src && /^https:\/\/(?:upload|thumb)\.wikimedia\.org\/wikipedia\/commons\//i.test(src)) url = src;
     }catch(e){ return ''; }
     if(!url){
       try{
@@ -140,7 +140,7 @@
         var red = {}; (q.redirects || []).forEach(function(n){ red[n.to] = n.from; });
         Object.keys(q.pages || {}).forEach(function(k){
           var pg = q.pages[k], src = pg.thumbnail && pg.thumbnail.source, orig = red[pg.title] || pg.title; orig = back[orig] || orig;
-          var ok = src && /^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\//i.test(src) && !/(map|flag|seal|logo|location|coat|emblem|locator|icon)/i.test(src.split('/').pop());
+          var ok = src && /^https:\/\/(?:upload|thumb)\.wikimedia\.org\/wikipedia\/commons\//i.test(src) && !/(map|flag|seal|logo|location|coat|emblem|locator|icon)/i.test(src.split('/').pop());
           var c = need.indexOf(orig) >= 0 ? orig : need.filter(function(n){ return n.toLowerCase() === (orig || '').toLowerCase(); })[0];
           if(c){ out[c] = ok ? src : ''; try{ localStorage.setItem('mqCity:' + c, JSON.stringify({ u: out[c], t: Date.now() })); }catch(e){} }
         });
