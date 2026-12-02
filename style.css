@@ -1811,5 +1811,6 @@ details.cmt,.cmt{display:none !important}
 @media (min-width:900px){#goal-banner #goal-invite-btn{width:auto !important;display:inline-block !important;padding:14px 44px !important}}
 
 /* Buttons use the site blue, not gold */
-#goal-banner #goal-invite-btn{background:#3B6FE0 !important;color:#fff !important;box-shadow:none !important}
-#goal-banner #goal-invite-btn:hover{background:#4A7CEE !important}
+#goal-banner #goal-invite-btn{background:#262A32 !important;color:#F2F3F5 !important;border:1px solid #4B5160 !important;box-shadow:none !important}
+#goal-banner #goal-invite-btn:hover{background:#2F343D !important}
+.play-extras #share-section .share-btn-primary{background:#262A32 !important;color:#F2F3F5 !important;border:1px solid #4B5160 !important;box-shadow:none !important}
