@@ -1812,7 +1812,7 @@ details.cmt,.cmt{display:none !important}
 
 /* Share-first layout: results card on top after you lock in, big share button */
 #share-section.mq-share-top{margin:0 0 16px;gap:12px;scroll-margin-top:70px}
-#share-section.mq-share-top .share-actions{width:100%}
-#share-section.mq-share-top #share-results-btn{width:100%;justify-content:center;font-size:18px;padding:17px 20px;border-radius:14px;background:#F5C336;color:#10131A;font-weight:800;box-shadow:0 6px 22px rgba(245,195,54,.35);animation:mqSharePulse 2.4s ease-in-out 3}
+#share-section.mq-share-top .share-actions{width:100% !important;max-width:none !important;display:grid !important;grid-template-columns:1fr !important}
+#share-section.mq-share-top #share-results-btn{width:100% !important;min-height:58px !important;justify-content:center;font-size:18px !important;border-radius:14px !important;background:#F5C336 !important;color:#10131A !important;font-weight:800 !important;box-shadow:0 6px 22px rgba(245,195,54,.35) !important;animation:mqSharePulse 2.4s ease-in-out 3}
 @keyframes mqSharePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
-@media (min-width:900px){#share-section.mq-share-top #share-results-btn{width:auto;padding:15px 48px}}
+@media (min-width:900px){#share-section.mq-share-top .share-actions{display:flex !important}#share-section.mq-share-top #share-results-btn{width:auto !important;padding:15px 48px !important}}
