@@ -131,7 +131,7 @@
 </head>
 <body>
 <h1 style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">Marqit game: the free daily prediction game. Play Marqit at playmarqit.com</h1>
-<noscript><p>Marqit (playmarqit.com) is a free daily prediction game. Every day you make three calls on the biggest stories in sports, entertainment and news, the same three for everyone worldwide. No wagering, no cash prizes. Turn on JavaScript to play. <a href="/how-to-play">Read the rules and scoring</a>.</p></noscript>
+<noscript><p>Marqit (playmarqit.com) is a free daily prediction game. Every day you make three calls on the biggest stories in sports, entertainment and news, the same three for everyone worldwide. No wagering. Turn on JavaScript to play. <a href="/how-to-play">Read the rules and scoring</a>.</p></noscript>
 
 <!-- Scoreboard ribbon: today's key events as one square, swipeable row above the header, like the top bar on ESPN. Filled by loadSchedule() in app.js; stays hidden until there is something to show. -->
 <section class="sched-today" id="sched-today" style="display:none;" aria-label="Today's key events">
@@ -392,6 +392,12 @@
 
 <section class="section">
   <div class="wrap">
+    <div id="goal-banner" style="display:none; max-width:480px; margin-bottom:16px; background:rgba(255,148,38,0.10); border:1px solid rgba(255,148,38,0.5); border-radius:10px; padding:14px 16px;">
+      <div style="font-weight:800; font-size:14.5px; color:var(--ink);">Help us reach 100 players</div>
+      <div style="font-size:12.5px; color:var(--ink-soft); margin-top:2px;">At 100 players, a free weekly group prize turns on: the top group of 2-4 wins a $100 gift card. No purchase necessary. Official rules will be posted before it starts.</div>
+      <div style="height:8px; background:rgba(255,255,255,0.12); border-radius:6px; margin-top:10px; overflow:hidden;"><div id="goal-bar" style="height:100%; width:0; background:#FF9426;"></div></div>
+      <div id="goal-count" style="font-size:12px; font-weight:700; color:var(--ink); margin-top:6px;"></div>
+    </div>
     <div id="drop-banner" style="display:none; align-items:center; gap:12px; max-width:480px; margin-bottom:16px; background:rgba(255,148,38,0.10); border:1px solid rgba(255,148,38,0.5); border-radius:10px; padding:14px 16px;">
       <span style="display:flex; line-height:1;"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#FF9426" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c.8 3.2 5 4.8 5 9.6A5 5 0 0 1 7 12.6c0-1.9.9-3.1 2-3.9.2 1.3.8 2 1.7 2.2C10.4 8.4 10.7 5.6 12 3z"/></svg></span>
       <div style="flex:1; min-width:0;">
@@ -662,7 +668,7 @@
       <h3 class="hw-eyebrow">Good to know</h3>
       <dl class="hw-faq">
         <div><dt>Is it free?</dt><dd>Yes. Marqit is free to play.</dd></div>
-        <div><dt>Is money involved?</dt><dd>Playing is free and there is no wagering or cash prizes.</dd></div>
+        <div><dt>Is money involved?</dt><dd>Playing is free and there is no wagering. A free weekly group prize is planned once we reach 100 players; official rules will be posted before it starts.</dd></div>
         <div><dt>What if I miss a day?</dt><dd>Your streak resets unless you have a Streak Freeze. Your points stay.</dd></div>
         <div><dt>What about ties?</dt><dd>A tied Rival day changes nothing. No stars move.</dd></div>
       </dl>
@@ -880,7 +886,7 @@
   <div class="wrap">
     <h2>About Marqit</h2>
     <p style="font-size:16px; margin-top:12px; max-width:520px;">A free daily prediction game. Three calls a day on whatever is trending. Same 3 for everyone, worldwide.</p>
-    <p style="font-size:15px; margin-top:12px; max-width:520px; color:var(--ink-soft);">Free to play. No wagering, no cash prizes.</p>
+    <p style="font-size:15px; margin-top:12px; max-width:520px; color:var(--ink-soft);">Free to play. No wagering.</p>
   </div>
 </section>
 
@@ -927,7 +933,7 @@
   <div class="wrap site-foot-grid">
     <div class="sf-brand">
       <span class="word"><img class="logo" src="/marqit-logo-white.svg?v=3" width="87" height="30" alt="Marqit"></span>
-      <p>A free daily prediction game. Three calls a day, the same three for everyone. No wagering, no cash prizes.</p>
+      <p>A free daily prediction game. Three calls a day, the same three for everyone. No wagering.</p>
       <p style="margin-top:8px;">Marqit (also written playmarqit) lets you call the biggest stories in sports, pop culture and news. See <a href="/how-to-play">how scoring works</a> or browse <a href="/daily/">every past day&rsquo;s calls and answers</a>.</p>
     </div>
     <div class="sf-right"><nav class="sf-links" aria-label="Footer">
@@ -976,7 +982,7 @@ try{var mo=new MutationObserver(function(){if(document.querySelector('.mq-qrow')
 setTimeout(go,7000)})();</script>
 <script src="native.js?v=20261201o" defer></script>
 <script src="shared.js?v=20261201a" defer></script>
-<script src="app.min.js?v=20261201d" defer></script>
+<script src="app.min.js?v=20261201e" defer></script>
 <script src="plus.js?v=20261112a" defer></script>
 <script src="handshake.js?v=20261116a" defer></script>
 <script src="leagues.js?v=20261105a" defer></script>

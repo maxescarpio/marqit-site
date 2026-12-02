@@ -6186,6 +6186,19 @@
     if(dropCountdownInterval){ clearInterval(dropCountdownInterval); dropCountdownInterval = null; }
     if(dropPollTimeout){ clearTimeout(dropPollTimeout); dropPollTimeout = null; }
   }
+  async function loadGoalBanner(){
+    try{
+      var box = document.getElementById('goal-banner'); if(!box) return;
+      var r = await sb.rpc('public_player_count');
+      var n = (r && typeof r.data === 'number') ? r.data : null;
+      if(n === null) return;
+      var goal = 100;
+      document.getElementById('goal-bar').style.width = Math.min(100, Math.round(n / goal * 100)) + '%';
+      document.getElementById('goal-count').textContent = n >= goal ? 'We hit 100 players. The weekly prize is coming soon.' : n + ' of ' + goal + ' players';
+      box.style.display = 'block';
+    }catch(e){}
+  }
+  loadGoalBanner();
   async function checkDailyDrop(){
     clearDropTimers();
     var banner = document.getElementById('drop-banner');
