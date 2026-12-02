@@ -6194,7 +6194,7 @@
       if(n === null) return;
       var goal = 100;
       document.getElementById('goal-bar').style.width = Math.min(100, Math.round(n / goal * 100)) + '%';
-      document.getElementById('goal-count').textContent = n >= goal ? 'We hit 100 players. The weekly prize is coming soon.' : n + ' of ' + goal + ' players';
+      document.getElementById('goal-count').textContent = n >= goal ? 'We hit 100 players. The weekly prize is coming soon!' : n + ' / ' + goal + ' players · ' + (goal - n) + ' to unlock';
       box.style.display = 'block';
     }catch(e){}
   }

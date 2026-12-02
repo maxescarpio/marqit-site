@@ -392,11 +392,17 @@
 
 <section class="section">
   <div class="wrap">
-    <div id="goal-banner" style="display:none; max-width:480px; margin-bottom:16px; background:rgba(255,148,38,0.10); border:1px solid rgba(255,148,38,0.5); border-radius:10px; padding:14px 16px;">
-      <div style="font-weight:800; font-size:14.5px; color:var(--ink);">Help us reach 100 players</div>
-      <div style="font-size:12.5px; color:var(--ink-soft); margin-top:2px;">At 100 players, a free weekly group prize turns on: the top group of 2-4 wins a $100 gift card. No purchase necessary. Official rules will be posted before it starts.</div>
-      <div style="height:8px; background:rgba(255,255,255,0.12); border-radius:6px; margin-top:10px; overflow:hidden;"><div id="goal-bar" style="height:100%; width:0; background:#FF9426;"></div></div>
-      <div id="goal-count" style="font-size:12px; font-weight:700; color:var(--ink); margin-top:6px;"></div>
+    <div id="goal-banner" style="display:none; max-width:480px; margin-bottom:16px; background:linear-gradient(135deg,#2A2112 0%,#1B1E24 70%); border:1.5px solid #F6C430; border-radius:16px; padding:16px 18px; box-shadow:0 0 0 3px rgba(246,196,48,0.12), 0 10px 28px rgba(0,0,0,0.35);">
+      <div style="display:flex; align-items:center; gap:16px;">
+        <div style="font-family:'Big Shoulders Display',sans-serif; font-weight:800; font-size:76px; line-height:0.9; letter-spacing:-1px; color:#F6C430; text-shadow:0 2px 0 #8A6A00, 0 0 24px rgba(246,196,48,0.35);">$100</div>
+        <div style="min-width:0;">
+          <div style="font-family:'Big Shoulders Display',sans-serif; font-weight:800; font-size:22px; line-height:1.05; letter-spacing:.5px; text-transform:uppercase; color:var(--ink);">Every week, up for grabs</div>
+          <div style="font-size:13px; color:var(--ink-soft); margin-top:4px;">Team up with 1 to 3 friends. Top group wins.</div>
+        </div>
+      </div>
+      <div style="height:12px; background:rgba(255,255,255,0.10); border-radius:8px; margin-top:14px; overflow:hidden;"><div id="goal-bar" style="height:100%; width:0; background:linear-gradient(90deg,#FF9426,#F6C430); border-radius:8px; transition:width .6s ease;"></div></div>
+      <div id="goal-count" style="font-size:13px; font-weight:800; color:var(--ink); margin-top:8px;"></div>
+      <div style="font-size:11px; color:var(--ink-soft); margin-top:6px; opacity:.85;">Unlocks at 100 players. Free to play, no purchase necessary. Official rules posted before it starts.</div>
     </div>
     <div id="drop-banner" style="display:none; align-items:center; gap:12px; max-width:480px; margin-bottom:16px; background:rgba(255,148,38,0.10); border:1px solid rgba(255,148,38,0.5); border-radius:10px; padding:14px 16px;">
       <span style="display:flex; line-height:1;"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#FF9426" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c.8 3.2 5 4.8 5 9.6A5 5 0 0 1 7 12.6c0-1.9.9-3.1 2-3.9.2 1.3.8 2 1.7 2.2C10.4 8.4 10.7 5.6 12 3z"/></svg></span>
@@ -995,7 +1001,7 @@ try{var mo=new MutationObserver(function(){if(document.querySelector('.mq-qrow')
 setTimeout(go,7000)})();</script>
 <script src="native.js?v=20261201p" defer></script>
 <script src="shared.js?v=20261201a" defer></script>
-<script src="app.min.js?v=20261201e" defer></script>
+<script src="app.min.js?v=20261201f" defer></script>
 <script src="plus.js?v=20261112a" defer></script>
 <script src="handshake.js?v=20261116a" defer></script>
 <script src="leagues.js?v=20261105a" defer></script>
