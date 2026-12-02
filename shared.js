@@ -72,3 +72,37 @@
   try{ new MutationObserver(queueCity).observe(document.documentElement, { childList: true, subtree: true }); }catch(e){}
   queueCity();
 })();
+
+/* Group invite landing: a friend opens https://playmarqit.com/?group=CODE on an iPhone in Safari.
+   Show a short banner with the code and a one-tap App Store button. The app itself auto-joins in-app. */
+(function(){
+  try{
+    var inApp = false;
+    try{ inApp = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()); }catch(e){}
+    if(inApp) return;
+    var code = new URLSearchParams(location.search).get('group');
+    if(!code || !/^[a-zA-Z0-9_-]{1,32}$/.test(code)) return;
+    if(!/iPhone|iPad|iPod/i.test(navigator.userAgent)) return;
+    try{ if(sessionStorage.getItem('mqInviteBannerOff')) return; }catch(e){}
+    var show = function(){
+      if(document.getElementById('mq-invite-banner')) return;
+      var b = document.createElement('div');
+      b.id = 'mq-invite-banner';
+      b.style.cssText = 'position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:99999;background:#17191D;color:#F4F4F1;border:1px solid #2C2F37;border-radius:16px;padding:14px 14px 12px;box-shadow:0 10px 30px rgba(0,0,0,.45);font-family:inherit;';
+      b.innerHTML = '<div style="font-weight:700;font-size:16px;margin-bottom:2px">You’re invited to a Marqit group</div>' +
+        '<div style="font-size:13px;color:#A8ABB3;margin-bottom:10px">Group code <b style="color:#F6C430;letter-spacing:.5px"></b>. Get the free app, open Groups, tap Join and paste it. Or keep going on the web.</div>' +
+        '<div style="display:flex;gap:8px"><a id="mq-inv-app" href="https://apps.apple.com/app/id6840437189" style="flex:1;text-align:center;background:#F6C430;color:#17191D;font-weight:700;border-radius:10px;padding:12px 10px;text-decoration:none;font-size:15px">Get the free app</a>' +
+        '<button id="mq-inv-web" type="button" style="flex:0 0 auto;background:transparent;color:#F4F4F1;border:1px solid #3a3e47;border-radius:10px;padding:12px 14px;font-size:15px;cursor:pointer">Play on web</button></div>';
+      b.querySelector('b').textContent = code.toUpperCase();
+      document.body.appendChild(b);
+      document.getElementById('mq-inv-app').addEventListener('click', function(){
+        try{ navigator.clipboard.writeText(code.toUpperCase()); }catch(e){}
+      });
+      document.getElementById('mq-inv-web').addEventListener('click', function(){
+        try{ sessionStorage.setItem('mqInviteBannerOff', '1'); }catch(e){}
+        b.remove();
+      });
+    };
+    if(document.body) show(); else document.addEventListener('DOMContentLoaded', show);
+  }catch(e){}
+})();
