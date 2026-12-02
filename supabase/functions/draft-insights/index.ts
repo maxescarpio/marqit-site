@@ -14,7 +14,11 @@
 // nothing left to predict. Those are flagged to the admin by push and in admin.html so the question can be
 // rewritten or its line moved BEFORE it goes live.
 //
-// SECRETS: ANTHROPIC_API_KEY. SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are automatic.
+// ORDER OF ATTACK: sports questions with saved ESPN results (sports_context) are written from that data alone by
+// Gemini WITHOUT web search (free tier). Everything else, and any sports question that fails that step, goes to
+// Gemini with Google Search, with Claude as the last backup.
+//
+// SECRETS: GEMINI_API_KEY (free, tried first, with Google Search) and ANTHROPIC_API_KEY (backup). SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are automatic.
 // AUTH: call with the SUPABASE_SERVICE_ROLE_KEY as the bearer token.
 // ADMIN CALLS: the admin page calls this right after a question is added or edited ({"question_id": "<uuid>"}, optionally "replace": true)
 // with the admin's own sign-in token, so the lean shows up BEFORE the question is scheduled. Admin calls get the lean back in
@@ -78,8 +82,50 @@ function extractJson(text: string, accept: (o: any) => boolean): any | null {
 
 // Last problem seen talking to the API, reported back in the response so failures are visible.
 let lastError = '';
+let geminiErr = '';
 
-async function callClaude(apiKey: string, system: string, userMsg: string, deadline: number): Promise<string | null> {
+// Free Gemini key first (with Google Search unless useSearch is false), Claude as the backup. A model that is busy (429/503) or missing
+// just moves on to the next one.
+const GEMINI_MODELS = ['gemini-flash-latest', 'gemini-2.5-flash', 'gemini-flash-lite-latest'];
+async function callGemini(system: string, userMsg: string, deadline: number, useSearch = true): Promise<string | null> {
+  const gKey = Deno.env.get('GEMINI_API_KEY');
+  if (!gKey) { geminiErr = 'GEMINI_API_KEY not set'; return null; }
+  for (const model of GEMINI_MODELS) {
+    const remaining = Math.min(deadline - Date.now(), 50000);
+    if (remaining < 8000) return null;
+    try {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+        method: 'POST',
+        headers: { 'x-goog-api-key': gKey, 'content-type': 'application/json' },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: system }] },
+          contents: [{ role: 'user', parts: [{ text: userMsg }] }],
+          ...(useSearch ? { tools: [{ google_search: {} }] } : {}),
+          generationConfig: { maxOutputTokens: 8192, temperature: 0.4 }
+        }),
+        signal: AbortSignal.timeout(remaining)
+      });
+      if (!res.ok) { const t = (await res.text()).replace(/\s+/g, ' ').slice(0, 160); geminiErr += ' | ' + model + ' ' + res.status + ' ' + t; lastError = 'Gemini ' + model + ' ' + res.status; continue; }
+      const out = await res.json();
+      const text = (out.candidates?.[0]?.content?.parts || []).map((p: any) => p.text || '').join('');
+      if (!text) { geminiErr += ' | ' + model + ' empty'; lastError = 'Gemini ' + model + ' empty reply'; continue; }
+      return text;
+    } catch (e) { geminiErr += ' | ' + model + ' ' + String(e).slice(0, 60); lastError = 'Gemini ' + model + ' failed: ' + String(e).slice(0, 120); }
+  }
+  return null;
+}
+
+// House rule: no betting lines, odds, spreads or prop lines in a bullet (checked in code, not just asked for).
+const BETTING_RE = /\b(odds|moneyline|spread|over\/under|over-under|sportsbook|sportsbooks|prop line|point spread|polymarket|kalshi|betting|favorites? by|implied probability)\b|[(\s][-+]\d{3}\b/i;
+
+async function callClaude(apiKey: string | undefined, system: string, userMsg: string, deadline: number): Promise<string | null> {
+  const viaGemini = await callGemini(system, userMsg, deadline);
+  if (viaGemini) return viaGemini;
+  if (!apiKey) return null;
+  return await callClaudeOnly(apiKey, system, userMsg, deadline);
+}
+
+async function callClaudeOnly(apiKey: string, system: string, userMsg: string, deadline: number): Promise<string | null> {
   const messages: any[] = [{ role: 'user', content: userMsg }];
   for (let turn = 0; turn < 4; turn++) {
     const remaining = deadline - Date.now();
@@ -162,8 +208,20 @@ Reply with ONE JSON object and nothing after it:
 {"bullets": ["...", "...", "...", "...", "..."], "lean_yes_pct": 62, "lean_basis": "..."}
 Exactly ${BULLET_COUNT} strings. Only if you cannot find enough verifiable facts, or the outcome is already public, reply instead with {"skip": "<short reason>"}.`;
 
+// Sports questions that have saved ESPN data are written from that data alone: no web search, so it stays inside Gemini's free limits.
+const DATA_PROMPT = `You write the "Marqit+" insight panel for one Marqit YES/NO sports question. You have NO web access. Use ONLY the numbers in the VERIFIED DATA block. NEVER invent a statistic, and never state a player's own averages, minutes or usage because you do not have them.
+
+Write exactly ${BULLET_COUNT} bullets, each one or two plain sentences of ${MAX_BULLET_CHARS} characters or fewer, no emojis, no markdown. Each bullet uses one real number from the data (last-10 scoring and points allowed, margin, home or away split, days of rest, a specific recent score), says what it means for this question, and ends with "This helps YES." or "This hurts YES." (or "This helps YES slightly."). Mix angles: opponent defense or offense, game-script and blowout risk, rest, recent form with an implication, and at least one bullet against the others. Arithmetic on the numbers is allowed (for example the average of the last five scores allowed). Never use bare records or standings as a bullet, never mention head-to-head history, and never use betting lines, odds, spreads or prediction markets. Be neutral.
+
+Then give lean_yes_pct (whole number 1-99, chance of YES) and lean_basis (one sentence, 200 characters or fewer, starting with "Marqit estimate:" and naming the one or two numbers that drive it). Keep the lean consistent with the bullets and between 25 and 75 unless the data is overwhelming.
+
+Example for "Will Nikola Jokic score over 30 points against the Philadelphia 76ers on Wednesday?":
+{"bullets": ["Philadelphia is 8-2 in its last 10 with a +2.0 margin, so this should be competitive rather than a blowout, which keeps Jokic on the floor for full minutes. This helps YES.", "Philadelphia allows 115.1 a game over its last 10 but held Indiana to 87 and Memphis to 97 in two of its last five wins. It can squeeze a game. This hurts YES.", "Philadelphia gave up 131 at Houston and 128 to Portland in its two losses of the last five. When its defense breaks, big scoring nights follow. This helps YES.", "Philadelphia played last night (Dec 1), so its defenders are on one day of rest. That is a small edge for a high-usage scorer. This helps YES slightly.", "30 is a high bar for one game, and Philadelphia allows 109.4 a game over its last five, which leaves less room for a big night. This hurts YES."], "lean_yes_pct": 38, "lean_basis": "Marqit estimate: 30 points is a high bar and Philadelphia allows 109.4 over its last five, though it gave up 131 and 128 in its two losses."}
+
+Reply with ONE JSON object and nothing after it, in that shape. If the data is not enough for this question, reply {"skip": "<short reason>"}.`;
+
 async function draftInsights(
-  apiKey: string,
+  apiKey: string | undefined,
   q: { question_text: string; category: string; question_date: string; resolution_criteria: string | null; lock_time: string | null },
   deadline: number,
   ctx: string = ''
@@ -178,14 +236,17 @@ async function draftInsights(
     `Today's date (US Eastern): ${dateStringET(0)}\n\nWrite the ${BULLET_COUNT} Marqit+ bullet points.`;
 
   for (let attempt = 1; attempt <= 2; attempt++) {
-    const text = await callClaude(apiKey, SYSTEM_PROMPT, userMsg, deadline);
+    // Attempt 1 with saved ESPN data: data-only Gemini (free). Attempt 2 (or no data): the normal search-backed writer.
+    const dataOnly = !!ctx && attempt === 1;
+    const text = dataOnly ? await callGemini(DATA_PROMPT, userMsg, deadline, false) : await callClaude(apiKey, SYSTEM_PROMPT, userMsg, deadline);
     if (!text) continue;
     const obj = extractJson(text, (o) => Array.isArray(o.bullets) || typeof o.skip === 'string');
     if (!obj) continue;
-    if (typeof obj.skip === 'string' && !Array.isArray(obj.bullets)) return { skip: obj.skip };
+    if (typeof obj.skip === 'string' && !Array.isArray(obj.bullets)) { if (dataOnly) continue; return { skip: obj.skip }; }
     const bullets = (obj.bullets as unknown[])
       .map((b) => (typeof b === 'string' ? b.replace(/<\/?cite[^>]*>/g, '').trim() : ''))
       .filter((b) => b.length > 0);
+    if (bullets.some((b) => BETTING_RE.test(b))) { console.error(`Attempt ${attempt}: a bullet cited betting lines`); lastError = 'a bullet cited betting lines'; continue; }
     if (bullets.length === BULLET_COUNT && bullets.every((b) => b.length <= MAX_BULLET_CHARS + 40)) {
       const pct = Number(obj.lean_yes_pct);
       const basis = typeof obj.lean_basis === 'string' ? obj.lean_basis.replace(/<\/?cite[^>]*>/g, '').trim() : '';
@@ -261,8 +322,8 @@ Deno.serve(async (req) => {
     }
     byAdminUser = true;
   }
-  if (!anthropicApiKey) {
-    return new Response(JSON.stringify({ error: 'ANTHROPIC_API_KEY secret is not set.' }), { status: 500, headers: CORS_HEADERS });
+  if (!anthropicApiKey && !Deno.env.get('GEMINI_API_KEY')) {
+    return new Response(JSON.stringify({ error: 'Neither GEMINI_API_KEY nor ANTHROPIC_API_KEY secret is set.' }), { status: 500, headers: CORS_HEADERS });
   }
   const startedAt = Date.now();
   const deadline = startedAt + 125000;
@@ -317,7 +378,7 @@ Deno.serve(async (req) => {
       return new Response(JSON.stringify({ drafted: 0, note: 'Every open question already has insights.' }), { status: 200, headers: CORS_HEADERS });
     }
     let leansUpgraded = 0;
-    if (leanTodo.length) {
+    if (leanTodo.length && anthropicApiKey) {
       const leanSettled = await Promise.allSettled(leanTodo.map((x) => draftLean(anthropicApiKey, x.q, x.row.bullets, deadline)));
       for (let i = 0; i < leanTodo.length; i++) {
         const r = leanSettled[i];
@@ -350,7 +411,7 @@ Deno.serve(async (req) => {
       const r = settled[i];
       const result = r.status === 'fulfilled' ? r.value : null;
       if (!result || !result.bullets) {
-        details.push({ question_id: q.id, drafted: false, reason: result && result.skip ? result.skip : ('no usable draft' + (lastError ? ' (' + lastError + ')' : '')) });
+        details.push({ question_id: q.id, drafted: false, reason: result && result.skip ? result.skip : ('no usable draft' + (lastError ? ' (' + lastError + ')' : '') + (geminiErr ? ' [gemini:' + geminiErr.slice(0, 400) + ']' : '')) });
         continue;
       }
       // Upgrading a baseline row publishes immediately (a panel is already live for it); a brand-new row waits for review.
