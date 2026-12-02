@@ -1811,7 +1811,6 @@ details.cmt,.cmt{display:none !important}
 @media (min-width:900px){#goal-banner #goal-invite-btn{width:auto !important;display:inline-block !important;padding:14px 44px !important}}
 
 /* Prize card: same layout, green (the site's "correct" color) instead of gold */
-#goal-banner{background:#18221F !important;border-color:rgba(79,163,124,.55) !important}
 #goal-banner > div:first-child > div:first-child{color:#5BBE8F !important;text-shadow:none !important}
 #goal-banner #goal-bar{background:#4FA37C !important}
 #goal-banner #goal-invite-btn{background:#4FA37C !important;color:#0F1A15 !important;border:none !important;box-shadow:none !important}
