@@ -82,9 +82,9 @@ function extractJson(text: string, accept: (o: any) => boolean): any | null {
 // Last problem seen talking to the API, reported back in the response so failures are visible.
 let lastError = '';
 let geminiErr = '';
-// HARD DAILY CAP on Gemini calls (counted in the database, US Eastern day). Search calls are the expensive ones.
+// HARD DAILY CAP on SUCCESSFUL Gemini calls (counted in the database, US Eastern day; failed calls are refunded because they cost nothing). Search calls are the expensive ones.
 let budget: any = null;
-const SEARCH_CAP = 10;
+const SEARCH_CAP = 6;
 const PLAIN_CAP = 30;
 
 // Free Gemini key first (with Google Search unless useSearch is false), Claude as the backup. A model that is busy (429/503) or missing
@@ -100,6 +100,7 @@ async function callGemini(system: string, userMsg: string, deadline: number, use
       const { data: okc } = await budget.rpc('ai_take_call', { p_kind: useSearch ? 'search' : 'plain', p_cap: useSearch ? SEARCH_CAP : PLAIN_CAP });
       if (!okc) { geminiErr += ' | daily AI cap reached'; lastError = 'daily AI cap reached'; return null; }
     }
+    const refund = async () => { if (budget) { try { await budget.rpc('ai_refund_call', { p_kind: useSearch ? 'search' : 'plain' }); } catch (_) { /* ignore */ } } };
     try {
       const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
         method: 'POST',
@@ -112,12 +113,12 @@ async function callGemini(system: string, userMsg: string, deadline: number, use
         }),
         signal: AbortSignal.timeout(remaining)
       });
-      if (!res.ok) { const t = (await res.text()).replace(/\s+/g, ' ').slice(0, 160); geminiErr += ' | ' + model + ' ' + res.status + ' ' + t; lastError = 'Gemini ' + model + ' ' + res.status; continue; }
+      if (!res.ok) { await refund(); const t = (await res.text()).replace(/\s+/g, ' ').slice(0, 160); geminiErr += ' | ' + model + ' ' + res.status + ' ' + t; lastError = 'Gemini ' + model + ' ' + res.status; continue; }
       const out = await res.json();
       const text = (out.candidates?.[0]?.content?.parts || []).map((p: any) => p.text || '').join('');
-      if (!text) { geminiErr += ' | ' + model + ' empty'; lastError = 'Gemini ' + model + ' empty reply'; continue; }
+      if (!text) { await refund(); geminiErr += ' | ' + model + ' empty'; lastError = 'Gemini ' + model + ' empty reply'; continue; }
       return text;
-    } catch (e) { geminiErr += ' | ' + model + ' ' + String(e).slice(0, 60); lastError = 'Gemini ' + model + ' failed: ' + String(e).slice(0, 120); }
+    } catch (e) { await refund(); geminiErr += ' | ' + model + ' ' + String(e).slice(0, 60); lastError = 'Gemini ' + model + ' failed: ' + String(e).slice(0, 120); }
   }
   return null;
 }
