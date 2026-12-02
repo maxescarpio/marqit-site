@@ -82,16 +82,24 @@ function extractJson(text: string, accept: (o: any) => boolean): any | null {
 // Last problem seen talking to the API, reported back in the response so failures are visible.
 let lastError = '';
 let geminiErr = '';
+// HARD DAILY CAP on Gemini calls (counted in the database, US Eastern day). Search calls are the expensive ones.
+let budget: any = null;
+const SEARCH_CAP = 10;
+const PLAIN_CAP = 30;
 
 // Free Gemini key first (with Google Search unless useSearch is false), Claude as the backup. A model that is busy (429/503) or missing
 // just moves on to the next one.
-const GEMINI_MODELS = ['gemini-flash-latest', 'gemini-2.5-flash', 'gemini-flash-lite-latest'];
+const GEMINI_MODELS = ['gemini-flash-latest', 'gemini-flash-lite-latest'];
 async function callGemini(system: string, userMsg: string, deadline: number, useSearch = true): Promise<string | null> {
   const gKey = Deno.env.get('GEMINI_API_KEY');
   if (!gKey) { geminiErr = 'GEMINI_API_KEY not set'; return null; }
   for (const model of GEMINI_MODELS) {
     const remaining = Math.min(deadline - Date.now(), 50000);
     if (remaining < 8000) return null;
+    if (budget) {
+      const { data: okc } = await budget.rpc('ai_take_call', { p_kind: useSearch ? 'search' : 'plain', p_cap: useSearch ? SEARCH_CAP : PLAIN_CAP });
+      if (!okc) { geminiErr += ' | daily AI cap reached'; lastError = 'daily AI cap reached'; return null; }
+    }
     try {
       const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
         method: 'POST',
@@ -222,6 +230,7 @@ Deno.serve(async (req) => {
   const serviceRoleKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
 
   const admin = createClient(supabaseUrl, serviceRoleKey);
+  budget = admin;
   let byAdminUser = false;
   if (token !== serviceRoleKey) {
     // Not the service key: allow the signed-in admin only.
