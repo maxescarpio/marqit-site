@@ -413,7 +413,19 @@
 
 <section class="section">
   <div class="wrap">
-    <div id="goal-banner" style="display:none; margin-bottom:16px; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:14px 16px;">
+    <div id="drop-banner" style="display:none; align-items:center; gap:12px; max-width:480px; margin-bottom:16px; background:rgba(255,148,38,0.10); border:1px solid rgba(255,148,38,0.5); border-radius:10px; padding:14px 16px;">
+      <span style="display:flex; line-height:1;"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#FF9426" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c.8 3.2 5 4.8 5 9.6A5 5 0 0 1 7 12.6c0-1.9.9-3.1 2-3.9.2 1.3.8 2 1.7 2.2C10.4 8.4 10.7 5.6 12 3z"/></svg></span>
+      <div style="flex:1; min-width:0;">
+        <div style="font-weight:800; font-size:14.5px; color:var(--ink);">Drop bonus live — answer now</div>
+        <div style="font-size:12.5px; color:var(--ink-soft); margin-top:2px;">Correct calls made right now score extra. <span id="drop-banner-countdown" style="font-weight:700; color:var(--ink);"></span></div>
+      </div>
+    </div>
+
+    <div id="daily-questions-container">
+      <div class="skel-card"><i class="sk" style="width:38%"></i><i class="sk" style="width:92%;height:22px;margin-top:16px"></i><i class="sk" style="width:64%;height:22px;margin-top:8px"></i><div class="sk-row"><i class="sk"></i><i class="sk"></i></div></div><div class="skel-card"><i class="sk" style="width:38%"></i><i class="sk" style="width:92%;height:22px;margin-top:16px"></i><i class="sk" style="width:64%;height:22px;margin-top:8px"></i><div class="sk-row"><i class="sk"></i><i class="sk"></i></div></div><div class="skel-card"><i class="sk" style="width:38%"></i><i class="sk" style="width:92%;height:22px;margin-top:16px"></i><i class="sk" style="width:64%;height:22px;margin-top:8px"></i><div class="sk-row"><i class="sk"></i><i class="sk"></i></div></div>
+    </div>
+    <!-- Prize banner sits under the three calls on purpose: the game must be on the first phone screen. -->
+    <div id="goal-banner" style="display:none; margin-top:20px; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:14px 16px;">
       <div style="display:flex; align-items:center; gap:14px;">
         <div style="font-family:'Big Shoulders Display',sans-serif; font-weight:800; font-size:60px; line-height:0.9; color:#F6C430; text-shadow:0 1px 0 rgba(0,0,0,0.35);">$100</div>
         <div style="min-width:0;">
@@ -425,17 +437,6 @@
       <div id="goal-count" style="font-size:12.5px; font-weight:600; color:var(--ink); margin-top:7px;"></div>
       <button type="button" id="goal-invite-btn" style="display:block; width:100%; margin-top:12px; background:#F6C430; color:#17191D; border:none; border-radius:10px; padding:14px 16px; font-size:16px; font-weight:700; cursor:pointer;">Invite friends</button>
       <div style="font-size:11px; color:var(--ink-soft); margin-top:8px; opacity:.85;">Starts when we reach 100 players. Free, no purchase necessary. Official rules will be posted before it starts.</div>
-    </div>
-    <div id="drop-banner" style="display:none; align-items:center; gap:12px; max-width:480px; margin-bottom:16px; background:rgba(255,148,38,0.10); border:1px solid rgba(255,148,38,0.5); border-radius:10px; padding:14px 16px;">
-      <span style="display:flex; line-height:1;"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#FF9426" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c.8 3.2 5 4.8 5 9.6A5 5 0 0 1 7 12.6c0-1.9.9-3.1 2-3.9.2 1.3.8 2 1.7 2.2C10.4 8.4 10.7 5.6 12 3z"/></svg></span>
-      <div style="flex:1; min-width:0;">
-        <div style="font-weight:800; font-size:14.5px; color:var(--ink);">Drop bonus live — answer now</div>
-        <div style="font-size:12.5px; color:var(--ink-soft); margin-top:2px;">Correct calls made right now score extra. <span id="drop-banner-countdown" style="font-weight:700; color:var(--ink);"></span></div>
-      </div>
-    </div>
-
-    <div id="daily-questions-container">
-      <div class="skel-card"><i class="sk" style="width:38%"></i><i class="sk" style="width:92%;height:22px;margin-top:16px"></i><i class="sk" style="width:64%;height:22px;margin-top:8px"></i><div class="sk-row"><i class="sk"></i><i class="sk"></i></div></div><div class="skel-card"><i class="sk" style="width:38%"></i><i class="sk" style="width:92%;height:22px;margin-top:16px"></i><i class="sk" style="width:64%;height:22px;margin-top:8px"></i><div class="sk-row"><i class="sk"></i><i class="sk"></i></div></div><div class="skel-card"><i class="sk" style="width:38%"></i><i class="sk" style="width:92%;height:22px;margin-top:16px"></i><i class="sk" style="width:64%;height:22px;margin-top:8px"></i><div class="sk-row"><i class="sk"></i><i class="sk"></i></div></div>
     </div>
     <!-- Waiting on you: incoming buddy / rival / group requests. Lives below the three questions so nothing sits between a player and today's calls; the profile bell dot still flags new requests. -->
     <div id="pending-requests-card" style="display:none; max-width:480px; margin-top:28px; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px 18px;">
