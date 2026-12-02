@@ -125,3 +125,28 @@
     if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', add); else add();
   }catch(e){}
 })();
+
+// Sharing first: once the day's calls are in, the results card jumps to the top of Play (above the questions),
+// with the invite card right under it, and the share button is the biggest thing on screen.
+(function(){
+  function run(){
+    var sec = document.getElementById('share-section');
+    var dq = document.getElementById('daily-questions-container');
+    if(!sec || !dq || !dq.parentNode) return;
+    var goal = document.getElementById('goal-banner');
+    function place(){
+      if(sec.style.display === 'none' || !sec.style.display && getComputedStyle(sec).display === 'none') return;
+      var anchor = goal || dq;
+      if(sec.nextElementSibling !== anchor || sec.parentNode !== dq.parentNode){
+        dq.parentNode.insertBefore(sec, anchor);
+        sec.classList.add('mq-share-top');
+        var day = new Date().toISOString().slice(0,10), k = 'mqShareJump:' + day, seen = false;
+        try{ seen = sessionStorage.getItem(k); sessionStorage.setItem(k, '1'); }catch(e){}
+        if(!seen){ setTimeout(function(){ try{ sec.scrollIntoView({ behavior:'smooth', block:'start' }); }catch(e){} }, 350); }
+      }
+    }
+    try{ new MutationObserver(place).observe(sec, { attributes:true, attributeFilter:['style'] }); }catch(e){}
+    place();
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+})();

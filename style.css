@@ -1809,3 +1809,10 @@ details.cmt,.cmt{display:none !important}
 .mq-photo:not(.is-poster) .mq-photo-img img[src*="Christmastime_2026"]{object-position:50% 0;transform:translateY(13px) scale(2.1);transform-origin:54% 48%}
 /* Prize card spans the full width; button stays button-sized on wide screens */
 @media (min-width:900px){#goal-banner #goal-invite-btn{width:auto !important;display:inline-block !important;padding:14px 44px !important}}
+
+/* Share-first layout: results card on top after you lock in, big share button */
+#share-section.mq-share-top{margin:0 0 16px;gap:12px;scroll-margin-top:70px}
+#share-section.mq-share-top .share-actions{width:100%}
+#share-section.mq-share-top #share-results-btn{width:100%;justify-content:center;font-size:18px;padding:17px 20px;border-radius:14px;background:#F5C336;color:#10131A;font-weight:800;box-shadow:0 6px 22px rgba(245,195,54,.35);animation:mqSharePulse 2.4s ease-in-out 3}
+@keyframes mqSharePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+@media (min-width:900px){#share-section.mq-share-top #share-results-btn{width:auto;padding:15px 48px}}
