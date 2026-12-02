@@ -1810,7 +1810,10 @@ details.cmt,.cmt{display:none !important}
 /* Prize card spans the full width; button stays button-sized on wide screens */
 @media (min-width:900px){#goal-banner #goal-invite-btn{width:auto !important;display:inline-block !important;padding:14px 44px !important}}
 
-/* Buttons use the site blue, not gold */
-#goal-banner #goal-invite-btn{background:#262A32 !important;color:#F2F3F5 !important;border:1px solid #4B5160 !important;box-shadow:none !important}
-#goal-banner #goal-invite-btn:hover{background:#2F343D !important}
+/* Prize card: same layout, green (the site's "correct" color) instead of gold */
+#goal-banner{background:#18221F !important;border-color:rgba(79,163,124,.55) !important}
+#goal-banner > div:first-child > div:first-child{color:#5BBE8F !important;text-shadow:none !important}
+#goal-banner #goal-bar{background:#4FA37C !important}
+#goal-banner #goal-invite-btn{background:#4FA37C !important;color:#0F1A15 !important;border:none !important;box-shadow:none !important}
+#goal-banner #goal-invite-btn:hover{background:#5BB58A !important}
 .play-extras #share-section .share-btn-primary{background:#262A32 !important;color:#F2F3F5 !important;border:1px solid #4B5160 !important;box-shadow:none !important}
