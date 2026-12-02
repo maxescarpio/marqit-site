@@ -1810,12 +1810,6 @@ details.cmt,.cmt{display:none !important}
 /* Prize card spans the full width; button stays button-sized on wide screens */
 @media (min-width:900px){#goal-banner #goal-invite-btn{width:auto !important;display:inline-block !important;padding:14px 44px !important}}
 
-/* Share-first layout: results card on top after you lock in, big share button */
-#share-section.mq-share-top{margin:0 0 16px;gap:12px;scroll-margin-top:70px;flex-direction:column !important;align-items:stretch !important}
-#share-section.mq-share-top .share-card{width:100% !important;max-width:none !important}
-#share-section.mq-share-top .share-actions{width:100% !important;max-width:none !important;display:grid !important;grid-template-columns:1fr !important}
-#share-section.mq-share-top #share-results-btn{width:100% !important;min-height:58px !important;justify-content:center;font-size:18px !important;border-radius:14px !important;background:#3B6FE0 !important;color:#fff !important;font-weight:700 !important;box-shadow:none !important}
-@media (min-width:900px){#share-section.mq-share-top .share-actions{display:flex !important}#share-section.mq-share-top #share-results-btn{width:auto !important;padding:15px 48px !important}}
 /* Buttons use the site blue, not gold */
 #goal-banner #goal-invite-btn{background:#3B6FE0 !important;color:#fff !important;box-shadow:none !important}
 #goal-banner #goal-invite-btn:hover{background:#4A7CEE !important}
