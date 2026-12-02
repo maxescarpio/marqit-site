@@ -90,7 +90,7 @@
       b.id = 'mq-invite-banner';
       b.style.cssText = 'position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:99999;background:#17191D;color:#F4F4F1;border:1px solid #2C2F37;border-radius:16px;padding:14px 14px 12px;box-shadow:0 10px 30px rgba(0,0,0,.45);font-family:inherit;';
       b.innerHTML = '<div style="font-weight:700;font-size:16px;margin-bottom:2px">You’re invited to a Marqit group</div>' +
-        '<div style="font-size:13px;color:#A8ABB3;margin-bottom:10px">Group code <b style="color:#F6C430;letter-spacing:.5px"></b>. Get the free app, open Groups, tap Join and paste it. Or keep going on the web.</div>' +
+        '<div style="font-size:13px;color:#A8ABB3;margin-bottom:10px">Get the free app, then tap Join in Groups and paste code <b style="color:#F6C430;letter-spacing:.5px"></b>. Or just play on the web.</div>' +
         '<div style="display:flex;gap:8px"><a id="mq-inv-app" href="https://apps.apple.com/app/id6840437189" style="flex:1;text-align:center;background:#F6C430;color:#17191D;font-weight:700;border-radius:10px;padding:12px 10px;text-decoration:none;font-size:15px">Get the free app</a>' +
         '<button id="mq-inv-web" type="button" style="flex:0 0 auto;background:transparent;color:#F4F4F1;border:1px solid #3a3e47;border-radius:10px;padding:12px 14px;font-size:15px;cursor:pointer">Play on web</button></div>';
       b.querySelector('b').textContent = code.toUpperCase();
