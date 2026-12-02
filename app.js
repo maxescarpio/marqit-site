@@ -1903,6 +1903,41 @@
     });
   }
 
+  // ---- State prompt for the weekly prize. OFF until the owner launches (set MQ_STATE_PROMPT to true). ----
+  var MQ_STATE_PROMPT = false;
+  var MQ_US_STATES = ['Alabama','Alaska','Arizona','Arkansas','California','Colorado','Connecticut','Delaware','District of Columbia','Florida','Georgia','Hawaii','Idaho','Illinois','Indiana','Iowa','Kansas','Kentucky','Louisiana','Maine','Maryland','Massachusetts','Michigan','Minnesota','Mississippi','Missouri','Montana','Nebraska','Nevada','New Hampshire','New Jersey','New Mexico','New York','North Carolina','North Dakota','Ohio','Oklahoma','Oregon','Pennsylvania','Rhode Island','South Carolina','South Dakota','Tennessee','Texas','Utah','Vermont','Virginia','Washington','West Virginia','Wisconsin','Wyoming'];
+  async function mqMaybePromptState(){
+    if(!MQ_STATE_PROMPT) return;
+    try{
+      if(sessionStorage.getItem('mq_state_prompted')) return;
+      const { data: sessionRes } = await sb.auth.getSession();
+      const session = sessionRes && sessionRes.session;
+      if(!session) return;
+      const { data: row } = await sb.from('profiles').select('state').eq('id', session.user.id).maybeSingle();
+      const cur = row && row.state ? row.state.trim().toLowerCase() : '';
+      if(cur && MQ_US_STATES.some(function(n){ return n.toLowerCase() === cur; })) return;
+      sessionStorage.setItem('mq_state_prompted', '1');
+      var wrap = document.createElement('div');
+      wrap.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;';
+      wrap.innerHTML = '<div style="background:var(--paper);color:var(--ink);border-radius:14px;padding:20px;max-width:340px;width:100%;font-family:inherit;">' +
+        '<div style="font-weight:700;font-size:17px;margin-bottom:6px;">Which state do you live in?</div>' +
+        '<div style="font-size:13.5px;color:var(--ink-soft);margin-bottom:12px;">Needed for the weekly group prize. You can change it later in your profile.</div>' +
+        '<select id="mq-state-pick" style="width:100%;padding:10px;border:1.5px solid var(--line);border-radius:10px;font-family:inherit;font-size:15px;background:var(--panel);color:var(--ink);"><option value="">Choose a state</option>' +
+        MQ_US_STATES.map(function(n){ return '<option>' + n + '</option>'; }).join('') + '</select>' +
+        '<div style="display:flex;gap:8px;margin-top:12px;"><button type="button" id="mq-state-save" style="flex:1;padding:11px;border:none;border-radius:10px;background:var(--ink);color:var(--paper);font-weight:600;cursor:pointer;">Save</button>' +
+        '<button type="button" id="mq-state-skip" style="padding:11px 14px;border:none;background:none;color:var(--ink-soft);cursor:pointer;">Not now</button></div></div>';
+      document.body.appendChild(wrap);
+      wrap.querySelector('#mq-state-skip').onclick = function(){ wrap.remove(); };
+      wrap.querySelector('#mq-state-save').onclick = async function(){
+        var v = wrap.querySelector('#mq-state-pick').value;
+        if(!v) return;
+        await sb.from('profiles').update({ state: v }).eq('id', session.user.id);
+        wrap.remove();
+      };
+    }catch(e){}
+  }
+  try{ sb.auth.onAuthStateChange(function(ev){ if(ev === 'SIGNED_IN' || ev === 'INITIAL_SESSION') setTimeout(mqMaybePromptState, 2000); }); }catch(e){}
+
   // Leaderboard privacy toggle: saves immediately on change, same pattern as
   // the push notification button -- no separate Save button needed since
   // it's a single checkbox, not a form with multiple fields.
