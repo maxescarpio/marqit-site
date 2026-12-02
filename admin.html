@@ -485,6 +485,12 @@
         <button id="growth-refresh" class="btn-delete" style="flex:none; margin-top:10px;">Refresh</button>
       </div>
     </details>
+    <details class="card">
+      <summary>Text reminders <span class="sub">off until you turn them on</span></summary>
+      <div class="body">
+        <div id="sms-admin">Loading&hellip;</div>
+      </div>
+    </details>
   </section>
 
   <!-- ===================== CONTEST (private, off by default) ===================== -->
@@ -803,6 +809,25 @@
     box.innerHTML = html;
   }
   document.addEventListener('click', function(e){ if(e.target && e.target.id === 'growth-refresh') loadGrowth(); });
+  async function loadSmsAdmin(){
+    var box = document.getElementById('sms-admin'); if(!box) return;
+    var r = await sb.rpc('admin_sms_get');
+    if(r.error || !r.data){ box.textContent = 'Unavailable' + (r.error ? ': ' + r.error.message : ''); return; }
+    var s = r.data;
+    var cost = (s.sent_30d * 0.012).toFixed(2);
+    box.innerHTML = '<b>Switch: ' + (s.enabled ? 'ON' : 'OFF') + '</b> &middot; daily cap ' + s.daily_cap + ' texts' +
+      '<div style="margin-top:6px;">Opted in: ' + s.opted_in + ' &middot; opted out: ' + s.opted_out + '</div>' +
+      '<div>Texts sent: ' + s.sent_24h + ' in 24h, ' + s.sent_30d + ' in 30 days (about $' + cost + ', at 1.2 cents each) &middot; failed: ' + s.failed_30d + '</div>' +
+      '<button id="sms-toggle" class="btn-delete" style="flex:none;margin-top:8px;">' + (s.enabled ? 'Turn OFF' : 'Turn ON') + '</button>' +
+      '<p class="hint">Needs a Twilio account added in Supabase secrets before any text can send.</p>';
+    var b = document.getElementById('sms-toggle');
+    if(b) b.onclick = async function(){
+      if(!confirm(s.enabled ? 'Turn text reminders OFF?' : 'Turn text reminders ON? Players will be able to sign up and get texts.')) return;
+      var x = await sb.rpc('admin_sms_set', { p_enabled: !s.enabled, p_daily_cap: s.daily_cap });
+      if(x.error) alert(x.error.message);
+      loadSmsAdmin();
+    };
+  }
   // ---------- Contest (weekly group prize; admin only, off by default) ----------
   function cEsc(t){ return String(t == null ? '' : t).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function cMonday(d){ var x = new Date(d + 'T12:00:00'); var wd = (x.getDay() + 6) % 7; x.setDate(x.getDate() - wd); return x.toISOString().slice(0,10); }
@@ -2078,6 +2103,7 @@
     if(ok){
       loadDrawings();
       loadGrowth();
+      loadSmsAdmin();
       loadContest();
       loadAmbassadors();
       loadScheduleAdmin();

@@ -1579,6 +1579,7 @@
     const profileStateInput = document.getElementById('profile-state-input');
     if(profileStateInput) profileStateInput.value = profileRow.state || '';
     document.getElementById('profile-state-msg').textContent = '';
+    if(window.mqLoadSms) window.mqLoadSms();
 
     const hideLeaderboardCheckbox = document.getElementById('profile-hide-leaderboard-checkbox');
     if(hideLeaderboardCheckbox) hideLeaderboardCheckbox.checked = !!profileRow.hide_from_leaderboard;
@@ -1902,6 +1903,48 @@
       msg.textContent = 'Saved!';
     });
   }
+
+  // ---- Text reminders card (profile). Shows only when the owner switches sms_config.enabled on. ----
+  window.mqLoadSms = async function(){
+    var card = document.getElementById('sms-card');
+    if(!card) return;
+    try{
+      var r = await sb.functions.invoke('sms-verify', { body: { action: 'status' } });
+      var d = r && r.data;
+      if(!d || !d.available){ card.style.display = 'none'; return; }
+      card.style.display = '';
+      document.getElementById('sms-consent-text').textContent = d.consent_text;
+      document.getElementById('sms-on').style.display = d.subscribed ? '' : 'none';
+      document.getElementById('sms-off').style.display = d.subscribed ? 'none' : '';
+      document.getElementById('sms-last4').textContent = d.last4 || '';
+    }catch(e){ card.style.display = 'none'; }
+  };
+  async function mqSmsCall(body){
+    var msg = document.getElementById('sms-msg');
+    msg.className = 'form-msg';
+    var r = await sb.functions.invoke('sms-verify', { body: body });
+    var d = r && r.data;
+    if(r && r.error && r.error.context && r.error.context.json){
+      try{ d = await r.error.context.json(); }catch(e){}
+    }
+    if(!d || d.error){ msg.className = 'form-msg err'; msg.textContent = (d && d.error) || 'Something went wrong. Try again.'; return null; }
+    return d;
+  }
+  document.addEventListener('click', async function(e){
+    var id = e.target && e.target.id;
+    if(id === 'sms-send-btn'){
+      var phone = document.getElementById('sms-phone').value;
+      var consent = document.getElementById('sms-consent').checked;
+      var d = await mqSmsCall({ action: 'start', phone: phone, consent: consent });
+      if(d){ document.getElementById('sms-step1').style.display = 'none'; document.getElementById('sms-step2').style.display = ''; document.getElementById('sms-msg').textContent = 'Code sent.'; }
+    } else if(id === 'sms-confirm-btn'){
+      var d2 = await mqSmsCall({ action: 'confirm', code: document.getElementById('sms-code').value });
+      if(d2){ document.getElementById('sms-step2').style.display = 'none'; document.getElementById('sms-msg').className = 'form-msg ok'; document.getElementById('sms-msg').textContent = 'You\'re signed up.'; window.mqLoadSms(); }
+    } else if(id === 'sms-stop-btn'){
+      var d3 = await mqSmsCall({ action: 'stop' });
+      if(d3){ document.getElementById('sms-msg').textContent = 'Texts turned off.'; window.mqLoadSms(); }
+    }
+  });
 
   // ---- State prompt for the weekly prize. OFF until the owner launches (set MQ_STATE_PROMPT to true). ----
   var MQ_STATE_PROMPT = false;

@@ -343,6 +343,26 @@
       <p class="form-msg" id="profile-state-msg" style="margin-top:8px;"></p>
     </div>
 
+    <div id="sms-card" style="display:none; margin-top:22px; padding-top:18px; border-top:1px solid var(--line);">
+      <div style="font-family:'Big Shoulders Display',sans-serif; font-weight:700; font-size:15px; margin-bottom:10px;">Text reminders</div>
+      <div id="sms-on" style="display:none;">
+        <p style="font-size:12.5px; color:var(--ink-soft); margin-bottom:8px;">You'll get a text about an hour before calls lock (one a day at most) at the number ending <span id="sms-last4"></span>.</p>
+        <button type="button" id="sms-stop-btn" style="padding:10px 16px; border:none; border-radius:10px; background:var(--panel); color:var(--ink); font-family:inherit; font-weight:600; font-size:13.5px; cursor:pointer;">Turn off texts</button>
+      </div>
+      <div id="sms-off" style="display:none; max-width:340px;">
+        <div id="sms-step1">
+          <input type="tel" id="sms-phone" placeholder="mobile number" autocomplete="tel" maxlength="20" style="width:100%; padding:10px 12px; border:1.5px solid var(--line); border-radius:10px; font-family:inherit; font-size:14px; background:var(--panel); color:var(--ink);">
+          <label style="display:flex; gap:8px; align-items:flex-start; margin:10px 0; font-size:12px; color:var(--ink-soft);"><input type="checkbox" id="sms-consent" style="margin-top:2px;"><span id="sms-consent-text"></span></label>
+          <button type="button" id="sms-send-btn" style="padding:10px 16px; border:none; border-radius:10px; background:var(--ink); color:var(--paper); font-family:inherit; font-weight:600; font-size:13.5px; cursor:pointer;">Text me a code</button>
+        </div>
+        <div id="sms-step2" style="display:none;">
+          <input type="text" id="sms-code" inputmode="numeric" placeholder="6-digit code" maxlength="6" style="width:100%; padding:10px 12px; border:1.5px solid var(--line); border-radius:10px; font-family:inherit; font-size:14px; background:var(--panel); color:var(--ink);">
+          <button type="button" id="sms-confirm-btn" style="margin-top:10px; padding:10px 16px; border:none; border-radius:10px; background:var(--ink); color:var(--paper); font-family:inherit; font-weight:600; font-size:13.5px; cursor:pointer;">Confirm</button>
+        </div>
+      </div>
+      <p class="form-msg" id="sms-msg" style="margin-top:8px;"></p>
+    </div>
+
     <div style="margin-top:22px; padding-top:18px; border-top:1px solid var(--line);">
       <div style="font-family:'Big Shoulders Display',sans-serif; font-weight:700; font-size:15px; margin-bottom:10px;">Leaderboard privacy</div>
       <label style="display:flex; align-items:center; gap:8px; font-size:13px; color:var(--ink-soft); cursor:pointer;">
@@ -1006,7 +1026,7 @@ setTimeout(go,7000)})();</script>
 <script src="shared.js?v=20261202e" defer></script>
 <datalist id="us-states"><option value="Alabama"><option value="Alaska"><option value="Arizona"><option value="Arkansas"><option value="California"><option value="Colorado"><option value="Connecticut"><option value="Delaware"><option value="District of Columbia"><option value="Florida"><option value="Georgia"><option value="Hawaii"><option value="Idaho"><option value="Illinois"><option value="Indiana"><option value="Iowa"><option value="Kansas"><option value="Kentucky"><option value="Louisiana"><option value="Maine"><option value="Maryland"><option value="Massachusetts"><option value="Michigan"><option value="Minnesota"><option value="Mississippi"><option value="Missouri"><option value="Montana"><option value="Nebraska"><option value="Nevada"><option value="New Hampshire"><option value="New Jersey"><option value="New Mexico"><option value="New York"><option value="North Carolina"><option value="North Dakota"><option value="Ohio"><option value="Oklahoma"><option value="Oregon"><option value="Pennsylvania"><option value="Rhode Island"><option value="South Carolina"><option value="South Dakota"><option value="Tennessee"><option value="Texas"><option value="Utah"><option value="Vermont"><option value="Virginia"><option value="Washington"><option value="West Virginia"><option value="Wisconsin"><option value="Wyoming"></datalist>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
-<script src="app.min.js?v=20261202d" defer></script>
+<script src="app.min.js?v=20261202e" defer></script>
 <script src="plus.js?v=20261112a" defer></script>
 <script src="leagues.js?v=20261105a" defer></script>
 <script src="teams.js?v=20261106h" defer></script>
