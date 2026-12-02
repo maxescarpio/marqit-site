@@ -126,3 +126,22 @@
   }catch(e){}
 })();
 
+
+/* The $100 prize card always sits at the very top of Play (under the iPhone app link when that shows). */
+(function(){
+  try{
+    function top(){
+      var g = document.getElementById('goal-banner');
+      if(!g || !g.parentNode) return;
+      var p = g.parentNode, link = document.getElementById('mq-getapp-link');
+      var want = (link && link.parentNode === p) ? link.nextElementSibling : p.firstElementChild;
+      if(want && want !== g) p.insertBefore(g, want);
+    }
+    function init(){
+      top();
+      var g = document.getElementById('goal-banner');
+      if(g && g.parentNode){ try{ new MutationObserver(top).observe(g.parentNode, { childList:true }); }catch(e){} }
+    }
+    if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+  }catch(e){}
+})();
