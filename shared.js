@@ -106,3 +106,23 @@
     if(document.body) show(); else document.addEventListener('DOMContentLoaded', show);
   }catch(e){}
 })();
+
+/* "Get the iPhone app" link for iPhone visitors on the website (not inside the app). */
+(function(){
+  try{
+    var inApp = false;
+    try{ inApp = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()); }catch(e){}
+    if(inApp || !/iPhone|iPad|iPod/i.test(navigator.userAgent)) return;
+    var add = function(){
+      var anchor = document.getElementById('goal-banner');
+      if(!anchor || document.getElementById('mq-getapp-link')) return;
+      var a = document.createElement('a');
+      a.id = 'mq-getapp-link';
+      a.href = 'https://apps.apple.com/app/id6840437189';
+      a.textContent = 'Get the free iPhone app';
+      a.style.cssText = 'display:block;margin:0 0 12px;padding:12px 16px;border-radius:12px;background:#F6C430;color:#17191D;font-weight:700;font-size:15px;text-align:center;text-decoration:none;';
+      anchor.parentNode.insertBefore(a, anchor);
+    };
+    if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', add); else add();
+  }catch(e){}
+})();
