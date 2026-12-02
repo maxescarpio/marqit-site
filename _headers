@@ -80,6 +80,21 @@
 /og-image.png
   Cache-Control: public, max-age=86400
 
+/
+  Cache-Control: no-cache
+
+/native.js
+  Cache-Control: no-cache
+
+/app.min.js
+  Cache-Control: no-cache
+
+/plus.js
+  Cache-Control: no-cache
+
+/shared.js
+  Cache-Control: no-cache
+
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
