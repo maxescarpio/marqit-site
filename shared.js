@@ -91,7 +91,7 @@
       b.style.cssText = 'position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:99999;background:#17191D;color:#F4F4F1;border:1px solid #2C2F37;border-radius:16px;padding:14px 14px 12px;box-shadow:0 10px 30px rgba(0,0,0,.45);font-family:inherit;';
       b.innerHTML = '<div style="font-weight:700;font-size:16px;margin-bottom:2px">You’re invited to Marqit</div>' +
         '<div style="font-size:13px;color:#A8ABB3;margin-bottom:10px">Three quick calls a day with friends. Free.</div>' +
-        '<div style="display:flex;gap:8px"><a id="mq-inv-app" href="https://apps.apple.com/app/id6840437189" style="flex:1;text-align:center;background:#F6C430;color:#17191D;font-weight:700;border-radius:10px;padding:12px 10px;text-decoration:none;font-size:15px">Get the free app</a>' +
+        '<div style="display:flex;gap:8px"><a id="mq-inv-app" href="https://apps.apple.com/app/id6840437189" style="flex:1;text-align:center;background:#3B6FE0;color:#fff;font-weight:700;border-radius:10px;padding:12px 10px;text-decoration:none;font-size:15px">Get the free app</a>' +
         '<button id="mq-inv-web" type="button" style="flex:0 0 auto;background:transparent;color:#F4F4F1;border:1px solid #3a3e47;border-radius:10px;padding:12px 14px;font-size:15px;cursor:pointer">Play on web</button></div>';
       document.body.appendChild(b);
       document.getElementById('mq-inv-app').addEventListener('click', function(){
@@ -119,7 +119,7 @@
       a.id = 'mq-getapp-link';
       a.href = 'https://apps.apple.com/app/id6840437189';
       a.textContent = 'Get the free iPhone app';
-      a.style.cssText = 'display:block;margin:0 0 12px;padding:12px 16px;border-radius:12px;background:#F6C430;color:#17191D;font-weight:700;font-size:15px;text-align:center;text-decoration:none;';
+      a.style.cssText = 'display:block;margin:0 0 12px;padding:12px 16px;border-radius:12px;background:#3B6FE0;color:#fff;font-weight:700;font-size:15px;text-align:center;text-decoration:none;';
       anchor.parentNode.insertBefore(a, anchor);
     };
     if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', add); else add();
