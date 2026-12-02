@@ -92,6 +92,9 @@
 /plus.js
   Cache-Control: no-cache
 
+/attribution.js
+  Cache-Control: no-cache
+
 /shared.js
   Cache-Control: no-cache
 
