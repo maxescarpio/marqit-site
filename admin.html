@@ -186,6 +186,7 @@
     <button class="tab" data-tab="ambassadors">Ambassadors</button>
     <button class="tab" data-tab="giveaway">Giveaway</button>
     <button class="tab" data-tab="growth">Growth</button>
+    <button class="tab" data-tab="contest">Contest</button>
   </nav>
 </header>
 
@@ -486,6 +487,32 @@
     </details>
   </section>
 
+  <!-- ===================== CONTEST (private, off by default) ===================== -->
+  <section class="panel" id="panel-contest">
+    <details class="card" open>
+      <summary>Weekly group prize <span class="sub">private &middot; not public</span></summary>
+      <div class="body">
+        <div id="contest-config">Loading&hellip;</div>
+        <div style="margin-top:10px;">Week starting (Monday): <input type="date" id="contest-week" style="padding:4px;"> <button id="contest-load" class="btn-delete" style="flex:none;">Load</button></div>
+        <div id="contest-standings" style="margin-top:10px;"></div>
+        <div id="contest-actions" style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;"></div>
+        <div id="contest-msg" class="hint" style="margin-top:8px;"></div>
+      </div>
+    </details>
+    <details class="card">
+      <summary>Bot &amp; fraud signals <span class="sub">for the loaded week</span></summary>
+      <div class="body"><div id="contest-signals">Load a week first.</div></div>
+    </details>
+    <details class="card">
+      <summary>Flags <span class="sub">open = blocks a win until reviewed</span></summary>
+      <div class="body"><div id="contest-flags">Loading&hellip;</div></div>
+    </details>
+    <details class="card">
+      <summary>Past winners &amp; audit log</summary>
+      <div class="body"><div id="contest-results"></div><div id="contest-audit" style="margin-top:10px;font-size:12px;"></div></div>
+    </details>
+  </section>
+
   <!-- ===================== AMBASSADORS ===================== -->
   <section class="panel" id="panel-ambassadors">
     <details class="card" open>
@@ -776,6 +803,83 @@
     box.innerHTML = html;
   }
   document.addEventListener('click', function(e){ if(e.target && e.target.id === 'growth-refresh') loadGrowth(); });
+  // ---------- Contest (weekly group prize; admin only, off by default) ----------
+  function cEsc(t){ return String(t == null ? '' : t).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function cMonday(d){ var x = new Date(d + 'T12:00:00'); var wd = (x.getDay() + 6) % 7; x.setDate(x.getDate() - wd); return x.toISOString().slice(0,10); }
+  function cMsg(t){ var m = document.getElementById('contest-msg'); if(m) m.textContent = t || ''; }
+  async function loadContest(){
+    var box = document.getElementById('contest-config'); if(!box) return;
+    var r = await sb.rpc('admin_contest_get_config');
+    if(r.error || !r.data){ box.textContent = 'Unavailable' + (r.error ? ': ' + r.error.message : ''); return; }
+    var c = r.data;
+    box.innerHTML = '<b>Switch: ' + (c.enabled ? 'ON' : 'OFF') + '</b> &middot; prize $' + (c.prize_cents/100) + ' &middot; groups up to ' + c.max_group_size +
+      ' &middot; start date: ' + cEsc(c.start_date || 'not set') + ' &middot; excluded states: ' + cEsc((c.excluded_states||[]).join(', ')) +
+      '<div style="margin-top:6px;"><button id="contest-toggle" class="btn-delete" style="flex:none;">' + (c.enabled ? 'Turn OFF' : 'Turn ON') + '</button> ' +
+      'Start Monday: <input type="date" id="contest-start" value="' + cEsc(c.start_date || '') + '" style="padding:4px;"></div>' +
+      '<p class="hint">Turning ON only starts locking rosters and allows choosing winners. Nothing shows on the public site.</p>';
+    var w = document.getElementById('contest-week');
+    if(w && !w.value){ var now = new Date(); now.setDate(now.getDate() - 7); w.value = cMonday(now.toISOString().slice(0,10)); }
+  }
+  async function loadContestWeek(){
+    var wk = cMonday(document.getElementById('contest-week').value || new Date().toISOString().slice(0,10));
+    document.getElementById('contest-week').value = wk;
+    var r = await sb.rpc('admin_contest_standings', { p_week: wk });
+    var box = document.getElementById('contest-standings');
+    if(r.error){ box.textContent = 'Error: ' + r.error.message; return; }
+    var rows = r.data || [];
+    box.innerHTML = rows.length ? '<table style="width:100%;font-size:13px;border-collapse:collapse;"><tr style="text-align:left;"><th>#</th><th>Who</th><th>Members</th><th>Points</th><th>Calls</th><th>Avg answer (s)</th><th>Open flags</th></tr>' +
+      rows.map(function(x){ return '<tr><td>' + x.rank + '</td><td>' + cEsc(x.entrant_name) + '</td><td>' + x.members + '</td><td>' + x.points + '</td><td>' + x.calls + '</td><td>' + cEsc(x.avg_seconds) + '</td><td>' + x.open_flags + '</td></tr>'; }).join('') + '</table>' : 'No eligible entrants for this week.';
+    document.getElementById('contest-actions').innerHTML =
+      '<button id="contest-snap" class="btn-delete" style="flex:none;">Lock roster for this week</button>' +
+      '<button id="contest-final" class="btn-delete" style="flex:none;">Choose the winner</button>';
+    var d = await sb.rpc('admin_contest_detect', { p_week: wk });
+    var sg = document.getElementById('contest-signals');
+    sg.innerHTML = d.error ? ('Error: ' + cEsc(d.error.message)) : ((d.data || []).length ? (d.data || []).map(function(x){
+      return '<div style="font-size:13px;margin:4px 0;"><b>' + cEsc(x.signal) + '</b> &middot; ' + cEsc(x.username) + ' &middot; ' + cEsc(x.detail) +
+        ' <button class="btn-delete c-flag" style="flex:none;" data-u="' + cEsc(x.user_id) + '" data-k="' + cEsc(x.signal) + '" data-d="' + cEsc(x.detail) + '">Flag</button></div>'; }).join('') : 'No signals this week.');
+    loadContestFlags();
+    loadContestResults();
+  }
+  async function loadContestFlags(){
+    var r = await sb.rpc('admin_contest_flags', {});
+    var box = document.getElementById('contest-flags'); if(!box) return;
+    if(r.error){ box.textContent = 'Error: ' + r.error.message; return; }
+    box.innerHTML = (r.data || []).length ? r.data.map(function(f){
+      return '<div style="font-size:13px;margin:6px 0;"><b>' + cEsc(f.status) + '</b> &middot; ' + cEsc(f.username) + ' &middot; ' + cEsc(f.kind) + ' &middot; ' + cEsc(f.detail) +
+        (f.status === 'open' ? ' <button class="btn-delete c-res" style="flex:none;" data-f="' + cEsc(f.id) + '" data-s="cleared">Clear</button> <button class="btn-delete c-res" style="flex:none;" data-f="' + cEsc(f.id) + '" data-s="disqualified">Disqualify</button>' :
+         (f.status === 'disqualified' ? ' <button class="btn-delete c-res" style="flex:none;" data-f="' + cEsc(f.id) + '" data-s="cleared">Reinstate</button>' : '')) + '</div>'; }).join('') : 'No flags.';
+  }
+  async function loadContestResults(){
+    var r = await sb.rpc('admin_contest_results');
+    var a = await sb.rpc('admin_contest_audit');
+    var box = document.getElementById('contest-results'); if(!box) return;
+    box.innerHTML = '<b>Winners</b>' + ((r.data || []).length ? r.data.map(function(x){
+      return '<div style="font-size:13px;margin:4px 0;">' + cEsc(x.week_start) + ': ' + cEsc(x.entrant_name) + ' (' + x.points + ' pts, ' + cEsc(x.tiebreak) + ') ' + (x.paid_at ? 'PAID' :
+        '<button class="btn-delete c-paid" style="flex:none;" data-w="' + cEsc(x.week_start) + '">Mark paid</button>') + '</div>'; }).join('') : '<div style="font-size:13px;">None yet.</div>');
+    document.getElementById('contest-audit').innerHTML = '<b>Audit log</b>' + ((a.data || []).slice(0, 30).map(function(x){ return '<div>' + cEsc(x.at.slice(0,16)) + ' ' + cEsc(x.action) + ' ' + cEsc(JSON.stringify(x.detail)) + '</div>'; }).join(''));
+  }
+  document.addEventListener('click', async function(e){
+    var t = e.target; if(!t) return;
+    var wk = function(){ return cMonday(document.getElementById('contest-week').value); };
+    if(t.id === 'contest-load') return loadContestWeek();
+    if(t.id === 'contest-toggle'){
+      var cur = await sb.rpc('admin_contest_get_config'); if(!cur.data) return;
+      var start = (document.getElementById('contest-start') || {}).value || null;
+      if(!cur.data.enabled && !start){ cMsg('Pick a start Monday first.'); return; }
+      if(!confirm(cur.data.enabled ? 'Turn the weekly prize system OFF?' : 'Turn the weekly prize system ON? (Still not public.)')) return;
+      var s = await sb.rpc('admin_contest_set_config', { p_enabled: !cur.data.enabled, p_start_date: start, p_excluded_states: cur.data.excluded_states });
+      cMsg(s.error ? s.error.message : 'Saved.'); return loadContest();
+    }
+    if(t.id === 'contest-snap'){ var s1 = await sb.rpc('admin_contest_snapshot', { p_week: wk() }); cMsg(s1.error ? s1.error.message : ('Roster locked: ' + s1.data + ' players.')); return; }
+    if(t.id === 'contest-final'){
+      if(!confirm('Choose the one winner for week of ' + wk() + '? This cannot be undone.')) return;
+      var f = await sb.rpc('admin_contest_finalize', { p_week: wk() });
+      cMsg(f.error ? f.error.message : ('Winner: ' + f.data.winner + ' (' + f.data.points + ' pts, ' + f.data.method + ')')); return loadContestWeek();
+    }
+    if(t.classList.contains('c-flag')){ var g = await sb.rpc('admin_contest_flag', { p_user: t.dataset.u, p_kind: t.dataset.k, p_detail: t.dataset.d }); cMsg(g.error ? g.error.message : 'Flagged.'); return loadContestFlags(); }
+    if(t.classList.contains('c-res')){ var q = await sb.rpc('admin_contest_resolve_flag', { p_flag: t.dataset.f, p_status: t.dataset.s }); cMsg(q.error ? q.error.message : 'Updated.'); return loadContestFlags(); }
+    if(t.classList.contains('c-paid')){ var note = prompt('Payment note (e.g. Visa e-gift card sent to Captain):') || ''; var pd = await sb.rpc('admin_contest_mark_paid', { p_week: t.dataset.w, p_note: note }); cMsg(pd.error ? pd.error.message : 'Marked paid.'); return loadContestResults(); }
+  });
   async function loadQuestionInsights(){
     const list = document.getElementById('insights-list');
     list.innerHTML = 'Loading…';
@@ -1974,6 +2078,7 @@
     if(ok){
       loadDrawings();
       loadGrowth();
+      loadContest();
       loadAmbassadors();
       loadScheduleAdmin();
       loadReview();

@@ -13,7 +13,7 @@ Sponsor: Grand Media Group LLC. Product: Marqit, a free daily prediction game (w
 ## Questions for counsel
 1. Is this a lawful contest of skill in every state we plan to include? Which states to exclude (Rhode Island, Arizona, Arkansas, others)?
 2. Does a speed tie-break or the fact that bigger Groups score more raise any chance-or-consideration issue? Any registration or bonding (NY, FL, RI) at about $5,200 a year in prizes?
-3. Prize to one Captain vs four recipients: tax reporting (Form W-9 / 1099 at $600 a year per person), identity checks, and our liability if the Captain does not share. Which is cleaner?
+3. Prize to one Captain vs four recipients: tax reporting (Form W-9 / 1099-MISC; reporting threshold is $2,000 a year from 2026, confirm with counsel), identity checks, and our liability if the Captain does not share. Which is cleaner?
 4. Age: all four members must be 18+. How do we confirm that (self-attestation at signup vs verification at win)? The app is rated 13+ today.
 5. Apple App Store contest requirements (Guideline 5.3): wording that Apple is not a sponsor, rules accessible in the app, eligibility by region.
 6. Roster rules: members counted at Monday 12 a.m., one eligible Group per person, handling of multiple accounts and collusion.

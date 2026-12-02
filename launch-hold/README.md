@@ -28,3 +28,6 @@ Your lawyer writes the rules; the page only summarizes them.
 
 ## Privacy Policy at go-live
 Add to `privacy.html` when the drawing launches: mailed-in entries collect full name, date of birth, home address, email and signature, used only to run and verify the drawing and contact winners, kept [period] then destroyed; winners also provide identity/age confirmation and tax details (Form W-9 where required). Cards are not shared except as the law requires. Counsel to confirm wording.
+
+## Contest framework (built Dec 2, 2026, OFF)
+Database: contest_config (enabled=false), contest_flags, contest_rosters, contest_results (one row per week = one winner), contest_audit; functions contest_* (internal) and admin_contest_* (admin only). Admin > Contest tab. Cron snapshots rosters only when enabled and a start date is set. Still needed before go-live: CAPTCHA (Cloudflare Turnstile + Supabase Auth captcha setting; owner sign-in), state prompt at signup (only a few profiles have a state), counsel review of rules.
