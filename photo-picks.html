@@ -23,7 +23,7 @@ const SETS=[
  {k:'S',name:'Shai Gilgeous-Alexander (Thunder)',cat:'Category:Shai Gilgeous-Alexander'},
  {k:'D',name:'Daniel Ek (Spotify)',cat:'Category:Daniel Ek'}
 ];
-const ppl=(new URLSearchParams(location.search).get('people')||'').split('|').map(s=>s.trim()).filter(Boolean);
+const ppl=(new URLSearchParams(location.search).get('people')||'').split('|').map(s=>{s=s.trim();for(let i=0;i<2&&/%[0-9A-Fa-f]{2}/.test(s);i++){try{s=decodeURIComponent(s)}catch(e){break}}return s.replace(/_/g,' ')}).filter(Boolean);
 if(ppl.length){SETS.length=0;ppl.forEach((n,i)=>SETS.push({k:'ABCDEFGHIJKLMNOP'[i],name:n,cat:'Category:'+n}));}
 const out=document.getElementById('out');
 async function api(q){return (await fetch('https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&'+q)).json();}
