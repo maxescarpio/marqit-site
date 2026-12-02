@@ -101,6 +101,25 @@
   queueWiki();
 
 
+  // Sign-up in the app: Google is hidden, so email is the only way in. Make it the main button and fix the "No password with Google" note.
+  function polishAppSignup(){
+    try{
+      var b = document.getElementById('show-email-form-btn');
+      if(b && !b.getAttribute('data-app')){
+        b.setAttribute('data-app', '1');
+        b.textContent = 'Sign up with email';
+        b.style.background = '#F6C430'; b.style.color = '#17191D'; b.style.borderColor = '#F6C430';
+      }
+      var n = document.querySelector('.auth-time');
+      if(n && !n.getAttribute('data-app')){
+        n.setAttribute('data-app', '1');
+        n.innerHTML = '<strong>Under 20 seconds.</strong> Just your email. We send a code, no password.<br>By continuing you confirm you&rsquo;re 18+.';
+      }
+    }catch(e){}
+  }
+  try{ new MutationObserver(polishAppSignup).observe(document.documentElement, { childList: true, subtree: true }); }catch(e){}
+  polishAppSignup();
+
   // Guard against doubled top spacing on iPhone: the ticker should sit just under the status bar.
   function fixTopGap(){
     try{
