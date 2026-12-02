@@ -14,7 +14,7 @@ p.s{font-size:12px;color:#aaa;margin:0 0 10px}
 .n{font-weight:700;font-size:15px;margin-top:6px}
 .f{font-size:10px;color:#888;word-break:break-all}
 </style></head><body>
-<h1>Pick photos for Wed Dec 2</h1>
+<h1>Pick photos (newest first)</h1>
 <p class="s">Tell me the number for each person, like J3, S5, D1. Prefer still, face-forward shots in the right team jersey.</p>
 <div id="out"></div>
 <script>
@@ -49,13 +49,13 @@ async function load(s){
     const all=(await titlesFor(s)).sort((a,b)=>a.localeCompare(b));
     let pages=[];
     for(let i=0;i<all.length;i+=40){
-      const j=await api('prop=imageinfo&iiprop=url|mime&iiurlwidth=360&titles='+encodeURIComponent(all.slice(i,i+40).join('|')));
+      const j=await api('prop=imageinfo&iiprop=url|mime|timestamp&iiurlwidth=360&titles='+encodeURIComponent(all.slice(i,i+40).join('|')));
       pages=pages.concat(Object.values((j.query||{}).pages||{}).filter(p=>p.imageinfo&&/jpeg|png/.test(p.imageinfo[0].mime)));
     }
-    pages.sort((a,b)=>a.title.localeCompare(b.title));
+    pages.sort((a,b)=>(b.imageinfo[0].timestamp||'').localeCompare(a.imageinfo[0].timestamp||''));
     pages.forEach((p,i)=>{
       const c=document.createElement('div');c.className='c';
-      c.innerHTML='<img loading="lazy" src="'+p.imageinfo[0].thumburl+'"><div class="n">'+s.k+(i+1)+'</div><div class="f">'+p.title.replace('File:','')+'</div>';
+      c.innerHTML='<img loading="lazy" src="'+p.imageinfo[0].thumburl+'"><div class="n">'+s.k+(i+1)+'</div><div class="f">'+(p.imageinfo[0].timestamp||'').slice(0,10)+' '+p.title.replace('File:','')+'</div>';
       g.appendChild(c);
     });
     if(!pages.length)g.textContent='No photos found';
