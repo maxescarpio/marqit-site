@@ -2,8 +2,7 @@
 -- NOT RUN YET. Run in the Supabase SQL editor only when the lawyer approves the rules.
 -- Rules it mirrors: Mon-Sun ET week; groups of 2-4 members; Weekly Score = sum of member points
 -- (100 per correct call, same as get_group_matchups); tie-break = earliest average pick time of day (ET).
--- Open items: bonus points (2X day, beat-the-crowd, drop bonus) are NOT included yet; roster snapshot
--- at Monday 12:00 a.m. is NOT built (uses current members); 18+ confirmation per member is NOT stored yet.
+-- Roster lock and 18+ are in weekly_group_prize_ROSTER_LAUNCH.sql (also held). Bonus points are not counted (100 per correct call).
 create or replace function public.get_weekly_group_prize_standings(p_week_start date default null)
  returns table(rank int, group_id uuid, name text, captain uuid, members bigint,
                weekly_score bigint, avg_pick_minute_of_day numeric, week_start date)
