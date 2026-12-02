@@ -107,8 +107,7 @@
       var b = document.getElementById('show-email-form-btn');
       if(b && !b.getAttribute('data-app')){
         b.setAttribute('data-app', '1');
-        b.textContent = 'Sign up with email';
-        b.style.background = '#F6C430'; b.style.color = '#17191D'; b.style.borderColor = '#F6C430';
+        b.textContent = 'Continue with email';
       }
       var n = document.querySelector('.auth-time');
       if(n && !n.getAttribute('data-app')){
