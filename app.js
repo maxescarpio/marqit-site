@@ -302,7 +302,7 @@
   }
 
   // Cloudflare Turnstile (bot check). Supabase Auth only requires the token once CAPTCHA is switched on in its settings.
-  var MQ_TURNSTILE_KEY = '0x4AAAAAAAGc2v5DfGrDH2mUL';
+  var MQ_TURNSTILE_KEY = '0x4AAAAAAGc2v5DfGrDH2mUL';
   var mqTsId = null;
   function mqCaptchaToken(){
     return new Promise(function(resolve){
