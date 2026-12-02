@@ -272,3 +272,22 @@
     }, true);
   }
 })();
+
+/* Friend installs the app from an invite link: the website copied the group code. When they tap the Join box, offer it. */
+(function(){
+  if(!window.__mqInApp) return;
+  document.addEventListener('focusin', function(e){
+    var el = e.target;
+    if(!el || el.id !== 'join-group-input' || el.value) return;
+    try{
+      if(!navigator.clipboard || !navigator.clipboard.readText) return;
+      navigator.clipboard.readText().then(function(t){
+        t = (t || '').trim();
+        if(/^[A-Za-z0-9_-]{6,12}$/.test(t) && !el.value){
+          el.value = t.toUpperCase();
+          el.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+      }).catch(function(){});
+    }catch(err){}
+  }, true);
+})();
