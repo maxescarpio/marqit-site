@@ -1807,3 +1807,5 @@ details.cmt,.cmt{display:none !important}
 
 /* Mariah Carey Dec 3: tighter zoom centred on her face */
 .mq-photo:not(.is-poster) .mq-photo-img img[src*="Christmastime_2026"]{object-position:50% 0;transform:translateY(13px) scale(2.1);transform-origin:54% 48%}
+/* Prize card spans the full width; button stays button-sized on wide screens */
+@media (min-width:900px){#goal-banner #goal-invite-btn{width:auto !important;display:inline-block !important;padding:14px 44px !important}}
