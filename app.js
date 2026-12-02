@@ -6206,7 +6206,7 @@
           var codeEl = document.getElementById('group-invite-code');
           var code = codeEl && (codeEl.textContent || '').trim();
           var url = code ? 'https://playmarqit.com/?group=' + encodeURIComponent(code) : 'https://playmarqit.com/?' + mqGetReferralTag(s.user.id, 'daily_results', 'goal_banner');
-          mqOpenShareSheet({ url: url, title: 'Join me on Marqit', text: 'Join me on Marqit. Free daily calls, and at 100 players a weekly $100 group prize turns on.' });
+          mqOpenShareSheet({ url: url, title: 'Join me on Marqit', text: 'Join me on Marqit, free daily calls. iPhone app: https://apps.apple.com/app/id6840437189 . Or tap my link to join my group:' });
         });
       }
     }catch(e){}
@@ -8263,7 +8263,7 @@
     const gname = (document.getElementById('group-name-display') || {}).textContent || 'my group';
     // On a phone this opens the share sheet (Messages, Snap, Instagram...). Elsewhere it copies the link.
     if(navigator.share && /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)){
-      try{ await navigator.share({ title: 'Join ' + gname + ' on Marqit', text: 'Join my group ' + gname + ' on Marqit. Same 3 calls every day.', url: link }); return; }
+      try{ await navigator.share({ title: 'Join ' + gname + ' on Marqit', text: 'Join my group ' + gname + ' on Marqit. Same 3 calls every day. iPhone app: https://apps.apple.com/app/id6840437189 . Or tap my link:', url: link }); return; }
       catch(e){ if(e && e.name === 'AbortError') return; }
     }
     try{ await navigator.clipboard.writeText(link); }catch(e){}
