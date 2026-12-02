@@ -37,7 +37,9 @@
   var st2 = document.createElement('style');
   st2.textContent =
     '.mq-lg-host{background-image:linear-gradient(145deg,rgba(255,255,255,.26),rgba(0,0,0,.26)) !important;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.32) !important;}' +
-    '#sched-today,.sched-today{display:none !important;}details.cmt,.cmt{display:none !important;}nav{padding-top:calc(6px + env(safe-area-inset-top)) !important;}.q-heart{display:none !important;}' +
+    // The app shell (contentInset: always) already pads for the status bar, so the page must not add the safe area again.
+    '.sched-today{padding-top:0 !important;margin-top:0 !important;}details.cmt,.cmt{display:none !important;}nav{padding-top:6px !important;}.q-heart{display:none !important;}' +
+    'body::before{display:none !important;}.pagenav{top:0 !important;}.thread-top{padding-top:12px !important;}#mq-nudge-banner{top:12px !important;}.mq-ptr{top:8px !important;}' +
     '.mq-lg-host u{font-weight:800;text-shadow:0 1px 1px rgba(0,0,0,.35);}';
   document.head.appendChild(st2);
   // People photos in the app come only from Wikimedia Commons (free licenses, credited under Menu > Photo credits).
