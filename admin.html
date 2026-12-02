@@ -185,6 +185,7 @@
     <button class="tab" data-tab="groups">Groups</button>
     <button class="tab" data-tab="ambassadors">Ambassadors</button>
     <button class="tab" data-tab="giveaway">Giveaway</button>
+    <button class="tab" data-tab="growth">Growth</button>
   </nav>
 </header>
 
@@ -474,6 +475,17 @@
     </details>
   </section>
 
+  <!-- ===================== GROWTH ===================== -->
+  <section class="panel" id="panel-growth">
+    <details class="card" open>
+      <summary>Players <span class="sub">private counts</span></summary>
+      <div class="body">
+        <div id="growth-body">Loading&hellip;</div>
+        <button id="growth-refresh" class="btn-delete" style="flex:none; margin-top:10px;">Refresh</button>
+      </div>
+    </details>
+  </section>
+
   <!-- ===================== AMBASSADORS ===================== -->
   <section class="panel" id="panel-ambassadors">
     <details class="card" open>
@@ -736,6 +748,34 @@
     const { data, error } = await sb.rpc('admin_marqit_plus_waitlist_count');
     el.textContent = error ? 'Marqit+ waitlist: unavailable' : ('Marqit+ waitlist: ' + data + (data === 1 ? ' player wants' : ' players want') + ' the paid plan.');
   }
+  // ---------- Growth: private player counts ----------
+  var GROWTH_TARGETS = { registered: 100, weekly: 25 };
+  async function loadGrowth(){
+    var box = document.getElementById('growth-body');
+    if(!box) return;
+    var res = await sb.rpc('admin_growth_stats');
+    if(res.error || !res.data){ box.textContent = 'Counts unavailable' + (res.error ? ': ' + res.error.message : '.'); return; }
+    var s = res.data;
+    function bar(label, n, goal){
+      var pct = Math.max(0, Math.min(100, Math.round(100 * n / goal)));
+      return '<div style="margin:10px 0 4px;"><b>' + label + '</b>: ' + n + ' of ' + goal + ' (' + pct + '%)</div>' +
+        '<div style="height:10px;background:#e6e9ef;border-radius:6px;overflow:hidden;"><div style="height:10px;width:' + pct + '%;background:#2f6fed;"></div></div>';
+    }
+    function big(n, label){ return '<div style="flex:1;min-width:90px;"><div style="font-size:26px;font-weight:700;">' + n + '</div><div style="font-size:12px;color:#5b6475;">' + label + '</div></div>'; }
+    var weekly = s.weekly || [], daily = s.daily || [];
+    var lastFull = weekly.length > 1 ? weekly[weekly.length - 2].n : 0;
+    var html = '<div style="display:flex;gap:12px;flex-wrap:wrap;">' +
+      big(s.registered, 'registered players') + big(s.dau_today, 'active today') + big(s.wau_7d, 'active, last 7 days') + big(s.new_7d, 'new, last 7 days') + '</div>' +
+      bar('Registered players', s.registered, GROWTH_TARGETS.registered) +
+      bar('Active players, last full week', lastFull, GROWTH_TARGETS.weekly) +
+      '<div style="margin-top:14px;"><b>Active players by week</b> (Mon&ndash;Sun, ET)</div>' +
+      weekly.map(function(w, i){ return '<div style="font-size:13px;">' + w.week_start + ': ' + w.n + (i === weekly.length - 1 ? ' (this week so far)' : '') + '</div>'; }).join('') +
+      '<div style="margin-top:14px;"><b>Active players by day</b></div>' +
+      daily.map(function(d){ return '<div style="display:flex;align-items:center;gap:8px;font-size:12px;"><span style="width:78px;">' + d.d.slice(5) + '</span><span style="display:inline-block;height:8px;width:' + (d.n * 10) + 'px;background:#2f6fed;border-radius:4px;"></span><span>' + d.n + '</span></div>'; }).join('') +
+      '<p class="hint" style="margin-top:12px;">Targets: ' + GROWTH_TARGETS.registered + ' registered and ' + GROWTH_TARGETS.weekly + ' active in a week. Banned accounts are not counted. Targets can be changed in the page code.</p>';
+    box.innerHTML = html;
+  }
+  document.addEventListener('click', function(e){ if(e.target && e.target.id === 'growth-refresh') loadGrowth(); });
   async function loadQuestionInsights(){
     const list = document.getElementById('insights-list');
     list.innerHTML = 'Loading…';
@@ -1933,6 +1973,7 @@
   checkAccess().then(function(ok){
     if(ok){
       loadDrawings();
+      loadGrowth();
       loadAmbassadors();
       loadScheduleAdmin();
       loadReview();
