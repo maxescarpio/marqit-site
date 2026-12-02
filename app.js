@@ -294,10 +294,37 @@
     });
     box.querySelector('#mq-code-resend').addEventListener('click', async function(){
       this.disabled = true;
-      var res = await sb.auth.resend({ type: 'signup', email: email });
+      var res = await sb.auth.resend({ type: 'signup', email: email, options: { captchaToken: await mqCaptchaToken() } });
       this.disabled = false;
       codeMsg.className = 'form-msg ' + (res.error ? 'err' : 'ok');
       codeMsg.textContent = res.error ? 'Could not resend. Try again in a minute.' : 'New email sent.';
+    });
+  }
+
+  // Cloudflare Turnstile (bot check). Supabase Auth only requires the token once CAPTCHA is switched on in its settings.
+  var MQ_TURNSTILE_KEY = '0x4AAAAAAAGc2v5DfGrDH2mUL';
+  var mqTsId = null;
+  function mqCaptchaToken(){
+    return new Promise(function(resolve){
+      try{
+        if(!window.turnstile){ resolve(undefined); return; }
+        var box = document.getElementById('mq-turnstile');
+        if(!box){
+          box = document.createElement('div');
+          box.id = 'mq-turnstile';
+          box.style.cssText = 'position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:9998;';
+          document.body.appendChild(box);
+        }
+        if(mqTsId !== null){ try{ window.turnstile.remove(mqTsId); }catch(e){} mqTsId = null; box.innerHTML = ''; }
+        var done = false;
+        var timer = setTimeout(function(){ if(!done){ done = true; resolve(undefined); } }, 20000);
+        mqTsId = window.turnstile.render(box, {
+          sitekey: MQ_TURNSTILE_KEY,
+          appearance: 'interaction-only',
+          callback: function(tok){ if(!done){ done = true; clearTimeout(timer); resolve(tok); } },
+          'error-callback': function(){ if(!done){ done = true; clearTimeout(timer); resolve(undefined); } }
+        });
+      }catch(e){ resolve(undefined); }
     });
   }
 
@@ -372,7 +399,7 @@
       const { data: signUpData, error } = await sb.auth.signUp({
         email: email,
         password: password,
-        options: { data: { username: username, age_confirmed: true, state: state || null, signup_source: mqSignupSource() }, emailRedirectTo: window.location.origin + window.location.pathname }
+        options: { captchaToken: await mqCaptchaToken(), data: { username: username, age_confirmed: true, state: state || null, signup_source: mqSignupSource() }, emailRedirectTo: window.location.origin + window.location.pathname }
       });
       btn.disabled = false;
       btn.textContent = originalText;
@@ -429,7 +456,7 @@
         error = { message: 'Something went wrong.' };
       }
     } else {
-      const res = await sb.auth.signInWithPassword({ email: email, password: password });
+      const res = await sb.auth.signInWithPassword({ email: email, password: password, options: { captchaToken: await mqCaptchaToken() } });
       error = res.error;
     }
     btn.disabled = false;
@@ -576,6 +603,7 @@
         email: email,
         options: {
           shouldCreateUser: true,
+          captchaToken: await mqCaptchaToken(),
           emailRedirectTo: window.location.origin + window.location.pathname,
           data: { signup_source: mqSignupSource(), signup_method: 'code' }
         }
@@ -679,6 +707,7 @@
     const btn = this;
     btn.disabled = true;
     const { error } = await sb.auth.resetPasswordForEmail(email, {
+      captchaToken: await mqCaptchaToken(),
       redirectTo: window.location.origin + window.location.pathname
     });
     btn.disabled = false;
