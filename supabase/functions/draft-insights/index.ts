@@ -145,7 +145,8 @@ WHAT GOOD BULLETS LOOK LIKE
 - Each bullet ends up answering "so what?" in plain words (this raises the chance / this makes it hard). Do not just list data.
 
 HARD RULES
-- Use web search. Every number must come from a source you actually found. NEVER invent or estimate a statistic. If you cannot verify something, use a different verified fact instead. Arithmetic on verified numbers is allowed and encouraged (state it plainly).
+- If the message contains a VERIFIED DATA block (Marqit's saved ESPN results), those numbers are verified: use them without searching, and derive from them (margins, rest days, home/away splits, recent form) with a stated implication. Still never use records or standings alone as a bullet.
+- Use web search. Every number must come from a source you actually found or from the VERIFIED DATA block. NEVER invent or estimate a statistic. If you cannot verify something, use a different verified fact instead. Arithmetic on verified numbers is allowed and encouraged (state it plainly).
 - Give the time frame and sample size ("last 8 games", "this season", "Nov 7 chart").
 - NEVER cite betting lines, sportsbook odds, spreads, over/under numbers, player prop lines, or prediction-market prices. Historical data, base rates, usage, matchup data and published statistical models are fine. Say "as of <date>" for anything that moves.
 - Mix the angles; do not give five bullets of the same type. Include at least one bullet that argues against the way the other four lean.
@@ -164,7 +165,8 @@ Exactly ${BULLET_COUNT} strings. Only if you cannot find enough verifiable facts
 async function draftInsights(
   apiKey: string,
   q: { question_text: string; category: string; question_date: string; resolution_criteria: string | null; lock_time: string | null },
-  deadline: number
+  deadline: number,
+  ctx: string = ''
 ): Promise<{ bullets?: string[]; lean_yes_pct?: number | null; lean_basis?: string | null; skip?: string } | null> {
   const userMsg =
     `Question: ${q.question_text}\n` +
@@ -172,6 +174,7 @@ async function draftInsights(
     `Question date: ${q.question_date}\n` +
     (q.lock_time ? `Locks at: ${q.lock_time}\n` : '') +
     (q.resolution_criteria ? `How it resolves: ${q.resolution_criteria}\n` : '') +
+    (ctx ? `\nVERIFIED DATA (from Marqit's saved ESPN results):\n${ctx}\n\n` : '') +
     `Today's date (US Eastern): ${dateStringET(0)}\n\nWrite the ${BULLET_COUNT} Marqit+ bullet points.`;
 
   for (let attempt = 1; attempt <= 2; attempt++) {
@@ -330,7 +333,15 @@ Deno.serve(async (req) => {
       return new Response(JSON.stringify({ drafted: 0, leans_upgraded: leansUpgraded }), { status: 200, headers: CORS_HEADERS });
     }
 
-    const settled = await Promise.allSettled(todo.map((q: any) => draftInsights(anthropicApiKey, q, deadline)));
+    // Saved ESPN results for the teams in each question (failure-safe: no data just means web search only).
+    const ctxById: Record<string, string> = {};
+    await Promise.all(todo.map(async (q: any) => {
+      try {
+        const { data } = await admin.rpc('sports_context', { p_question_id: q.id });
+        if (typeof data === 'string' && data.trim()) ctxById[q.id] = data.trim().slice(0, 3000);
+      } catch (_) { /* ignore */ }
+    }));
+    const settled = await Promise.allSettled(todo.map((q: any) => draftInsights(anthropicApiKey, q, deadline, ctxById[q.id] || '')));
 
     let drafted = 0;
     const details: any[] = [];
