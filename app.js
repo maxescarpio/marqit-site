@@ -6196,6 +6196,19 @@
       document.getElementById('goal-bar').style.width = Math.min(100, Math.round(n / goal * 100)) + '%';
       document.getElementById('goal-count').textContent = n >= goal ? 'We hit 100 players. The weekly prize is coming soon!' : n + ' / ' + goal + ' players · ' + (goal - n) + ' to unlock';
       box.style.display = 'block';
+      var inv = document.getElementById('goal-invite-btn');
+      if(inv && !inv.getAttribute('data-bound')){
+        inv.setAttribute('data-bound', '1');
+        inv.addEventListener('click', async function(){
+          var s = null;
+          try{ var g = await sb.auth.getSession(); s = g && g.data && g.data.session; }catch(e){}
+          if(!s){ var su = document.getElementById('nav-signup-btn'); if(su) su.click(); return; }
+          var codeEl = document.getElementById('group-invite-code');
+          var code = codeEl && (codeEl.textContent || '').trim();
+          var url = code ? 'https://playmarqit.com/?group=' + encodeURIComponent(code) : 'https://playmarqit.com/?' + mqGetReferralTag(s.user.id, 'daily_results', 'goal_banner');
+          mqOpenShareSheet({ url: url, title: 'Join me on Marqit', text: 'Join me on Marqit. Free daily calls, and at 100 players a weekly $100 group prize turns on.' });
+        });
+      }
     }catch(e){}
   }
   loadGoalBanner();
