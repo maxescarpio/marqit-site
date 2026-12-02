@@ -14,11 +14,11 @@
 // nothing left to predict. Those are flagged to the admin by push and in admin.html so the question can be
 // rewritten or its line moved BEFORE it goes live.
 //
-// ORDER OF ATTACK: sports questions with saved ESPN results (sports_context) are written from that data alone by
-// Gemini WITHOUT web search (free tier). Everything else, and any sports question that fails that step, goes to
-// Gemini with Google Search, with Claude as the last backup.
+// ORDER OF ATTACK: sports questions are first written by plain code from saved ESPN results (sports-draft function, no AI, $0).
+// If that can't handle the question, Gemini writes it from the saved ESPN data without web search, then with Google Search.
+// Pop culture and news go straight to Gemini with Google Search. There is NO Anthropic/Claude backup (removed to avoid paid calls).
 //
-// SECRETS: GEMINI_API_KEY (free, tried first, with Google Search) and ANTHROPIC_API_KEY (backup). SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are automatic.
+// SECRETS: GEMINI_API_KEY. SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are automatic.
 // AUTH: call with the SUPABASE_SERVICE_ROLE_KEY as the bearer token.
 // ADMIN CALLS: the admin page calls this right after a question is added or edited ({"question_id": "<uuid>"}, optionally "replace": true)
 // with the admin's own sign-in token, so the lean shows up BEFORE the question is scheduled. Admin calls get the lean back in
@@ -28,7 +28,6 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.4';
 
 const ADMIN_EMAIL = 'maxescarpio3@gmail.com';
-const CLAUDE_MODEL = 'claude-sonnet-5';
 const MAX_PER_RUN = 6;
 const BULLET_COUNT = 5;
 const LOPSIDED_HIGH = 75; // house rule: allowed lean is 25-75. Under 25 or over 75 = too favored to one side
@@ -118,56 +117,8 @@ async function callGemini(system: string, userMsg: string, deadline: number, use
 // House rule: no betting lines, odds, spreads or prop lines in a bullet (checked in code, not just asked for).
 const BETTING_RE = /\b(odds|moneyline|spread|over\/under|over-under|sportsbook|sportsbooks|prop line|point spread|polymarket|kalshi|betting|favorites? by|implied probability)\b|[(\s][-+]\d{3}\b/i;
 
-async function callClaude(apiKey: string | undefined, system: string, userMsg: string, deadline: number): Promise<string | null> {
-  const viaGemini = await callGemini(system, userMsg, deadline);
-  if (viaGemini) return viaGemini;
-  if (!apiKey) return null;
-  return await callClaudeOnly(apiKey, system, userMsg, deadline);
-}
-
-async function callClaudeOnly(apiKey: string, system: string, userMsg: string, deadline: number): Promise<string | null> {
-  const messages: any[] = [{ role: 'user', content: userMsg }];
-  for (let turn = 0; turn < 4; turn++) {
-    const remaining = deadline - Date.now();
-    if (remaining < 8000) { console.error('Out of time before Claude call'); return null; }
-    let res: Response;
-    try {
-      res = await fetch('https://api.anthropic.com/v1/messages', {
-        method: 'POST',
-        headers: {
-          'x-api-key': apiKey,
-          'anthropic-version': '2023-06-01',
-          'content-type': 'application/json'
-        },
-        body: JSON.stringify({
-          model: CLAUDE_MODEL,
-          max_tokens: 4096,
-          system: system,
-          messages: messages,
-          tools: [{ type: 'web_search_20250305', name: 'web_search', max_uses: 6 }]
-        }),
-        signal: AbortSignal.timeout(remaining)
-      });
-    } catch (e) {
-      console.error('Anthropic request failed or timed out:', String(e));
-      lastError = 'request failed: ' + String(e).slice(0, 200);
-      return null;
-    }
-    if (!res.ok) {
-      const errText = await res.text();
-      console.error('Anthropic API error', res.status, errText);
-      lastError = 'Anthropic API ' + res.status + ': ' + errText.slice(0, 300);
-      return null;
-    }
-    const data = await res.json();
-    if (data.stop_reason === 'pause_turn') {
-      messages.push({ role: 'assistant', content: data.content });
-      continue;
-    }
-    return (data.content || []).filter((b: any) => b.type === 'text').map((b: any) => b.text).join('\n');
-  }
-  console.error('Too many pause_turn continuations');
-  return null;
+async function callClaude(_apiKey: string | undefined, system: string, userMsg: string, deadline: number): Promise<string | null> {
+  return await callGemini(system, userMsg, deadline);
 }
 
 const SYSTEM_PROMPT = `You write the "Marqit+" insight panel for Marqit, a free daily prediction game where players call a YES/NO question before it locks. Each question gets exactly ${BULLET_COUNT} short bullet points and a lean. The panel exists to help a player reason their way to an answer.
@@ -259,41 +210,6 @@ async function draftInsights(
   return null;
 }
 
-const LEAN_ONLY_PROMPT = `You set the lean for one Marqit question. You are given the question and five already-written bullet points. Return a lean_yes_pct (whole number 1-99, the chance the answer is YES) that agrees with the direction the bullets point, and a lean_basis (one plain sentence, 200 characters or fewer) saying what it rests on. If it is your own estimate from the bullet numbers, start lean_basis with "Marqit estimate:" and name the one or two numbers that drive it. Never use betting lines, odds or prediction-market prices. Never return null. Reply with ONE JSON object and nothing after it: {"lean_yes_pct": 55, "lean_basis": "..."}`;
-
-async function draftLean(
-  apiKey: string,
-  q: { question_text: string; category: string; question_date: string; resolution_criteria: string | null },
-  bullets: unknown,
-  deadline: number
-): Promise<{ lean_yes_pct: number; lean_basis: string } | null> {
-  const list = Array.isArray(bullets) ? (bullets as unknown[]).map((b, i) => `${i + 1}. ${String(b)}`).join('\n') : '';
-  const userMsg = `Question: ${q.question_text}\nDate: ${q.question_date}\n` + (q.resolution_criteria ? `How it resolves: ${q.resolution_criteria}\n` : '') + `Bullets:\n${list}`;
-  for (let attempt = 1; attempt <= 2; attempt++) {
-    const remaining = deadline - Date.now();
-    if (remaining < 8000) return null;
-    try {
-      const res = await fetch('https://api.anthropic.com/v1/messages', {
-        method: 'POST',
-        headers: { 'x-api-key': apiKey, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-        body: JSON.stringify({ model: CLAUDE_MODEL, max_tokens: 400, system: LEAN_ONLY_PROMPT, messages: [{ role: 'user', content: userMsg }] }),
-        signal: AbortSignal.timeout(remaining)
-      });
-      if (!res.ok) { lastError = 'Anthropic API ' + res.status; continue; }
-      const data = await res.json();
-      const text = (data.content || []).filter((b: any) => b.type === 'text').map((b: any) => b.text).join('\n');
-      const obj = extractJson(text, (o) => o && o.lean_yes_pct !== undefined);
-      if (!obj) continue;
-      const pct = Number(obj.lean_yes_pct);
-      const basis = typeof obj.lean_basis === 'string' ? obj.lean_basis.replace(/<\/?cite[^>]*>/g, '').trim() : '';
-      if (Number.isInteger(pct) && pct >= 1 && pct <= 99 && basis.length > 0 && basis.length <= 220) return { lean_yes_pct: pct, lean_basis: basis };
-    } catch (e) {
-      lastError = 'lean request failed: ' + String(e).slice(0, 200);
-    }
-  }
-  return null;
-}
-
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') {
     return new Response('ok', { headers: CORS_HEADERS });
@@ -304,7 +220,6 @@ Deno.serve(async (req) => {
 
   const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
   const serviceRoleKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
-  const anthropicApiKey = Deno.env.get('ANTHROPIC_API_KEY');
 
   const admin = createClient(supabaseUrl, serviceRoleKey);
   let byAdminUser = false;
@@ -322,8 +237,8 @@ Deno.serve(async (req) => {
     }
     byAdminUser = true;
   }
-  if (!anthropicApiKey && !Deno.env.get('GEMINI_API_KEY')) {
-    return new Response(JSON.stringify({ error: 'Neither GEMINI_API_KEY nor ANTHROPIC_API_KEY secret is set.' }), { status: 500, headers: CORS_HEADERS });
+  if (!Deno.env.get('GEMINI_API_KEY')) {
+    return new Response(JSON.stringify({ error: 'GEMINI_API_KEY secret is not set.' }), { status: 500, headers: CORS_HEADERS });
   }
   const startedAt = Date.now();
   const deadline = startedAt + 125000;
@@ -366,33 +281,10 @@ Deno.serve(async (req) => {
     const have = new Set(rows.filter((r) => r.source !== 'baseline').map((r) => r.question_id));
     const hadBaseline = new Set(rows.filter((r) => r.source === 'baseline').map((r) => r.question_id));
     const todo = (questions || []).filter((q: any) => !have.has(q.id)).slice(0, MAX_PER_RUN);
-    // Older researched rows that only got a baseline lean (blank lean filled by the database) get a real lean
-    // reasoned from their own bullets.
-    const todoIds = new Set(todo.map((q: any) => q.id));
-    const leanTodo = rows
-      .filter((r) => r.source !== 'baseline' && typeof r.lean_basis === 'string' && r.lean_basis.startsWith('Marqit baseline:') && !todoIds.has(r.question_id))
-      .slice(0, MAX_PER_RUN)
-      .map((r) => ({ row: r, q: (questions || []).find((x: any) => x.id === r.question_id) }))
-      .filter((x) => x.q);
-    if (!todo.length && !leanTodo.length) {
+    if (!todo.length) {
       return new Response(JSON.stringify({ drafted: 0, note: 'Every open question already has insights.' }), { status: 200, headers: CORS_HEADERS });
     }
-    let leansUpgraded = 0;
-    if (leanTodo.length && anthropicApiKey) {
-      const leanSettled = await Promise.allSettled(leanTodo.map((x) => draftLean(anthropicApiKey, x.q, x.row.bullets, deadline)));
-      for (let i = 0; i < leanTodo.length; i++) {
-        const r = leanSettled[i];
-        const res = r.status === 'fulfilled' ? r.value : null;
-        if (!res) continue;
-        const { error: upErr } = await admin.from('question_insights')
-          .update({ lean_yes_pct: res.lean_yes_pct, lean_basis: res.lean_basis })
-          .eq('question_id', leanTodo[i].row.question_id);
-        if (!upErr) leansUpgraded++;
-      }
-    }
-    if (!todo.length) {
-      return new Response(JSON.stringify({ drafted: 0, leans_upgraded: leansUpgraded }), { status: 200, headers: CORS_HEADERS });
-    }
+    const leansUpgraded = 0;
 
     // Saved ESPN results for the teams in each question (failure-safe: no data just means web search only).
     const ctxById: Record<string, string> = {};
@@ -402,7 +294,24 @@ Deno.serve(async (req) => {
         if (typeof data === 'string' && data.trim()) ctxById[q.id] = data.trim().slice(0, 3000);
       } catch (_) { /* ignore */ }
     }));
-    const settled = await Promise.allSettled(todo.map((q: any) => draftInsights(anthropicApiKey, q, deadline, ctxById[q.id] || '')));
+    // Sports first: the code writer (saved ESPN data, no AI, $0). Whatever it can't do goes to Gemini.
+    const settled = await Promise.allSettled(todo.map(async (q: any): Promise<any> => {
+      if (q.category === 'sports') {
+        try {
+          const res = await fetch(`${supabaseUrl}/functions/v1/sports-draft`, {
+            method: 'POST',
+            headers: { Authorization: `Bearer ${serviceRoleKey}`, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ question_id: q.id }),
+            signal: AbortSignal.timeout(30000)
+          });
+          const o = await res.json();
+          if (o && Array.isArray(o.bullets) && o.bullets.length === BULLET_COUNT && Number.isInteger(o.lean_yes_pct) && o.lean_basis) {
+            return { bullets: o.bullets, lean_yes_pct: o.lean_yes_pct, lean_basis: o.lean_basis };
+          }
+        } catch (_) { /* fall through to Gemini */ }
+      }
+      return await draftInsights(undefined, q, deadline, ctxById[q.id] || '');
+    }));
 
     let drafted = 0;
     const details: any[] = [];
