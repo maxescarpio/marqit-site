@@ -6662,6 +6662,14 @@
       }
     }
 
+    function mqLockedStripHtml(lt){
+      var d = (lt && !isNaN(lt.getTime())) ? lt : new Date();
+      var day = '';
+      try{ day = d.toLocaleDateString('en-US', { timeZone:'America/New_York', weekday:'long', month:'short', day:'numeric' }); }catch(e){}
+      return '<div style="font-size:15px; color:var(--ink); font-weight:700; letter-spacing:.2px;">' + (day ? escapeHtml(day) + ' calls are locked' : "Today's calls are locked") + '</div>' +
+             '<div style="font-size:13px; color:var(--ink-soft); font-weight:600; margin-top:3px;">Too late to answer. New calls soon.</div>';
+    }
+
     const timerEl = document.createElement('div');
     timerEl.id = 'daily-timer';
     timerEl.className = 'lock-card';
@@ -6669,7 +6677,7 @@
     container.appendChild(timerEl);
 
     if(allLockedNow || !lockTime){
-      timerEl.innerHTML = '<div style="font-size:13px; color:var(--ink-soft); font-weight:600;">New calls soon. Check back.</div>';
+      timerEl.innerHTML = mqLockedStripHtml(lockTime);
       startPendingPoll();
     }else{
       timerEl.innerHTML =
@@ -6689,7 +6697,7 @@
         if(remaining <= 0){
           clearInterval(dailyCountdownInterval);
           dailyCountdownInterval = null;
-          timerEl.innerHTML = '<div style="font-size:13px; color:var(--ink-soft); font-weight:600;">New calls soon. Check back.</div>';
+          timerEl.innerHTML = mqLockedStripHtml(lockTime);
           startPendingPoll();
           return;
         }
