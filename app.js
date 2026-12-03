@@ -6310,6 +6310,11 @@
       document.getElementById('goal-bar').style.width = Math.min(100, Math.round(n / goal * 100)) + '%';
       document.getElementById('goal-count').textContent = n >= goal ? 'We hit 100 players. The weekly prize is coming soon!' : n + ' / ' + goal + ' players · ' + (goal - n) + ' to unlock';
       box.style.display = 'block';
+      // Guests can play, but their calls never count toward the weekly prize.
+      var guestNote = document.getElementById('goal-guest-note');
+      var paintGuestNote = function(sess){ if(guestNote) guestNote.style.display = sess ? 'none' : 'block'; };
+      try{ var gs = await sb.auth.getSession(); paintGuestNote(gs && gs.data && gs.data.session); }catch(e){ paintGuestNote(null); }
+      try{ sb.auth.onAuthStateChange(function(ev, sess){ paintGuestNote(sess); }); }catch(e){}
       var inv = document.getElementById('goal-invite-btn');
       if(inv && !inv.getAttribute('data-bound')){
         inv.setAttribute('data-bound', '1');
