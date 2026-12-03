@@ -5615,7 +5615,14 @@
       function photo(url, side){
         // A small round photo with no caption: the question says who or what it is.
         var kind = /image\.tmdb\.org/i.test(url) ? ' is-poster' : '';
-        return '<div class="mq-photo ' + side + kind + '"><div class="mq-photo-img"><img src="' + escapeHtml(url) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest(\'.mq-photo\').remove()"></div></div>';
+        // Optional framing hint on the end of the URL: #f=posX,posY,zoom,shiftX,shiftY
+        var fx = /#f=(-?[\d.]+),(-?[\d.]+),(-?[\d.]+),(-?[\d.]+),(-?[\d.]+)$/.exec(url);
+        var fstyle = '';
+        if(fx){
+          fstyle = ' style="object-fit:cover;object-position:' + (+fx[1]) + '% ' + (+fx[2]) + '%;' +
+                   ((+fx[3] !== 1 || +fx[4] || +fx[5]) ? 'transform:translate(' + (+fx[4]) + '%,' + (+fx[5]) + '%) scale(' + (+fx[3]) + ');' : '') + '"';
+        }
+        return '<div class="mq-photo ' + side + kind + '"><div class="mq-photo-img"><img src="' + escapeHtml(url) + '" alt=""' + fstyle + ' loading="lazy" referrerpolicy="no-referrer" onerror="this.closest(\'.mq-photo\').remove()"></div></div>';
       }
       cards.forEach(function(card){
         var v = by[card.getAttribute('data-question-id')];
