@@ -29,6 +29,11 @@
     <priority>0.2</priority>
   </url>
   <url>
+    <loc>https://playmarqit.com/text-reminders</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  <url>
     <loc>https://playmarqit.com/terms</loc>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
