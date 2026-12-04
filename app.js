@@ -614,7 +614,7 @@
         return;
       }
       mqCodeEmail = email;
-      document.getElementById('code-sent-msg').textContent = 'We sent a code to ' + email + '. Enter it below, or tap the link in the email.';
+      document.getElementById('code-sent-msg').textContent = 'We sent a code to ' + email + '. Enter it below, or tap the link in the email. Don’t see it? Check spam or junk, then tap Resend.';
       document.getElementById('code-input').value = '';
       mqShowCodeStage('verify');
       mqStartResendCooldown(60);
