@@ -14,8 +14,8 @@ const CORS = {
 };
 
 const CONSENT_TEXT =
-  'Text me a reminder about an hour before the day\'s questions lock (at most one text a day). Message and data rates may apply. ' +
-  'Reply STOP to opt out, HELP for help. Consent is not required to play Marqit or for any prize.';
+  'Text me game lock reminders from Marqit about an hour before the day\'s questions lock (up to 1 text a day), plus a one-time verification code. Msg & data rates may apply. ' +
+  'Reply STOP to cancel, HELP for help. Consent is not required to play Marqit or for any prize.';
 
 function json(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), { status, headers: { ...CORS, 'Content-Type': 'application/json' } });
