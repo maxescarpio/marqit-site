@@ -271,6 +271,16 @@
       try{ P.Haptics.impact({ style: 'LIGHT' }); }catch(err){}
     }, true);
   }
+
+  // A playmarqit.com link (like the sign-in link in an email) opened the app: load that exact page inside the app.
+  if(P.App && P.App.addListener){
+    P.App.addListener('appUrlOpen', function(e){
+      try{
+        var u = new URL(e.url);
+        if(/(^|\.)playmarqit\.com$/.test(u.hostname)) window.location.href = u.pathname + u.search + u.hash;
+      }catch(err){}
+    });
+  }
 })();
 
 /* Friend installs the app from an invite link: the website copied the group code. When they tap the Join box, offer it. */

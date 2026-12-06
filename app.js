@@ -42,6 +42,36 @@
   var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
   window.mqSb = sb; // shared with plus.js
 
+  // ---- Email links: playmarqit.com/?mq_th=<token>&mq_type=<type> ----------
+  // The auth emails link straight to our own domain (not supabase.co) so the iPhone app can open them
+  // when it is installed, and the website opens them otherwise. Verifying here, with JavaScript,
+  // also stops email link scanners from using up the one-time token.
+  (function(){
+    try{
+      var q = new URLSearchParams(window.location.search);
+      var th = q.get('mq_th'), ty = q.get('mq_type');
+      if(!th || !ty) return;
+      if(['signup','magiclink','email','recovery','invite','email_change'].indexOf(ty) === -1) return;
+      q.delete('mq_th'); q.delete('mq_type');
+      var clean = window.location.pathname + (q.toString() ? '?' + q.toString() : '') + window.location.hash;
+      window.history.replaceState(null, '', clean);
+      sb.auth.verifyOtp({ token_hash: th, type: ty }).then(function(r){
+        if(r && r.error){
+          window.__mqLinkError = true;
+          // Already signed in (they tapped the link twice, or the code worked first)? Then nothing is wrong.
+          sb.auth.getSession().then(function(s){
+            if(s && s.data && s.data.session) return;
+            var bar = document.createElement('div');
+            bar.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:9999;padding:12px 16px;background:#17191D;color:#fff;font:600 14px/1.4 system-ui,sans-serif;text-align:center;border-bottom:1px solid #33d18b;';
+            bar.textContent = 'That email link expired or was already used. Log in with a new code and use the newest email.';
+            document.body.appendChild(bar);
+            setTimeout(function(){ bar.remove(); }, 9000);
+          });
+        }
+      });
+    }catch(e){}
+  })();
+
   // ---- Avatars: drawn glyphs, not emoji ----------------------------------
   // profiles.avatar_emoji is a free-text column. New picks store a short glyph
   // key ("target"); older rows still hold an emoji, which we map to the nearest
