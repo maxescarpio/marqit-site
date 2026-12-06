@@ -51,6 +51,9 @@
   /* Logo image used in place of the old text wordmark. The arrows make it taller than a line of type, so negative margins keep the nav height where it was. */
   .word .logo{display:block;height:30px;width:auto;margin:11px 0 -1px;}
   @media (max-width:480px){.word .logo{height:24px;margin:10px 0 0;}}
+  /* The logo's margins sit it lower than the row's middle, so the buttons on the right get the same offset to line up with it. */
+  nav > .wrap > div:last-child{margin-top:11px;}
+  @media (max-width:480px){nav > .wrap > div:last-child{margin-top:10px;}}
   .navcta{font-size:14px;font-weight:500;padding:9px 18px;border:1px solid var(--ink);border-radius:100px;text-decoration:none;transition:background .15s, color .15s;}
   .navcta:hover{background:var(--ink);color:var(--paper);}
   .pagenav{background:#17191D;position:sticky;top:env(safe-area-inset-top);z-index:10;}
