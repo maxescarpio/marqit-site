@@ -288,7 +288,11 @@
       this.disabled = true;
       var res = await sb.auth.verifyOtp({ email: email, token: token, type: 'signup' });
       this.disabled = false;
-      if(res.error){ codeMsg.className = 'form-msg err'; codeMsg.textContent = 'That code did not work. Check it or send a new one.'; return; }
+      if(res.error){
+        var sr2 = null; try{ sr2 = await sb.auth.getSession(); }catch(e){}
+        if(sr2 && sr2.data && sr2.data.session){ box.remove(); return; } // the email link already signed them in
+        codeMsg.className = 'form-msg err'; codeMsg.textContent = 'That code did not work. Check it or send a new one.'; return;
+      }
       // Signed in -- onAuthStateChange takes it from here.
       box.remove();
     });
@@ -637,7 +641,14 @@
     try{
       const { error } = await sb.auth.verifyOtp({ email: mqCodeEmail, token: code, type: 'email' });
       if(error){
-        mqCodeMsg('That code didn\u2019t work. Check it and try again, or request a new one.', 'err');
+        // If they already tapped the link in the same email, they're signed in and the code is used up. That's a success, not an error.
+        let already = null;
+        try{ const sr = await sb.auth.getSession(); already = sr && sr.data && sr.data.session; }catch(e){}
+        if(already){ mqTrack('email_code_signin'); return; }
+        const used = error.code === 'otp_expired' || /expired|invalid/i.test(error.message || '');
+        mqCodeMsg(used
+          ? 'That code expired or was already used. Tap Resend code for a new one, and use only the newest email.'
+          : 'That code didn\u2019t work. Check it and try again, or request a new one.', 'err');
         mqTrack('email_code_error');
         return;
       }
