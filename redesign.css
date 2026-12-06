@@ -1466,3 +1466,6 @@ html:not([data-mode]) #page-leaderboard .lb-zc .boards.lb-cats{order:7}
 .gp2-dots{display:flex;gap:6px}
 .gp2-dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--line);display:inline-block}
 .gp2-dot.on{background:#33d18b;border-color:#33d18b}
+.gp2-check{display:flex;align-items:center;gap:8px;font-size:14px}
+.gp2-check i{width:16px;height:16px;border-radius:50%;border:2px solid var(--line);flex:none}
+.gp2-check.ok i{background:#33d18b;border-color:#33d18b}

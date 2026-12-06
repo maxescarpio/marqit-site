@@ -8193,6 +8193,7 @@
       return;
     }
     outEl.style.display = 'none';
+    mqRenderGiveawayCard();
 
     const { data: membership } = await sb
       .from('group_members')
@@ -8282,6 +8283,28 @@
     }), session.user.id);
 
     if(typeof loadGroupParticipation === 'function') loadGroupParticipation(membership.group_id);
+  }
+
+  // ---- Weekly giveaway card: shows only while the giveaway is switched on ----
+  async function mqRenderGiveawayCard(){
+    const el = document.getElementById('giveaway-card');
+    if(!el) return;
+    el.style.display = 'none';
+    let s = null;
+    try{ const r = await sb.rpc('contest_my_status'); s = r && r.data; }catch(e){}
+    if(!s || !s.enabled || !s.signed_in) return;
+    const row = function(ok, text){ return '<div class="gp2-check' + (ok ? ' ok' : '') + '"><i></i><span>' + text + '</span></div>'; };
+    const ready = s.age_ok && s.email_ok && s.state_ok && !s.banned;
+    const prize = '$' + Math.round((s.prize_cents || 0) / 100);
+    el.innerHTML =
+      '<div class="gp2-label">Weekly ' + prize + ' giveaway</div>' +
+      '<p class="gp2-fine">Best team of the week wins ' + prize + '. Most right picks wins; a tie goes to the team that picked earlier. Picks lock once submitted.</p>' +
+      row(s.age_ok, 'Age 18+ confirmed') +
+      row(s.email_ok, 'Email confirmed') +
+      row(s.state_ok, s.state ? 'State: ' + s.state : 'Add your state in Profile') +
+      row(s.team_size >= 1, s.team_size >= 1 ? 'Team: ' + s.team_size + ' of 4' : 'Playing solo — or join a team') +
+      '<p class="gp2-fine"><b>' + (ready ? 'You’re in. Make your 3 picks each day.' : 'Finish the items above to be entered.') + '</b></p>';
+    el.style.display = 'flex';
   }
 
   // ---- Team lock card: how full the team is and when it locks for the week ----
