@@ -1,0 +1,5 @@
+confirm_signup: Confirm your Marqit email
+magic_link: Your Marqit sign-in code and link
+recovery: Reset your Marqit password
+email_change: Confirm your new Marqit email
+invite: You're invited to Marqit
