@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["6WMS836DA6.com.playmarqit.app"],
+        "components": [
+          { "/": "/", "?": { "mq_th": "*" }, "comment": "Marqit email sign-in links open the app" }
+        ]
+      }
+    ]
+  }
+}
