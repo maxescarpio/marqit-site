@@ -1461,3 +1461,8 @@ html:not([data-mode]) #page-leaderboard .lb-zc .boards.lb-cats{order:7}
 .lb-zone h3{display:flex;align-items:center;gap:16px}
 .lb-zone h3::after{content:"";flex:1;height:1px;background:var(--line)}
 #lb-z1{margin-top:22px}
+.gp2-lock{display:flex;flex-direction:column;gap:6px;padding:14px;border:1.5px solid var(--line);border-radius:12px;margin-bottom:12px}
+.gp2-lock-row{display:flex;align-items:center;gap:10px;font-size:15px}
+.gp2-dots{display:flex;gap:6px}
+.gp2-dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--line);display:inline-block}
+.gp2-dot.on{background:#33d18b;border-color:#33d18b}

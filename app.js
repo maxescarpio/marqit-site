@@ -8268,6 +8268,8 @@
     const { data: members } = await sb.from('group_members').select('user_id, profiles(username, avatar_emoji, avatar_color)').eq('group_id', membership.group_id);
     if(!members || members.length === 0) return;
 
+    mqRenderTeamLock(members.length);
+
     const ids = members.map(function(m){ return m.user_id; });
     const { data: streaksData } = await sb.from('streaks').select('user_id, total_points, current_streak').in('user_id', ids);
     const profMap = {};
@@ -8280,6 +8282,27 @@
     }), session.user.id);
 
     if(typeof loadGroupParticipation === 'function') loadGroupParticipation(membership.group_id);
+  }
+
+  // ---- Team lock card: how full the team is and when it locks for the week ----
+  function mqRenderTeamLock(n){
+    const el = document.getElementById('team-lock-card');
+    if(!el) return;
+    const MAX = 4;
+    // Next Monday 12:00 AM Eastern, shown as a plain date.
+    const etNow = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/New_York' }));
+    const daysToMon = ((8 - etNow.getDay()) % 7) || 7;
+    const mon = new Date(etNow.getFullYear(), etNow.getMonth(), etNow.getDate() + daysToMon);
+    const when = mon.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
+    const full = n >= MAX;
+    const dots = Array.from({ length: MAX }, function(_, i){ return '<i class="gp2-dot' + (i < n ? ' on' : '') + '"></i>'; }).join('');
+    el.innerHTML =
+      '<div class="gp2-label">Team lock</div>' +
+      '<div class="gp2-lock-row"><span class="gp2-dots">' + dots + '</span><b>' + Math.min(n, MAX) + ' of ' + MAX + '</b></div>' +
+      '<p class="gp2-fine">' + (full
+        ? 'Your team is full. Teams lock ' + when + ' at 12:00 AM ET.'
+        : 'Room for ' + (MAX - n) + ' more (' + MAX + ' max). Teams lock ' + when + ' at 12:00 AM ET.') + '</p>';
+    el.style.display = 'block';
   }
 
   // ---- Today's participation: who in your group hasn't answered yet ----
