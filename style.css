@@ -1823,3 +1823,12 @@ details.cmt,.cmt{display:none !important}
 .sf-badges a,.sf-badges a:focus,.sf-badges a:hover{outline:none !important;box-shadow:none !important;border:0 !important}
 .sf-badges img{border-radius:8px}
 #goal-banner{margin-bottom:16px !important}
+
+/* Footer cleanup: tidy two-column link grid on phones, badges and social icons in neat rows. */
+@media (max-width:720px){
+  .sf-links{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;width:100%;}
+  .sf-links a,.sf-links button{font-size:15px;}
+  .sf-right{gap:22px;}
+  .sf-badges{margin-top:0 !important;gap:12px 14px !important;}
+  .sf-social{gap:22px;padding-top:4px;}
+}
