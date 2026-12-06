@@ -6947,8 +6947,8 @@
       // Free players get 3 edits a day. Marqit+ members edit as often as they like until lock (the server enforces the same rule).
       let isPlusMember = false;
       try{ const pr = await sb.rpc('is_marqit_plus'); isPlusMember = pr && pr.data === true; }catch(e){}
-      const EDIT_LIMIT = isPlusMember ? Infinity : 3;
-      const EDIT_LIMIT_TEXT = 'You’ve used all 3 edits for today’s predictions.';
+      const EDIT_LIMIT = 0; // picks are final once submitted
+      const EDIT_LIMIT_TEXT = 'Your picks are locked in once submitted.';
       let editsUsed = 0;
       const { data: editCountRow } = await sb.from('prediction_edit_counts').select('edit_count').eq('user_id', session.user.id).eq('question_date', today).maybeSingle();
       if(editCountRow){ editsUsed = editCountRow.edit_count; }
