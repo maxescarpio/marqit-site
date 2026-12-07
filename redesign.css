@@ -1469,3 +1469,24 @@ html:not([data-mode]) #page-leaderboard .lb-zc .boards.lb-cats{order:7}
 .gp2-check{display:flex;align-items:center;gap:8px;font-size:14px}
 .gp2-check i{width:16px;height:16px;border-radius:50%;border:2px solid var(--line);flex:none}
 .gp2-check.ok i{background:#33d18b;border-color:#33d18b}
+
+/* ---- Footer: calm, even spacing (brand left, links / apps / social stacked on the right) ---- */
+.site-foot{padding:56px 0 32px;margin-top:40px;}
+.site-foot-grid{gap:40px 72px;align-items:flex-start;}
+.sf-brand{flex:1 1 320px;max-width:420px;}
+.sf-brand .word .logo{margin:0 0 18px;height:28px;}
+.sf-brand p{font-size:14px;line-height:1.65;}
+.sf-brand p + p{margin-top:14px !important;font-size:13px;}
+.sf-right{flex-direction:column;align-items:flex-start;gap:28px;margin-left:auto;min-width:300px;}
+.sf-links{display:grid;grid-template-columns:repeat(2,minmax(120px,1fr));gap:14px 48px;width:100%;}
+.sf-links a,.sf-links button{font-size:14.5px;line-height:1.3;}
+.sf-badges{margin-top:0 !important;gap:16px !important;align-items:center !important;}
+.sf-badges img,.sf-badges a{display:block;}
+.sf-social{padding-left:0;border-left:0;gap:24px;}
+.sf-legal{margin-top:40px;padding-top:22px;font-size:12.5px;}
+@media (max-width:720px){
+  .site-foot{padding:40px 0 28px;}
+  .site-foot-grid{gap:32px;}
+  .sf-right{min-width:0;width:100%;gap:26px;}
+  .sf-links{gap:16px 24px;}
+}

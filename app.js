@@ -862,7 +862,7 @@
       if(!s){ el.style.display = 'none'; return; }
       var r = await sb.rpc('get_my_referral_ladder'); var row = r && r.data && r.data[0]; if(!row) return;
       var n = Number(row.friends) || 0;
-      el.innerHTML = '<div style="font-size:12.5px;margin-top:10px;">' + (n ? 'You have invited ' + n + (n === 1 ? ' friend.' : ' friends.') : 'Invite a friend: you both get 200 points.') + '</div>' + mqInviteBarHtml(n, Number(row.next_milestone) || 0, Number(row.next_points) || 0);
+      el.innerHTML = '<div style="margin-top:10px;font-size:12.5px;">' + mqInviteBarHtml(n, Number(row.next_milestone) || 0, Number(row.next_points) || 0).replace('margin:8px 0 2px;font-weight:700;', 'margin:0 0 6px;font-weight:600;opacity:.85;') + '</div>';
       el.style.display = 'block';
     }catch(e){}
   }
@@ -882,6 +882,9 @@
       var tries = 0;
       var go = function(){
         if(typeof sb === 'undefined' || !sb){ if(++tries < 20) setTimeout(go, 500); return; }
+        // Only for visitors who are not signed in yet; signed-in players don't need the welcome card.
+        sb.auth.getSession().then(function(g){ if(g && g.data && g.data.session) return; showIt(); });
+        function showIt(){
         sb.rpc('get_invite_preview', { p_ref: refId, p_group: grp || null }).then(function(r){
           var row = r.data && r.data[0]; if(!row || !row.inviter) return;
           var name = String(row.inviter).replace(/[<>&"]/g, '');
@@ -896,6 +899,7 @@
           var c = document.getElementById('daily-questions-container');
           if(c && c.parentNode) c.parentNode.insertBefore(el, c);
         });
+        }
       };
       if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
     }catch(e){}
@@ -7754,7 +7758,7 @@
       if(q.voided){ st = 'void'; ic = '–'; line = 'Voided, doesn’t count'; }
       else if(!ch){ st = 'none'; ic = '–'; line = q.resolved ? 'You didn’t pick · Answer: ' + String(q.correct_answer || '').toUpperCase() : 'You didn’t pick'; }
       else if(!q.resolved){ st = 'pend'; ic = '…'; line = 'You picked ' + String(ch).toUpperCase() + ' · waiting on the result'; }
-      else if(ch === q.correct_answer){ st = 'ok'; ic = '✓'; right++; scored++; line = 'You picked ' + String(ch).toUpperCase() + ' · Right'; }
+      else if(ch === q.correct_answer){ st = 'ok'; ic = '✓'; right++; scored++; line = 'You picked ' + String(ch).toUpperCase() + ' · Correct'; }
       else { st = 'bad'; ic = '✕'; scored++; line = 'You picked ' + String(ch).toUpperCase() + ' · Answer was ' + String(q.correct_answer || '').toUpperCase(); }
       return '<div class="rd-row ' + st + '"><span class="rd-ic">' + ic + '</span><div class="rd-t"><b>' + escapeHtml(q.question_text) + '</b><em>' + escapeHtml(line) + '</em></div></div>';
     }).join('');
