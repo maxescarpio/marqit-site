@@ -3306,6 +3306,15 @@
     var full = (text + '\n' + url).trim();
     var packaged = opts.packaged || null;
     var isPhone = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform));
+    // opts.direct (invite buttons): one tap. Phone opens the native share sheet at once; computer copies the invite first.
+    var autoCopied = false;
+    if(opts.direct){
+      if(isPhone && navigator.share){
+        navigator.share({ title: opts.title || 'Marqit', text: text, url: url }).catch(function(e){ if(!e || e.name !== 'AbortError') mqOpenShareSheet(Object.assign({}, opts, { direct: false })); });
+        return;
+      }
+      try{ navigator.clipboard.writeText(full).then(function(){ autoCopied = true; var m = document.querySelector('#mq-share-sheet .mq-ss-msg'); if(m){ m.textContent = 'Invite copied. Paste it in a text, DM or email.'; m.classList.add('ok'); } }).catch(function(){}); }catch(e){}
+    }
     var canFile = !!(packaged && navigator.share && navigator.canShare && navigator.canShare({ files: [packaged.file] }));
     var previewUrl = packaged ? URL.createObjectURL(packaged.blob) : null;
     function done(){ if(previewUrl) setTimeout(function(){ URL.revokeObjectURL(previewUrl); }, 500); wrap.classList.remove('open'); setTimeout(function(){ wrap.remove(); }, 220); document.removeEventListener('keydown', onKey); }
@@ -6394,7 +6403,7 @@
           var code = codeEl && (codeEl.textContent || '').trim();
           var tag = mqGetReferralTag(s.user.id, 'daily_results', 'goal_banner');
           var url = code ? 'https://playmarqit.com/?group=' + encodeURIComponent(code) + '&' + tag : 'https://playmarqit.com/?' + tag;
-          mqOpenShareSheet({ url: url, title: 'Join my group on Marqit', text: 'Play 3 free calls a day with me on Marqit. Join my group for the weekly prize. Tap my link:' });
+          mqOpenShareSheet({ direct: true, url: url, title: 'Join my group on Marqit', text: 'Play 3 free calls a day with me on Marqit. Join my group for the weekly prize. Tap my link:' });
         });
       }
     }catch(e){}
@@ -11581,7 +11590,7 @@
       var link = location.origin + '/?' + (gcode && /^[A-Za-z0-9_-]{1,32}$/.test(gcode) ? 'group=' + encodeURIComponent(gcode) + '&' : '') + tagP;
       var inv = document.getElementById('mq-invite-btn');
       inv.onclick = function(){
-        mqOpenShareSheet({ title: 'Join me on Marqit', text: 'Play 3 free calls a day with me on Marqit. Tap my link, we both get 200 points:', url: link });
+        mqOpenShareSheet({ direct: true, title: 'Join me on Marqit', text: 'Play 3 free calls a day with me on Marqit. Tap my link, we both get 200 points:', url: link });
       };
       var noteEl = document.getElementById('mq-invite-note');
       function paintLadder(){
