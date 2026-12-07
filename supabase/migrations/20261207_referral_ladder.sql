@@ -125,3 +125,6 @@ begin
   return query select v_inviter, v_group;
 end $$;
 grant execute on function public.get_invite_preview(text, text) to anon, authenticated;
+
+-- Update applied later the same day (migration referral_ladder_more_milestones): milestones are now 3, 5, 10, 15, 25, 50, 100
+-- (300, 500, 1000, 1500, 2500, 5000, 10000). claim_referral_rewards() and get_my_referral_ladder() use that list.

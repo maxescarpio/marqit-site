@@ -844,6 +844,31 @@
     }catch(e){ /* referral is a nice-to-have, never block page load over it */ }
   })();
 
+  // Progress toward the next recruiting bonus (the Morning Brew style bar: always show how close the next reward is).
+  var MQ_INVITE_STEPS = [0, 3, 5, 10, 15, 25, 50, 100];
+  function mqInviteBarHtml(n, next, pts){
+    if(!next) return '<div style="margin:8px 0 2px;font-weight:700;">Top tier reached. Keep inviting, every friend still pays.</div>';
+    var prev = 0; for(var i = 0; i < MQ_INVITE_STEPS.length; i++){ if(MQ_INVITE_STEPS[i] < next) prev = MQ_INVITE_STEPS[i]; }
+    var pct = Math.max(4, Math.min(100, Math.round((n - prev) / (next - prev) * 100)));
+    var left = next - n;
+    return '<div style="margin:8px 0 2px;font-weight:700;">' + left + (left === 1 ? ' more friend' : ' more friends') + ' = +' + pts + ' bonus points</div>' +
+      '<div style="height:8px;border-radius:6px;background:rgba(127,127,127,.25);overflow:hidden;"><div style="height:100%;width:' + pct + '%;background:linear-gradient(90deg,#FF9426,#F6C430);border-radius:6px;"></div></div>';
+  }
+  // Same bar under the Invite button on the Play page.
+  async function mqPaintPlayInviteBar(){
+    try{
+      var el = document.getElementById('goal-invite-progress'); if(!el) return;
+      var g = await sb.auth.getSession(); var s = g && g.data && g.data.session;
+      if(!s){ el.style.display = 'none'; return; }
+      var r = await sb.rpc('get_my_referral_ladder'); var row = r && r.data && r.data[0]; if(!row) return;
+      var n = Number(row.friends) || 0;
+      el.innerHTML = '<div style="font-size:12.5px;margin-top:10px;">' + (n ? 'You have invited ' + n + (n === 1 ? ' friend.' : ' friends.') : 'Invite a friend: you both get 200 points.') + '</div>' + mqInviteBarHtml(n, Number(row.next_milestone) || 0, Number(row.next_points) || 0);
+      el.style.display = 'block';
+    }catch(e){}
+  }
+  setTimeout(mqPaintPlayInviteBar, 1500);
+  try{ document.addEventListener('visibilitychange', function(){ if(!document.hidden) mqPaintPlayInviteBar(); }); }catch(e){}
+
   // Welcome banner for visitors who arrive on an invite link.
   (function mqInviteWelcome(){
     try{
@@ -11627,7 +11652,7 @@
           var row = r.data && r.data[0]; if(!row) return;
           var n = Number(row.friends) || 0, nx = Number(row.next_milestone) || 0, np = Number(row.next_points) || 0;
           var line = n ? (n + (n === 1 ? ' friend joined' : ' friends joined') + ' · +' + row.points_earned + ' points') : 'You both get 200 points once they make their first call.';
-          if(nx) line += '<br>Next: ' + nx + ' friends = +' + np + ' bonus points';
+          line += mqInviteBarHtml(n, nx, np);
           line += '<br>Each friend who plays 7 days in a row = +100 more. Invite points never count toward the weekly prize, but more friends in your group help it win.';
           noteEl.innerHTML = line;
         });
