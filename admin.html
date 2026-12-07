@@ -180,12 +180,9 @@
   <nav class="tabs" id="tabs" role="tablist">
     <button class="tab active" data-tab="daily">Daily<span class="pip" id="pip-daily"></span></button>
     <button class="tab" data-tab="moderation">Moderation<span class="pip" id="pip-moderation"></span></button>
-    <button class="tab" data-tab="content">Content</button>
-    <button class="tab" data-tab="widgets">Widgets<span class="pip" id="pip-widgets"></span></button>
     <button class="tab" data-tab="groups">Groups</button>
-    <button class="tab" data-tab="giveaway">Giveaway</button>
+    <button class="tab" data-tab="giveaway">Giveaway &amp; Contest</button>
     <button class="tab" data-tab="growth">Growth</button>
-    <button class="tab" data-tab="contest">Contest</button>
   </nav>
 </header>
 
@@ -341,111 +338,6 @@
     </details>
   </section>
 
-  <!-- ===================== CONTENT ===================== -->
-  <section class="panel" id="panel-content">
-
-
-    <details class="card" open>
-      <summary>Schedule (key dates) <span class="sub">tech, awards, news</span></summary>
-      <div class="body">
-        <p class="hint">Sports, earnings and movie/TV dates fill in on their own; add the rest here. Importance 2 also shows on the Play page's Today row; importance 1 appears on the Schedule page only.</p>
-        <div class="grid2">
-          <div><label>Category</label>
-            <select id="sched-cat">
-              <option value="tech">Tech</option>
-              <option value="pop_culture">Pop culture</option>
-              <option value="news">News</option>
-              <option value="finance">Finance</option>
-              <option value="sports">Sports</option>
-            </select></div>
-          <div><label>Importance</label>
-            <select id="sched-imp">
-              <option value="2">2 - Today row + Schedule page</option>
-              <option value="1">1 - Schedule page only</option>
-            </select></div>
-        </div>
-        <label>Title</label>
-        <input id="sched-title" maxlength="140" placeholder="e.g. Billboard Latin Music Awards">
-        <div class="grid2">
-          <div><label>Small line under the title (optional)</label><input id="sched-sub" maxlength="140" placeholder="e.g. Telemundo, 8pm ET"></div>
-          <div><label>Badge (optional, a few letters)</label><input id="sched-badge" maxlength="40" placeholder="e.g. Awards, Keynote"></div>
-          <div><label>Date and time (your time zone)</label><input type="datetime-local" id="sched-when"></div>
-          <div><label>Link (optional)</label><input id="sched-url" placeholder="https://..."></div>
-        </div>
-        <label class="check"><input type="checkbox" id="sched-allday"> All day (ignore the time, use just the date)</label>
-        <div class="row" style="margin-top:4px;">
-          <button id="sched-add-btn" style="flex:none;">Add event</button>
-          <button id="sched-refresh-btn" class="ghost" style="flex:none;">Refresh list</button>
-        </div>
-        <p id="sched-msg" class="note"></p>
-        <div id="sched-admin-list"></div>
-      </div>
-    </details>
-  </section>
-
-  <!-- ===================== WIDGETS ===================== -->
-  <section class="panel" id="panel-widgets">
-
-    <!-- 1. What needs you: questions to approve and comments to review. Open by default. -->
-    <details class="card" open data-count="#widget-pending-q .qrow, #widget-comments .qrow" data-tab-pip="widgets">
-      <summary>Widgets waiting on you <span class="pip"></span><span class="sub">questions to approve &middot; comments to review</span></summary>
-      <div class="body">
-        <div id="widget-pending-q" class="sublist"></div>
-        <p class="wlabel">Comments waiting or reported</p>
-        <div id="widget-comments"></div>
-      </div>
-    </details>
-
-    <!-- 2. Partner sites: one line each; tap a site for its install link, question mode and code. -->
-    <details class="card">
-      <summary>Partner sites <span class="sub">install links, question mode, turn on or off</span></summary>
-      <div class="body">
-        <div id="widget-overview" class="sublist"></div>
-
-        <details class="subcard">
-          <summary>Add a partner site</summary>
-          <div class="subbody">
-            <div class="grid2">
-              <div><label>New site name</label><input id="wsite-name" type="text" placeholder="Example Sports Blog"></div>
-              <div><label>Allowed domains (comma separated, blank = any)</label><input id="wsite-domains" type="text" placeholder="examplesports.com, www.examplesports.com"></div>
-            </div>
-            <label>How are questions made?</label>
-            <select id="wsite-mode">
-              <option value="review">Claude drafts each question, I approve it (recommended)</option>
-              <option value="auto">Claude drafts and posts questions automatically</option>
-              <option value="manual">I write every question myself</option>
-            </select>
-            <p class="hint" style="margin-top:6px;">The first two need the site's website address above. The publisher pastes one line of code once and every article gets a question.</p>
-            <label class="check"><input id="wsite-auto" type="checkbox"> Auto-approve comments (otherwise each comment waits for you)</label>
-            <button id="wsite-add-btn">Add site</button>
-            <p id="wsite-msg" class="note"></p>
-          </div>
-        </details>
-      </div>
-    </details>
-
-    <!-- 3. Write a question by hand for one article. -->
-    <details class="card">
-      <summary>Add or change a widget question <span class="sub">per article</span></summary>
-      <div class="body">
-        <label>Site</label>
-        <select id="wq-site"></select>
-        <label>Article link</label>
-        <div class="row">
-          <input id="wq-url" type="text" placeholder="https://examplesports.com/mahomes-knee">
-          <button id="wq-draft-btn" type="button" class="ghost" style="margin-top:0;">Draft question from this link</button>
-        </div>
-        <p id="wq-draft-msg" class="note"></p>
-        <label>Question</label>
-        <input id="wq-text" type="text" placeholder="Will Patrick Mahomes be placed on IR?" maxlength="200">
-        <label>How it resolves (optional)</label>
-        <input id="wq-note" type="text" placeholder="e.g. Resolves YES if he is placed on IR by Friday" maxlength="300">
-        <button id="wq-add-btn">Save question</button>
-        <p id="wq-msg" class="note"></p>
-      </div>
-    </details>
-  </section>
-
   <!-- ===================== GROUPS ===================== -->
   <section class="panel" id="panel-groups">
 
@@ -492,8 +384,8 @@
     </details>
   </section>
 
-  <!-- ===================== CONTEST (private, off by default) ===================== -->
-  <section class="panel" id="panel-contest">
+  <!-- ===================== GIVEAWAY & CONTEST ===================== -->
+  <section class="panel" id="panel-giveaway">
     <details class="card" open>
       <summary>Weekly group prize <span class="sub">private &middot; not public</span></summary>
       <div class="body">
@@ -516,10 +408,7 @@
       <summary>Past winners &amp; audit log</summary>
       <div class="body"><div id="contest-results"></div><div id="contest-audit" style="margin-top:10px;font-size:12px;"></div></div>
     </details>
-  </section>
 
-  <!-- ===================== GIVEAWAY (free mail-in entries) ===================== -->
-  <section class="panel" id="panel-giveaway">
     <details class="card" open>
       <summary>Free mail-in entries <span class="sub">log each card when it arrives</span></summary>
       <div class="body">
@@ -1672,128 +1561,7 @@
     if(!error) loadChampionSection();
   });
 
-  // ---- Publisher widgets ----
-  function wMsg(id, t, err){ var m = document.getElementById(id); m.textContent = t; m.style.color = err ? 'var(--no)' : 'var(--yes)'; }
   function wEl(tag, text, css){ var e = document.createElement(tag); if(text != null) e.textContent = text; if(css) e.style.cssText = css; return e; }
-  function renderPendingQuestions(list){
-    var box = document.getElementById('widget-pending-q'); box.textContent = '';
-    if(!list.length) return;
-    box.appendChild(wEl('p', 'Questions waiting for your approval', 'font-size:14px;font-weight:700;margin-top:16px;'));
-    box.appendChild(wEl('p', 'Claude drafted these from the publisher\'s stories. Nothing shows to readers until you approve. Edit the wording if you like.', 'font-size:12.5px;color:var(--ink-soft);margin-bottom:6px;'));
-    list.forEach(function(q){
-      var r = wEl('div'); r.className = 'qrow';
-      r.appendChild(wEl('div', q.site + ' \u00b7 ' + (q.url || q.page_key), 'font-size:12px;color:var(--ink-soft);word-break:break-all;'));
-      var t = document.createElement('input'); t.type = 'text'; t.maxLength = 200; t.value = q.text; t.style.marginTop = '6px'; r.appendChild(t);
-      var n = document.createElement('input'); n.type = 'text'; n.maxLength = 300; n.value = q.note || ''; n.placeholder = 'How it resolves'; n.style.marginTop = '6px'; r.appendChild(n);
-      var a = wEl('div'); a.className = 'actions';
-      var ok = wEl('button', 'Approve'); ok.className = 'btn-yes'; ok.addEventListener('click', async function(){ ok.disabled = true; var res = await sb.rpc('admin_widget_review_question', { p_id: q.id, p_action: 'approve', p_text: t.value, p_note: n.value }); if(res.error){ alert(res.error.message); } loadWidgets(); });
-      var no = wEl('button', 'Reject'); no.className = 'btn-no'; no.addEventListener('click', async function(){ no.disabled = true; await sb.rpc('admin_widget_review_question', { p_id: q.id, p_action: 'reject' }); loadWidgets(); });
-      a.appendChild(ok); a.appendChild(no); r.appendChild(a); box.appendChild(r);
-    });
-  }
-  async function loadWidgets(){
-    const { data, error } = await sb.rpc('admin_widget_overview');
-    const ov = document.getElementById('widget-overview'); const cm = document.getElementById('widget-comments');
-    var openSites = {}; ov.querySelectorAll('details.site-row[open]').forEach(function(d){ openSites[d.getAttribute('data-site')] = true; }); // keep opened sites open across the 60s refresh
-    ov.textContent = ''; cm.textContent = '';
-    var modes = {}, pendingQ = [];
-    try{ var mr = await sb.rpc('admin_widget_site_modes'); if(mr.data) modes = mr.data; var pr = await sb.rpc('admin_widget_pending_questions'); if(pr.data) pendingQ = pr.data; }catch(e){}
-    renderPendingQuestions(pendingQ);
-    if(error){ ov.appendChild(wEl('p', 'Could not load widgets: ' + error.message, 'font-size:13px;color:var(--no);')); return; }
-    const sel = document.getElementById('wq-site'); const keep = sel.value; sel.textContent = '';
-    (data.sites || []).forEach(function(s){ var o = document.createElement('option'); o.value = s.site_key; o.textContent = s.name; sel.appendChild(o); });
-    if(keep) sel.value = keep;
-    (data.sites || []).forEach(function(s){
-      var row = document.createElement('details'); row.className = 'qrow site-row'; row.setAttribute('data-site', s.site_key); if(openSites[s.site_key]) row.open = true;
-      var rsum = document.createElement('summary'); row.appendChild(rsum);
-      var rbody = wEl('div'); rbody.className = 'site-body'; row.appendChild(rbody);
-      rsum.appendChild(wEl('div', s.name + (s.active ? '' : ' (off)'), 'font-weight:600;font-size:14px;'));
-      rsum.appendChild(wEl('div', s.questions + ' questions \u00b7 ' + (s.viewers || 0) + ' viewers \u00b7 ' + s.votes + ' votes (' + (s.viewers ? Math.round(100 * s.votes / s.viewers) + '% voted' : 'no views yet') + ') \u00b7 ' + (s.comments || 0) + ' comments \u00b7 ' + ((s.domains && s.domains.length) ? s.domains.join(', ') : 'any domain') + (s.auto ? ' \u00b7 auto-approve' : ' \u00b7 comments held'), 'font-size:12px;color:var(--ink-soft);margin-top:2px;'));
-      var mode = modes[s.site_key] || 'manual';
-      var snip = '<script async src="https://playmarqit.com/embed.js" data-site="' + s.site_key + '"' + (mode !== 'manual' ? ' data-mode="auto"' : '') + '><\/script>';
-      rbody.appendChild(wEl('div', 'Install link: playmarqit.com/install.html?site=' + s.site_key, 'font-size:12px;color:var(--ink-soft);margin-top:4px;word-break:break-all;'));
-      var msel = document.createElement('select'); msel.style.marginTop = '8px';
-      [['review', 'Questions: Claude drafts, I approve'], ['auto', 'Questions: Claude drafts and posts'], ['manual', 'Questions: I write them']].forEach(function(o){ var op = document.createElement('option'); op.value = o[0]; op.textContent = o[1]; msel.appendChild(op); });
-      msel.value = mode;
-      msel.addEventListener('change', async function(){ var r = await sb.rpc('admin_widget_set_site_mode', { p_site_key: s.site_key, p_mode: msel.value }); if(r.error){ alert(r.error.message); } loadWidgets(); });
-      rbody.appendChild(msel);
-      var ta = wEl('textarea', snip, 'margin-top:8px;font-family:monospace;font-size:12px;'); ta.readOnly = true; ta.rows = 2; ta.addEventListener('focus', function(){ ta.select(); });
-      rbody.appendChild(ta);
-      var act = wEl('div'); act.className = 'actions';
-      var tg = wEl('button', s.active ? 'Turn off' : 'Turn on'); tg.addEventListener('click', async function(){ tg.disabled = true; await sb.rpc('admin_widget_set_active', { p_site_key: s.site_key, p_active: !s.active }); loadWidgets(); });
-      act.appendChild(tg); rbody.appendChild(act); ov.appendChild(row);
-    });
-    var liveQs = (data.questions || []).filter(function(q){ return q.active; });
-    if(liveQs.length){
-      ov.appendChild(wEl('p', 'Questions', 'font-size:13px;font-weight:600;margin-top:16px;'));
-      liveQs.forEach(function(q){
-        var r = wEl('div'); r.className = 'qrow';
-        var qt = wEl('div', q.text, 'font-weight:600;font-size:14px;'); r.appendChild(qt);
-        var ed = wEl('button', 'Edit wording'); ed.style.cssText = 'margin-top:6px;';
-        ed.addEventListener('click', function(){
-          var inp = document.createElement('input'); inp.type = 'text'; inp.maxLength = 200; inp.value = q.text; inp.style.marginTop = '6px';
-          var sv = wEl('button', 'Save'); sv.className = 'btn-yes'; sv.style.marginLeft = '6px';
-          sv.addEventListener('click', async function(){ sv.disabled = true; var res = await sb.rpc('admin_widget_update_question', { p_id: q.id, p_text: inp.value }); if(res.error){ alert(res.error.message); sv.disabled = false; return; } loadWidgets(); });
-          qt.replaceWith(inp); ed.replaceWith(sv); inp.focus();
-        });
-        r.appendChild(wEl('div', q.site + ' \u00b7 ' + q.page_key + ' \u00b7 ' + (q.viewers || 0) + ' viewers \u00b7 YES ' + q.yes + ' / NO ' + q.no, 'font-size:12px;color:var(--ink-soft);margin-top:2px;word-break:break-all;'));
-        r.appendChild(ed);
-        ov.appendChild(r);
-      });
-    }
-    (function(){
-      var n = (data.pending_comments || []).length, b = document.getElementById('widget-alert');
-      if(!b){ b = document.createElement('a'); b.id = 'widget-alert'; b.href = '#widget-comments'; b.style.cssText = 'position:sticky;top:0;z-index:50;display:none;padding:10px 14px;background:#BC9C22;color:#fff;font-weight:700;font-size:14px;text-align:center;text-decoration:none;'; document.body.insertBefore(b, document.body.firstChild); }
-      var nq = pendingQ.length, tot = n + nq;
-      b.href = nq ? '#widget-pending-q' : '#widget-comments';
-      b.style.display = tot ? 'block' : 'none';
-      b.textContent = (nq ? nq + ' question' + (nq === 1 ? '' : 's') + ' to approve' : '') + (nq && n ? ' and ' : '') + (n ? n + ' comment' + (n === 1 ? '' : 's') + ' to review' : '') + '. Tap to jump to ' + (tot === 1 ? 'it' : 'them') + '.';
-      document.title = (tot ? '(' + tot + ') ' : '') + document.title.replace(/^\(\d+\) /, '');
-    })();
-    if(!(data.pending_comments || []).length) cm.appendChild(wEl('p', 'Nothing to review.', 'font-size:13px;color:var(--ink-soft);'));
-    (data.pending_comments || []).forEach(function(c){
-      var r = wEl('div'); r.className = 'qrow';
-      r.appendChild(wEl('div', c.body, 'font-size:14px;'));
-      r.appendChild(wEl('div', c.name + ' \u00b7 ' + c.side.toUpperCase() + ' \u00b7 on "' + c.question + '"' + (c.reports ? ' \u00b7 ' + c.reports + ' reports' : ''), 'font-size:12px;color:var(--ink-soft);margin-top:2px;'));
-      var a = wEl('div'); a.className = 'actions';
-      var ok = wEl('button', 'Approve'); ok.className = 'btn-yes'; ok.addEventListener('click', async function(){ ok.disabled = true; await sb.rpc('admin_widget_set_comment_status', { p_id: c.id, p_status: 'approved' }); loadWidgets(); });
-      var hide = wEl('button', 'Hide'); hide.className = 'btn-no'; hide.addEventListener('click', async function(){ hide.disabled = true; await sb.rpc('admin_widget_set_comment_status', { p_id: c.id, p_status: 'hidden' }); loadWidgets(); });
-      a.appendChild(ok); a.appendChild(hide); r.appendChild(a); cm.appendChild(r);
-    });
-  }
-  document.getElementById('wsite-add-btn').addEventListener('click', async function(){
-    const name = document.getElementById('wsite-name').value.trim();
-    const domains = document.getElementById('wsite-domains').value.split(',').map(function(d){ return d.trim().toLowerCase().replace(/^https?:\/\//, '').replace(/\/.*$/, ''); }).filter(Boolean);
-    if(!name){ wMsg('wsite-msg', 'Enter a site name.', true); return; }
-    const { data, error } = await sb.rpc('admin_widget_create_site', { p_name: name, p_domains: domains, p_auto_approve: document.getElementById('wsite-auto').checked });
-    if(error){ wMsg('wsite-msg', 'Error: ' + error.message, true); return; }
-    var chosen = document.getElementById('wsite-mode').value, modeNote = '';
-    if(chosen !== 'manual'){
-      var mres = await sb.rpc('admin_widget_set_site_mode', { p_site_key: data, p_mode: chosen });
-      if(mres.error){ modeNote = ' (Questions are set to manual: ' + mres.error.message + ')'; }
-    }
-    wMsg('wsite-msg', 'Site added. Key: ' + data + '. Install link: playmarqit.com/install.html?site=' + data + modeNote); document.getElementById('wsite-name').value = ''; loadWidgets();
-  });
-  setInterval(function(){ if(!document.hidden && document.getElementById('widget-overview')) loadWidgets(); }, 60000);
-  document.getElementById('wq-draft-btn').addEventListener('click', async function(){
-    var btn = this, link = document.getElementById('wq-url').value.trim();
-    if(!/^https:\/\//i.test(link)){ wMsg('wq-draft-msg', 'Paste the full https:// link above first.', true); return; }
-    btn.disabled = true; wMsg('wq-draft-msg', 'Reading the story and drafting. This takes about 15 seconds.');
-    try{
-      var sess = (await sb.auth.getSession()).data.session;
-      var r = await fetch(SUPABASE_URL + '/functions/v1/draft-widget-question', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + (sess ? sess.access_token : ''), apikey: SUPABASE_ANON_KEY }, body: JSON.stringify({ story_url: link }) });
-      var d = await r.json();
-      if(!r.ok || d.error){ wMsg('wq-draft-msg', d.error || 'Drafting failed.', true); }
-      else if(d.skip){ wMsg('wq-draft-msg', 'No good question in that story: ' + d.reason, true); }
-      else { document.getElementById('wq-text').value = d.question_text; document.getElementById('wq-note').value = d.resolution_note; wMsg('wq-draft-msg', 'Drafted. Read it, edit if you like, then press Save question.'); }
-    }catch(e){ wMsg('wq-draft-msg', 'Drafting failed. Try again.', true); }
-    btn.disabled = false;
-  });
-  document.getElementById('wq-add-btn').addEventListener('click', async function(){
-    const { error } = await sb.rpc('admin_widget_upsert_question', { p_site_key: document.getElementById('wq-site').value, p_page_url: document.getElementById('wq-url').value, p_text: document.getElementById('wq-text').value, p_note: document.getElementById('wq-note').value });
-    if(error){ wMsg('wq-msg', 'Error: ' + error.message, true); return; }
-    wMsg('wq-msg', 'Saved.'); document.getElementById('wq-text').value = ''; document.getElementById('wq-note').value = ''; loadWidgets();
-  });
 
   // ---- Comment review, blocked words ----
   function modMsg(id, t, err){ var m = document.getElementById(id); m.textContent = t; m.style.color = err ? 'var(--no)' : 'var(--yes)'; }
@@ -1854,80 +1622,6 @@
     if(res.error){ modMsg('term-msg', 'Error: ' + res.error.message, true); return; }
     modMsg('term-msg', 'Added.'); document.getElementById('term-input').value = ''; loadTerms();
   });
-
-  // ---- Schedule (key dates): add by hand, remove anything unwanted ----
-  var SCHED_CAT_LABEL = { sports: 'Sports', finance: 'Finance', tech: 'Tech', pop_culture: 'Pop culture', news: 'News' };
-  function schedMsg(text, isErr){
-    var el = document.getElementById('sched-msg');
-    el.textContent = text;
-    el.style.color = isErr ? 'var(--no)' : 'var(--yes)';
-  }
-  async function loadScheduleAdmin(){
-    var list = document.getElementById('sched-admin-list');
-    list.textContent = 'Loading…';
-    var since = new Date(Date.now() - 86400000).toISOString();
-    var res = await sb.from('key_events')
-      .select('id, category, title, subtitle, league, starts_at, all_day, importance, status, source, admin_hidden')
-      .gte('starts_at', since).order('starts_at', { ascending: true }).limit(300);
-    list.textContent = '';
-    if(res.error){ list.textContent = 'Error loading the schedule: ' + res.error.message; return; }
-    if(!res.data || res.data.length === 0){
-      var none = document.createElement('p');
-      none.style.cssText = 'font-size:13px; color:var(--ink-soft);';
-      none.textContent = 'No upcoming events yet. The automatic feed fills in sports, earnings and movies/TV; add anything else above.';
-      list.appendChild(none);
-      return;
-    }
-    res.data.forEach(function(ev){
-      var when = ev.all_day
-        ? new Date(ev.starts_at).toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' }) + ' (all day)'
-        : new Date(ev.starts_at).toLocaleString([], { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
-      var row = document.createElement('div'); row.className = 'qrow';
-      var t = document.createElement('div'); t.className = 'qtext'; t.textContent = ev.title;
-      var m = document.createElement('div'); m.className = 'qmeta';
-      m.textContent = when + ' · ' + (SCHED_CAT_LABEL[ev.category] || ev.category) + (ev.league ? ' · ' + ev.league : '') +
-        ' · importance ' + ev.importance + ' · ' + (ev.source === 'manual' ? 'added by hand' : 'automatic (' + ev.source + ')') +
-        (ev.admin_hidden ? ' · REMOVED' : '') + (ev.status !== 'scheduled' ? ' · ' + ev.status : '');
-      row.appendChild(t); row.appendChild(m);
-      if(!ev.admin_hidden){
-        var actions = document.createElement('div'); actions.className = 'actions';
-        var del = document.createElement('button'); del.className = 'btn-delete';
-        del.textContent = ev.source === 'manual' ? 'Delete' : 'Remove from site';
-        del.addEventListener('click', async function(){
-          if(!confirm((ev.source === 'manual' ? 'Delete' : 'Remove from the site') + ': ' + ev.title + '?')) return;
-          del.disabled = true;
-          var r = await sb.rpc('admin_remove_key_event', { p_id: ev.id });
-          if(r.error){ alert(r.error.message); del.disabled = false; return; }
-          loadScheduleAdmin();
-        });
-        actions.appendChild(del); row.appendChild(actions);
-      }
-      list.appendChild(row);
-    });
-  }
-  document.getElementById('sched-refresh-btn').addEventListener('click', loadScheduleAdmin);
-  document.getElementById('sched-add-btn').addEventListener('click', async function(){
-    var title = document.getElementById('sched-title').value.trim();
-    var whenVal = document.getElementById('sched-when').value;
-    var allDay = document.getElementById('sched-allday').checked;
-    if(title.length < 2){ schedMsg('Give it a title.', true); return; }
-    if(!whenVal){ schedMsg('Pick a date' + (allDay ? '.' : ' and time.'), true); return; }
-    // All-day rows store noon UTC of the date; timed rows store the exact moment.
-    var startsAt = allDay ? (whenVal.slice(0, 10) + 'T12:00:00Z') : new Date(whenVal).toISOString();
-    var btn = document.getElementById('sched-add-btn'); btn.disabled = true;
-    var res = await sb.rpc('admin_add_key_event', {
-      p_category: document.getElementById('sched-cat').value, p_title: title,
-      p_subtitle: document.getElementById('sched-sub').value, p_league: document.getElementById('sched-badge').value,
-      p_starts_at: startsAt, p_all_day: allDay, p_importance: Number(document.getElementById('sched-imp').value),
-      p_url: document.getElementById('sched-url').value
-    });
-    btn.disabled = false;
-    if(res.error){ schedMsg('Error: ' + res.error.message, true); return; }
-    schedMsg('Added.');
-    ['sched-title', 'sched-sub', 'sched-badge', 'sched-url'].forEach(function(id){ document.getElementById(id).value = ''; });
-    loadScheduleAdmin();
-  });
-
 
   // ---------- Giveaway: free mail-in entries ----------
   var gwDrawings = [], gwRows = [];
@@ -2015,7 +1709,6 @@
       loadGrowth();
       loadSmsAdmin();
       loadContest();
-      loadScheduleAdmin();
       loadReview();
       loadTerms();
       loadQuestionDrafts();
@@ -2025,7 +1718,6 @@
       loadReportRequests();
       loadQuestionsForDate();
       loadSuggestions();
-      loadWidgets();
       loadGroups();
       loadChampionSection();
     }
@@ -2071,7 +1763,7 @@
   // (or when a #link such as the yellow alert bar points at it).
   try{ localStorage.removeItem(KEY); }catch(e){}
   show('daily');
-  if(location.hash) goHash();
+  /* hash links only work after the page is open */
 
   // Count badges: a card with data-count shows how many rows are waiting in it, and
   // data-tab-pip adds that number to the tab so you can see what needs you without opening anything.
@@ -2155,7 +1847,7 @@
       var tp = c.getAttribute('data-tab-pip');
       if(tp) totals[tp] = (totals[tp] || 0) + n;
     });
-    ['daily', 'moderation', 'widgets'].forEach(function(name){
+    ['daily', 'moderation'].forEach(function(name){
       var el = document.getElementById('pip-' + name), n = totals[name] || 0;
       if(el){ el.textContent = n; el.classList.toggle('on', n > 0); }
     });
