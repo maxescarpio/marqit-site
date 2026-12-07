@@ -3339,7 +3339,6 @@
     var main = isPhone && navigator.share
       ? '<button type="button" class="mq-ss-ig dl" data-a="share"><span class="mq-ss-igi">' + svg('send', 20) + '</span><span class="mq-ss-igt">Share</span></button>'
       : '<a class="mq-ss-ig dl" data-a="x" href="' + escapeHtml(xHref) + '" target="_blank" rel="noopener"><span class="mq-ss-igi">' + svg('x', 18) + '</span><span class="mq-ss-igt">Post on X</span></a>';
-    if(canFile) main += '<button type="button" class="mq-ss-ig" data-a="story">Share to Instagram Story</button>';
     var hint = packaged && !isPhone ? 'Instagram Stories are posted from your phone.' : '';
     var shown = escapeHtml(text) + '\n<i>' + escapeHtml(url.replace(/^https?:\/\//, '')) + '</i>';
 
@@ -3361,7 +3360,11 @@
     var shareBtn = wrap.querySelector('[data-a="share"]'), storyBtn = wrap.querySelector('[data-a="story"]'), xBtn = wrap.querySelector('[data-a="x"]');
     if(xBtn) xBtn.addEventListener('click', function(){ setTimeout(done, 200); });
     if(shareBtn) shareBtn.addEventListener('click', async function(){
-      try{ await navigator.share({ title: opts.title || 'Marqit', text: text, url: url }); done(); }
+      // With a picture card: one tap sends the card AND the link text together (works in Messages, WhatsApp, Instagram, etc.).
+      try{
+        if(canFile){ try{ await navigator.share({ title: opts.title || 'Marqit', text: full, files: [packaged.file] }); done(); return; }catch(e2){ if(e2 && e2.name === 'AbortError') return; } }
+        await navigator.share({ title: opts.title || 'Marqit', text: text, url: url }); done();
+      }
       catch(e){ /* canceled */ }
     });
     if(storyBtn) storyBtn.addEventListener('click', async function(){
