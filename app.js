@@ -8562,8 +8562,29 @@
     const session = sessionRes && sessionRes.session;
     if(!session) return; // not signed in yet -- the SIGNED_IN handler retries this once they are
 
-    await sb.rpc('join_group_by_invite_code', { p_invite_code: code }); // ignore duplicate/already-in-group errors silently
+    var joinRes = await sb.rpc('join_group_by_invite_code', { p_invite_code: code }); // duplicate/already-in-group errors are ignored silently
     try{ sessionStorage.removeItem('marqit_pending_group_code'); }catch(e){}
+    // Group is full: don't leave them stranded, offer to start their own.
+    if(joinRes && joinRes.error && /full/i.test(joinRes.error.message || '')){
+      try{
+        var mine = await sb.from('group_members').select('group_id').eq('user_id', session.user.id).maybeSingle();
+        if(!(mine && mine.data)){
+          var fb = document.createElement('div');
+          fb.style.cssText = 'position:fixed;left:12px;right:12px;bottom:16px;z-index:9999;max-width:460px;margin:0 auto;padding:14px;border-radius:14px;background:#1B1E24;color:#fff;border:1px solid rgba(255,255,255,.15);border-left:4px solid #F6C430;box-shadow:0 8px 30px rgba(0,0,0,.4);';
+          fb.innerHTML = '<div style="font-weight:700;font-size:15px;">That group is full (4 players max)</div><div style="font-size:13px;opacity:.8;margin:3px 0 10px;">Start your own group in 10 seconds and invite your friends. You can still play the weekly prize with them.</div><div style="display:flex;gap:8px;"><button type="button" data-go style="flex:1;border:0;border-radius:10px;background:#F6C430;color:#17191D;font-weight:700;font-size:14px;padding:11px;cursor:pointer;">Start my group</button><button type="button" data-x style="border:0;border-radius:10px;background:rgba(255,255,255,.1);color:#fff;font-size:14px;padding:11px 14px;cursor:pointer;">Not now</button></div>';
+          fb.querySelector('[data-x]').addEventListener('click', function(){ fb.remove(); });
+          fb.querySelector('[data-go]').addEventListener('click', function(){
+            fb.remove();
+            var tab = document.querySelector('.pagenav-tab[data-page="leaderboard"]'); if(tab) tab.click();
+            setTimeout(function(){
+              var inp = document.getElementById('group-name-input');
+              if(inp){ var d = inp.closest('details'); if(d) d.open = true; inp.scrollIntoView({ behavior: 'smooth', block: 'center' }); try{ inp.focus(); }catch(e){} }
+            }, 350);
+          });
+          document.body.appendChild(fb);
+        }
+      }catch(e){}
+    }
     loadGroupSection();
     if(typeof loadTopGroupsBoard === 'function') loadTopGroupsBoard();
   }
@@ -11646,7 +11667,21 @@
     }
     var pm = document.getElementById('profile-modal-backdrop');
     if(pm) new MutationObserver(function(){ if(pm.style.display !== 'none') fillProfile(); }).observe(pm, { attributes: true, attributeFilter: ['style'] });
-    setTimeout(function(){ getSession().then(function(s){ if(s) claimBonus(s.user.id); }); }, 4000);
+    setTimeout(function(){ getSession().then(function(s){ if(s){ claimBonus(s.user.id); claimExistingFriend(s.user.id); } }); }, 4000);
+    // Someone who already had an account taps a friend's invite link: credit the recruiter once.
+    function claimExistingFriend(uid){
+      try{
+        var info = JSON.parse(sessionStorage.getItem('marqit_referral_info') || 'null');
+        var rid = info && info.referrerUserId;
+        if(!rid || rid === uid) return;
+        if(localStorage.getItem('mq_exref_' + uid)) return;
+        sb.rpc('claim_existing_friend_referral', { p_ref: rid }).then(function(r){
+          var d = r && r.data;
+          if(d && d.awarded){ try{ localStorage.setItem('mq_exref_' + uid, '1'); }catch(e){} toast('Invite bonus: you and your friend each got ' + d.points + ' points.'); }
+          else if(d && !d.pending){ try{ localStorage.setItem('mq_exref_' + uid, '1'); }catch(e){} }
+        });
+      }catch(e){}
+    }
 
     // "Who called it" under resolved Play cards
     document.addEventListener('click', async function(e){
