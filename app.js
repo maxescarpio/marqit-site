@@ -1498,26 +1498,44 @@
   // Small non-blocking toast, distinct from the bigger streak-milestone
   // overlay since these are meant to feel frequent and light, not a huge
   // interruption every time.
+  // A new achievement is the first thing the player sees: a full popup that stays until they tap it away
+  // (it sits above every other popup, and several earned at once show one after another).
+  var __mqAchQueue = [], __mqAchOpen = false;
   function mqShowAchievementToast(key, timesEarned){
-    var meta = ACHIEVEMENTS[key];
-    if(!meta) return;
-    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var toast = document.createElement('div');
-    toast.className = 'mq-achievement-toast';
-    var titleText = (meta.tiered && timesEarned > 1) ? 'Achievement upgraded' : 'Achievement unlocked';
-    toast.innerHTML =
-      '<span class="mq-ach-icon">' + mqAchIcon(meta.icon) + '</span>' +
-      '<div><div class="mq-ach-title"></div><div class="mq-ach-label"></div></div>';
-    toast.querySelector('.mq-ach-title').textContent = titleText;
-    toast.querySelector('.mq-ach-label').textContent = meta.label + (timesEarned > 1 ? ' ×' + timesEarned : '');
-    document.body.appendChild(toast);
-    requestAnimationFrame(function(){ toast.classList.add('on'); });
-    var hide = function(){
-      toast.classList.remove('on');
-      setTimeout(function(){ toast.remove(); }, reduce ? 0 : 300);
-    };
-    setTimeout(hide, 4200);
+    if(!ACHIEVEMENTS[key]) return;
+    __mqAchQueue.push({ key: key, n: timesEarned });
+    if(!__mqAchOpen) mqNextAchievement();
   }
+  function mqNextAchievement(){
+    var item = __mqAchQueue.shift();
+    if(!item){ __mqAchOpen = false; return; }
+    __mqAchOpen = true;
+    var meta = ACHIEVEMENTS[item.key];
+    var upgraded = meta.tiered && item.n > 1;
+    var wrap = document.createElement('div');
+    wrap.setAttribute('role', 'dialog'); wrap.setAttribute('aria-modal', 'true');
+    wrap.style.cssText = 'position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(8,10,14,.72);';
+    wrap.innerHTML = '<div style="width:100%;max-width:340px;text-align:center;padding:28px 22px 22px;border-radius:20px;background:#1B1E24;border:1px solid rgba(255,255,255,.14);box-shadow:0 20px 60px rgba(0,0,0,.5);color:#fff;">' +
+      '<div style="font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#F5C336;"></div>' +
+      '<div class="mq-ach-big" style="margin:16px auto 10px;width:84px;height:84px;border-radius:50%;background:rgba(245,195,54,.14);border:2px solid #F5C336;display:flex;align-items:center;justify-content:center;font-size:40px;color:#F5C336;">' + mqAchIcon(meta.icon) + '</div>' +
+      '<div class="mq-ach-name" style="font-family:\'Big Shoulders Display\',sans-serif;font-weight:800;font-size:30px;line-height:1.05;"></div>' +
+      '<div class="mq-ach-desc" style="font-size:14px;opacity:.75;margin:8px 0 20px;line-height:1.45;"></div>' +
+      '<button type="button" style="width:100%;border:0;border-radius:12px;background:#F6C430;color:#17191D;font-weight:800;font-size:16px;padding:14px;cursor:pointer;"></button></div>';
+    wrap.children[0].children[0].textContent = upgraded ? 'Achievement upgraded' : 'Achievement unlocked';
+    wrap.querySelector('.mq-ach-name').textContent = meta.label + (item.n > 1 ? ' ×' + item.n : '');
+    wrap.querySelector('.mq-ach-desc').textContent = meta.desc;
+    var btn = wrap.querySelector('button');
+    btn.textContent = __mqAchQueue.length ? 'Next (' + __mqAchQueue.length + ' more)' : 'Nice!';
+    var close = function(){ wrap.remove(); mqNextAchievement(); };
+    btn.addEventListener('click', close);
+    wrap.addEventListener('click', function(e){ if(e.target === wrap) close(); });
+    document.body.appendChild(wrap);
+    try{ btn.focus({ preventScroll: true }); }catch(e){}
+  }
+  // On every visit, check for newly earned achievements right away so the popup comes first.
+  setTimeout(function(){
+    try{ sb.auth.getSession().then(function(g){ var s = g && g.data && g.data.session; if(s) mqCheckTieredAchievements(s.user.id); }); }catch(e){}
+  }, 600);
 
   function getTier(points){
     for(let i = 0; i < TIERS.length; i++){
@@ -11655,9 +11673,9 @@
         sb.rpc('get_my_referral_ladder').then(function(r){
           var row = r.data && r.data[0]; if(!row) return;
           var n = Number(row.friends) || 0, nx = Number(row.next_milestone) || 0, np = Number(row.next_points) || 0;
-          var line = n ? (n + (n === 1 ? ' friend joined' : ' friends joined') + ' · +' + row.points_earned + ' points') : 'You both get 200 points once they make their first call.';
+          var line = n ? '<b>' + n + (n === 1 ? ' friend joined' : ' friends joined') + '</b> · +' + row.points_earned + ' points' : 'Your friend gets 200 points too, after their first call.';
           line += mqInviteBarHtml(n, nx, np);
-          line += '<br>Each friend who plays 7 days in a row = +100 more. Invite points never count toward the weekly prize, but more friends in your group help it win.';
+          line += '<div style="margin-top:8px;opacity:.75;">+100 each time a friend plays 7 days in a row.</div>';
           noteEl.innerHTML = line;
         });
       }

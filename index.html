@@ -62,7 +62,7 @@
 <noscript><style>.cta-band,.site-foot{visibility:visible!important}</style></noscript>
 <link rel="stylesheet" href="style.css?v=20261206b">
 <link rel="stylesheet" href="refresh.css?v=20261202a">
-<link rel="stylesheet" href="redesign.css?v=20261207a">
+<link rel="stylesheet" href="redesign.css?v=20261207c">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -297,7 +297,6 @@
       <button type="button" id="mq-invite-btn" class="mq-invite">Invite a friend: +200 points each</button>
       <div id="mq-invite-note" class="mq-soc-note"></div>
       <div id="mq-recruiters"></div>
-      <label class="mq-soc-check"><input type="checkbox" id="mq-anon-box"> Hide my name on "Who called it" lists</label>
       <div id="mq-newfollowers"></div>
       <div id="mq-suggested"></div>
     </div>
@@ -310,6 +309,9 @@
       </div>
     </div>
 
+    <div style="margin-top:22px; padding-top:18px; border-top:1px solid var(--line);">
+      <div style="font-family:'Big    <details class="pm-settings" style="margin-top:22px; padding-top:18px; border-top:1px solid var(--line);">
+      <summary style="cursor:pointer; font-family:'Big Shoulders Display',sans-serif; font-weight:700; font-size:15px;">Profile settings</summary>
     <div style="margin-top:22px; padding-top:18px; border-top:1px solid var(--line);">
       <div style="font-family:'Big Shoulders Display',sans-serif; font-weight:700; font-size:15px; margin-bottom:10px;">Customize your profile</div>
       <div class="pc-label">Photo</div>
@@ -327,7 +329,7 @@
 
     <div style="margin-top:22px; padding-top:18px; border-top:1px solid var(--line);">
       <div style="font-family:'Big Shoulders Display',sans-serif; font-weight:700; font-size:15px; margin-bottom:10px;">Your verified record</div>
-      <p style="font-size:12px; color:var(--ink-soft); margin-bottom:8px;">A public page with your accuracy, streaks and last 10 calls. Every call counted was locked before its event. Put it in your bio.</p>
+      <p style="font-size:12px; color:var(--ink-soft); margin-bottom:8px;">Your public page: accuracy, streaks and last 10 calls.</p>
       <div style="display:flex; gap:8px; max-width:340px;">
         <input type="text" id="profile-record-link" readonly style="flex:1; min-width:0; padding:10px 12px; border:1.5px solid var(--line); border-radius:10px; font-family:inherit; font-size:13px; background:var(--panel); color:var(--ink);">
         <button type="button" id="copy-record-link-btn" style="padding:10px 16px; border:none; border-radius:10px; background:var(--ink); color:var(--paper); font-family:inherit; font-weight:600; font-size:13.5px; cursor:pointer;">Copy</button>
@@ -337,7 +339,7 @@
 
     <div style="margin-top:22px; padding-top:18px; border-top:1px solid var(--line);">
       <div style="font-family:'Big Shoulders Display',sans-serif; font-weight:700; font-size:15px; margin-bottom:10px;">Your state</div>
-      <p style="font-size:12px; color:var(--ink-soft); margin-bottom:8px;">Used for the state leaderboard. Didn't set one at signup? Add it here.</p>
+      <p style="font-size:12px; color:var(--ink-soft); margin-bottom:8px;">Used for the state leaderboard.</p>
       <div style="display:flex; gap:8px; max-width:340px;">
         <input type="text" id="profile-state-input" list="us-states" placeholder="state" autocomplete="address-level1" maxlength="40" style="flex:1; padding:10px 12px; border:1.5px solid var(--line); border-radius:10px; font-family:inherit; font-size:14px; background:var(--panel); color:var(--ink);">
         <button type="button" id="save-profile-state-btn" style="padding:10px 16px; border:none; border-radius:10px; background:var(--ink); color:var(--paper); font-family:inherit; font-weight:600; font-size:13.5px; cursor:pointer;">Save</button>
@@ -371,12 +373,13 @@
         <input type="checkbox" id="profile-hide-leaderboard-checkbox" style="width:16px; height:16px;">
         <span>Hide me from Worldwide, Category, and State leaderboards</span>
       </label>
-      <p style="font-size:11.5px; color:var(--ink-soft); margin-top:6px;">Your Group and Friends boards are unaffected &mdash; those are people you've already connected with.</p>
+            <label class="mq-soc-check" style="margin-top:10px;"><input type="checkbox" id="mq-anon-box"> Hide my name on "Who called it" lists</label>
       <p class="form-msg" id="profile-hide-leaderboard-msg" style="margin-top:8px;"></p>
     </div>
 
-    <div style="margin-top:22px; padding-top:18px; border-top:1px solid var(--line);">
-      <div style="font-family:'Big Shoulders Display',sans-serif; font-weight:700; font-size:15px; margin-bottom:10px;">Achievements</div>
+    </details>
+
+ Shoulders Display',sans-serif; font-weight:700; font-size:15px; margin-bottom:10px;">Achievements</div>
       <div id="profile-achievements-grid" class="mq-achievements-grid"></div>
     </div>
 
@@ -1032,7 +1035,7 @@ setTimeout(go,7000)})();</script>
 <script src="shared.js?v=20261202i" defer></script>
 <datalist id="us-states"><option value="Alabama"><option value="Alaska"><option value="Arizona"><option value="Arkansas"><option value="California"><option value="Colorado"><option value="Connecticut"><option value="Delaware"><option value="District of Columbia"><option value="Florida"><option value="Georgia"><option value="Hawaii"><option value="Idaho"><option value="Illinois"><option value="Indiana"><option value="Iowa"><option value="Kansas"><option value="Kentucky"><option value="Louisiana"><option value="Maine"><option value="Maryland"><option value="Massachusetts"><option value="Michigan"><option value="Minnesota"><option value="Mississippi"><option value="Missouri"><option value="Montana"><option value="Nebraska"><option value="Nevada"><option value="New Hampshire"><option value="New Jersey"><option value="New Mexico"><option value="New York"><option value="North Carolina"><option value="North Dakota"><option value="Ohio"><option value="Oklahoma"><option value="Oregon"><option value="Pennsylvania"><option value="Rhode Island"><option value="South Carolina"><option value="South Dakota"><option value="Tennessee"><option value="Texas"><option value="Utah"><option value="Vermont"><option value="Virginia"><option value="Washington"><option value="West Virginia"><option value="Wisconsin"><option value="Wyoming"></datalist>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
-<script src="app.min.js?v=20261207h" defer></script>
+<script src="app.min.js?v=20261207i" defer></script>
 <script src="plus.js?v=20261112a" defer></script>
 <script src="leagues.js?v=20261105a" defer></script>
 <script src="teams.js?v=20261106h" defer></script>

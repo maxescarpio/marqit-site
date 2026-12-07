@@ -1490,3 +1490,23 @@ html:not([data-mode]) #page-leaderboard .lb-zc .boards.lb-cats{order:7}
   .sf-right{min-width:0;width:100%;gap:26px;}
   .sf-links{gap:16px 24px;}
 }
+
+/* ---- Leaderboard: no empty right half, no sign-up card for signed-in players ---- */
+#page-leaderboard #group-signed-out[style*="display: none"],#page-leaderboard #group-signed-out[style*="display:none"]{display:none !important}
+#page-leaderboard .lb-zc-d{display:none !important}
+#page-leaderboard .lb-zc-c{grid-column:1 / -1 !important}
+@media(min-width:900px){
+  #page-leaderboard #group-in-group .gp-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;gap:16px;align-items:start}
+}
+
+/* ---- Profile popup: tidy ---- */
+#profile-modal #mq-social{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);}
+#profile-modal .mq-soc-counts{margin-bottom:12px;}
+#profile-modal .mq-soc-note{margin:10px 0 12px;line-height:1.5;}
+#profile-modal #mq-newfollowers:empty,#profile-modal #mq-suggested:empty,#profile-modal #mq-recruiters:empty{display:none;}
+#profile-modal .pm-settings > summary{list-style:none;display:flex;align-items:center;justify-content:space-between;}
+#profile-modal .pm-settings > summary::-webkit-details-marker{display:none;}
+#profile-modal .pm-settings > summary::after{content:"+";font-size:20px;color:var(--ink-soft);line-height:1;}
+#profile-modal .pm-settings[open] > summary::after{content:"\2212";}
+#profile-modal .pm-settings > div{margin-top:18px !important;padding-top:16px !important;}
+#profile-modal .pm-settings > div:first-of-type{border-top:0 !important;padding-top:0 !important;}
