@@ -860,9 +860,14 @@
         sb.rpc('get_invite_preview', { p_ref: refId, p_group: grp || null }).then(function(r){
           var row = r.data && r.data[0]; if(!row || !row.inviter) return;
           var name = String(row.inviter).replace(/[<>&"]/g, '');
+          var gname = row.group_name ? String(row.group_name).replace(/[<>&"]/g, '') : '';
           var el = document.createElement('div');
-          el.style.cssText = 'margin:10px auto;max-width:560px;padding:12px 14px;border-radius:12px;background:#F6C430;color:#17191D;font-size:14px;font-weight:600;text-align:center;';
-          el.textContent = name + ' invited you' + (row.group_name ? ' to ' + String(row.group_name).replace(/[<>&"]/g, '') : '') + '. Play today\'s 3 calls free, then sign up to save your picks and join them.';
+          el.style.cssText = 'display:flex;align-items:center;gap:12px;margin:12px 0;padding:12px 14px;border-radius:14px;background:var(--surface,#1B1E24);border:1px solid var(--line,rgba(255,255,255,.12));border-left:4px solid #F6C430;';
+          el.innerHTML = '<div style="flex:none;width:38px;height:38px;border-radius:50%;background:#F6C430;color:#17191D;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center;">' + name.charAt(0).toUpperCase() + '</div>' +
+            '<div style="flex:1;min-width:0;"><div style="font-size:15px;font-weight:700;line-height:1.25;">' + name + ' invited you' + (gname ? ' to join ' + gname : '') + '</div>' +
+            '<div style="font-size:12.5px;opacity:.75;margin-top:2px;">Play today\'s 3 calls now. Sign up free after to save them.</div></div>' +
+            '<button type="button" style="flex:none;border:0;border-radius:10px;background:#F6C430;color:#17191D;font-weight:700;font-size:14px;padding:10px 14px;cursor:pointer;">Play</button>';
+          el.querySelector('button').addEventListener('click', function(){ var c2 = document.getElementById('daily-questions-container'); if(c2) c2.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
           var c = document.getElementById('daily-questions-container');
           if(c && c.parentNode) c.parentNode.insertBefore(el, c);
         });
