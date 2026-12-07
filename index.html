@@ -294,8 +294,9 @@
     <div id="profile-modal-stats" style="display:flex; flex-wrap:wrap; gap:18px; margin-top:22px; padding-top:18px; border-top:1px solid var(--line);"></div>
     <div id="mq-social" style="display:none;">
       <div class="mq-soc-counts"><span><b id="mq-followers-n">0</b> followers</span><span><b id="mq-following-n">0</b> following</span></div>
-      <button type="button" id="mq-invite-btn" class="mq-invite">Invite friends: +200 points each</button>
+      <button type="button" id="mq-invite-btn" class="mq-invite">Invite a friend: +200 points each</button>
       <div id="mq-invite-note" class="mq-soc-note"></div>
+      <div id="mq-recruiters"></div>
       <label class="mq-soc-check"><input type="checkbox" id="mq-anon-box"> Hide my name on "Who called it" lists</label>
       <div id="mq-newfollowers"></div>
       <div id="mq-suggested"></div>
@@ -436,7 +437,7 @@
       </div>
       <div style="height:8px; background:rgba(255,255,255,0.10); border-radius:6px; margin-top:12px; overflow:hidden;"><div id="goal-bar" style="height:100%; width:0; background:linear-gradient(90deg,#FF9426,#F6C430); border-radius:6px; transition:width .6s ease;"></div></div>
       <div id="goal-count" style="font-size:12.5px; font-weight:600; color:var(--ink); margin-top:7px;"></div>
-      <button type="button" id="goal-invite-btn" style="display:block; width:100%; margin-top:12px; background:#F6C430; color:#17191D; border:none; border-radius:10px; padding:14px 16px; font-size:16px; font-weight:700; cursor:pointer;">Invite friends</button>
+      <button type="button" id="goal-invite-btn" style="display:block; width:100%; margin-top:12px; background:#F6C430; color:#17191D; border:none; border-radius:10px; padding:14px 16px; font-size:16px; font-weight:700; cursor:pointer;">Invite friends to my group</button>
       <div style="font-size:11px; color:var(--ink-soft); margin-top:8px; opacity:.85;">Starts when we reach 100 players. Free to play. The group with the most combined points for the week wins.</div>
       <div id="goal-guest-note" style="display:none; font-size:12px; font-weight:600; color:var(--ink); margin-top:10px; padding:9px 11px; border-radius:9px; background:rgba(255,255,255,0.06); border:1px solid var(--line);">Playing as a guest? Guest calls don't count toward the weekly prize. Sign up free to play for it.</div>
     </div>
@@ -1030,7 +1031,7 @@ setTimeout(go,7000)})();</script>
 <script src="shared.js?v=20261202i" defer></script>
 <datalist id="us-states"><option value="Alabama"><option value="Alaska"><option value="Arizona"><option value="Arkansas"><option value="California"><option value="Colorado"><option value="Connecticut"><option value="Delaware"><option value="District of Columbia"><option value="Florida"><option value="Georgia"><option value="Hawaii"><option value="Idaho"><option value="Illinois"><option value="Indiana"><option value="Iowa"><option value="Kansas"><option value="Kentucky"><option value="Louisiana"><option value="Maine"><option value="Maryland"><option value="Massachusetts"><option value="Michigan"><option value="Minnesota"><option value="Mississippi"><option value="Missouri"><option value="Montana"><option value="Nebraska"><option value="Nevada"><option value="New Hampshire"><option value="New Jersey"><option value="New Mexico"><option value="New York"><option value="North Carolina"><option value="North Dakota"><option value="Ohio"><option value="Oklahoma"><option value="Oregon"><option value="Pennsylvania"><option value="Rhode Island"><option value="South Carolina"><option value="South Dakota"><option value="Tennessee"><option value="Texas"><option value="Utah"><option value="Vermont"><option value="Virginia"><option value="Washington"><option value="West Virginia"><option value="Wisconsin"><option value="Wyoming"></datalist>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
-<script src="app.min.js?v=20261206b" defer></script>
+<script src="app.min.js?v=20261207a" defer></script>
 <script src="plus.js?v=20261112a" defer></script>
 <script src="leagues.js?v=20261105a" defer></script>
 <script src="teams.js?v=20261106h" defer></script>

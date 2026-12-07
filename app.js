@@ -844,6 +844,33 @@
     }catch(e){ /* referral is a nice-to-have, never block page load over it */ }
   })();
 
+  // Welcome banner for visitors who arrive on an invite link.
+  (function mqInviteWelcome(){
+    try{
+      var q = new URLSearchParams(window.location.search);
+      var grp = q.get('group') || '';
+      if(!q.get('ref') && !grp) return;
+      var info = null; try{ info = JSON.parse(sessionStorage.getItem('marqit_referral_info') || 'null'); }catch(e){}
+      var refId = info && info.referrerUserId ? info.referrerUserId : null;
+      if(grp && !/^[A-Za-z0-9_-]{1,32}$/.test(grp)) grp = '';
+      if(!refId && !grp) return;
+      var tries = 0;
+      var go = function(){
+        if(typeof sb === 'undefined' || !sb){ if(++tries < 20) setTimeout(go, 500); return; }
+        sb.rpc('get_invite_preview', { p_ref: refId, p_group: grp || null }).then(function(r){
+          var row = r.data && r.data[0]; if(!row || !row.inviter) return;
+          var name = String(row.inviter).replace(/[<>&"]/g, '');
+          var el = document.createElement('div');
+          el.style.cssText = 'margin:10px auto;max-width:560px;padding:12px 14px;border-radius:12px;background:#F6C430;color:#17191D;font-size:14px;font-weight:600;text-align:center;';
+          el.textContent = name + ' invited you' + (row.group_name ? ' to ' + String(row.group_name).replace(/[<>&"]/g, '') : '') + '. Play today\'s 3 calls free, then sign up to save your picks and join them.';
+          var c = document.getElementById('daily-questions-container');
+          if(c && c.parentNode) c.parentNode.insertBefore(el, c);
+        });
+      };
+      if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+    }catch(e){}
+  })();
+
   // --- Ambassador / creator code capture -------------------------------
   // An ambassador's link is https://playmarqit.com/?ref=amb~<code>. The first code a
   // visitor arrives with is the one that counts, and it is remembered for 30 days so
@@ -6365,8 +6392,9 @@
           if(!s){ var su = document.getElementById('nav-signup-btn'); if(su) su.click(); return; }
           var codeEl = document.getElementById('group-invite-code');
           var code = codeEl && (codeEl.textContent || '').trim();
-          var url = code ? 'https://playmarqit.com/?group=' + encodeURIComponent(code) : 'https://playmarqit.com/?' + mqGetReferralTag(s.user.id, 'daily_results', 'goal_banner');
-          mqOpenShareSheet({ url: url, title: 'Join me on Marqit', text: 'Join me on Marqit, free daily calls. iPhone app: https://apps.apple.com/app/id6840437189 . Or tap my link to join my group:' });
+          var tag = mqGetReferralTag(s.user.id, 'daily_results', 'goal_banner');
+          var url = code ? 'https://playmarqit.com/?group=' + encodeURIComponent(code) + '&' + tag : 'https://playmarqit.com/?' + tag;
+          mqOpenShareSheet({ url: url, title: 'Join my group on Marqit', text: 'Play 3 free calls a day with me on Marqit. Join my group for the weekly prize. Tap my link:' });
         });
       }
     }catch(e){}
@@ -11547,14 +11575,33 @@
       await fetchCards([uname]);
       var mine = cache[key(uname)];
       if(mine){ document.getElementById('mq-followers-n').textContent = mine.followers; document.getElementById('mq-following-n').textContent = mine.following; }
-      var link = location.origin + '/?' + mqGetReferralTag(uid, 'invite', 'profile');
+      var tagP = mqGetReferralTag(uid, 'invite', 'profile');
+      var gcEl = document.getElementById('group-invite-code');
+      var gcode = gcEl && (gcEl.textContent || '').trim();
+      var link = location.origin + '/?' + (gcode && /^[A-Za-z0-9_-]{1,32}$/.test(gcode) ? 'group=' + encodeURIComponent(gcode) + '&' : '') + tagP;
       var inv = document.getElementById('mq-invite-btn');
       inv.onclick = function(){
-        mqOpenShareSheet({ title: 'Invite friends: +200 points each', text: 'Make 3 daily calls with me on Marqit', url: link });
+        mqOpenShareSheet({ title: 'Join me on Marqit', text: 'Play 3 free calls a day with me on Marqit. Tap my link, we both get 200 points:', url: link });
       };
-      sb.rpc('get_my_referrals').then(function(r){
-        var row = r.data && r.data[0]; var n = row ? Number(row.friends) : 0;
-        document.getElementById('mq-invite-note').textContent = n ? (n + (n === 1 ? ' friend joined' : ' friends joined') + ' · +' + row.points + ' points') : 'You both get 200 points once they make their first call.';
+      var noteEl = document.getElementById('mq-invite-note');
+      function paintLadder(){
+        sb.rpc('get_my_referral_ladder').then(function(r){
+          var row = r.data && r.data[0]; if(!row) return;
+          var n = Number(row.friends) || 0, nx = Number(row.next_milestone) || 0, np = Number(row.next_points) || 0;
+          var line = n ? (n + (n === 1 ? ' friend joined' : ' friends joined') + ' · +' + row.points_earned + ' points') : 'You both get 200 points once they make their first call.';
+          if(nx) line += '<br>Next: ' + nx + ' friends = +' + np + ' bonus points';
+          line += '<br>Each friend who plays 7 days in a row = +100 more. Invite points never count toward the weekly prize, but more friends in your group help it win.';
+          noteEl.innerHTML = line;
+        });
+      }
+      paintLadder();
+      sb.rpc('get_top_recruiters', { p_limit: 3 }).then(function(r){
+        var list = r.data || []; var el = document.getElementById('mq-recruiters'); if(!el) return;
+        el.innerHTML = list.length ? '<div class="mq-soc-h">Top recruiters</div>' + list.map(function(x, i){ return '<div class="mq-soc-note" style="margin:2px 0">' + (i + 1) + '. ' + String(x.username || '').replace(/[<>&"]/g, '') + ' · ' + x.friends + ' friends</div>'; }).join('') : '';
+      });
+      sb.rpc('claim_referral_rewards').then(function(r){
+        var d = r.data || {}; var tot = (Number(d.milestone_points) || 0) + (Number(d.streak_points) || 0);
+        if(tot > 0){ toast('Recruiting reward: +' + tot + ' points!'); paintLadder(); }
       });
       var anon = document.getElementById('mq-anon-box');
       sb.from('profiles').select('hide_name_on_calls').eq('id', uid).maybeSingle().then(function(r){ anon.checked = !!(r.data && r.data.hide_name_on_calls); });
