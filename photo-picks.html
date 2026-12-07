@@ -24,21 +24,21 @@ const SETS=[
  {k:'D',name:'Daniel Ek (Spotify)',cat:'Category:Daniel Ek'}
 ];
 const ppl=(new URLSearchParams(location.search).get('people')||'').split('|').map(s=>{s=s.trim();for(let i=0;i<2&&/%[0-9A-Fa-f]{2}/.test(s);i++){try{s=decodeURIComponent(s)}catch(e){break}}return s.replace(/_/g,' ')}).filter(Boolean);
-if(ppl.length){SETS.length=0;ppl.forEach((n,i)=>SETS.push({k:'ABCDEFGHIJKLMNOP'[i],name:n,cat:'Category:'+n}));}
+if(ppl.length){SETS.length=0;ppl.forEach((n,i)=>{const p=n.split('~');SETS.push({k:'ABCDEFGHIJKLMNOP'[i],name:p[0].trim(),cat:'Category:'+(p[1]||p[0]).trim(),q:(p[1]||p[0]).replace(/[()]/g,' ').trim()});});}
 const out=document.getElementById('out');
 async function api(q){return (await fetch('https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&'+q)).json();}
 async function titlesFor(s){
   const set=new Set();
   const last=s.name.replace(/\(.*\)/,'').trim().split(/\s+/).pop().toLowerCase();
   const nm=s.name.replace(/\(.*\)/,'').trim();
-  const cat=await api('list=categorymembers&cmtitle='+encodeURIComponent(s.cat)+'&cmlimit=60&cmtype=file|subcat');
+  const cat=await api('list=categorymembers&cmtitle='+encodeURIComponent(s.cat)+'&cmlimit=200&cmtype=file|subcat');
   const mem=(cat.query&&cat.query.categorymembers)||[];
   mem.filter(x=>x.ns===6).forEach(x=>set.add(x.title));
-  for(const sc of mem.filter(x=>x.ns===14).slice(0,8)){
-    const r=await api('list=categorymembers&cmtitle='+encodeURIComponent(sc.title)+'&cmlimit=40&cmtype=file');
+  for(const sc of mem.filter(x=>x.ns===14).slice(0,20)){
+    const r=await api('list=categorymembers&cmtitle='+encodeURIComponent(sc.title)+'&cmlimit=100&cmtype=file');
     ((r.query&&r.query.categorymembers)||[]).forEach(x=>set.add(x.title));
   }
-  const se=await api('list=search&srnamespace=6&srlimit=40&srsearch='+encodeURIComponent(nm+' filetype:bitmap'));
+  const se=await api('list=search&srnamespace=6&srlimit=100&srsearch='+encodeURIComponent((s.q||nm)+' filetype:bitmap'));
   ((se.query&&se.query.search)||[]).forEach(x=>{if(x.title.toLowerCase().indexOf(last)>-1)set.add(x.title);});
   return [...set];
 }
