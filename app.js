@@ -6403,7 +6403,7 @@
           var code = codeEl && (codeEl.textContent || '').trim();
           var tag = mqGetReferralTag(s.user.id, 'daily_results', 'goal_banner');
           var url = code ? 'https://playmarqit.com/?group=' + encodeURIComponent(code) + '&' + tag : 'https://playmarqit.com/?' + tag;
-          mqOpenShareSheet({ direct: true, url: url, title: 'Join my group on Marqit', text: 'Play 3 free calls a day with me on Marqit. Join my group for the weekly prize. Tap my link:' });
+          mqOpenShareSheet({ direct: true, url: url, title: 'Join my group on Marqit', text: 'I\'m playing Marqit, 3 free calls a day. Join my group:' });
         });
       }
     }catch(e){}
@@ -11590,7 +11590,7 @@
       var link = location.origin + '/?' + (gcode && /^[A-Za-z0-9_-]{1,32}$/.test(gcode) ? 'group=' + encodeURIComponent(gcode) + '&' : '') + tagP;
       var inv = document.getElementById('mq-invite-btn');
       inv.onclick = function(){
-        mqOpenShareSheet({ direct: true, title: 'Join me on Marqit', text: 'Play 3 free calls a day with me on Marqit. Tap my link, we both get 200 points:', url: link });
+        mqOpenShareSheet({ direct: true, title: 'Join me on Marqit', text: 'I\'m playing Marqit, 3 free calls a day. Join me and we both get 200 points:', url: link });
       };
       var noteEl = document.getElementById('mq-invite-note');
       function paintLadder(){
