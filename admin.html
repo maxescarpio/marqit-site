@@ -180,8 +180,8 @@
   <nav class="tabs" id="tabs" role="tablist">
     <button class="tab active" data-tab="daily">Daily<span class="pip" id="pip-daily"></span></button>
     <button class="tab" data-tab="moderation">Moderation<span class="pip" id="pip-moderation"></span></button>
-    <button class="tab" data-tab="giveaway">Giveaway &amp; Contest</button>
-    <button class="tab" data-tab="growth">Growth &amp; Groups</button>
+    <button class="tab" data-tab="giveaway">Giveaway</button>
+    <button class="tab" data-tab="growth">Growth</button>
   </nav>
 </header>
 
@@ -197,7 +197,7 @@
   <section class="panel active" id="panel-daily">
 
     <details class="card" open>
-      <summary>Resolve questions <span class="sub">pick a date, mark results, run scoring</span></summary>
+      <summary>Resolve questions</summary>
       <div class="body">
         <div class="row">
           <div><label>Date to view</label><input type="date" id="view-date"></div>
@@ -217,7 +217,7 @@
     </details>
 
     <details class="card">
-      <summary>Add a question <span class="sub">single or bulk paste</span></summary>
+      <summary>Add a question</summary>
       <div class="body">
         <div class="grid3">
           <div><label>Date</label><input type="date" id="add-date"></div>
@@ -257,7 +257,7 @@
     </details>
 
     <details class="card" data-count="#drafts-list .qrow" data-tab-pip="daily">
-      <summary>AI-drafted questions <span class="pip"></span><span class="sub">approve before they post</span></summary>
+      <summary>AI-drafted questions <span class="pip"></span></summary>
       <div class="body">
         <p class="hint">Drafted each morning by Claude from real web search. Edit anything; nothing posts until you approve it.</p>
         <div id="drafts-list"></div>
@@ -265,7 +265,7 @@
     </details>
 
     <details class="card" data-count="#insights-list .qrow" data-tab-pip="daily">
-      <summary>Marqit+ insights <span class="pip"></span><span class="sub">5 bullets per question &middot; approve before players see them</span></summary>
+      <summary>Marqit+ insights <span class="pip"></span></summary>
       <div class="body">
         <p class="hint">Drafted by Claude from real web search for the next 3 days of questions. A red LOPSIDED banner (lean under 25% or over 75%) means the question has nothing left to predict: change it before it goes live. Check every stat before approving; edit freely. Only approved insights show on the card, as the Marqit+ dropdown for signed-in players.</p>
         <p class="hint" id="waitlist-count">Marqit+ waitlist: loading&hellip;</p>
@@ -274,7 +274,7 @@
     </details>
 
     <details class="card" data-count="#suggestions-list .qrow" data-tab-pip="daily">
-      <summary>Question suggestions <span class="pip"></span><span class="sub">sent in by players</span></summary>
+      <summary>Question suggestions <span class="pip"></span></summary>
       <div class="body">
         <p class="hint">Submitted by users when today's calls are locked. Only visible to you.</p>
         <div id="suggestions-list"></div>
@@ -282,7 +282,7 @@
     </details>
 
     <details class="card" data-count="#event-insights-list .qrow" data-tab-pip="daily">
-      <summary>Game &amp; event leans <span class="pip"></span><span class="sub">Marqit+ &middot; approve before players see them</span></summary>
+      <summary>Game &amp; event leans <span class="pip"></span></summary>
       <div class="body">
         <p class="hint">History and lean for scheduled games, reports and events that are not daily questions. Historical data only: no betting lines. Shown to signed-in players inside the event panel.</p>
         <div id="event-insights-list"></div>
@@ -290,7 +290,7 @@
     </details>
 
     <details class="card" data-count="#report-requests-list .qrow" data-tab-pip="daily">
-      <summary>Report requests <span class="pip"></span><span class="sub">Marqit+ &middot; due within 48 hours</span></summary>
+      <summary>Report requests <span class="pip"></span></summary>
       <div class="body">
         <p class="hint">A player asked for a full report on a game or event. Write it from historical data only (no betting lines or odds), paste it below, and it appears on their Marqit+ page. Blank lines start a new paragraph.</p>
         <div id="report-requests-list"></div>
@@ -302,7 +302,7 @@
   <section class="panel" id="panel-moderation">
 
     <details class="card" open data-count="#review-list .qrow" data-tab-pip="moderation">
-      <summary>Comments to review <span class="pip"></span><span class="sub">held or reported</span></summary>
+      <summary>Comments to review <span class="pip"></span></summary>
       <div class="body">
         <p class="hint">Comments the word filter held back, plus any hidden after 3 reports. Held comments are only visible to their author until you approve them. Covers News and the daily questions.</p>
         <div id="review-list">Loading&hellip;</div>
@@ -310,7 +310,7 @@
     </details>
 
     <details class="card">
-      <summary>Users <span class="sub">search, suspend, unban</span></summary>
+      <summary>Users</summary>
       <div class="body">
         <label>Search by username</label>
         <div class="row">
@@ -323,7 +323,7 @@
     </details>
 
     <details class="card">
-      <summary>Blocked words <span class="sub">block or hold</span></summary>
+      <summary>Blocked words</summary>
       <div class="body">
         <p class="hint"><b>Block</b> rejects the comment. <b>Hold</b> posts it for the author only and queues it under Comments to review. Links, emails and phone numbers are always blocked. Use a word or a simple lower-case pattern (e.g. <code>kill\s+him</code>); letter swaps like 0 for o are caught automatically.</p>
         <div class="row">
@@ -342,7 +342,7 @@
   <section class="panel" id="panel-growth">
 
     <details class="card" open>
-      <summary>Marqit Champion <span class="sub">non-monetary prize</span></summary>
+      <summary>Marqit Champion</summary>
       <div class="body">
         <p class="hint">Crown a group. Every member gets a permanent champion frame on their avatar site-wide plus a shareable Champion card. Clearing removes the title from everyone immediately.</p>
         <div id="champion-current" class="note" style="margin-bottom:6px;">Loading&hellip;</div>
@@ -359,21 +359,21 @@
     </details>
 
     <details class="card">
-      <summary>All groups <span class="sub">rename</span></summary>
+      <summary>All groups</summary>
       <div class="body">
         <p class="hint">Every group on the Top Groups, Head-to-Head and weekly matchup boards.</p>
         <div id="groups-list">Loading&hellip;</div>
       </div>
     </details>
     <details class="card" open>
-      <summary>Players <span class="sub">private counts</span></summary>
+      <summary>Players</summary>
       <div class="body">
         <div id="growth-body">Loading&hellip;</div>
         <button id="growth-refresh" class="btn-delete" style="flex:none; margin-top:10px;">Refresh</button>
       </div>
     </details>
     <details class="card">
-      <summary>Text reminders <span class="sub">off until you turn them on</span></summary>
+      <summary>Text reminders</summary>
       <div class="body">
         <div id="sms-admin">Loading&hellip;</div>
       </div>
@@ -383,7 +383,7 @@
   <!-- ===================== GIVEAWAY & CONTEST ===================== -->
   <section class="panel" id="panel-giveaway">
     <details class="card" open>
-      <summary>Weekly group prize <span class="sub">private &middot; not public</span></summary>
+      <summary>Weekly group prize</summary>
       <div class="body">
         <div id="contest-config">Loading&hellip;</div>
         <div style="margin-top:10px;">Week starting (Monday): <input type="date" id="contest-week" style="padding:4px;"> <button id="contest-load" class="btn-delete" style="flex:none;">Load</button></div>
@@ -393,11 +393,11 @@
       </div>
     </details>
     <details class="card">
-      <summary>Bot &amp; fraud signals <span class="sub">for the loaded week</span></summary>
+      <summary>Bot &amp; fraud signals</summary>
       <div class="body"><div id="contest-signals">Load a week first.</div></div>
     </details>
     <details class="card">
-      <summary>Flags <span class="sub">open = blocks a win until reviewed</span></summary>
+      <summary>Flags</summary>
       <div class="body"><div id="contest-flags">Loading&hellip;</div></div>
     </details>
     <details class="card">
@@ -406,7 +406,7 @@
     </details>
 
     <details class="card" open>
-      <summary>Free mail-in entries <span class="sub">log each card when it arrives</span></summary>
+      <summary>Free mail-in entries</summary>
       <div class="body">
         <p class="hint">Each weekly drawing has a mail-by date and a receive-by date. Type in every handwritten card that arrives. One entry per person per drawing. Entrants must be 18+, and late cards are refused. Run supabase/launch/20261104_amoe_mail_in_entries_LAUNCH.sql first.</p>
         <div id="gw-setup" class="note" style="display:none; margin-bottom:10px;"></div>
@@ -420,7 +420,7 @@
       </div>
     </details>
     <details class="card">
-      <summary>Log an entry <span class="sub">from a card in the mail</span></summary>
+      <summary>Log an entry</summary>
       <div class="body">
         <div class="row"><div><label>Full name</label><input id="gw-name"></div><div><label>Email</label><input id="gw-email" type="email"></div></div>
         <div class="row"><div><label>Phone (optional)</label><input id="gw-phone"></div><div><label>Date of birth</label><input id="gw-dob" type="date"></div></div>
@@ -431,7 +431,7 @@
       </div>
     </details>
     <details class="card">
-      <summary>New drawing <span class="sub">dates and prize</span></summary>
+      <summary>New drawing</summary>
       <div class="body">
         <div class="row"><div style="flex:2;"><label>Name</label><input id="gw-new-name" placeholder="Week of Nov 9"></div><div><label>Prize ($)</label><input id="gw-new-prize" type="number" min="1" value="100"></div></div>
         <div class="row"><div><label>Mail by</label><input id="gw-new-mailby" type="date"></div><div><label>Receive by</label><input id="gw-new-recvby" type="date"></div><div><label>Draw on</label><input id="gw-new-drawon" type="date"></div></div>
