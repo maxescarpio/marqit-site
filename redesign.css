@@ -1564,3 +1564,9 @@ html body .mq-slate{display:none !important}
 #daily-questions-container .predict-card .trend-wrap,
 #daily-questions-container .predict-card .ticket-foot,
 #daily-questions-container .predict-card details{display:none !important}
+@media (max-width:700px){
+  #goal-banner.pz #goal-invite-progress{display:none !important}
+  #goal-banner.pz{padding:10px 14px !important;margin-top:8px !important}
+  #goal-banner.pz .pz-top > div:first-child{font-size:46px !important}
+  #daily-questions-container .predict-card .mq-qrow img, #daily-questions-container .predict-card .mq-qrow svg{width:34px !important;height:34px !important}
+}
