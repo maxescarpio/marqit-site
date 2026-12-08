@@ -6815,6 +6815,28 @@
              '<div style="font-size:13px; color:var(--ink-soft); font-weight:600; margin-top:3px;">New calls tomorrow.</div>';
     }
 
+    // Invite button on the locked strip: the moment someone has finished their calls is when
+    // sharing is most likely. Signed-in only (the link carries the sharer's id). Reuses the
+    // profile-menu invite link and its +200 points each reward; attribution trigger is "locked".
+    async function mqWireLockedInvite(el){
+      try{
+        if(!el || el.querySelector('#locked-invite-btn')) return;
+        const { data: sessRes } = await sb.auth.getSession();
+        const sess = sessRes && sessRes.session;
+        if(!sess) return;
+        if(el.querySelector('#locked-invite-btn')) return;
+        const link = location.origin + '/?' + mqGetReferralTag(sess.user.id, 'invite', 'locked');
+        const wrap = document.createElement('div');
+        wrap.style.cssText = 'margin-top:10px;';
+        wrap.innerHTML = '<button type="button" id="locked-invite-btn" class="gp2-btn primary" style="width:100%;">Invite a friend</button>' +
+          '<div style="font-size:12px; color:var(--ink-soft); font-weight:600; margin-top:5px;">You both get 200 points once they make their first call.</div>';
+        wrap.querySelector('button').onclick = function(){
+          mqOpenShareSheet({ title: 'Invite friends: +200 points each', text: 'Make 3 daily calls with me on Marqit', url: link });
+        };
+        el.appendChild(wrap);
+      }catch(e){ /* the invite button is a nice-to-have, never block the page */ }
+    }
+
     const timerEl = document.createElement('div');
     timerEl.id = 'daily-timer';
     timerEl.className = 'lock-card';
@@ -6823,6 +6845,7 @@
 
     if(allLockedNow || !lockTime){
       timerEl.innerHTML = mqLockedStripHtml(lockTime);
+      mqWireLockedInvite(timerEl);
       startPendingPoll();
     }else{
       timerEl.innerHTML =
@@ -6843,6 +6866,7 @@
           clearInterval(dailyCountdownInterval);
           dailyCountdownInterval = null;
           timerEl.innerHTML = mqLockedStripHtml(lockTime);
+          mqWireLockedInvite(timerEl);
           startPendingPoll();
           return;
         }
