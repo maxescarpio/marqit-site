@@ -1541,3 +1541,17 @@ html.signed-in .play-lede{display:none}
   html body .mq-slate .slate-mid, html body .slate-mid{display:none !important}
   html body .lock-card.in-slate .lock-bar{display:none !important}
 }
+
+/* Play layout: three calls full width up top, $100 card in a right-hand column beside the friends/extras, timer shrunk to a slim strip. */
+html body .mq-slate{padding-top:6px !important;padding-bottom:6px !important}
+html body .mq-slate .slate-mid, html body .mq-slate .slate-top, html body .lock-card.in-slate .lock-bar{display:none !important}
+html body .lock-card.in-slate #daily-timer-value{font-size:20px !important;line-height:1.1}
+html body .lock-card.in-slate{padding-top:4px !important;padding-bottom:4px !important;min-height:0 !important}
+@media (min-width:900px){
+  div:has(> #goal-banner){display:grid !important;grid-template-columns:minmax(0,1fr) 320px;column-gap:20px;align-items:start}
+  div:has(> #goal-banner) > *{grid-column:1}
+  div:has(> #goal-banner) > #daily-questions-container,
+  div:has(> #goal-banner) > #drop-banner,
+  div:has(> #goal-banner) > #pending-requests-card{grid-column:1 / -1}
+  div:has(> #goal-banner) > #goal-banner{grid-column:2;grid-row:3 / span 3;order:0 !important;position:sticky;top:76px;margin:0}
+}
