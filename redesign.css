@@ -1548,12 +1548,13 @@ html body .mq-slate .slate-mid, html body .mq-slate .slate-top, html body .lock-
 html body .lock-card.in-slate #daily-timer-value{font-size:20px !important;line-height:1.1}
 html body .lock-card.in-slate{padding-top:4px !important;padding-bottom:4px !important;min-height:0 !important}
 @media (min-width:900px){
-  div:has(> #goal-banner){display:grid !important;grid-template-columns:minmax(0,1fr) 320px;column-gap:20px;align-items:start}
+  div:has(> #goal-banner){display:grid !important;grid-template-columns:minmax(0,1fr);row-gap:14px}
   div:has(> #goal-banner) > *{grid-column:1}
-  div:has(> #goal-banner) > #drop-banner{grid-column:1 / -1}
-  div:has(> #goal-banner) > #daily-questions-container{grid-column:1;grid-row:1 / span 6}
-  div:has(> #goal-banner) > #goal-banner{grid-column:2;grid-row:1;order:0 !important;position:sticky;top:76px;margin:0}
-  div:has(> #goal-banner) #daily-questions-container .ticket h3, div:has(> #goal-banner) #daily-questions-container .ticket .q{font-size:22px !important;line-height:1.05}
+  div:has(> #goal-banner) > #goal-banner{grid-row:1;order:0 !important;margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;padding:14px 20px}
+  div:has(> #goal-banner) > #goal-banner > :nth-child(1){flex:1 1 380px}
+  div:has(> #goal-banner) > #goal-banner > :nth-child(2), div:has(> #goal-banner) > #goal-banner > :nth-child(3){flex:1 1 200px}
+  div:has(> #goal-banner) > #goal-banner > :nth-child(n+5){display:none}
+  div:has(> #goal-banner) > #goal-banner > button{flex:0 0 auto}
 }
 
 /* Timer = small clock chip on the right, not a wide bar. */
@@ -1563,3 +1564,5 @@ html body .lock-card.in-slate #daily-timer-value{font-size:18px !important}
 @media (max-width:899px){
   html body #daily-questions-container .mq-slate{justify-self:stretch;border-radius:12px !important}
 }
+
+html body .mq-slate > :not(.slate-head){display:none !important}
