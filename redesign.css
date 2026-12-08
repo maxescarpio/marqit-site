@@ -1528,3 +1528,11 @@ html.signed-in .play-lede{display:none}
   #news-ticker,.coach{display:none !important}
   .mq-slate{padding-top:8px !important;padding-bottom:8px !important}
 }
+
+@media (max-width:700px){
+  #sched-today{display:none !important}
+  .mq-slate .slate-mid,.mq-slate .lock-bar{display:none !important}
+  .play-lede{margin:0 0 10px}
+  .play-lede b{font-size:30px}
+  .play-lede span{margin-top:4px;font-size:14px}
+}
