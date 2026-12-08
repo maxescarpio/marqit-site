@@ -1518,3 +1518,13 @@ html.ad-np #goal-banner{display:none !important}
 html.ad-np #sched-today, html.ad-np #news-ticker, html.ad-np .coach{display:none !important}
 /* Google blocks sign-in inside the Facebook and Instagram in-app browsers, so show the email-code option only there. */
 html.inapp-b #google-auth-btn{display:none !important}
+
+/* Front page: picks first, one plain line says what this is. */
+.play-lede{display:block;margin:4px 0 14px}
+.play-lede b{display:block;font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:36px;line-height:1;color:var(--ink)}
+.play-lede span{display:block;margin-top:6px;font-size:15px;color:var(--ink-soft)}
+html.signed-in .play-lede{display:none}
+@media (max-width:700px){
+  #news-ticker,.coach{display:none !important}
+  .mq-slate{padding-top:8px !important;padding-bottom:8px !important}
+}
