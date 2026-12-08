@@ -1519,54 +1519,10 @@ html.ad-np #sched-today, html.ad-np #news-ticker, html.ad-np .coach{display:none
 /* Google blocks sign-in inside the Facebook and Instagram in-app browsers, so show the email-code option only there. */
 html.inapp-b #google-auth-btn{display:none !important}
 
-/* ===== Play, one screen: clock in the top bar, $100 block with steps, three question rows ===== */
+/* Top-bar clock (replaces the big timer box on Play). */
 .top-clock{display:flex;align-items:baseline;gap:8px;margin-right:6px}
 .top-clock[hidden]{display:none !important}
 .top-clock .tc-l{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
 .top-clock .tc-v{font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:28px;line-height:1;letter-spacing:.04em;color:#F6C430}
 html body .mq-slate{display:none !important}
-
-#goal-banner.pz{margin-top:12px !important;padding:12px 18px !important}
-#goal-banner.pz:not([style*="display:none"]):not([style*="display: none"]){display:grid !important;grid-template-columns:minmax(0,1fr) 280px;column-gap:28px;align-items:center}
-#goal-banner.pz .pz-top{grid-column:1;grid-row:1}
-#goal-banner.pz .pz-meter{grid-column:2;grid-row:1 / span 2}
-#goal-banner.pz .pz-meter > div:first-child{margin-top:0 !important}
-#goal-banner.pz .pz-meter #goal-invite-btn{padding:11px 14px !important;font-size:15px !important;margin-top:8px !important}
-#goal-banner.pz .pz-fine{grid-column:1;grid-row:2;margin-top:6px !important}
-#goal-banner.pz #goal-guest-note{grid-column:1 / -1}
-.pz-steps{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:3px;counter-reset:pz}
-.pz-steps li{counter-increment:pz;display:flex;align-items:center;gap:9px;font-size:14px;font-weight:600;color:var(--ink)}
-.pz-steps li::before{content:counter(pz);flex:none;width:18px;height:18px;border-radius:50%;background:#F6C430;color:#17191D;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
-
-#daily-questions-container{display:flex !important;flex-direction:column;gap:8px;margin-top:10px}
-#daily-questions-container .ticket.predict-card{display:grid !important;grid-template-columns:minmax(0,1fr) 300px;grid-template-areas:"meta opts" "q opts";column-gap:24px;row-gap:4px;align-items:center;padding:12px 18px !important;height:auto !important;min-height:0 !important;margin:0 !important}
-#daily-questions-container .predict-card .card-head{grid-area:meta;margin:0 !important}
-#daily-questions-container .predict-card .mq-qrow{grid-area:q;margin:0 !important}
-#daily-questions-container .predict-card .ticket-q{font-size:24px !important;line-height:1.08 !important;margin:0 !important}
-#daily-questions-container .predict-card .ticket-row{grid-area:opts;margin:0 !important}
-#daily-questions-container .predict-card .mq-hero,
-#daily-questions-container .predict-card .mq-matchup,
-#daily-questions-container .predict-card .crowd-bar,
-#daily-questions-container .predict-card .hd-extra,
-#daily-questions-container .predict-card .hd-bottom{display:none !important}
-@media (max-width:700px){
-  .top-clock .tc-l{display:none}
-  .top-clock .tc-v{font-size:22px}
-  #goal-banner.pz:not([style*="display:none"]):not([style*="display: none"]){grid-template-columns:minmax(0,1fr)}
-  #goal-banner.pz .pz-meter{grid-column:1;grid-row:2}
-  #goal-banner.pz .pz-steps, #goal-banner.pz .pz-fine{display:none}
-  #daily-questions-container .ticket.predict-card{grid-template-columns:minmax(0,1fr);grid-template-areas:"meta" "q" "opts";padding:10px 14px !important}
-  #daily-questions-container .predict-card .ticket-q{font-size:20px !important}
-}
-#daily-questions-container .predict-card .mq-chips,
-#daily-questions-container .predict-card .crowd-tags,
-#daily-questions-container .predict-card .buddy-wrap,
-#daily-questions-container .predict-card .trend-wrap,
-#daily-questions-container .predict-card .ticket-foot,
-#daily-questions-container .predict-card details{display:none !important}
-@media (max-width:700px){
-  #goal-banner.pz #goal-invite-progress{display:none !important}
-  #goal-banner.pz{padding:10px 14px !important;margin-top:8px !important}
-  #goal-banner.pz .pz-top > div:first-child{font-size:46px !important}
-  #daily-questions-container .predict-card .mq-qrow img, #daily-questions-container .predict-card .mq-qrow svg{width:34px !important;height:34px !important}
-}
+@media (max-width:700px){.top-clock .tc-l{display:none}.top-clock .tc-v{font-size:22px}}
