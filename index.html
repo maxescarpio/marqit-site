@@ -63,7 +63,7 @@
 <noscript><style>.cta-band,.site-foot{visibility:visible!important}</style></noscript>
 <link rel="stylesheet" href="style.css?v=20261206b">
 <link rel="stylesheet" href="refresh.css?v=20261202a">
-<link rel="stylesheet" href="redesign.css?v=20261208n">
+<link rel="stylesheet" href="redesign.css?v=20261208p">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -146,6 +146,7 @@
     <span class="word" id="nav-home-link" style="cursor:pointer;"><img class="logo" src="/marqit-logo-white.svg?v=3" width="87" height="30" alt="Marqit"></span>
 
     <div style="display:flex; align-items:center; gap:12px;">
+      <div id="top-clock" class="top-clock" hidden><span class="tc-l">Locks in</span><span class="tc-v" id="top-clock-v">00:00:00</span></div>
       <div id="nav-signed-out" style="display:flex; align-items:center; gap:10px;">
         <button type="button" id="nav-login-btn" style="background:none; border:1.5px solid rgba(244,244,241,.75); border-radius:8px; padding:8px 16px; font-size:14px; font-weight:600; color:#FFFFFF; cursor:pointer;">Log in</button>
         <button type="button" id="nav-signup-btn" style="background:var(--ink); border:none; border-radius:8px; padding:9px 18px; font-size:14px; font-weight:600; color:var(--paper); cursor:pointer;">Sign up free</button>
@@ -431,19 +432,21 @@
       <div class="skel-card"><i class="sk" style="width:38%"></i><i class="sk" style="width:92%;height:22px;margin-top:16px"></i><i class="sk" style="width:64%;height:22px;margin-top:8px"></i><div class="sk-row"><i class="sk"></i><i class="sk"></i></div></div><div class="skel-card"><i class="sk" style="width:38%"></i><i class="sk" style="width:92%;height:22px;margin-top:16px"></i><i class="sk" style="width:64%;height:22px;margin-top:8px"></i><div class="sk-row"><i class="sk"></i><i class="sk"></i></div></div><div class="skel-card"><i class="sk" style="width:38%"></i><i class="sk" style="width:92%;height:22px;margin-top:16px"></i><i class="sk" style="width:64%;height:22px;margin-top:8px"></i><div class="sk-row"><i class="sk"></i><i class="sk"></i></div></div>
     </div>
     <!-- Prize banner sits under the three calls on purpose: the game must be on the first phone screen. -->
-    <div id="goal-banner" style="display:none; margin-top:20px; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:14px 16px;">
-      <div style="display:flex; align-items:center; gap:14px;">
+    <div id="goal-banner" class="pz" style="display:none; margin-top:20px; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:14px 16px;">
+      <div class="pz-top" style="display:flex; align-items:center; gap:14px;">
         <div style="font-family:'Big Shoulders Display',sans-serif; font-weight:800; font-size:60px; line-height:0.9; color:#F6C430; text-shadow:0 1px 0 rgba(0,0,0,0.35);">$100</div>
         <div style="min-width:0;">
           <div style="font-family:'Big Shoulders Display',sans-serif; font-weight:700; font-size:19px; letter-spacing:.4px; text-transform:uppercase; color:var(--ink);">Weekly group prize</div>
-          <div style="font-size:13px; color:var(--ink-soft); margin-top:2px;">Team up with 1 to 3 friends. The top group each week wins a $100 gift card.</div>
+          <ol class="pz-steps"><li>Make 3 calls a day</li><li>Team up with 1 to 3 friends</li><li>Top group each week wins a $100 gift card</li></ol>
         </div>
       </div>
+      <div class="pz-meter">
       <div style="height:8px; background:rgba(255,255,255,0.10); border-radius:6px; margin-top:12px; overflow:hidden;"><div id="goal-bar" style="height:100%; width:0; background:linear-gradient(90deg,#FF9426,#F6C430); border-radius:6px; transition:width .6s ease;"></div></div>
       <div id="goal-count" style="font-size:12.5px; font-weight:600; color:var(--ink); margin-top:7px;"></div>
       <button type="button" id="goal-invite-btn" style="display:block; width:100%; margin-top:12px; background:#F6C430; color:#17191D; border:none; border-radius:10px; padding:14px 16px; font-size:16px; font-weight:700; cursor:pointer;">Invite friends to my group</button>
       <div id="goal-invite-progress" style="display:none; color:var(--ink);"></div>
-      <div style="font-size:11px; color:var(--ink-soft); margin-top:8px; opacity:.85;">Starts when we reach 100 players. Free to play. The group with the most combined points for the week wins.</div>
+      </div>
+      <div class="pz-fine" style="font-size:11px; color:var(--ink-soft); margin-top:8px; opacity:.85;">Starts when we reach 100 players. Free to play. The group with the most combined points for the week wins.</div>
       <div id="goal-guest-note" style="display:none; font-size:12px; font-weight:600; color:var(--ink); margin-top:10px; padding:9px 11px; border-radius:9px; background:rgba(255,255,255,0.06); border:1px solid var(--line);">Playing as a guest? Guest calls don't count toward the weekly prize. Sign up free to play for it.</div>
     </div>
     <!-- Waiting on you: incoming buddy / rival / group requests. Lives below the three questions so nothing sits between a player and today's calls; the profile bell dot still flags new requests. -->
@@ -1046,5 +1049,7 @@ setTimeout(go,7000)})();</script>
 
 
 <div id="thread-view" class="thread-view" hidden role="dialog" aria-modal="true" aria-label="Discussion"><div class="thread-inner" id="thread-inner"></div></div>
+<script>(function(){var c=document.getElementById("top-clock"),o=document.getElementById("top-clock-v");if(!c||!o)return;function t(){var v=document.getElementById("daily-timer-value"),q=document.getElementById("daily-questions-container"),x=v&&v.textContent.trim();if(x&&q&&q.offsetParent!==null){if(o.textContent!==x)o.textContent=x;c.hidden=false}else c.hidden=true}setInterval(t,500);t()})();</script>
+<script>(function(){function m(){var q=document.getElementById("daily-questions-container"),e=document.querySelector(".play-extras");if(!q||!e||!e.parentNode)return;["sched-today","news-ticker"].forEach(function(i){var n=document.getElementById(i);if(n&&n.parentNode!==e.parentNode)e.parentNode.appendChild(n)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",m);else m()})();</script>
 </body>
 </html>
