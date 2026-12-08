@@ -1558,3 +1558,9 @@ html body .mq-slate{display:none !important}
   #daily-questions-container .ticket.predict-card{grid-template-columns:minmax(0,1fr);grid-template-areas:"meta" "q" "opts";padding:10px 14px !important}
   #daily-questions-container .predict-card .ticket-q{font-size:20px !important}
 }
+#daily-questions-container .predict-card .mq-chips,
+#daily-questions-container .predict-card .crowd-tags,
+#daily-questions-container .predict-card .buddy-wrap,
+#daily-questions-container .predict-card .trend-wrap,
+#daily-questions-container .predict-card .ticket-foot,
+#daily-questions-container .predict-card details{display:none !important}
