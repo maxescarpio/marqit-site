@@ -1513,3 +1513,8 @@ html:not([data-mode]) #page-leaderboard .lb-zc .boards.lb-cats{order:7}
 
 /* Paid-ad visitors (?src=meta...) do not see the prize card on Play. Prize copy stays elsewhere on the site. */
 html.ad-np #goal-banner{display:none !important}
+
+/* Paid-ad visitors: get the YES/NO buttons onto the first phone screen (hide score strip, news ticker, the how-to tooltip). */
+html.ad-np #sched-today, html.ad-np #news-ticker, html.ad-np .coach{display:none !important}
+/* Google blocks sign-in inside the Facebook and Instagram in-app browsers, so show the email-code option only there. */
+html.inapp-b #google-auth-btn{display:none !important}
