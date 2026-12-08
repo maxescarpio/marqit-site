@@ -1568,3 +1568,10 @@ html body .lock-card.in-slate #daily-timer-value{font-size:18px !important}
 }
 
 html body .mq-slate > :not(.slate-head){display:none !important}
+
+/* Timer: plain text readout, no pill or circle. */
+html body #daily-questions-container .mq-slate{background:none !important;border:0 !important;box-shadow:none !important;border-radius:0 !important;padding:0 !important;margin:0 !important}
+html body #daily-questions-container .mq-slate .slate-head, html body #daily-questions-container .mq-slate .lock-top{display:flex !important;flex-direction:row !important;align-items:baseline !important;gap:10px !important;padding:0 !important;background:none !important;border:0 !important}
+html body #daily-questions-container .mq-slate .lock-label{font-size:11px !important;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft) !important}
+html body #daily-questions-container .mq-slate .live-dot{display:none !important}
+html body .lock-card.in-slate #daily-timer-value{font-family:'Big Shoulders Display',sans-serif !important;font-weight:800 !important;font-size:30px !important;letter-spacing:.04em;color:var(--ink) !important}
