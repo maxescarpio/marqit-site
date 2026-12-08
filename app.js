@@ -11052,7 +11052,7 @@
       }).join('') + '</div>';
     });
   }
-  function mqAgo(iso){
+  function mqAgoIso(iso){
     var t = Date.parse(iso); if(!t) return '';
     var m = Math.max(1, Math.round((Date.now() - t) / 60000));
     return m < 60 ? m + 'm ago' : m < 1440 ? Math.round(m / 60) + 'h ago' : Math.round(m / 1440) + 'd ago';
@@ -11082,7 +11082,7 @@
       var el = document.getElementById('ex-b-hl'); if(!el || !res || !res.data || !res.data.length) return;
       var rows = res.data, hero = rows[0], rest = rows.slice(1);
       function link(r, cls, inner){ var u = /^https:\/\//.test(r.article_url || '') ? r.article_url : ''; return u ? '<a class="' + cls + '" href="' + escapeHtml(u) + '" target="_blank" rel="noopener">' + inner + '</a>' : '<div class="' + cls + '">' + inner + '</div>'; }
-      function meta(r){ return '<span class="bf-src">' + escapeHtml(r.source_name || '') + '</span>' + (r.fetched_at ? '<span class="bf-ago">' + escapeHtml(mqAgo(r.fetched_at)) + '</span>' : ''); }
+      function meta(r){ return '<span class="bf-src">' + escapeHtml(r.source_name || '') + '</span>' + (r.fetched_at ? '<span class="bf-ago">' + escapeHtml(mqAgoIso(r.fetched_at)) + '</span>' : ''); }
       var img = /^https:\/\//.test(hero.image_url || '') ? '<span class="nb-img" style="background-image:url(\'' + escapeHtml(hero.image_url) + '\')"></span>' : '<span class="nb-img none"></span>';
       // Top story as a wide picture card with the headline over it; the rest as a numbered list in two columns.
       el.innerHTML = '<div class="nb-h"><h3>Top stories</h3></div><div class="nb-news">' +
