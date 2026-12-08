@@ -1536,3 +1536,8 @@ html.signed-in .play-lede{display:none}
   .play-lede b{font-size:30px}
   .play-lede span{margin-top:4px;font-size:14px}
 }
+
+@media (max-width:700px){
+  html body .mq-slate .slate-mid, html body .slate-mid{display:none !important}
+  html body .lock-card.in-slate .lock-bar{display:none !important}
+}
