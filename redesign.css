@@ -1555,3 +1555,11 @@ html body .lock-card.in-slate{padding-top:4px !important;padding-bottom:4px !imp
   div:has(> #goal-banner) > #goal-banner{grid-column:2;grid-row:1;order:0 !important;position:sticky;top:76px;margin:0}
   div:has(> #goal-banner) #daily-questions-container .ticket h3, div:has(> #goal-banner) #daily-questions-container .ticket .q{font-size:22px !important;line-height:1.05}
 }
+
+/* Timer = small clock chip on the right, not a wide bar. */
+html body #daily-questions-container .mq-slate{grid-column:1 / -1;justify-self:end;width:auto !important;max-width:none !important;padding:4px 12px !important;margin:0 0 4px !important;border-radius:999px !important;min-height:0 !important}
+html body #daily-questions-container .mq-slate .lock-card.in-slate{display:flex;align-items:center;gap:8px;padding:0 !important;margin:0 !important;background:none !important;border:0 !important}
+html body .lock-card.in-slate #daily-timer-value{font-size:18px !important}
+@media (max-width:899px){
+  html body #daily-questions-container .mq-slate{justify-self:stretch;border-radius:12px !important}
+}
