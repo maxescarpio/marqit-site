@@ -1510,3 +1510,6 @@ html:not([data-mode]) #page-leaderboard .lb-zc .boards.lb-cats{order:7}
 #profile-modal .pm-settings[open] > summary::after{content:"\2212";}
 #profile-modal .pm-settings > div{margin-top:18px !important;padding-top:16px !important;}
 #profile-modal .pm-settings > div:first-of-type{border-top:0 !important;padding-top:0 !important;}
+
+/* Paid-ad visitors (?src=meta...) do not see the prize card on Play. Prize copy stays elsewhere on the site. */
+html.ad-np #goal-banner{display:none !important}
