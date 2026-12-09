@@ -1575,9 +1575,9 @@ html body .sf-brand{max-width:400px}
 html body .sf-right{display:flex !important;flex-direction:column !important;align-items:stretch !important;gap:0 !important;margin:0 !important;min-width:0 !important}
 html body .sf-links{display:grid !important;grid-template-columns:1fr 1fr 1fr 1fr;gap:14px 24px !important;padding-bottom:26px;border-bottom:1px solid #2A2E36}
 html body .sf-links a,html body .sf-links button{font-size:14.5px !important;font-weight:600}
-html body .sf-badges{display:flex !important;flex-wrap:wrap;align-items:center !important;gap:12px !important;margin:26px 0 0 !important}
-html body .sf-badges img{height:40px !important;width:auto !important;display:block;border-radius:8px}
-html body .sf-badges a,html body .sf-badges .sf-fazier{display:block;height:40px}
+html body .sf-badges{display:flex !important;flex-wrap:wrap;align-items:center !important;gap:10px !important;margin:26px 0 0 !important}
+html body .sf-badges img{height:34px !important;width:auto !important;display:block;border-radius:8px}
+html body .sf-badges a,html body .sf-badges .sf-fazier{display:block;height:34px}
 html body .sf-social{display:flex !important;gap:10px !important;margin-top:22px;padding:0 !important;border:0 !important}
 html body .sf-social a{width:40px;height:40px;align-items:center;justify-content:center;border-radius:10px;background:#1E2128;border:1px solid #2E323A;color:#C3C7D0}
 html body .sf-social a:hover{color:#FFFFFF;border-color:#6A707C}
