@@ -24,9 +24,18 @@ A slate is three questions for ONE day, and every question must be about an even
 - Front page is the morning layout plus: clock in the top bar (`#top-clock`), a first-visit "Win $100 in 3 steps" pop-up (once per browser via localStorage `mq_steps_v1`, skipped for ad traffic), and today's CSS: Log in white outline, Sign up solid green, invite progress bar green, brighter "request a prediction" box (`#play-suggest .sg-box`).
 - Lesson: Max hated my one-screen layout rebuild on phone. For design, show options first and let him pick; no big rebuilds. His three goals, in his order: timer (done), the $100 made obvious (he picked prize design A, "three short steps next to the big $100", which is only partly done via the pop-up), then the three questions visible right away without scrolling. Still open: $100 at the top of the page and questions above the fold. Do this with mockups he can pick from.
 - Dec 9 (afternoon): "Share your results" box now matches the request box (#242830, grey border, green button); Log in is now green-outlined (border #4FA37C, text #8FD6B1) to pair with solid-green Sign up. Not yet checked on a phone: the pop-up and today's CSS.
+- Dec 9 (later): footer regrouped (links, one row of badges at 34px, social icon squares). "Share your results" is now ONE panel (inner box removed). Max answered: share + invite should be "one big button" (phone: native share menu; computer: copy link + small "Copied" note) and the same single Invite button everywhere. NOT BUILT YET (current share sheet is crowded: picture + text box + Post on X + 4 tiles). app.min.js version is now `20261209a`.
+
+## App push notifications (started Dec 9)
+- All pushes go through the `send-push` edge function (now v22, source in `supabase/functions/send-push/`). It sends to browsers (push_subscriptions, VAPID) AND the iPhone app (new table `push_tokens`, via Apple APNs). Callers: push-results, lock-reminder, streak-reminder, friend-activity-push, push-nudge.
+- DONE: `push_tokens` table + RLS; send-push APNs delivery; lock-reminder + push-results now also pick players who only have the app; iOS `aps-environment` entitlement + AppDelegate token hooks (in repo, not in any App Store build yet); app.js sets `notify_push` true when the player taps Allow in the app.
+- BLOCKED ON MAX: (1) Apple push key: in Apple Developer create an APNs Auth Key (.p8) and send Key ID + Team ID, then set Supabase secrets APNS_KEY_P8, APNS_KEY_ID, APNS_TEAM_ID (APNS_BUNDLE_ID defaults to com.playmarqit.app). Without them, app tokens are skipped. (2) Enable Push Notifications on the com.playmarqit.app App ID, then build a new version in Xcode and submit it. Existing App Store build cannot receive push.
+- Emails vs push: results (push-results exists), streak reminder (both exist), lock reminder (push only). NOT yet pushed: morning-brief, weekly-recap, welcome-nudge (emails only). push-nudge, weekly-recap, welcome-nudge are deployed but not in the repo; check their candidate logic reads push_tokens too.
+- native.js still hides the in-app "Turn on push notifications" row (that button uses web push). Leave hidden; the app uses the phone's own Allow prompt.
+- Untested: nothing can be sent until the Apple key exists. After setting secrets, test with one real device via a send-push call.
 
 ## Next steps (in order)
-1. Ask Max / get his OK, then build Dec 15 (and keep going a few days ahead, one slate at a time).
+1. Ask Max / get his OK, then build Dec 16 (and keep going a few days ahead, one slate at a time). Dec 15 is built.
 2. $100 visibility and questions above the fold: show 2-3 simple options on the real site, he picks.
 3. Look at the new colors on a phone and laptop.
 4. Unverified: the earlier "latest call" and "picture bug" fixes (Max asked about them; the picture bug was never pinned down).

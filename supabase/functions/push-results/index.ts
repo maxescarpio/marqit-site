@@ -51,8 +51,10 @@ Deno.serve(async (req: Request) => {
     const dryRun = body.dry_run === true;
 
     // Only people who turned notifications on AND actually have a device registered.
+    // A device is either a browser subscription or the iPhone app (push_tokens).
     const { data: subs } = await admin.from('push_subscriptions').select('user_id');
-    const withDevice = Array.from(new Set((subs || []).map((s: any) => s.user_id)));
+    const { data: appTokens } = await admin.from('push_tokens').select('user_id');
+    const withDevice = Array.from(new Set([...(subs || []), ...(appTokens || [])].map((s: any) => s.user_id)));
     if (withDevice.length === 0) return json({ pushed: 0, note: 'Nobody has a push device registered.' });
     const { data: profiles } = await admin.from('profiles').select('id').in('id', withDevice).eq('notify_push', true);
     const candidateIds = (profiles || []).map((p: any) => p.id);

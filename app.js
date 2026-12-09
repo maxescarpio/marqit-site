@@ -3653,12 +3653,21 @@
 
     try{
       let perm = await Push.checkPermissions();
+      let justGranted = false;
       if(perm.receive !== 'granted'){
         perm = await Push.requestPermissions();
+        justGranted = perm.receive === 'granted';
       }
       if(perm.receive !== 'granted') return; // user declined -- respect it, no nagging
 
-      // 'registration' fires async once the OS hands back a device token.
+      // Saying yes to the phone's prompt is the opt-in: turn the account's notifications on (same switch the emails and web push read).
+      if(justGranted){
+        try{ await sb.from('profiles').update({ notify_push: true }).eq('id', userId); }catch(e){}
+      }
+
+      // 'registration' fires async once the OS hands back a device token. Listeners are added once per page load.
+      if(window.__mqPushListening) { await Push.register(); return; }
+      window.__mqPushListening = true;
       Push.addListener('registration', async function(tokenResult){
         const platform = window.Capacitor.getPlatform(); // 'ios' | 'android'
         try{

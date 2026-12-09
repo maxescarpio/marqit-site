@@ -47,8 +47,10 @@ Deno.serve(async (req: Request) => {
     const qIds = questions.map((q: any) => q.id);
 
     // Only people who turned notifications on AND actually have a device registered.
+    // A device is either a browser subscription or the iPhone app (push_tokens).
     const { data: subs } = await admin.from('push_subscriptions').select('user_id');
-    const withDevice = Array.from(new Set((subs || []).map((s: any) => s.user_id)));
+    const { data: appTokens } = await admin.from('push_tokens').select('user_id');
+    const withDevice = Array.from(new Set([...(subs || []), ...(appTokens || [])].map((s: any) => s.user_id)));
     if (withDevice.length === 0) {
       return new Response(JSON.stringify({ reminders: 0, questions: questions.length, note: 'Nobody has a push device registered.' }), { status: 200, headers: CORS_HEADERS });
     }
