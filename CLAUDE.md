@@ -22,3 +22,6 @@
 - Before adding or editing questions, check that day's real schedule (sports_games table or the web). If a day has no big games, pick other events that day; do not borrow from tomorrow.
 - After any insert or edit, run scripts/check-question-dates.sql and fix every row it returns.
 - Never change a question that already has votes without asking the owner first.
+
+## Handoff
+Read scripts/HANDOFF.md at the start of every new chat: it has the current plan, slates and what is next. Update it before the chat ends.
