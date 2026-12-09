@@ -18,7 +18,8 @@ A slate is three questions for ONE day, and every question must be about an even
 - Dec 10 (Thu): Patriots beat Vikings (TNF); Vikings+Patriots total over 43.5 (line not verified against a sportsbook); LeBron over 17.5 pts vs Pistons (line from season avg 17.4).
 - Dec 11 (Fri): Fury vs Joshua lasts more than 9.5 rounds; Celtics beat Spurs in NBA Cup final; Wembanyama over 32 pts in the final.
 - Dec 14 (Mon): Steelers beat Jaguars (MNF, 8:15 PM ET); Parker Washington scores a TD (voided if he doesn't play, he may be injured); Karl-Anthony Towns over 19.5 pts vs Rockets (8:30 PM ET; line is a guess from conflicting averages, 21.5 would be harder).
-- Dec 15 (Tue): BUILT (check script clean): Spurs beat Cavs (8 PM ET, NBC); Jokic over 8.5 assists vs Blazers (11 PM ET, NBC; assists chosen since APG ~9.0 on every source, points avg conflicted 21-25); Mitchell over 25.5 pts vs Spurs (line ~ his 25.3 PPG, a guess). NHL skipped: sources disagree on start times (Daily Faceoff says 9 PM ET, not 8). Next: Dec 16 (NBA: Wizards-Celtics, Clippers-Hornets, Suns-Pistons at 7 PM, Bulls-Spurs 8 PM ET).
+- Dec 15 (Tue): BUILT (check script clean): Spurs beat Cavs (8 PM ET, NBC); Jokic over 8.5 assists vs Blazers (11 PM ET, NBC; assists chosen since APG ~9.0 on every source, points avg conflicted 21-25); Mitchell over 25.5 pts vs Spurs (line ~ his 25.3 PPG, a guess). NHL skipped: sources disagree on start times (Daily Faceoff says 9 PM ET, not 8).
+- Dec 16 (Wed): BUILT (check script clean, only the 3 known Dec 9 rows): Lakers beat Timberwolves (9:30 PM ET, Target Center; two sources agree, Edwards out); Doncic over 35.5 pts vs Wolves (~35.9 PPG); Tatum over 26.5 pts vs Wizards (7 PM ET, Celtics-Wizards confirmed by two sources, so lock = tip). Note: "Bulls-Spurs" is Dec 18, not Dec 16. Next: Dec 17 (sports_games has no rows for Dec 15-17; confirm schedule from 2 sources).
 
 ## Site state (live)
 - Front page is the morning layout plus: clock in the top bar (`#top-clock`), a first-visit "Win $100 in 3 steps" pop-up (once per browser via localStorage `mq_steps_v1`, skipped for ad traffic), and today's CSS: Log in white outline, Sign up solid green, invite progress bar green, brighter "request a prediction" box (`#play-suggest .sg-box`).
@@ -35,7 +36,7 @@ A slate is three questions for ONE day, and every question must be about an even
 - Untested: nothing can be sent until the Apple key exists. After setting secrets, test with one real device via a send-push call.
 
 ## Next steps (in order)
-1. Ask Max / get his OK, then build Dec 16 (and keep going a few days ahead, one slate at a time). Dec 15 is built.
+1. Ask Max / get his OK, then build Dec 17 (and keep going a few days ahead, one slate at a time). Dec 15 and 16 are built. Claude in Chrome was not connected last session, so share box/footer/Log in were NOT visually re-checked signed-in or on a phone; do that when a browser is available.
 2. $100 visibility and questions above the fold: show 2-3 simple options on the real site, he picks.
 3. Look at the new colors on a phone and laptop.
 4. Unverified: the earlier "latest call" and "picture bug" fixes (Max asked about them; the picture bug was never pinned down).
