@@ -63,7 +63,7 @@
 <noscript><style>.cta-band,.site-foot{visibility:visible!important}</style></noscript>
 <link rel="stylesheet" href="style.css?v=20261206b">
 <link rel="stylesheet" href="refresh.css?v=20261202a">
-<link rel="stylesheet" href="redesign.css?v=20261208s">
+<link rel="stylesheet" href="redesign.css?v=20261209a">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -1048,5 +1048,6 @@ setTimeout(go,7000)})();</script>
 
 <div id="thread-view" class="thread-view" hidden role="dialog" aria-modal="true" aria-label="Discussion"><div class="thread-inner" id="thread-inner"></div></div>
 <script>(function(){var c=document.getElementById("top-clock"),o=document.getElementById("top-clock-v");if(!c||!o)return;function t(){var v=document.getElementById("daily-timer-value"),q=document.getElementById("daily-questions-container"),x=v&&v.textContent.trim();if(x&&q&&q.offsetParent!==null){if(o.textContent!==x)o.textContent=x;c.hidden=false}else c.hidden=true}setInterval(t,500);t()})();</script>
+<script>(function(){try{if(localStorage.getItem("mq_steps_v1"))return}catch(e){}if(document.documentElement.classList.contains("ad-np"))return;function open(){if(document.getElementById("mq-steps-bg"))return;var q=document.getElementById("daily-questions-container");if(!q||q.offsetParent===null||!q.querySelector(".predict-card"))return false;if(document.querySelector('[role="dialog"]:not([hidden])'))return false;var b=document.createElement("div");b.id="mq-steps-bg";b.className="mq-steps-bg";b.innerHTML='<div class="mq-steps" role="dialog" aria-modal="true" aria-labelledby="mq-steps-h"><button type="button" class="ms-x" aria-label="Close">&times;</button><span class="ms-tag">Free to play</span><h2 id="mq-steps-h">Win <b>$100</b> in 3 steps</h2><p class="ms-sub">It takes about a minute a day.</p><ol><li><i>1</i><div><strong>Answer all 3 calls</strong><span>Tap YES or NO on today\'s three questions.</span></div></li><li><i>2</i><div><strong>Lock in your calls</strong><span>Calls close at 7 PM ET, so get them in before then.</span></div></li><li><i>3</i><div><strong>Team up to win $100</strong><span>Invite 1 to 3 friends. The top group each week wins.</span></div></li></ol><button type="button" class="ms-go">Got it, let me play</button></div>';document.body.appendChild(b);function c(){try{localStorage.setItem("mq_steps_v1","1")}catch(e){}b.classList.remove("in");document.removeEventListener("keydown",k);setTimeout(function(){b.remove()},260)}function k(e){if(e.key==="Escape")c()}b.querySelector(".ms-go").onclick=c;b.querySelector(".ms-x").onclick=c;b.addEventListener("click",function(e){if(e.target===b)c()});document.addEventListener("keydown",k);requestAnimationFrame(function(){b.classList.add("in");b.querySelector(".ms-go").focus()});return true}var n=0,t=setInterval(function(){if(open()!==false||++n>20)clearInterval(t)},700)})();</script>
 </body>
 </html>

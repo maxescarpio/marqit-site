@@ -1526,3 +1526,24 @@ html.inapp-b #google-auth-btn{display:none !important}
 .top-clock .tc-v{font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:28px;line-height:1;letter-spacing:.04em;color:#F6C430}
 html body .mq-slate{display:none !important}
 @media (max-width:700px){.top-clock .tc-l{display:none}.top-clock .tc-v{font-size:22px}}
+
+/* "Win $100 in 3 steps" pop-up: shown once per browser on Play. */
+.mq-steps-bg{position:fixed;inset:0;z-index:99990;background:rgba(8,9,11,.72);display:flex;align-items:center;justify-content:center;padding:18px;opacity:0;transition:opacity .25s ease}
+.mq-steps-bg.in{opacity:1}
+.mq-steps{position:relative;width:100%;max-width:420px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px 24px 22px;box-shadow:0 24px 60px rgba(0,0,0,.55);transform:translateY(14px) scale(.98);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.mq-steps-bg.in .mq-steps{transform:none}
+.mq-steps .ms-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#4fb286;background:rgba(79,178,134,.12);border-radius:20px;padding:4px 10px}
+.mq-steps h2{margin:12px 0 4px;font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:44px;line-height:.95;color:var(--ink);letter-spacing:.01em}
+.mq-steps h2 b{color:#F6C430;font-weight:800}
+.mq-steps .ms-sub{font-size:14px;color:var(--ink-soft);margin:0 0 18px}
+.mq-steps ol{list-style:none;margin:0 0 20px;padding:0;position:relative}
+.mq-steps ol::before{content:"";position:absolute;left:15px;top:20px;bottom:20px;width:2px;background:var(--line)}
+.mq-steps li{position:relative;display:flex;gap:14px;align-items:flex-start;padding:7px 0}
+.mq-steps li i{flex:none;width:32px;height:32px;border-radius:50%;background:#F6C430;color:#17191D;font-style:normal;font-weight:800;font-size:16px;font-family:'Big Shoulders Display',sans-serif;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+.mq-steps li:last-child i{background:#4fb286}
+.mq-steps li strong{display:block;font-size:16px;font-weight:700;color:var(--ink);line-height:1.25}
+.mq-steps li span{display:block;font-size:13px;color:var(--ink-soft);margin-top:1px}
+.mq-steps .ms-go{display:block;width:100%;border:none;border-radius:12px;background:#F6C430;color:#17191D;font-size:16px;font-weight:800;padding:14px;cursor:pointer}
+.mq-steps .ms-x{position:absolute;top:10px;right:12px;width:32px;height:32px;border:none;background:none;color:var(--ink-soft);font-size:22px;line-height:1;cursor:pointer;border-radius:8px}
+.mq-steps .ms-x:hover{background:rgba(255,255,255,.07)}
+@media (max-width:480px){.mq-steps{padding:22px 18px 18px}.mq-steps h2{font-size:38px}}
