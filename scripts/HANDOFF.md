@@ -3,7 +3,7 @@
 Read CLAUDE.md first (standing rules), then this. Owner: Max. He wants short, plain replies ("like I'm 5"), no lawyer talk about giveaways, and never a PR (commit + push straight to `main`). Cloudflare deploys in ~60-80s; check https://playmarqit.com with `?r=N` cache-bust and report in a line or two.
 
 ## Setup facts
-- Repo `/home/claude/marqit-site`: static site, `app.js` renders the game. After ANY `app.js` edit run `scripts/minify.sh` and bump `app.min.js?v=` in `index.html` (currently `20261208f`). `redesign.css` loads last and `!important` beats inline styles; its version is `20261209b`.
+- Repo `/home/claude/marqit-site`: static site, `app.js` renders the game. After ANY `app.js` edit run `scripts/minify.sh` and bump `app.min.js?v=` in `index.html` (currently `20261208f`). `redesign.css` loads last and `!important` beats inline styles; its version is `20261209c`.
 - If Bash is refused by the privacy plugin on commands that touch `app.js`, use Read/Edit instead. Do not work around it.
 - Supabase project `ivapcztkasjfetntkzxy`. Tables: `daily_questions` (question_date, category 'sports'|'pop_culture', slot 1-3, lock_time, resolution_criteria, resolved, voided), `question_visuals` (question_id, subject_name, subject_image_url, vs_name, vs_image_url), `predictions`, `guest_predictions`, `sports_games`, `team_leaders` (key like 'NBA:18').
 - Photos: ESPN headshots `https://a.espncdn.com/i/headshots/<nba|nfl>/players/full/<id>.png` or `https://playmarqit.com/question-photos/<name>-<date>.png`. IDs used: Brunson 3934672, Towns 3136195, Sengun 4871144, LeBron 1966, Watt 3045282, Lawrence 4360310, Parker Washington 4432620.
@@ -18,12 +18,12 @@ A slate is three questions for ONE day, and every question must be about an even
 - Dec 10 (Thu): Patriots beat Vikings (TNF); Vikings+Patriots total over 43.5 (line not verified against a sportsbook); LeBron over 17.5 pts vs Pistons (line from season avg 17.4).
 - Dec 11 (Fri): Fury vs Joshua lasts more than 9.5 rounds; Celtics beat Spurs in NBA Cup final; Wembanyama over 32 pts in the final.
 - Dec 14 (Mon): Steelers beat Jaguars (MNF, 8:15 PM ET); Parker Washington scores a TD (voided if he doesn't play, he may be injured); Karl-Anthony Towns over 19.5 pts vs Rockets (8:30 PM ET; line is a guess from conflicting averages, 21.5 would be harder).
-- Dec 15 (Tue): NOT BUILT. Real events: Spurs at Cavaliers 8 PM ET (NBC), Nuggets at Trail Blazers 11 PM ET (NBC), 3 NHL games at 8 PM ET (Jets-Blues, Kraken-Predators, Maple Leafs-Wild). I proposed: Spurs beat Cavs, Jokic points over/under, one NHL game or a pop-culture event. Waiting for Max's yes or swaps. Re-verify the NBA times first (they came from a stored ESPN copy).
+- Dec 15 (Tue): BUILT (check script clean): Spurs beat Cavs (8 PM ET, NBC); Jokic over 8.5 assists vs Blazers (11 PM ET, NBC; assists chosen since APG ~9.0 on every source, points avg conflicted 21-25); Mitchell over 25.5 pts vs Spurs (line ~ his 25.3 PPG, a guess). NHL skipped: sources disagree on start times (Daily Faceoff says 9 PM ET, not 8). Next: Dec 16 (NBA: Wizards-Celtics, Clippers-Hornets, Suns-Pistons at 7 PM, Bulls-Spurs 8 PM ET).
 
 ## Site state (live)
 - Front page is the morning layout plus: clock in the top bar (`#top-clock`), a first-visit "Win $100 in 3 steps" pop-up (once per browser via localStorage `mq_steps_v1`, skipped for ad traffic), and today's CSS: Log in white outline, Sign up solid green, invite progress bar green, brighter "request a prediction" box (`#play-suggest .sg-box`).
 - Lesson: Max hated my one-screen layout rebuild on phone. For design, show options first and let him pick; no big rebuilds. His three goals, in his order: timer (done), the $100 made obvious (he picked prize design A, "three short steps next to the big $100", which is only partly done via the pop-up), then the three questions visible right away without scrolling. Still open: $100 at the top of the page and questions above the fold. Do this with mockups he can pick from.
-- Not yet checked on a phone: the pop-up and today's CSS.
+- Dec 9 (afternoon): "Share your results" box now matches the request box (#242830, grey border, green button); Log in is now green-outlined (border #4FA37C, text #8FD6B1) to pair with solid-green Sign up. Not yet checked on a phone: the pop-up and today's CSS.
 
 ## Next steps (in order)
 1. Ask Max / get his OK, then build Dec 15 (and keep going a few days ahead, one slate at a time).
