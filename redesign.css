@@ -1547,3 +1547,17 @@ html body .mq-slate{display:none !important}
 .mq-steps .ms-x{position:absolute;top:10px;right:12px;width:32px;height:32px;border:none;background:none;color:var(--ink-soft);font-size:22px;line-height:1;cursor:pointer;border-radius:8px}
 .mq-steps .ms-x:hover{background:rgba(255,255,255,.07)}
 @media (max-width:480px){.mq-steps{padding:22px 18px 18px}.mq-steps h2{font-size:38px}}
+
+/* Dec 9: clearer Log in / Sign up on laptop, calmer invite bar, easier-to-see "request a prediction" box */
+html body #nav-login-btn{color:#FFFFFF !important;border:1.5px solid rgba(244,244,241,.85) !important;background:transparent !important}
+html body #nav-login-btn:hover{border-color:#FFFFFF !important;background:rgba(255,255,255,.08) !important}
+html body #nav-signup-btn{background:#4FA37C !important;color:#0F1A15 !important;border:none !important;font-weight:700 !important}
+html body #nav-signup-btn:hover{background:#5DB88E !important}
+html body #goal-invite-progress div[style*="linear-gradient"]{background:#4FA37C !important}
+html body #play-suggest .sg-box{background:#242830 !important;border:1.5px solid #6A707C !important}
+html body #play-suggest .sg-title{font-size:18px !important;color:#FFFFFF !important}
+html body #play-suggest .sg-sub{color:#C3C7D0 !important}
+html body #play-suggest .sg-pills{background:#181B21 !important;border:1.5px solid #6A707C !important}
+html body #play-suggest .sg-pills button{color:#E6E8EC !important}
+html body #play-suggest .sg-pills button.on{background:#4FA37C !important;color:#0F1A15 !important}
+html body #play-suggest input,html body #play-suggest textarea{border:1.5px solid #6A707C !important;background:#14171C !important;color:#FFFFFF !important}
