@@ -3346,6 +3346,34 @@
     });
   }
 
+  // Small "Copied" note at the bottom of the screen (used by the one-tap share and invite buttons).
+  function mqShowNote(msg){
+    var old = document.getElementById('mq-note'); if(old) old.remove();
+    var n = document.createElement('div');
+    n.id = 'mq-note'; n.setAttribute('role', 'status'); n.textContent = msg;
+    document.body.appendChild(n);
+    requestAnimationFrame(function(){ n.classList.add('on'); });
+    setTimeout(function(){ n.classList.remove('on'); setTimeout(function(){ n.remove(); }, 250); }, 2400);
+  }
+  // Copies text to the clipboard and shows the note. If the browser refuses, calls onFail (the full share sheet).
+  function mqCopyWithNote(str, onFail){
+    function ok(){ mqShowNote('Copied. Paste it anywhere.'); }
+    function legacy(){
+      try{
+        var ta = document.createElement('textarea');
+        ta.value = str; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:-1000px;opacity:0';
+        document.body.appendChild(ta); ta.select();
+        var copied = document.execCommand('copy'); ta.remove();
+        if(copied){ ok(); return; }
+      }catch(e){}
+      if(onFail) onFail();
+    }
+    try{
+      if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(str).then(ok, legacy); return; }
+    }catch(e){}
+    legacy();
+  }
+
   // ===== One share sheet for everything =====
   // opts: { title, text, url, packaged?: {file, blob}, filename? }
   // Wordle style: the result is plain text (emoji row + link) that goes straight into the app.
@@ -3358,6 +3386,20 @@
     var full = (text + '\n' + url).trim();
     var packaged = opts.packaged || null;
     var isPhone = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform));
+    // One tap for everything. Phone: the phone's own share menu opens (with the picture when there is one).
+    // Computer: the message and link are copied and a small "Copied" note shows. The full sheet below is only the fallback
+    // (opts.sheet) when the phone has no share menu or the computer will not let us copy.
+    if(!opts.sheet){
+      var openFullSheet = function(){ mqOpenShareSheet(Object.assign({}, opts, { sheet: true, direct: false })); };
+      if(isPhone && navigator.share){
+        var canSendFile = !!(packaged && navigator.canShare && navigator.canShare({ files: [packaged.file] }));
+        var sharePayload = canSendFile ? { title: opts.title || 'Marqit', text: full, files: [packaged.file] } : { title: opts.title || 'Marqit', text: text, url: url };
+        navigator.share(sharePayload).catch(function(e){ if(!e || e.name !== 'AbortError') openFullSheet(); });
+        return;
+      }
+      mqCopyWithNote(full, openFullSheet);
+      return;
+    }
     // opts.direct (invite buttons): one tap. Phone opens the native share sheet at once; computer copies the invite first.
     var autoCopied = false;
     if(opts.direct){

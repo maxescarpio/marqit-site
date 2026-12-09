@@ -1,11 +1,13 @@
-// morning-brief: Marqit+ daily email with the history for today's questions.
+// morning-brief: Marqit+ daily email (and app/browser push) with the history for today's questions.
 // Triggered by Supabase Cron (service role key as the Authorization header).
 // Secrets: RESEND_API_KEY. Opt-in only (profiles.notify_morning_brief). Sends nothing when
-// today has no admin-approved insights. Optional body: { "test_email": "you@example.com" } sends only to that address.
+// today has no admin-approved insights. Optional body: { "test_email": "you@example.com" } sends only to that address
+// (and no pushes).
 //
 // Sent only to paying members (the same statuses as is_marqit_plus() in the database). Payments are live.
 // Personalised: questions that mention a team or topic the member follows (user_follows) come first with a
 // "Your team" tag; then their favourite category (profiles.favorite_category); then the usual order.
+// Push: members with notifications on (profiles.notify_push) also get a short push with their top question and the lean.
 
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
@@ -14,6 +16,18 @@ const LABELS: Record<string, string> = { sports: 'Sports', pop_culture: 'Pop cul
 
 function esc(s: string): string {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+// Sends through send-push (browsers and the iPhone app). True only if at least one device got it.
+async function sendPush(supabaseUrl: string, key: string, userId: string, title: string, body: string, tag: string): Promise<boolean> {
+  const res = await fetch(supabaseUrl + '/functions/v1/send-push', {
+    method: 'POST',
+    headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ user_id: userId, title, body, url: 'https://playmarqit.com/', tag })
+  }).catch(() => null);
+  if (!res || !res.ok) return false;
+  const j = await res.json().catch(() => ({} as any));
+  return (j.sent || 0) > 0;
 }
 
 Deno.serve(async (req: Request) => {
@@ -44,12 +58,17 @@ Deno.serve(async (req: Request) => {
     const items = (qs || []).filter((q: any) => byQ[q.id]);
     if (!items.length) return new Response(JSON.stringify({ sent: 0, reason: 'no approved insights today' }), { status: 200 });
 
+    const leanText = (r: any): string => {
+      if (!r || !r.lean_yes_pct || !r.lean_basis) return '';
+      const yes = r.lean_yes_pct;
+      return yes === 50 ? 'Toss-up' : (yes > 50 ? 'YES ' + yes : 'NO ' + (100 - yes)) + '%';
+    };
+
     const renderBlock = (q: any, i: number, total: number, tag: string | null) => {
       const r = byQ[q.id];
       let lean = '';
       if (r.lean_yes_pct && r.lean_basis) {
-        const yes = r.lean_yes_pct;
-        const side = yes === 50 ? 'Toss-up' : (yes > 50 ? 'YES ' + yes : 'NO ' + (100 - yes)) + '%';
+        const side = leanText(r);
         lean = `<p style="margin:8px 0 0;font-size:13px;"><b>Lean: ${esc(side)}</b> <span style="color:#4B4E55;">${esc(r.lean_basis)}</span></p>`;
       }
       const lis = (r.bullets || []).map((b: string) => `<li style="margin:4px 0;">${esc(b)}</li>`).join('');
@@ -60,7 +79,7 @@ Deno.serve(async (req: Request) => {
         <ul style="margin:0;padding-left:18px;font-size:14px;line-height:1.45;color:#17191D;">${lis}</ul>${lean}</div>`;
     };
 
-    const { data: allOptIn, error: pErr } = await admin.from('profiles').select('id, username, favorite_category').eq('notify_morning_brief', true);
+    const { data: allOptIn, error: pErr } = await admin.from('profiles').select('id, username, favorite_category, notify_push').eq('notify_morning_brief', true);
     if (pErr) return new Response(JSON.stringify({ error: pErr.message }), { status: 500 });
     const optInIds = (allOptIn || []).map((p: any) => p.id);
     const payingIds = new Set<string>();
@@ -74,14 +93,8 @@ Deno.serve(async (req: Request) => {
     }
     const profiles = (allOptIn || []).filter((p: any) => payingIds.has(p.id));
 
-    let sent = 0, failed = 0;
+    let sent = 0, failed = 0, pushed = 0;
     for (const p of profiles || []) {
-      const { data: u } = await admin.auth.admin.getUserById(p.id);
-      const email = u?.user?.email;
-      if (!email) { failed++; continue; }
-      if (testEmail && email.toLowerCase() !== testEmail) continue;
-      const { data: tok } = await admin.rpc('generate_unsubscribe_token', { p_user_id: p.id });
-      const unsub = `https://playmarqit.com/unsubscribe.html?uid=${p.id}&token=${tok || ''}&kind=brief`;
       // Personalise: followed teams/topics first, then the favourite category, then the usual order.
       const myFollows = followsBy[p.id] || [];
       const scored = items.map((q: any, idx: number) => {
@@ -89,6 +102,22 @@ Deno.serve(async (req: Request) => {
         const hit = myFollows.find((f) => f && text.indexOf(f.toLowerCase()) !== -1) || null;
         return { q, idx, hit, fav: p.favorite_category && q.category === p.favorite_category ? 1 : 0 };
       }).sort((x: any, y: any) => (y.hit ? 1 : 0) - (x.hit ? 1 : 0) || y.fav - x.fav || x.idx - y.idx);
+
+      // Push (app and browsers): their top question and the lean. Not sent in test mode.
+      if (!testEmail && p.notify_push) {
+        const top = scored[0].q;
+        const lean = leanText(byQ[top.id]);
+        const text = String(top.question_text || '');
+        const body = (text.length > 90 ? text.slice(0, 87) + '...' : text) + (lean ? ' Lean: ' + lean + '.' : '');
+        if (await sendPush(supabaseUrl, serviceRoleKey, p.id, 'Your Marqit morning brief', body, 'morning-brief-' + todayET)) pushed++;
+      }
+
+      const { data: u } = await admin.auth.admin.getUserById(p.id);
+      const email = u?.user?.email;
+      if (!email) { failed++; continue; }
+      if (testEmail && email.toLowerCase() !== testEmail) continue;
+      const { data: tok } = await admin.rpc('generate_unsubscribe_token', { p_user_id: p.id });
+      const unsub = `https://playmarqit.com/unsubscribe.html?uid=${p.id}&token=${tok || ''}&kind=brief`;
       const blocks = scored.map((x: any, i: number) => renderBlock(x.q, i, scored.length, x.hit)).join('');
       const nHits = scored.filter((x: any) => x.hit).length;
       const subject = nHits ? 'Your Marqit morning brief: ' + String(scored[0].hit).replace(/[\r\n]+/g, ' ').slice(0, 40) + (nHits > 1 ? ' and more' : '') : 'Your Marqit morning brief';
@@ -105,7 +134,7 @@ Deno.serve(async (req: Request) => {
       });
       if (r.ok) sent++; else failed++;
     }
-    return new Response(JSON.stringify({ sent, failed, date: todayET }), { status: 200 });
+    return new Response(JSON.stringify({ sent, failed, pushed, date: todayET }), { status: 200 });
   } catch (e) {
     return new Response(JSON.stringify({ error: String(e) }), { status: 500 });
   }

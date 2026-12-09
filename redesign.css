@@ -1583,3 +1583,8 @@ html body .sf-social a{width:40px;height:40px;align-items:center;justify-content
 html body .sf-social a:hover{color:#FFFFFF;border-color:#6A707C}
 html body .sf-legal{margin-top:36px !important;padding-top:20px !important;border-top:1px solid #2A2E36;font-size:12.5px;color:#9097A3}
 @media (max-width:900px){html body .site-foot-grid{grid-template-columns:1fr;gap:32px !important}html body .sf-links{grid-template-columns:1fr 1fr}}
+
+/* Dec 9 (4): small "Copied" note for the one-tap share and invite buttons */
+#mq-note{position:fixed;left:50%;bottom:96px;transform:translate(-50%,12px);z-index:9500;display:flex;align-items:center;gap:10px;background:#242830;color:#FFFFFF;border:1.5px solid #6A707C;border-radius:12px;padding:12px 18px;font-size:15px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;box-shadow:0 8px 24px rgba(0,0,0,.35);max-width:calc(100vw - 32px)}
+#mq-note::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;background:#4FA37C url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230F1A15' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/12px no-repeat}
+#mq-note.on{opacity:1;transform:translate(-50%,0)}
