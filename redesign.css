@@ -1562,9 +1562,24 @@ html body #play-suggest .sg-pills button{color:#E6E8EC !important}
 html body #play-suggest .sg-pills button.on{background:#4FA37C !important;color:#0F1A15 !important}
 html body #play-suggest input,html body #play-suggest textarea{border:1.5px solid #6A707C !important;background:#14171C !important;color:#FFFFFF !important}
 
-/* Dec 9 (2): "Share your results" box gets the same look as the request box; Log in is green-outlined */
-html body #share-section .share-card{background:#242830 !important;border:1.5px solid #6A707C !important;box-shadow:none !important}
+/* Dec 9 (2): "Share your results" panel matches the request box (one rounded panel, no inner box); Log in is green-outlined */
+html body .play-extras #share-section{background:#242830 !important;border:1.5px solid #6A707C !important;border-radius:16px !important;box-shadow:none !important}
+html body #share-section .share-card{background:none !important;border:0 !important;border-radius:0 !important;box-shadow:none !important;padding:0 !important}
 html body #share-section .share-head strong{color:#FFFFFF !important}
 html body #share-section .share-date,html body #share-section .share-foot,html body #share-section .share-cell-label{color:#C3C7D0 !important}
-html body #share-section .share-btn-primary{background:#4FA37C !important;color:#0F1A15 !important;border:none !important;font-weight:700 !important}
-html body #share-section .share-btn-primary:hover{background:#5DB88E !important}
+
+/* Dec 9 (3): footer in tidy groups: brand left; links, app badges, social stacked right, all lined up */
+html body .site-foot{padding:56px 0 28px !important;border-top:1px solid #2A2E36}
+html body .site-foot-grid{display:grid !important;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px 80px !important;align-items:start !important}
+html body .sf-brand{max-width:400px}
+html body .sf-right{display:flex !important;flex-direction:column !important;align-items:stretch !important;gap:0 !important;margin:0 !important;min-width:0 !important}
+html body .sf-links{display:grid !important;grid-template-columns:1fr 1fr 1fr 1fr;gap:14px 24px !important;padding-bottom:26px;border-bottom:1px solid #2A2E36}
+html body .sf-links a,html body .sf-links button{font-size:14.5px !important;font-weight:600}
+html body .sf-badges{display:flex !important;flex-wrap:wrap;align-items:center !important;gap:12px !important;margin:26px 0 0 !important}
+html body .sf-badges img{height:40px !important;width:auto !important;display:block;border-radius:8px}
+html body .sf-badges a,html body .sf-badges .sf-fazier{display:block;height:40px}
+html body .sf-social{display:flex !important;gap:10px !important;margin-top:22px;padding:0 !important;border:0 !important}
+html body .sf-social a{width:40px;height:40px;align-items:center;justify-content:center;border-radius:10px;background:#1E2128;border:1px solid #2E323A;color:#C3C7D0}
+html body .sf-social a:hover{color:#FFFFFF;border-color:#6A707C}
+html body .sf-legal{margin-top:36px !important;padding-top:20px !important;border-top:1px solid #2A2E36;font-size:12.5px;color:#9097A3}
+@media (max-width:900px){html body .site-foot-grid{grid-template-columns:1fr;gap:32px !important}html body .sf-links{grid-template-columns:1fr 1fr}}

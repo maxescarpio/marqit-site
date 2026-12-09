@@ -3,7 +3,7 @@
 Read CLAUDE.md first (standing rules), then this. Owner: Max. He wants short, plain replies ("like I'm 5"), no lawyer talk about giveaways, and never a PR (commit + push straight to `main`). Cloudflare deploys in ~60-80s; check https://playmarqit.com with `?r=N` cache-bust and report in a line or two.
 
 ## Setup facts
-- Repo `/home/claude/marqit-site`: static site, `app.js` renders the game. After ANY `app.js` edit run `scripts/minify.sh` and bump `app.min.js?v=` in `index.html` (currently `20261208f`). `redesign.css` loads last and `!important` beats inline styles; its version is `20261209c`.
+- Repo `/home/claude/marqit-site`: static site, `app.js` renders the game. After ANY `app.js` edit run `scripts/minify.sh` and bump `app.min.js?v=` in `index.html` (currently `20261208f`). `redesign.css` loads last and `!important` beats inline styles; its version is `20261209d`.
 - If Bash is refused by the privacy plugin on commands that touch `app.js`, use Read/Edit instead. Do not work around it.
 - Supabase project `ivapcztkasjfetntkzxy`. Tables: `daily_questions` (question_date, category 'sports'|'pop_culture', slot 1-3, lock_time, resolution_criteria, resolved, voided), `question_visuals` (question_id, subject_name, subject_image_url, vs_name, vs_image_url), `predictions`, `guest_predictions`, `sports_games`, `team_leaders` (key like 'NBA:18').
 - Photos: ESPN headshots `https://a.espncdn.com/i/headshots/<nba|nfl>/players/full/<id>.png` or `https://playmarqit.com/question-photos/<name>-<date>.png`. IDs used: Brunson 3934672, Towns 3136195, Sengun 4871144, LeBron 1966, Watt 3045282, Lawrence 4360310, Parker Washington 4432620.
