@@ -72,3 +72,7 @@ A slate is three questions for ONE day, and every question must be about an even
 - Open decisions for Max: add the 100-player condition to the $100 line? "Pick 3" (lottery name) vs "Call 3"? Check ad platform swimwear rules before paid.
 - Test motion-graphic ad (no people) was made at /home/claude/ad/marqit-ad.mp4 (12 s); rebuild graphics to 15 s once clips arrive.
 - Apple email Dec 10 6:20 PM: TestFlight "Marqit 1.0.2 (3) is ready to test". That is only the build being available to testers; App Review result still pending (Waiting for Review).
+
+## LinkedIn connection requests (Dec 10, evening)
+- Sent 3 requests, no note: Kurt Hansen (Motor Sports Media Group), Vince McKee (KEE On Sports Media), Jeremy Karp (Interstate 70 Sports Media). Verified in Sent list.
+- LinkedIn search says the monthly profile search limit is reached (only 3 results). Premium would lift it; 808 invites already pending. More requests need Max's call (Premium) or reusing the People You May Know / mutual-connection routes next month.
