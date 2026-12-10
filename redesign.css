@@ -1588,3 +1588,25 @@ html body .sf-legal{margin-top:36px !important;padding-top:20px !important;borde
 #mq-note{position:fixed;left:50%;bottom:96px;transform:translate(-50%,12px);z-index:9500;display:flex;align-items:center;gap:10px;background:#242830;color:#FFFFFF;border:1.5px solid #6A707C;border-radius:12px;padding:12px 18px;font-size:15px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;box-shadow:0 8px 24px rgba(0,0,0,.35);max-width:calc(100vw - 32px)}
 #mq-note::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;background:#4FA37C url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230F1A15' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/12px no-repeat}
 #mq-note.on{opacity:1;transform:translate(-50%,0)}
+
+/* Play screen top (Dec 10): $100 + lock timer in one box, 3-step strip, first question visible right away. */
+.mq-3steps{order:-8;list-style:none;display:flex;gap:6px;margin:8px 0 0;padding:0}
+.mq-3steps li{flex:1;min-width:0;display:flex;align-items:center;gap:7px;background:#1e2127;border:1px solid var(--line);border-radius:10px;padding:8px;font-size:12.5px;font-weight:600;line-height:1.15;color:var(--ink)}
+.mq-3steps i{flex:none;width:20px;height:20px;border-radius:50%;background:#F6C430;color:#17191D;font-style:normal;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.mq-3steps #mq-3steps-win{cursor:pointer;border-color:rgba(246,196,48,.55)}
+.gb-lock{display:none;font-size:13px;color:var(--ink-soft);margin-top:6px;white-space:nowrap}
+.gb-lock b{color:#F6C430;font-size:22px;letter-spacing:1px;margin-left:4px;font-variant-numeric:tabular-nums}
+@media (max-width:640px){
+  #sched-today,#news-ticker{display:none !important}
+  #top-clock{display:none !important}
+  nav .wrap{padding-top:8px !important;padding-bottom:8px !important}
+  #nav-login-btn,#nav-signup-btn{padding:7px 12px !important;font-size:13px !important;white-space:nowrap}
+  #goal-banner{margin-top:6px !important;padding:10px 14px !important}
+  #goal-banner .gb-desc,#goal-banner #goal-invite-btn,#goal-banner>div:nth-child(6){display:none !important}
+  #goal-banner .gb-lock{display:block}
+  #goal-banner .gb-lock[hidden]{display:none !important}
+  #goal-banner #goal-guest-note{font-size:11px !important;padding:6px 9px !important;margin-top:8px !important}
+  .predict-card.awaiting .mq-chips,.predict-card.awaiting .coach,.predict-card.awaiting .crowd-bar,.predict-card.awaiting .trend-wrap,.predict-card.awaiting .ticket-foot,.predict-card.awaiting details{display:none !important}
+  .predict-card.awaiting .ticket-q{font-size:24px !important;line-height:1.1 !important}
+  .mq-3steps{margin-top:6px !important}
+}

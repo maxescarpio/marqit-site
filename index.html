@@ -63,7 +63,7 @@
 <noscript><style>.cta-band,.site-foot{visibility:visible!important}</style></noscript>
 <link rel="stylesheet" href="style.css?v=20261206b">
 <link rel="stylesheet" href="refresh.css?v=20261202a">
-<link rel="stylesheet" href="redesign.css?v=20261209f">
+<link rel="stylesheet" href="redesign.css?v=20261210a">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -437,7 +437,8 @@
         <div style="font-family:'Big Shoulders Display',sans-serif; font-weight:800; font-size:60px; line-height:0.9; color:#F6C430; text-shadow:0 1px 0 rgba(0,0,0,0.35);">$100</div>
         <div style="min-width:0;">
           <div style="font-family:'Big Shoulders Display',sans-serif; font-weight:700; font-size:19px; letter-spacing:.4px; text-transform:uppercase; color:var(--ink);">Weekly group prize</div>
-          <div style="font-size:13px; color:var(--ink-soft); margin-top:2px;">Team up with 1 to 3 friends. The top group each week wins a $100 gift card.</div>
+          <div class="gb-desc" style="font-size:13px; color:var(--ink-soft); margin-top:2px;">Team up with 1 to 3 friends. The top group each week wins a $100 gift card.</div>
+          <div class="gb-lock" id="gb-lock" hidden>Questions lock in <b id="gb-lock-v">00:00:00</b></div>
         </div>
       </div>
       <div style="height:8px; background:rgba(255,255,255,0.10); border-radius:6px; margin-top:12px; overflow:hidden;"><div id="goal-bar" style="height:100%; width:0; background:linear-gradient(90deg,#FF9426,#F6C430); border-radius:6px; transition:width .6s ease;"></div></div>
@@ -447,6 +448,7 @@
       <div style="font-size:11px; color:var(--ink-soft); margin-top:8px; opacity:.85;">Starts when we reach 100 players. Free to play. The group with the most combined points for the week wins.</div>
       <div id="goal-guest-note" style="display:none; font-size:12px; font-weight:600; color:var(--ink); margin-top:10px; padding:9px 11px; border-radius:9px; background:rgba(255,255,255,0.06); border:1px solid var(--line);">Playing as a guest? Guest calls don't count toward the weekly prize. Sign up free to play for it.</div>
     </div>
+    <ol class="mq-3steps" id="mq-3steps" aria-label="How to win $100"><li><i>1</i><span>Answer 3 questions</span></li><li><i>2</i><span>Submit your calls</span></li><li id="mq-3steps-win" role="button" tabindex="0"><i>3</i><span>Win $100</span></li></ol>
     <!-- Waiting on you: incoming buddy / rival / group requests. Lives below the three questions so nothing sits between a player and today's calls; the profile bell dot still flags new requests. -->
     <div id="pending-requests-card" style="display:none; max-width:480px; margin-top:28px; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px 18px;">
       <div style="font-size:12px; font-weight:700; color:var(--ink-soft); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:10px;">Waiting on you</div>
@@ -1048,6 +1050,7 @@ setTimeout(go,7000)})();</script>
 
 <div id="thread-view" class="thread-view" hidden role="dialog" aria-modal="true" aria-label="Discussion"><div class="thread-inner" id="thread-inner"></div></div>
 <script>(function(){var c=document.getElementById("top-clock"),o=document.getElementById("top-clock-v");if(!c||!o)return;function t(){var v=document.getElementById("daily-timer-value"),q=document.getElementById("daily-questions-container"),x=v&&v.textContent.trim();if(x&&q&&q.offsetParent!==null){if(o.textContent!==x)o.textContent=x;c.hidden=false}else c.hidden=true}setInterval(t,500);t()})();</script>
+<script>(function(){var g=document.getElementById("gb-lock"),o=document.getElementById("gb-lock-v");if(!g||!o)return;function t(){var v=document.getElementById("daily-timer-value"),q=document.getElementById("daily-questions-container"),x=v&&v.textContent.trim();if(x&&q&&q.offsetParent!==null){if(o.textContent!==x)o.textContent=x;g.hidden=false}else g.hidden=true}setInterval(t,500);t();var w=document.getElementById("mq-3steps-win");function go(){var b=document.getElementById("goal-invite-btn");if(b)b.click()}if(w){w.addEventListener("click",go);w.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}})}})();</script>
 <script>(function(){try{if(localStorage.getItem("mq_steps_v1"))return}catch(e){}if(document.documentElement.classList.contains("ad-np"))return;function open(){if(document.getElementById("mq-steps-bg"))return;var q=document.getElementById("daily-questions-container");if(!q||q.offsetParent===null||!q.querySelector(".predict-card"))return false;if(document.querySelector('[role="dialog"]:not([hidden])'))return false;var b=document.createElement("div");b.id="mq-steps-bg";b.className="mq-steps-bg";b.innerHTML='<div class="mq-steps" role="dialog" aria-modal="true" aria-labelledby="mq-steps-h"><button type="button" class="ms-x" aria-label="Close">&times;</button><span class="ms-tag">Free to play</span><h2 id="mq-steps-h">Win <b>$100</b> in 3 steps</h2><p class="ms-sub">It takes about a minute a day.</p><ol><li><i>1</i><div><strong>Answer all 3 calls</strong><span>Tap YES or NO on today\'s three questions.</span></div></li><li><i>2</i><div><strong>Submit your calls</strong><span>Hit the button at the bottom. Calls close at 7 PM ET.</span></div></li><li><i>3</i><div><strong>Team up to win $100</strong><span>Invite 1 to 3 friends. The top group each week wins.</span></div></li></ol><button type="button" class="ms-go">Got it, let me play</button></div>';document.body.appendChild(b);function c(){try{localStorage.setItem("mq_steps_v1","1")}catch(e){}b.classList.remove("in");document.removeEventListener("keydown",k);setTimeout(function(){b.remove()},260)}function k(e){if(e.key==="Escape")c()}b.querySelector(".ms-go").onclick=c;b.querySelector(".ms-x").onclick=c;b.addEventListener("click",function(e){if(e.target===b)c()});document.addEventListener("keydown",k);requestAnimationFrame(function(){b.classList.add("in");b.querySelector(".ms-go").focus()});return true}var n=0,t=setInterval(function(){if(open()!==false||++n>20)clearInterval(t)},700)})();</script>
 </body>
 </html>
