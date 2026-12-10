@@ -57,3 +57,9 @@ A slate is three questions for ONE day, and every question must be about an even
 
 ## Play-screen redesign (Dec 10)
 - Phone: big $100 box with lock timer, 3-step strip (step 3 opens invite), first question YES/NO visible above the pick-dock. Hidden on phone: Invite button, events strip, news ticker, chips/crowd/trend on unanswered cards. Commit f42b300. Desktop not re-checked.
+
+## iOS 1.0.2 submitted (Dec 10, 2026)
+- Export compliance answered ("None of the algorithms"), version 1.0.2 created, build 3 attached, "What's New" saved, auto-release on.
+- Submitted for App Review at 4:2x PM. Status: Waiting for Review (up to 48 hrs; Apple emails when done).
+- Optional later: set ITSAppUsesNonExemptEncryption=false in Info.plist so the question isn't asked per build. EU trader status is Max's account item.
+- LinkedIn: 20 messages sent Dec 10 total. Batch 3 (10 more) runs Dec 11 10 AM ET.
