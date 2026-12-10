@@ -65,3 +65,10 @@ A slate is three questions for ONE day, and every question must be about an even
 - LinkedIn: 20 messages sent Dec 10 total. Batch 3 (10 more) runs Dec 11 10 AM ET.
 - Dec 10 later: big $100 box and timer box removed on phone; each unanswered question card has a small "$100 weekly prize / Locks in" line (script in index.html adds it). Commit 6aac7fb. Guest note hidden on phone. Next: Leaderboard redesign (preview first, Max wants to approve before live).
 - Dec 10: desktop Play top now matches phone (commit 3bd1a96). 3 steps wording: Answer 3 questions / Submit your predictions / Win $100 (short version on phone). The iPhone app loads playmarqit.com (capacitor server.url), so it gets the same page with no new build. Dock still says "0 of 3 picked" (in app.js; Max may want that word changed).
+
+## Ad shoot (Dec 10) — plan for when we record
+- Model release ready: `scripts/Marqit-Model-Release.pdf` (1 page, Grand Media Group design, Florida law). Each model signs BEFORE filming, fill in payment, keep copy of photo ID. Not lawyer-reviewed yet.
+- 15-sec script, 3 girls (18+), pool, 10 AM-2 PM: G1 "Pick me!" / G2 "No, pick me!" / G3 "Pick 3." / G3 "Make 3 calls every day on Marqit." (phone shows 3 taps) / G3 "Points add up all week. Top group wins $100. It's that simple." / All "Play free!" + playmarqit.com. Put MARQIT + "free daily game" on screen from frame 1.
+- Open decisions for Max: add the 100-player condition to the $100 line? "Pick 3" (lottery name) vs "Call 3"? Check ad platform swimwear rules before paid.
+- Test motion-graphic ad (no people) was made at /home/claude/ad/marqit-ad.mp4 (12 s); rebuild graphics to 15 s once clips arrive.
+- Apple email Dec 10 6:20 PM: TestFlight "Marqit 1.0.2 (3) is ready to test". That is only the build being available to testers; App Review result still pending (Waiting for Review).
