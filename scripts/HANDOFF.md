@@ -63,3 +63,4 @@ A slate is three questions for ONE day, and every question must be about an even
 - Submitted for App Review at 4:2x PM. Status: Waiting for Review (up to 48 hrs; Apple emails when done).
 - Optional later: set ITSAppUsesNonExemptEncryption=false in Info.plist so the question isn't asked per build. EU trader status is Max's account item.
 - LinkedIn: 20 messages sent Dec 10 total. Batch 3 (10 more) runs Dec 11 10 AM ET.
+- Dec 10 later: big $100 box and timer box removed on phone; each unanswered question card has a small "$100 weekly prize / Locks in" line (script in index.html adds it). Commit 6aac7fb. Guest note hidden on phone. Next: Leaderboard redesign (preview first, Max wants to approve before live).
