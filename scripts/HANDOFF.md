@@ -43,3 +43,11 @@ A slate is three questions for ONE day, and every question must be about an even
 3. Look at the new colors on a phone and laptop.
 4. Unverified: the earlier "latest call" and "picture bug" fixes (Max asked about them; the picture bug was never pinned down).
 5. Older pending ideas, only if he brings them up: Meta $140 ad test, video ads from his own recordings.
+
+## LinkedIn outreach (Dec 10, ~1:30 PM ET)
+- Message format (Max approved): "Hi NAME. I'm currently building Marqit, a daily prediction game. I came across your background and [your work at / what you're building at] COMPANY. I'd love to chat"
+- Do NOT message anyone who invited Max first: Pratik Sharma, Sebastian Momtazi, Aram Khachaturyan, Ellie Barnett-White, Jo Madden (plus the earlier do-not-message list).
+- SENT Dec 10 (10): Utsav Jain, Spencer McLaughlin, Tyler Kreitz, Alexander Katson, Ty Small, Keith Stein, Gilles Gallant, Jon Chik, Alex Blynn, Sonny Giuliano.
+- NEXT (about 10/day, Max approved the wording): Jake Johnson, Shivali Nathta, Daniel Son, Michael Barner, then the Dec 8 and Dec 7 connections. Still need a company check: Ryan Knight, Brendan Murphy, Justin Herzig, Sky Carrizo, Xavier Davis. Nicholas DiNapoli connected Dec 10 (not reviewed).
+- Tip: set the Chrome window to 1470x900 so the Send button is visible; use the connections search box, then Message.
+- Also today: iOS 1.0.2 (3) uploaded to App Store Connect, not yet attached or submitted; Dec 17 slate added (no player photos yet); Twilio closed and cleaned up.
