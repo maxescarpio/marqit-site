@@ -54,3 +54,6 @@ A slate is three questions for ONE day, and every question must be about an even
 - Tip: set the Chrome window to 1470x900 so the Send button is visible; use the connections search box, then Message.
 - Also today: iOS 1.0.2 (3) uploaded to App Store Connect, not yet attached or submitted; Dec 17 slate added (no player photos yet); Twilio closed and cleaned up.
 - Dec 10 later: Dec 17 player photos added in question_visuals (LeBron 1966 vs Flagg 5041939; Brunson 3934672 vs Booker 3136193; Purdy 4361741 vs Herbert 4038941). NBA times confirmed by two sources. iOS 1.0.2 build 3 is processed in App Store Connect but shows "Missing Compliance" (encryption question); needs Max's yes, then attach to a 1.0.2 version; submit only on his go. LinkedIn batch 3 scheduled for Dec 11 10 AM ET. Company lookups: Ryan Knight = Broad Street Sports founder (student at Rowan), Brendan Murphy = student, Xavier Davis = Navy Federal (skip), Justin Herzig = no company shown.
+
+## Play-screen redesign (Dec 10)
+- Phone: big $100 box with lock timer, 3-step strip (step 3 opens invite), first question YES/NO visible above the pick-dock. Hidden on phone: Invite button, events strip, news ticker, chips/crowd/trend on unanswered cards. Commit f42b300. Desktop not re-checked.
