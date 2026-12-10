@@ -36,6 +36,7 @@ A slate is three questions for ONE day, and every question must be about an even
 - Untested: nothing can be sent until the Apple key exists. After setting secrets, test with one real device via a send-push call.
 
 ## Next steps (in order)
+0. HISTORY & LEAN RULE (Dec 10): every new slate must also get researched rows in question_insights (source 'claude', status 'approved', 5 bullets ending "helps/hurts YES", lean_yes_pct, lean_basis), written from sports_context(question_id) + team_leaders + a web check. The hourly draft-insights job only covers today+2 days, cannot use ESPN data for player-only questions (no team name in the text), and its AI helper has a small daily cap, so those stay on the generic 'baseline' placeholder. ALSO: if a question's text is ever edited, rewrite its insight row too (Dec 10 slot 3 showed a Nuggets/Warriors lean under a LeBron question). Done so far: Dec 10 slots 2-3, Dec 11 slot 3. Still baseline (fill when they enter the window): Dec 12 slot 3, Dec 13 slot 3, Dec 14 all, Dec 15 all, Dec 16 all.
 1. Ask Max / get his OK, then build Dec 17 (and keep going a few days ahead, one slate at a time). Dec 15 and 16 are built. Claude in Chrome was not connected last session, so share box/footer/Log in were NOT visually re-checked signed-in or on a phone; do that when a browser is available.
 2. $100 visibility and questions above the fold: show 2-3 simple options on the real site, he picks.
 3. Look at the new colors on a phone and laptop.
