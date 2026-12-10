@@ -1647,3 +1647,11 @@ html body .sf-legal{margin-top:36px !important;padding-top:20px !important;borde
   .mq-3steps i{width:22px !important;height:22px !important;font-size:12px !important}
   .mq-3steps #mq-3steps-win{color:#F6C430}
 }
+
+#mq-step-pop{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:24px}
+#mq-step-pop .msp-c{position:relative;background:#1e2127;border:1px solid #343841;border-radius:16px;padding:20px 22px;max-width:340px;width:100%;text-align:left}
+#mq-step-pop b{display:block;font-size:18px;color:#fff;margin:0 24px 8px 0}
+#mq-step-pop p{margin:0;font-size:15px;line-height:1.4;color:var(--ink-soft)}
+#mq-step-pop .msp-c>button:not(.msp-x){margin-top:16px;width:100%;padding:12px;border:0;border-radius:10px;background:#6fb08a;color:#10231a;font-weight:700;font-size:15px;cursor:pointer}
+#mq-step-pop .msp-x{position:absolute;top:8px;right:10px;background:none;border:0;color:#9aa0aa;font-size:24px;line-height:1;cursor:pointer}
+.mq-3steps li[data-step]{cursor:pointer}
