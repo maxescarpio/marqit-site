@@ -1633,3 +1633,17 @@ html body .sf-legal{margin-top:36px !important;padding-top:20px !important;borde
 .mq-pill{display:none;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px;font-size:12.5px;color:var(--ink-soft)}
 .mq-pill b{color:#F6C430;font-variant-numeric:tabular-nums}
 .mq-pill .p100{color:#6fb08a;font-weight:700}
+
+/* Desktop Play top (Dec 10): same as phone. No big $100 box, small prize + timer line in each card, one centered 1-2-3 line. */
+@media (min-width:641px){
+  #goal-banner{display:none !important}
+  .mq-pill{display:flex !important}
+  .predict-card:not(.awaiting) .mq-pill{display:none !important}
+  .predict-card.awaiting .mq-chips{display:none !important}
+  .mq-pill{font-size:13px;margin:0 0 12px}
+  .mq-3steps{justify-content:center !important;gap:0 !important;margin:18px 0 16px !important}
+  .mq-3steps li{flex:none !important;background:none !important;border:0 !important;padding:0 28px !important;font-size:16px !important;position:relative;white-space:nowrap}
+  .mq-3steps li+li:before{content:"";position:absolute;left:-2px;top:50%;width:7px;height:7px;border-top:1.5px solid #6E737D;border-right:1.5px solid #6E737D;transform:translateY(-50%) rotate(45deg)}
+  .mq-3steps i{width:22px !important;height:22px !important;font-size:12px !important}
+  .mq-3steps #mq-3steps-win{color:#F6C430}
+}
