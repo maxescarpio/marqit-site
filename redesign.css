@@ -1594,6 +1594,8 @@ html body .sf-legal{margin-top:36px !important;padding-top:20px !important;borde
 .mq-3steps li{flex:1;min-width:0;display:flex;align-items:center;gap:7px;background:#1e2127;border:1px solid var(--line);border-radius:10px;padding:8px;font-size:12.5px;font-weight:600;line-height:1.15;color:var(--ink)}
 .mq-3steps i{flex:none;width:20px;height:20px;border-radius:50%;background:#F6C430;color:#17191D;font-style:normal;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
 .mq-3steps #mq-3steps-win{cursor:pointer;border-color:rgba(246,196,48,.55)}
+.mq-3steps em.lg{font-style:normal;display:none}
+@media (min-width:641px){.mq-3steps em.lg{display:inline}}
 .gb-lock{display:none;font-size:13px;color:var(--ink-soft);margin-top:6px;white-space:nowrap}
 .gb-lock b{color:#F6C430;font-size:22px;letter-spacing:1px;margin-left:4px;font-variant-numeric:tabular-nums}
 @media (max-width:640px){
