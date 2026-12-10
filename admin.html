@@ -686,7 +686,7 @@
       '<div style="margin-top:6px;">Opted in: ' + s.opted_in + ' &middot; opted out: ' + s.opted_out + '</div>' +
       '<div>Texts sent: ' + s.sent_24h + ' in 24h, ' + s.sent_30d + ' in 30 days (about $' + cost + ', at 1.2 cents each) &middot; failed: ' + s.failed_30d + '</div>' +
       '<button id="sms-toggle" class="btn-delete" style="flex:none;margin-top:8px;">' + (s.enabled ? 'Turn OFF' : 'Turn ON') + '</button>' +
-      '<p class="hint">Needs a Twilio account added in Supabase secrets before any text can send.</p>';
+      '<p class="hint">Text sending is turned off (no messaging provider is connected).</p>';
     var b = document.getElementById('sms-toggle');
     if(b) b.onclick = async function(){
       if(!confirm(s.enabled ? 'Turn text reminders OFF?' : 'Turn text reminders ON? Players will be able to sign up and get texts.')) return;
