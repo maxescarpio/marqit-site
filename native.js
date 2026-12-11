@@ -74,7 +74,7 @@
       if(need.length){
         var res = await sb.rpc('get_question_visuals', { p_ids: need });
         need.forEach(function(id){ wikiNames[id] = null; });
-        if(res && res.data) res.data.forEach(function(v){ wikiNames[v.question_id] = v.subject_name || null; wikiHas[v.question_id] = /^https:\/\/((upload|thumb)\.wikimedia\.org\/|playmarqit\.com\/question-photos\/cc-)/i.test(v.subject_image_url || ''); });
+        if(res && res.data) res.data.forEach(function(v){ wikiNames[v.question_id] = v.subject_name || null; wikiHas[v.question_id] = /^https:\/\/((upload|thumb)\.wikimedia\.org\/|playmarqit\.com\/question-photos\/)/i.test(v.subject_image_url || ''); });
       }
       for(var i = 0; i < cards.length; i++){
         var card = cards[i], row = card.querySelector('.mq-qrow');

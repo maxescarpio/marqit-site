@@ -29,5 +29,12 @@
 - A "vs" photo is only for questions about two people. A question about one person or one team gets one photo (for example, Celtics game = Tatum only).
 - Name files with the date (e.g. `tyson-fury-2026-12-11.png`), push, wait for deploy, then update the row in question_visuals. Look at the result in the live circle before reporting.
 
+## iPhone app must match the website (owner rule, Dec 11 — can never happen again)
+- The iPhone app loads the live site, so check BOTH the web view and the app path (`mq-in-app`, `native.js`, `okUrl` in `app.js`) before reporting.
+- NEVER show city or building photos anywhere (`.mq-hero` in `shared.js` stays disabled and hidden in CSS).
+- NEVER hide the scores/schedule strip (`#sched-today`, "Today's events") on phones or in the app. Only the news ticker and clock may be hidden.
+- Files in `question-photos/` are accepted in the app; never rely on the Wikipedia fallback in `native.js` for people we already have a photo for.
+- Do not tell the owner a fix is done until the app path was checked. Do not ask him questions about these; just fix them.
+
 ## Handoff
 Read scripts/HANDOFF.md at the start of every new chat: it has the current plan, slates and what is next. Update it before the chat ends.
