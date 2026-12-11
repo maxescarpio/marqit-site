@@ -81,3 +81,8 @@ A slate is three questions for ONE day, and every question must be about an even
 - Max said: NO new intro messages today. The scheduled 10 AM ET batch must NOT send; only check inbox.
 - Connection requests sent (no note): Ti Windisch, Max Tane, Barry Golombek, Sam Wagman, Dhaval Rajyaguru, Stephen Meyer, PJ Walsh (7, verified in Sent). Brady Crotwell click did not register (not sent). Pending: Vaishali Vishwakarma invited Max (Admattic), not accepted.
 - Replies waiting for Max's OK (nothing sent): Utsav Jain (tell me more), Matthew Wadleigh (wants all 3 questions same category), Sonny Giuliano ("Thursday works"), Keith Stein ("What would you like to chat about?"), Graham Hill (free after 1pm PST, gmail given), Joanna Brenner (asks if hiring newsletter editor), Vishal Kolar ("on link").
+
+## Dec 11 app fixes
+- Removed city building photos, restored #sched-today on phones, app accepts question-photos/ files. Commits f2549e9, 5ccf8be.
+- NOT verified live or in-app (browser tools dropped). Check Fury/Joshua/Tatum circles, scores strip, no buildings.
+- Open: license/credits for photos in app; Leaderboard option 1 not approved; bottom bar wording; Dec 17 slate on Dec 15; APNS secrets in Supabase.
