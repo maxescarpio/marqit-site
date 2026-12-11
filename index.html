@@ -63,7 +63,7 @@
 <noscript><style>.cta-band,.site-foot{visibility:visible!important}</style></noscript>
 <link rel="stylesheet" href="style.css?v=20261206b">
 <link rel="stylesheet" href="refresh.css?v=20261202a">
-<link rel="stylesheet" href="redesign.css?v=20261211k">
+<link rel="stylesheet" href="redesign.css?v=20261211l">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -1073,7 +1073,7 @@ setTimeout(go,7000)})();</script>
 <script>(function(){var L=[["Rookie",0],["Analyst",500],["Pro",2000],["Expert",6000],["Oracle",15000]];function f(n){return Number(n).toLocaleString("en-US")}
 async function go(){try{var sb=window.mqSb;if(!sb)return;var s=await sb.auth.getSession();var u=s&&s.data&&s.data.session&&s.data.session.user;var ol=document.getElementById("mq-3steps");if(!ol)return;var ex=document.getElementById("mq-level");if(!u){if(ex)ex.remove();return}
 var r=await sb.from("streaks").select("total_points").eq("user_id",u.id).maybeSingle();var p=(r&&r.data&&r.data.total_points)||0;var i=0;for(var k=0;k<L.length;k++){if(p>=L[k][1])i=k}var nx=L[i+1];var pc=nx?Math.min(100,Math.round((p-L[i][1])/(nx[1]-L[i][1])*100)):100;
-var h='<div class="lv-top"><b>'+L[i][0]+'</b><span>'+(nx?f(p)+" / "+f(nx[1])+" pts to "+nx[0]:f(p)+" pts, top level")+'</span></div><div class="lv-bar"><i style="width:'+pc+'%"></i></div>';
+var h='<div class="lv-row"><span class="lv-b on">'+(i+1)+'</span><div class="lv-mid"><div class="lv-bar"><i style="width:'+pc+'%"></i></div><div class="lv-cap">'+(nx?"<b>"+f(nx[1]-p)+"</b> pts to unlock <b>"+nx[0]+"</b>":"Top level, <b>"+f(p)+"</b> pts")+'</div></div><span class="lv-b nx">'+(nx?"&#128274;":"&#9733;")+'</span></div>';
 if(!ex){ex=document.createElement("div");ex.id="mq-level";ex.className="mq-level";ol.parentNode.insertBefore(ex,ol.nextSibling)}ex.innerHTML=h}catch(e){}}
 setTimeout(go,2500);setTimeout(go,8000);try{window.mqSb&&window.mqSb.auth.onAuthStateChange(function(){setTimeout(go,800)})}catch(e){}})();</script>
 </body>

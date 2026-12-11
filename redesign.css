@@ -1664,8 +1664,12 @@ html body .sf-legal{margin-top:36px !important;padding-top:20px !important;borde
 #page-leaderboard .record-card.is-empty .es-sub{font-size:14px}
 
 /* Level progress bar (signed-in players) */
-.mq-level{order:-7;width:100%;max-width:420px;box-sizing:border-box;margin:2px auto 8px;padding:0 16px}
-.mq-level .lv-top{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:var(--ink-soft)}
-.mq-level .lv-top b{color:#F6C430;font-size:14px;letter-spacing:.3px}
-.mq-level .lv-bar{height:6px;border-radius:6px;background:rgba(255,255,255,.1);margin-top:5px;overflow:hidden}
-.mq-level .lv-bar i{display:block;height:100%;background:#F6C430;border-radius:6px}
+.mq-level{order:-7;width:100%;max-width:420px;box-sizing:border-box;margin:4px auto 10px;padding:0 16px}
+.mq-level .lv-row{display:flex;align-items:center;gap:10px}
+.mq-level .lv-b{flex:0 0 auto;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:800;background:rgba(255,255,255,.08);color:var(--ink-soft);border:1px solid rgba(255,255,255,.14)}
+.mq-level .lv-b.on{background:#F6C430;color:#111;border-color:#F6C430}
+.mq-level .lv-mid{flex:1;min-width:0}
+.mq-level .lv-bar{height:8px;border-radius:8px;background:rgba(255,255,255,.1);overflow:hidden}
+.mq-level .lv-bar i{display:block;height:100%;background:linear-gradient(90deg,#F6C430,#ffd95e);border-radius:8px}
+.mq-level .lv-cap{margin-top:5px;font-size:12px;color:var(--ink-soft);text-align:center}
+.mq-level .lv-cap b{color:#F6C430;font-weight:700}
