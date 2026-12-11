@@ -23,5 +23,11 @@
 - After any insert or edit, run scripts/check-question-dates.sql and fix every row it returns.
 - Never change a question that already has votes without asking the owner first.
 
+## Question photos (question_visuals) — the owner approved this look on Dec 11
+- Every photo shows in a small round frame, and the site zooms it 1.6x from the top center. Only the top-middle of the image shows (x 75-325, y 0-250 of a 400x400 image).
+- Always make photos with `scripts/make-circle-photo.py`: whole face visible (forehead to chin), face centered at (200,125), face about 190px tall, no borders or captions from screenshots. Never use a raw tight face crop (it gets cut off) and never a raw screenshot.
+- A "vs" photo is only for questions about two people. A question about one person or one team gets one photo (for example, Celtics game = Tatum only).
+- Name files with the date (e.g. `tyson-fury-2026-12-11.png`), push, wait for deploy, then update the row in question_visuals. Look at the result in the live circle before reporting.
+
 ## Handoff
 Read scripts/HANDOFF.md at the start of every new chat: it has the current plan, slates and what is next. Update it before the chat ends.
