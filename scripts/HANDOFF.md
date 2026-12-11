@@ -76,3 +76,8 @@ A slate is three questions for ONE day, and every question must be about an even
 ## LinkedIn connection requests (Dec 10, evening)
 - Sent 3 requests, no note: Kurt Hansen (Motor Sports Media Group), Vince McKee (KEE On Sports Media), Jeremy Karp (Interstate 70 Sports Media). Verified in Sent list.
 - LinkedIn search says the monthly profile search limit is reached (only 3 results). Premium would lift it; 808 invites already pending. More requests need Max's call (Premium) or reusing the People You May Know / mutual-connection routes next month.
+
+## Dec 11 LinkedIn
+- Max said: NO new intro messages today. The scheduled 10 AM ET batch must NOT send; only check inbox.
+- Connection requests sent (no note): Ti Windisch, Max Tane, Barry Golombek, Sam Wagman, Dhaval Rajyaguru, Stephen Meyer, PJ Walsh (7, verified in Sent). Brady Crotwell click did not register (not sent). Pending: Vaishali Vishwakarma invited Max (Admattic), not accepted.
+- Replies waiting for Max's OK (nothing sent): Utsav Jain (tell me more), Matthew Wadleigh (wants all 3 questions same category), Sonny Giuliano ("Thursday works"), Keith Stein ("What would you like to chat about?"), Graham Hill (free after 1pm PST, gmail given), Joanna Brenner (asks if hiring newsletter editor), Vishal Kolar ("on link").
