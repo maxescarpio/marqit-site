@@ -50,6 +50,7 @@
     '.mq-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,12,18,.05),rgba(8,12,18,.55))}';
   document.head.appendChild(st3);
   async function applyCityHeroes(){
+    return; // NEVER show city/building photos (owner rule, Dec 11)
     if(cityBusy) return; cityBusy = true;
     try{
       var ms = [].slice.call(document.querySelectorAll('.mq-matchup')).filter(function(m){ return !m.previousElementSibling || !m.previousElementSibling.classList.contains('mq-hero'); }).filter(function(m){ return !m.getAttribute('data-hero'); });

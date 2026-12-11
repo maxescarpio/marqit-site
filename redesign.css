@@ -1599,7 +1599,7 @@ html body .sf-legal{margin-top:36px !important;padding-top:20px !important;borde
 .gb-lock{display:none;font-size:13px;color:var(--ink-soft);margin-top:6px;white-space:nowrap}
 .gb-lock b{color:#F6C430;font-size:22px;letter-spacing:1px;margin-left:4px;font-variant-numeric:tabular-nums}
 @media (max-width:640px){
-  #sched-today,#news-ticker{display:none !important}
+  #news-ticker{display:none !important}
   #top-clock{display:none !important}
   nav .wrap{padding-top:8px !important;padding-bottom:8px !important}
   #nav-login-btn,#nav-signup-btn{padding:7px 12px !important;font-size:13px !important;white-space:nowrap}
@@ -1655,3 +1655,6 @@ html body .sf-legal{margin-top:36px !important;padding-top:20px !important;borde
 #mq-step-pop .msp-c>button:not(.msp-x){margin-top:16px;width:100%;padding:12px;border:0;border-radius:10px;background:#6fb08a;color:#10231a;font-weight:700;font-size:15px;cursor:pointer}
 #mq-step-pop .msp-x{position:absolute;top:8px;right:10px;background:none;border:0;color:#9aa0aa;font-size:24px;line-height:1;cursor:pointer}
 .mq-3steps li[data-step]{cursor:pointer}
+
+/* Never show city/building photos (owner rule, Dec 11) */
+.mq-hero{display:none !important}
