@@ -1608,8 +1608,6 @@ html body .sf-legal{margin-top:36px !important;padding-top:20px !important;borde
   #goal-banner .gb-lock{display:block}
   #goal-banner .gb-lock[hidden]{display:none !important}
   #goal-banner #goal-guest-note{font-size:11px !important;padding:6px 9px !important;margin-top:8px !important}
-  .predict-card.awaiting .mq-chips,.predict-card.awaiting .coach,.predict-card.awaiting .crowd-bar,.predict-card.awaiting .trend-wrap,.predict-card.awaiting .ticket-foot,.predict-card.awaiting details{display:none !important}
-  .predict-card.awaiting .ticket-q{font-size:24px !important;line-height:1.1 !important}
   .mq-3steps{margin-top:6px !important}
   .mq-3steps{justify-content:center !important;align-items:center;gap:0 !important;margin:8px 0 2px !important}
   .mq-3steps li{flex:none !important;background:none !important;border:0 !important;border-radius:0 !important;padding:0 10px !important;font-size:13px !important;font-weight:600;white-space:nowrap;gap:6px !important;position:relative}
@@ -1622,13 +1620,6 @@ html body .sf-legal{margin-top:36px !important;padding-top:20px !important;borde
   .mq-3steps{margin:8px 0 6px !important}
   .mq-pill{display:flex !important}
   .predict-card:not(.awaiting) .mq-pill{display:none !important}
-  .predict-card.awaiting .card-head{display:none !important}
-  .predict-card.awaiting{padding:12px 14px !important;margin:0 0 8px !important}
-  .predict-card.awaiting .mq-qrow{display:flex !important;align-items:center;gap:12px;margin:0 0 10px !important}
-  .predict-card.awaiting .mq-photo,.predict-card.awaiting .mq-photo img{width:48px !important;height:48px !important;flex:none;margin:0 !important}
-  .predict-card.awaiting .ticket-q{font-size:18px !important;line-height:1.15 !important;margin:0 !important;padding:0 !important}
-  .predict-card.awaiting .ticket-row{margin:0 !important;padding:0 !important}
-  .predict-card.awaiting .ticket-row button{height:44px !important;min-height:44px !important;padding:0 !important;font-size:16px !important}
 }
 .mq-pill{display:none;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px;font-size:12.5px;color:var(--ink-soft)}
 .mq-pill b{color:#F6C430;font-variant-numeric:tabular-nums}
@@ -1639,7 +1630,6 @@ html body .sf-legal{margin-top:36px !important;padding-top:20px !important;borde
   #goal-banner{display:none !important}
   .mq-pill{display:flex !important}
   .predict-card:not(.awaiting) .mq-pill{display:none !important}
-  .predict-card.awaiting .mq-chips{display:none !important}
   .mq-pill{font-size:13px;margin:0 0 12px}
   .mq-3steps{justify-content:center !important;gap:0 !important;margin:18px 0 16px !important}
   .mq-3steps li{flex:none !important;background:none !important;border:0 !important;padding:0 28px !important;font-size:16px !important;position:relative;white-space:nowrap}
