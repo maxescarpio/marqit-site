@@ -86,3 +86,8 @@ A slate is three questions for ONE day, and every question must be about an even
 - Removed city building photos, restored #sched-today on phones, app accepts question-photos/ files. Commits f2549e9, 5ccf8be.
 - NOT verified live or in-app (browser tools dropped). Check Fury/Joshua/Tatum circles, scores strip, no buildings.
 - Open: license/credits for photos in app; Leaderboard option 1 not approved; bottom bar wording; Dec 17 slate on Dec 15; APNS secrets in Supabase.
+
+## Dec 13
+- Leaderboard: rankings first. Step 1 says "Pick 3". Level bar removed. Full question cards restored (phone/app/desktop).
+- Prize system: planning only, nothing live (needs Max "go" + official rules).
+- Dec 14 slot 2 now Mason Rudolph over/under 199.5 pass yards (photo mason-rudolph-2026-12-14.png).
