@@ -1439,7 +1439,6 @@
     century_club:  { icon: 'stack', label: 'Century Club',  desc: 'Every 100 lifetime predictions earns another tier.', tiered: true, tierSize: 100, tierUnit: 'predictions' },
     iron_streak:   { icon: 'link', label: 'Iron Streak',   desc: 'Every 14-day streak milestone your best-ever streak passes earns another tier.', tiered: true, tierSize: 14, tierUnit: 'day streak' },
     golden_touch:  { icon: 'star', label: 'Golden Touch',  desc: 'Every golden star you earn is its own tier.', tiered: true, tierSize: 1, tierUnit: 'golden star' },
-    speed_demon:   { icon: 'bolt', label: 'Speed Demon',   desc: 'Every 5 correct calls made during a drop bonus window earns another tier.', tiered: true, tierSize: 5, tierUnit: 'drop-bonus calls' },
     point_baron:   { icon: 'crown', label: 'Point Baron',   desc: 'Every 1,000 lifetime points earns another tier.', tiered: true, tierSize: 1000, tierUnit: 'points' },
     regular:       { icon: 'calendar', label: 'Regular',       desc: 'Every 30 days you\u2019ve made a pick earns another tier.', tiered: true, tierSize: 30, tierUnit: 'days played' }
   };
