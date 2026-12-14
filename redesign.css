@@ -1666,3 +1666,17 @@ html body .sf-legal{margin-top:36px !important;padding-top:20px !important;borde
 
 /* Level bar removed from Play screen (owner, Dec 11) */
 .mq-level{display:none !important}
+
+/* Daily drop banner + players-today prize bar (owner, Dec 14) */
+#mq-pre-drop{order:-7;width:100%;max-width:520px;box-sizing:border-box;margin:6px auto 10px;padding:12px 16px;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:#1e2127;text-align:center;display:flex;flex-direction:column;gap:2px}
+#mq-pre-drop .pd-k{font-size:13px;font-weight:600;color:var(--ink-soft)}
+#mq-pre-drop .pd-t{font-size:30px;font-weight:800;letter-spacing:1px;color:#F6C430;font-variant-numeric:tabular-nums}
+#mq-pre-drop .pd-s{font-size:12.5px;color:var(--ink-soft)}
+#mq-players{order:-6;width:100%;max-width:520px;box-sizing:border-box;margin:4px auto 10px;padding:12px 16px;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:#1e2127}
+#mq-players .pl-row{display:flex;justify-content:space-between;align-items:baseline;font-weight:700}
+#mq-players .pl-k{font-size:13px;color:var(--ink-soft);font-weight:600}
+#mq-players .pl-v{font-size:20px;color:#F6C430}
+#mq-players .pl-bar{height:8px;border-radius:99px;background:rgba(255,255,255,.12);margin:8px 0 6px;overflow:hidden}
+#mq-players .pl-bar i{display:block;height:100%;border-radius:99px;background:#4FA37C;transition:width .4s}
+#mq-players .pl-cap{font-size:13px;color:var(--ink);text-align:center}
+#mq-players .pl-cap b{color:#F6C430}

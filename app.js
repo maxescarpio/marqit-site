@@ -6463,6 +6463,7 @@
     dailyLoading = true;
     try{
       await loadDailyQuestionsInner();
+      mqPaintPlayersBar();
     } finally {
       dailyLoading = false;
       mqRenderSharePrompt(); // re-show any pending share prompt the render just wiped
@@ -6603,6 +6604,62 @@
     }catch(e){}
   }
 
+  // Daily prize ladder (owner decision, Dec 14): players who finish all 3 calls that day unlock the prize.
+  var MQ_LADDER = [{ n: 30, usd: 10 }, { n: 100, usd: 20 }, { n: 2000, usd: 50 }];
+  var mqPlayersTimer = null;
+  async function mqPaintPlayersBar(){
+    try{
+      if(mqPlayersTimer){ clearTimeout(mqPlayersTimer); mqPlayersTimer = null; }
+      var old = document.getElementById('mq-players');
+      var container = document.getElementById('daily-questions-container');
+      if(!container) return;
+      if(mqSecsToDrop() > 0){ if(old) old.remove(); return; }
+      var today = getETDateInfo().dateStr;
+      var r = await sb.rpc('players_today', { p_date: today });
+      var n = (r && typeof r.data === 'number') ? r.data : null;
+      if(n === null) return;
+      var next = null, got = null;
+      MQ_LADDER.forEach(function(t){ if(n >= t.n) got = t; else if(!next) next = t; });
+      var el = old || document.createElement('div');
+      el.id = 'mq-players';
+      var pct = next ? Math.min(100, Math.round(n / next.n * 100)) : 100;
+      var line;
+      if(!next) line = '<b>$' + got.usd + ' unlocked.</b> Top tier reached today.';
+      else if(got) line = '<b>$' + got.usd + ' unlocked.</b> ' + (next.n - n) + ' more players for <b>$' + next.usd + '</b>';
+      else line = '<b>' + n + ' of ' + next.n + '</b> players today to unlock <b>$' + next.usd + '</b>';
+      el.innerHTML = '<div class="pl-row"><span class="pl-k">Today\'s prize</span><span class="pl-v">' + (got ? '$' + got.usd : '$' + (next ? next.usd : 0)) + (got ? '' : ' locked') + '</span></div>' +
+        '<div class="pl-bar"><i style="width:' + pct + '%"></i></div><div class="pl-cap">' + line + '</div>';
+      if(!old) container.parentNode.insertBefore(el, container);
+      mqPlayersTimer = setTimeout(mqPaintPlayersBar, 60000);
+    }catch(e){}
+  }
+
+  // Seconds until 9:00:00 AM Eastern today (0 or less once it has passed).
+  function mqSecsToDrop(){
+    var parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: 'numeric', second: 'numeric', hourCycle: 'h23' }).formatToParts(new Date());
+    var m = {}; parts.forEach(function(p){ m[p.type] = Number(p.value); });
+    return 9 * 3600 - (m.hour * 3600 + m.minute * 60 + m.second);
+  }
+  function mqShowPreDropBanner(container){
+    var el = document.createElement('div');
+    el.id = 'mq-pre-drop';
+    el.innerHTML = '<span class="pd-k">Next calls go live at 9:00 AM ET</span><span class="pd-t" id="mq-pre-drop-t">--:--:--</span><span class="pd-s">Yesterday\'s calls and results are below.</span>';
+    container.parentNode.insertBefore(el, container);
+    var t = el.querySelector('#mq-pre-drop-t');
+    function tick(){
+      var s = mqSecsToDrop();
+      if(s <= 0){
+        clearDailyTimers();
+        loadDailyQuestions();
+        return;
+      }
+      var h = Math.floor(s / 3600), mi = Math.floor((s % 3600) / 60), se = s % 60;
+      t.textContent = (h < 10 ? '0' : '') + h + ':' + (mi < 10 ? '0' : '') + mi + ':' + (se < 10 ? '0' : '') + se;
+    }
+    tick();
+    dailyPollInterval = setInterval(tick, 1000);
+  }
+
   async function loadDailyQuestionsInner(){
     clearDailyTimers();
     const container = document.getElementById('daily-questions-container');
@@ -6631,6 +6688,22 @@
           effectiveDate = lastDate;
         }
       }
+    }
+
+    // 9:00 AM ET drop (owner decision, Dec 14): today's calls go live at 9:00 AM ET every day.
+    // Before that, keep showing the previous day's (locked, resolving) calls with a countdown.
+    var mqPreDropBanner = document.getElementById('mq-pre-drop');
+    if(mqPreDropBanner) mqPreDropBanner.remove();
+    if(!error && questions && questions.length && effectiveDate === today && mqSecsToDrop() > 0){
+      const { data: prevRow } = await sb.from('daily_questions').select('question_date').lt('question_date', today).order('question_date', { ascending: false }).limit(1);
+      if(prevRow && prevRow.length){
+        const { data: prevQs } = await sb.from('daily_questions').select('*').eq('question_date', prevRow[0].question_date).order('slot', { ascending: true }).order('lock_time', { ascending: true });
+        if(prevQs && prevQs.length){
+          questions = prevQs;
+          effectiveDate = prevRow[0].question_date;
+        }
+      }
+      mqShowPreDropBanner(container);
     }
 
     if(error || !questions || questions.length === 0){
