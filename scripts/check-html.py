@@ -65,6 +65,14 @@ def main():
             print(f"{path.relative_to(ROOT)}: could not parse ({exc})")
             bad += 1
             continue
+        raw = path.read_text(encoding="utf-8", errors="replace")
+        raw_nc = re.sub(r"<!--.*?-->|<script\b.*?</script>|<style\b.*?</style>", "", raw, flags=re.S)
+        for tag in ("div", "details", "section", "main", "footer", "header", "nav"):
+            o = len(re.findall(r"<%s\b" % tag, raw_nc))
+            c = len(re.findall(r"</%s>" % tag, raw_nc))
+            if o != c:
+                print(f"{path.relative_to(ROOT)}: <{tag}> opens {o} but closes {c} (a missing or extra tag shifts the whole page)")
+                bad += 1
         for line, text in f.problems:
             print(f"{path.relative_to(ROOT)}:{line}: raw code shows as text: {text}")
             bad += 1
