@@ -3,6 +3,7 @@
 ## Shipping changes
 - Never ask the owner to open, click or merge a pull request. They do not want to merge anything themselves, ever.
 - When a change is ready, commit it and push straight to `main` (fetch first; if `main` moved, rebase onto it, then push). Cloudflare deploys `main` automatically.
+- Before EVERY push run `python3 scripts/check-html.py`. It must say OK. It catches raw code showing as visible text (the "Achievements" glitch, Dec 14). Never push if it fails.
 - Then check the live site (https://playmarqit.com) and report what you saw. Keep the report short.
 - Only stop and ask first if a change can't be undone or could reasonably go two ways (for example anything that changes the sweepstakes rules, prizes, or money).
 

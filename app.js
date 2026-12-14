@@ -6606,14 +6606,20 @@
 
   // Daily prize ladder (owner decision, Dec 14): players who finish all 3 calls that day unlock the prize.
   var MQ_LADDER = [{ n: 30, usd: 10 }, { n: 100, usd: 20 }, { n: 2000, usd: 50 }];
-  var mqPlayersTimer = null;
+  var mqPlayersTimer = null, mqPlLockTick = null;
+  // Seconds until the 7:00 PM ET lock (0 or less once it has passed).
+  function mqSecsToLock(){
+    var parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: 'numeric', second: 'numeric', hourCycle: 'h23' }).formatToParts(new Date());
+    var m = {}; parts.forEach(function(p){ m[p.type] = Number(p.value); });
+    return 19 * 3600 - (m.hour * 3600 + m.minute * 60 + m.second);
+  }
   async function mqPaintPlayersBar(){
     try{
       if(mqPlayersTimer){ clearTimeout(mqPlayersTimer); mqPlayersTimer = null; }
       var old = document.getElementById('mq-players');
       var container = document.getElementById('daily-questions-container');
       if(!container) return;
-      if(mqSecsToDrop() > 0){ if(old) old.remove(); return; }
+      if(mqSecsToDrop() > 0){ if(old) old.remove(); if(mqPlLockTick){ clearInterval(mqPlLockTick); mqPlLockTick = null; } return; }
       var today = getETDateInfo().dateStr;
       var r = await sb.rpc('players_today', { p_date: today });
       var n = (r && typeof r.data === 'number') ? r.data : null;
@@ -6622,14 +6628,59 @@
       MQ_LADDER.forEach(function(t){ if(n >= t.n) got = t; else if(!next) next = t; });
       var el = old || document.createElement('div');
       el.id = 'mq-players';
+      var closed = mqSecsToLock() <= 0;
       var pct = next ? Math.min(100, Math.round(n / next.n * 100)) : 100;
-      var line;
-      if(!next) line = '<b>$' + got.usd + ' unlocked.</b> Top tier reached today.';
-      else if(got) line = '<b>$' + got.usd + ' unlocked.</b> ' + (next.n - n) + ' more players for <b>$' + next.usd + '</b>';
-      else line = '<b>' + n + ' of ' + next.n + '</b> players today to unlock <b>$' + next.usd + '</b>';
-      el.innerHTML = '<div class="pl-row"><span class="pl-k">Today\'s prize</span><span class="pl-v">' + (got ? '$' + got.usd : '$' + (next ? next.usd : 0)) + (got ? '' : ' locked') + '</span></div>' +
-        '<div class="pl-bar"><i style="width:' + pct + '%"></i></div><div class="pl-cap">' + line + '</div>';
+      var prize = got ? got.usd : (next ? next.usd : 0);
+      el.className = got ? 'is-open' : (closed ? 'is-closed' : 'is-hunt');
+      var head, line;
+      if(closed){
+        head = got ? 'Today\'s $' + got.usd + ' prize is unlocked' : 'Today\'s prize did not unlock';
+        line = got ? '<b>' + n + ' players</b> finished all 3. The winner is announced at 8:00 AM ET.' : '<b>' + n + ' of ' + next.n + '</b> players. New calls at 9:00 AM ET. Bring friends tomorrow.';
+      } else if(!got){
+        head = 'Unlock <b>$' + next.usd + '</b> today';
+        line = '<b>' + (next.n - n) + ' more players</b> needed. Every friend you bring counts.';
+      } else if(next){
+        head = '<b>$' + got.usd + '</b> unlocked';
+        line = '<b>' + (next.n - n) + ' more players</b> unlock <b>$' + next.usd + '</b>.';
+      } else {
+        head = '<b>$' + got.usd + '</b> unlocked: top prize';
+        line = 'Best score of the day wins it.';
+      }
+      var ladder = MQ_LADDER.map(function(t){
+        return '<span class="pl-step' + (n >= t.n ? ' on' : '') + '"><b>$' + t.usd + '</b><i>' + t.n.toLocaleString() + ' players</i></span>';
+      }).join('');
+      el.innerHTML =
+        '<div class="pl-top"><span class="pl-big">' + (next ? n + '<small>/' + next.n + '</small>' : n) + '</span>' +
+        '<span class="pl-head"><span class="pl-title">' + head + '</span><span class="pl-lock" id="mq-pl-lock"></span></span></div>' +
+        '<div class="pl-bar"><i style="width:' + pct + '%"></i></div>' +
+        '<div class="pl-cap">' + line + '</div>' +
+        '<div class="pl-ladder">' + ladder + '</div>' +
+        (closed ? '' : '<button type="button" class="pl-invite" id="mq-pl-invite">Invite a friend</button>') +
+        '<details class="pl-how"><summary>How it works</summary><ol>' +
+        '<li>Sign up free and finish all 3 calls before they lock at 7:00 PM ET.</li>' +
+        '<li>When enough players finish, the day\'s prize unlocks: $10 at 30, $20 at 100, $50 at 2,000.</li>' +
+        '<li>The best score wins. Ties go to rarer correct calls, then to whoever finished first.</li></ol></details>';
       if(!old) container.parentNode.insertBefore(el, container);
+      var inv = el.querySelector('#mq-pl-invite');
+      if(inv) inv.onclick = function(){
+        var left = next ? (next.n - n) : 0;
+        var txt = left > 0 ? 'I need ' + left + ' more players to unlock today\'s $' + next.usd + ' Marqit prize. Make 3 quick calls:' : 'Three quick calls a day, best score wins a prize:';
+        try{
+          if(typeof mqOpenShareSheet === 'function') mqOpenShareSheet({ title: 'Marqit', text: txt, url: 'https://playmarqit.com' });
+          else if(navigator.share) navigator.share({ title: 'Marqit', text: txt, url: 'https://playmarqit.com' });
+          else if(navigator.clipboard) navigator.clipboard.writeText(txt + ' https://playmarqit.com');
+        }catch(e){}
+      };
+      if(mqPlLockTick) clearInterval(mqPlLockTick);
+      var lk = el.querySelector('#mq-pl-lock');
+      function tickLock(){
+        var s = mqSecsToLock();
+        if(s <= 0){ lk.textContent = 'Calls are locked'; return; }
+        var h = Math.floor(s / 3600), mi = Math.floor((s % 3600) / 60), se = s % 60;
+        lk.textContent = 'Locks in ' + (h < 10 ? '0' : '') + h + ':' + (mi < 10 ? '0' : '') + mi + ':' + (se < 10 ? '0' : '') + se;
+      }
+      tickLock();
+      mqPlLockTick = setInterval(tickLock, 1000);
       mqPlayersTimer = setTimeout(mqPaintPlayersBar, 60000);
     }catch(e){}
   }
