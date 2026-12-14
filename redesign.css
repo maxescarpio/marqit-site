@@ -1741,3 +1741,10 @@ html body .sf-legal{text-align:center;margin-top:22px !important;border-top:0 !i
 @media (max-width:900px){html body .site-foot-grid{gap:20px !important}}
 html body .sf-brand .word{display:block;height:auto;min-height:0;line-height:0}
 html body .sf-brand .logo{width:auto !important;height:34px !important;max-height:34px}
+@media(max-width:640px){
+  #mq-players .pl-ladder,#mq-players .pl-lock{display:none}
+  #mq-players .pl-bar{margin:9px 0 6px;height:10px}
+  #mq-players .pl-cap{font-size:13px}
+  #mq-players .pl-invite{margin-top:9px;padding:10px 14px;font-size:15px}
+  #mq-players .pl-how{margin-top:7px}
+}
