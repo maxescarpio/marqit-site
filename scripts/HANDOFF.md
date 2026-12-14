@@ -91,3 +91,12 @@ A slate is three questions for ONE day, and every question must be about an even
 - Leaderboard: rankings first. Step 1 says "Pick 3". Level bar removed. Full question cards restored (phone/app/desktop).
 - Prize system: planning only, nothing live (needs Max "go" + official rules).
 - Dec 14 slot 2 now Mason Rudolph over/under 199.5 pass yards (photo mason-rudolph-2026-12-14.png).
+
+## Dec 14 (prize system built, NOT officially announced)
+- DECIDED by owner: new calls 9:00 AM ET, lock 7:00 PM ET, results + winner 8:00 AM ET, reminder push 5:30 PM ET.
+- Prize: $10 at 30 players that day, $20 at 100, $50 at 2,000 (players = signed-in, all 3 calls finished). Guest picks never count. Winner = most correct, then rarer correct calls, then earliest finish. No $100 tier yet.
+- Built: 9 AM gate + countdown (`mqSecsToDrop`, app.js, client-side only: someone technical could read the calls early; server-side gate is a follow-up), prize hunt card `#mq-players` (rpc `players_today`), How to play simplified (index + /how-to-play), footer redesign, Request/Share boxes normal color, date field unboxed.
+- DB: `players_today(date)`, `daily_winners`, `contest_excluded_users`, `compute_daily_winner(date)` (migration `daily_winners_v2`). TODO: a 15-minute cron `daily-winner` calling compute_daily_winner(yesterday ET) (the command that scheduled it timed out waiting on an approval; check `select * from cron.job`), delete test row for 2026-12-12 in daily_winners if still there.
+- NOT done: 8 AM winner push, official rules (draft for owner), terms.html and other pages still mention weekly $100 group prize, random "Drop bonus" window (daily_drops) still runs, owner must tap-confirm results in admin (suggestions written to result_proposals).
+- Buddy/rival: removed from How to play text only. Game still has them. Recommendation pending owner OK: keep Follow only, retire Buddy bonus + Rivals.
+- Fixed index.html profile popup markup (Achievements glitch + a broken line that was hiding the whole page once balanced). `scripts/check-html.py` now checks raw text and tag balance; run before every push.
