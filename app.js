@@ -7175,7 +7175,7 @@
         gControls.innerHTML =
           '<div class="pick-dock"><div class="pick-progress" id="pick-progress" style="display:flex;"><span class="pp-dots">' + guestQs.map(function(p){ var v = mqDetectVisual(p.q); return '<i class="pp-slot">' + (v.icon || CATEGORY_ICONS[p.q.category] || '') + '</i>'; }).join('') + '</span><span class="pp-text">0 of ' + guestQs.length + ' picked</span><span class="pp-bonus">All right = +100 bonus</span></div>' +
           '<button type="button" id="guest-submit-btn" class="pick-submit">Pick all three first</button></div>' +
-          '<p style="font-size:12.5px; color:var(--ink-soft); text-align:center; margin-top:0;">No account needed to play.</p>';
+          '<p style="font-size:12.5px; color:var(--ink-soft); text-align:center; margin-top:0;">Sign up free to play for the daily prize. Your picks carry over.</p>';
         container.appendChild(gControls);
         const gBtn = document.getElementById('guest-submit-btn');
         function updateGuestState(){

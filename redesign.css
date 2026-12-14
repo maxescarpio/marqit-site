@@ -1739,3 +1739,5 @@ html body .sf-links{order:4;display:flex !important;flex-wrap:wrap;justify-conte
 html body .sf-links a,html body .sf-links button{font-size:14px !important;font-weight:600;color:#C3C7D0}
 html body .sf-legal{text-align:center;margin-top:22px !important;border-top:0 !important;padding-top:0 !important}
 @media (max-width:900px){html body .site-foot-grid{gap:20px !important}}
+html body .sf-brand .word{display:block;height:auto;min-height:0;line-height:0}
+html body .sf-brand .logo{width:auto !important;height:34px !important;max-height:34px}
