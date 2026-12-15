@@ -306,3 +306,6 @@ ${feedItems}
   console.log(`Wrote ${days.length} day page(s) + index.`);
 }
 main().catch((e) => { console.error(e); process.exit(1); });
+
+// Share page whose link preview shows today's three calls. Never lets a failure here block the results pages.
+try { await import("./gen-today.mjs"); } catch (e) { console.log("gen-today skipped:", e.message); }
