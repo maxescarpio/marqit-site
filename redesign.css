@@ -1815,3 +1815,6 @@ html body #mq-players.is-closed{background:#1c1f26}
   #mq-players .pz-cnt b{font-size:36px}
   #mq-players .pz-next{display:none}
 }
+html body .sf2{width:100%;box-sizing:border-box;align-items:stretch}
+html body .sf2 > *{width:100%;max-width:none;box-sizing:border-box;margin:0}
+html body .sf2-col a,html body .sf2-col button{text-decoration:none !important}
