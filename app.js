@@ -6648,10 +6648,11 @@
       var ladder = MQ_LADDER.map(function(t){
         return '<span class="pl-step' + (n >= t.n ? ' on' : '') + '"><b>$' + t.usd + '</b><i>' + t.n.toLocaleString() + ' players</i></span>';
       }).join('');
-      var short = got ? '$' + got.usd + ' unlocked. Best score wins it.' + (next ? ' ' + next.n + ' players unlock $' + next.usd + '.' : '') : (closed ? 'Not enough players today. New calls tomorrow at 9:00 AM ET.' : 'Free account + all 3 calls. ' + next.n + ' players unlock $' + next.usd + '. Best score wins it.');
+      var short = got ? 'Unlocked! Best score wins $' + got.usd + '. Winner announced at 8:00 AM ET.' + (next ? ' ' + (next.n - n) + ' more players make it $' + next.usd + '.' : '') : (closed ? 'Only ' + n + ' of ' + next.n + ' players finished, so no prize today. New calls tomorrow at 9:00 AM ET.' : 'If ' + next.n + ' players finish all 3 calls, the best score wins $' + next.usd + '. ' + (next.n - n) + ' more needed.');
+      var tag = got ? 'unlocked' : (closed ? 'missed' : 'to win');
       el.innerHTML =
-        '<div class="pz-row"><span class="pz-amt">$' + prize + ' <small>daily prize</small></span>' +
-        '<span class="pz-cnt"><b>' + n + '</b>' + (next ? '/' + next.n : '') + ' players</span></div>' +
+        '<div class="pz-row"><span class="pz-amt">$' + prize + ' <small>' + tag + '</small></span>' +
+        '<span class="pz-cnt"><b>' + n + '</b>' + (next ? '/' + next.n : '') + ' finished</span></div>' +
         '<div class="pz-bar"><i style="width:' + pct + '%"></i></div>' +
         '<div class="pz-foot"><span>' + short + '</span><em id="mq-pl-lock"></em></div>' +
         (closed ? '' : '<button type="button" class="pl-invite" id="mq-pl-invite">Invite a friend</button>');
