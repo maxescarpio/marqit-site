@@ -1844,3 +1844,4 @@ html body #daily-timer.lock-card:not(:has(.lock-top)){max-width:420px !important
 #daily-timer .lk-invite button{padding:8px 14px;border:0;border-radius:10px;background:#F6C430;color:#17191D;font:800 13px 'Barlow',sans-serif;cursor:pointer}
 html body #mq-players{margin-bottom:8px}
 @media(max-width:640px){html body #daily-timer.lock-card:not(:has(.lock-top)){max-width:none !important}}
+html body #daily-timer.lock-card:not(:has(.lock-top)){width:100% !important;box-sizing:border-box;padding:0 16px !important;margin-top:0 !important}
