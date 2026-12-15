@@ -6648,7 +6648,7 @@
       var ladder = MQ_LADDER.map(function(t){
         return '<span class="pl-step' + (n >= t.n ? ' on' : '') + '"><b>$' + t.usd + '</b><i>' + t.n.toLocaleString() + ' players</i></span>';
       }).join('');
-      var short = got ? (next ? (next.n - n) + ' more for $' + next.usd : 'Top prize unlocked') : (closed ? 'Not unlocked today' : (next.n - n) + ' more players to unlock');
+      var short = got ? '$' + got.usd + ' unlocked. Best score wins it.' + (next ? ' ' + next.n + ' players unlock $' + next.usd + '.' : '') : (closed ? 'Not enough players today. New calls tomorrow at 9:00 AM ET.' : 'Free account + all 3 calls. ' + next.n + ' players unlock $' + next.usd + '. Best score wins it.');
       el.innerHTML =
         '<div class="pz-row"><span class="pz-amt">$' + prize + ' <small>daily prize</small></span>' +
         '<span class="pz-cnt"><b>' + n + '</b>' + (next ? '/' + next.n : '') + ' players</span></div>' +

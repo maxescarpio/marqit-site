@@ -1857,3 +1857,9 @@ html body #mq-players{display:grid !important;grid-template-columns:auto 1fr aut
 #mq-players .pz-foot,#mq-players .pl-invite{display:none !important}
 html body #daily-timer.lock-card:not(:has(.lock-top)){order:50;grid-row:auto !important;grid-column:1 / -1 !important;justify-self:center;margin:6px auto 12px !important}
 @media(max-width:640px){#mq-players .pz-amt small{display:none}}
+
+/* v5 (owner 8:41 PM): explain the prize in one line; locked strip is a normal full-width card, never a floating box */
+#mq-players .pz-foot{display:block !important;grid-column:1 / -1;grid-row:2;margin-top:6px;font-size:12.5px;color:#B5BAC4}
+#mq-players .pz-foot em{display:none}
+html body #daily-timer.lock-card:not(:has(.lock-top)){width:100% !important;max-width:none !important;justify-self:stretch !important;margin:12px 0 !important;padding:12px 16px !important;box-sizing:border-box;background:#1e2127 !important;border:1px solid rgba(255,255,255,.12) !important;border-radius:14px !important;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px}
+#daily-timer .lk-line{flex-direction:row;align-items:baseline;gap:10px;flex-wrap:wrap}
