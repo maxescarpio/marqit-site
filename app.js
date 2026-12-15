@@ -7243,6 +7243,13 @@
           window.scrollTo({ top: keepY, behavior: 'instant' });
         });
         updateGuestState();
+        // Arrived from a vote link: bring the card they just picked into view.
+        try{
+          if(typeof lvQ !== 'undefined' && lvQ && guestSel[lvQ.id]){
+            var lvCard = container.querySelector('[data-question-id="' + lvQ.id + '"]');
+            if(lvCard) setTimeout(function(){ lvCard.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 350);
+          }
+        }catch(e){}
       }
     }
 
