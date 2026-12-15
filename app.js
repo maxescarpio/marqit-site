@@ -6670,7 +6670,7 @@
       var lk = el.querySelector('#mq-pl-lock');
       function tickLock(){
         var s = mqSecsToLock();
-        if(s <= 0){ lk.textContent = 'Calls are locked'; return; }
+        if(s <= 0){ lk.textContent = ''; return; }
         var h = Math.floor(s / 3600), mi = Math.floor((s % 3600) / 60), se = s % 60;
         lk.textContent = 'Locks in ' + (h < 10 ? '0' : '') + h + ':' + (mi < 10 ? '0' : '') + mi + ':' + (se < 10 ? '0' : '') + se;
       }
@@ -6981,8 +6981,7 @@
       var d = (lt && !isNaN(lt.getTime())) ? lt : new Date();
       var day = '';
       try{ day = d.toLocaleDateString('en-US', { timeZone:'America/New_York', weekday:'long', month:'short', day:'numeric' }); }catch(e){}
-      return '<div style="font-size:15px; color:var(--ink); font-weight:700; letter-spacing:.2px;">' + (day ? escapeHtml(day) + ' calls are locked' : "Today's calls are locked") + '</div>' +
-             '<div style="font-size:13px; color:var(--ink-soft); font-weight:600; margin-top:3px;">New calls tomorrow.</div>';
+      return '<div class="lk-line"><span class="lk-t">Calls locked</span><span class="lk-s">New calls tomorrow at 9:00 AM ET</span></div>';
     }
 
     // Invite button on the locked strip: the moment someone has finished their calls is when
@@ -6997,9 +6996,8 @@
         if(el.querySelector('#locked-invite-btn')) return;
         const link = location.origin + '/?' + mqGetReferralTag(sess.user.id, 'invite', 'locked');
         const wrap = document.createElement('div');
-        wrap.style.cssText = 'margin-top:10px;';
-        wrap.innerHTML = '<button type="button" id="locked-invite-btn" class="gp2-btn primary" style="width:100%;">Invite a friend</button>' +
-          '<div style="font-size:12px; color:var(--ink-soft); font-weight:600; margin-top:5px;">You both get 200 points once they make their first call.</div>';
+        wrap.className = 'lk-invite';
+        wrap.innerHTML = '<button type="button" id="locked-invite-btn">Invite a friend, +200 points each</button>';
         wrap.querySelector('button').onclick = function(){
           mqOpenShareSheet({ title: 'Invite friends: +200 points each', text: 'Make 3 daily calls with me on Marqit', url: link });
         };
