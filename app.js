@@ -7417,6 +7417,30 @@
       }
       wireCardClicks();
 
+      // One-tap vote links (?v=2:y) for signed-in players: mark that pick on the card, ready to submit.
+      // Nothing is saved yet. Picks are final once submitted, so the player still taps Submit for all three.
+      try{
+        var slvm = /^([123]):([yn])$/i.exec(new URLSearchParams(location.search).get('v') || '');
+        if(slvm){
+          var slvP = editableQuestions.filter(function(p){ return p.q.slot === Number(slvm[1]); })[0];
+          if(slvP && !slvP.myVote){
+            var slvChoice = slvm[2].toLowerCase() === 'y' ? 'yes' : 'no';
+            var slvCard = container.querySelector('[data-question-id="' + slvP.q.id + '"]');
+            selections[slvP.q.id] = slvChoice;
+            if(slvCard){
+              slvCard.querySelector('.opt.yes').classList.toggle('picked', slvChoice === 'yes');
+              slvCard.querySelector('.opt.no').classList.toggle('picked', slvChoice === 'no');
+              slvCard.classList.remove('awaiting');
+              slvCard.classList.toggle('pick-yes', slvChoice === 'yes');
+              slvCard.classList.toggle('pick-no', slvChoice === 'no');
+            }
+            updateSubmitState();
+            mqTrack('member_link_vote', { slot: slvP.q.slot, choice: slvChoice });
+          }
+          try{ var slvU = new URL(location.href); slvU.searchParams.delete('v'); history.replaceState(null, '', slvU.pathname + (slvU.search || '') + slvU.hash); }catch(e){}
+        }
+      }catch(e){}
+
       submitBtn.addEventListener('click', async function(){
         const allPicked = editableQuestions.every(function(p){ return !!selections[p.q.id]; });
         if(!allPicked){ mqJumpToNextUnpicked(container, editableQuestions, selections); return; }
