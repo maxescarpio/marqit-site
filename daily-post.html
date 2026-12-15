@@ -34,7 +34,7 @@
   day.value=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York'}).format(new Date());
   function clip(s,n){s=String(s||'').replace(/\s+/g,' ').trim();return s.length>n?s.slice(0,n-1).trimEnd()+'…':s;}
   function build(qs){
-    var base='https://playmarqit.com/?v=';
+    var base='https://playmarqit.com/daily/today?v=';
     var x="Today's 3 calls on Marqit. Free, same for everyone. Tap your pick:\n\n";
     var l="Today's 3 calls on Marqit (free, no sign-up). Tap Yes or No:\n\n";
     qs.forEach(function(q){
