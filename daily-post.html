@@ -24,7 +24,7 @@
   <div class="m">Each Yes and No link is a one-tap guest vote on playmarqit.com. Paste into X, LinkedIn, iMessage, WhatsApp or anywhere.</div>
   <label>Day <input type="date" id="day"></label>
   <div id="msg" role="status"></div>
-  <div class="box"><h2>X (one post)</h2><pre id="x"></pre><button type="button" data-c="x">Copy for X</button> <span class="note" id="xn"></span></div>
+  <div id="xt"></div>
   <div class="box"><h2>LinkedIn / iMessage / WhatsApp</h2><pre id="l"></pre><button type="button" data-c="l">Copy this one</button></div>
 </div>
 <script>
@@ -35,23 +35,34 @@
   function clip(s,n){s=String(s||'').replace(/\s+/g,' ').trim();return s.length>n?s.slice(0,n-1).trimEnd()+'…':s;}
   function build(qs){
     var base='https://playmarqit.com/daily/today?v=';
-    var x="Today's 3 calls on Marqit. Free, same for everyone. Tap your pick:\n\n";
+    var xp=["Today's 3 calls on Marqit. Free, same for everyone, no sign-up. Pick yours (replies have one-tap Yes/No for each):\n\nhttps://playmarqit.com/daily/today"];
     var l="Today's 3 calls on Marqit (free, no sign-up). Tap Yes or No:\n\n";
     qs.forEach(function(q){
       var t=q.question_text.replace(/\s+/g,' ').trim();
-      x+=q.slot+') '+clip(t,70)+'\nYes '+base+q.slot+':y\nNo '+base+q.slot+':n\n\n';
+      xp.push(q.slot+'/3 '+clip(t,110)+'\nYes '+base+q.slot+':y\nNo '+base+q.slot+':n');
       l+=q.slot+') '+t+'\nYes: '+base+q.slot+':y\nNo: '+base+q.slot+':n\n\n';
     });
-    x+='Make an account when you want a username and streak.'; l+='Play all three free at playmarqit.com. Make an account when you want a username and streak.';
-    document.getElementById('x').textContent=x; document.getElementById('l').textContent=l;
-    document.getElementById('xn').textContent=x.length+' characters'+(x.length>280?' (over the 280 limit: X Premium or trim a question)':'');
+    l+='Play all three free at playmarqit.com. Make an account when you want a username and streak.';
+    document.getElementById('l').textContent=l;
+    var xt=document.getElementById('xt'); xt.innerHTML='';
+    xp.forEach(function(p,i){
+      var b=document.createElement('div'); b.className='box';
+      var h=document.createElement('h2'); h.textContent=i===0?'X: post this first':'X: reply '+i+' of 3 (reply to your own post)';
+      var pre=document.createElement('pre'); pre.textContent=p;
+      var btn=document.createElement('button'); btn.type='button'; btn.textContent='Copy';
+      var n=document.createElement('span'); n.className='note'; n.textContent=' '+(p.replace(/https?:\/\/\S+/g,'xxxxxxxxxxxxxxxxxxxxxxx').length)+' of 280 characters (links count as 23)';
+      btn.addEventListener('click',function(){
+        (navigator.clipboard?navigator.clipboard.writeText(p):Promise.reject()).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy';},1500);}).catch(function(){msg.textContent='Select the text and copy it.';});
+      });
+      b.appendChild(h); b.appendChild(pre); b.appendChild(btn); b.appendChild(n); xt.appendChild(b);
+    });
   }
   function load(){
     msg.textContent='';
     fetch(SB+'/rest/v1/daily_questions?select=slot,question_text,voided&question_date=eq.'+day.value+'&order=slot.asc',{headers:{apikey:KEY}})
       .then(function(r){return r.json();}).then(function(d){
         var qs=(d||[]).filter(function(q){return !q.voided;});
-        if(qs.length<3){msg.textContent='No full slate for that day yet.';document.getElementById('x').textContent='';document.getElementById('l').textContent='';return;}
+        if(qs.length<3){msg.textContent='No full slate for that day yet.';document.getElementById('xt').innerHTML='';document.getElementById('l').textContent='';return;}
         build(qs.slice(0,3));
       }).catch(function(){msg.textContent='Could not load the questions. Try again.';});
   }
