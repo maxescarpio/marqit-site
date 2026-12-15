@@ -43,6 +43,12 @@ async function todaysQuestions(ctx, request) {
   return data;
 }
 
+function tag(res, note) {
+  const h = new Headers(res.headers);
+  h.set('X-Preview', note);
+  return new Response(res.body, { status: res.status, headers: h });
+}
+
 export default {
   async fetch(request, env, ctx) {
     const original = await env.ASSETS.fetch(request);
@@ -51,7 +57,7 @@ export default {
       const type = original.headers.get('content-type') || '';
       if (!type.includes('text/html')) return original;
       const preview = buildPreview(await todaysQuestions(ctx, request));
-      if (!preview) return original;
+      if (!preview) return tag(original, 'no-preview');
       const setContent = (value) => ({ element(el) { el.setAttribute('content', value); } });
       const rewritten = new HTMLRewriter()
         .on('meta[property="og:title"]', setContent(preview.title))
@@ -61,9 +67,10 @@ export default {
         .transform(original);
       const headers = new Headers(rewritten.headers);
       headers.set('Cache-Control', 'public, max-age=60');
+      headers.set('X-Preview', 'ok');
       return new Response(rewritten.body, { status: rewritten.status, headers });
     } catch (e) {
-      return original;
+      return tag(original, 'error: ' + String(e && e.message || e).slice(0, 120));
     }
   },
 };
