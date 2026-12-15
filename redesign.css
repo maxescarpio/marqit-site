@@ -1845,3 +1845,4 @@ html body #daily-timer.lock-card:not(:has(.lock-top)){max-width:420px !important
 html body #mq-players{margin-bottom:8px}
 @media(max-width:640px){html body #daily-timer.lock-card:not(:has(.lock-top)){max-width:none !important}}
 html body #daily-timer.lock-card:not(:has(.lock-top)){width:100% !important;box-sizing:border-box;padding:0 16px !important;margin-top:0 !important}
+html body #daily-timer.lock-card:not(:has(.lock-top)){grid-column:1 / -1 !important;justify-self:center;max-width:420px !important}
