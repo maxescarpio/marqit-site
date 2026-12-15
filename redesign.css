@@ -1846,3 +1846,14 @@ html body #mq-players{margin-bottom:8px}
 @media(max-width:640px){html body #daily-timer.lock-card:not(:has(.lock-top)){max-width:none !important}}
 html body #daily-timer.lock-card:not(:has(.lock-top)){width:100% !important;box-sizing:border-box;padding:0 16px !important;margin-top:0 !important}
 html body #daily-timer.lock-card:not(:has(.lock-top)){grid-column:1 / -1 !important;justify-self:center;max-width:420px !important}
+
+/* v4 (owner 8:37 PM): the three calls must be visible first. Prize = one slim row; locked line + invite go below the calls. */
+html body #mq-players{display:grid !important;grid-template-columns:auto 1fr auto;align-items:center;gap:0 14px;max-width:none;padding:9px 16px !important;margin:4px 0 12px !important;border-radius:12px}
+#mq-players .pz-row{display:contents}
+#mq-players .pz-amt{grid-column:1;grid-row:1;font-size:20px}
+#mq-players .pz-amt small{font-size:12px}
+#mq-players .pz-bar{grid-column:2;grid-row:1;margin:0 !important;height:8px}
+#mq-players .pz-cnt{grid-column:3;grid-row:1;white-space:nowrap}
+#mq-players .pz-foot,#mq-players .pl-invite{display:none !important}
+html body #daily-timer.lock-card:not(:has(.lock-top)){order:50;grid-row:auto !important;grid-column:1 / -1 !important;justify-self:center;margin:6px auto 12px !important}
+@media(max-width:640px){#mq-players .pz-amt small{display:none}}
