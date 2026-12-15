@@ -35,6 +35,10 @@
   </url>
   <url>
     <loc>https://playmarqit.com/terms</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://playmarqit.com/official-rules</loc>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
   </url>
