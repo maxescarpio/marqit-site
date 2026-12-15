@@ -12,8 +12,8 @@ insert into daily_questions (question_date, category, question_text, lock_time, 
  'Resolves YES if Avengers: Doomsday''s domestic (US and Canada) opening day gross, including Thursday night previews, is more than $170 million for Friday, December 18, 2026, per the studio''s or Box Office Mojo''s reported figure (studio estimates count if no actuals are out by Sunday). Resolves NO if it is $170 million or less. Voided if the film does not open in US theaters that day.'),
 ('2026-12-18','sports','Will Indiana defeat BYU in the first round of the College Football Playoff?','2026-12-19 00:00:00+00',2,
  'Resolves YES if the Indiana Hoosiers defeat the BYU Cougars on Friday, December 18, 2026 (8:00 PM ET kickoff, LaVell Edwards Stadium, Provo, ESPN) per the official NCAA final score (overtime counts). Resolves NO if BYU wins. Voided if the game is postponed, canceled or not played that day.'),
-('2026-12-18','pop_culture','Will Avengers: Doomsday earn an A or higher CinemaScore?','2026-12-19 00:00:00+00',3,
- 'Resolves YES if CinemaScore reports a grade of A or A+ for Avengers: Doomsday from its opening night on Friday, December 18, 2026 (as reported by CinemaScore, Deadline or Box Office Mojo). Resolves NO if the grade is A- or lower. Voided if the film does not open in US theaters that day or CinemaScore does not publish a grade.');
+('2026-12-18','pop_culture','Will Avengers: Doomsday earn an A+ CinemaScore?','2026-12-19 00:00:00+00',3,
+ 'Resolves YES if CinemaScore reports a grade of A+ for Avengers: Doomsday from its opening night on Friday, December 18, 2026 (as reported by CinemaScore, Deadline or Box Office Mojo). Resolves NO if the grade is A or lower. Voided if the film does not open in US theaters that day or CinemaScore does not publish a grade.');
 
 insert into question_insights (question_id, bullets, status, source, lean_yes_pct, lean_basis, reviewed_at)
 select id, jsonb_build_array(
@@ -37,12 +37,12 @@ from daily_questions where question_date='2026-12-18' and slot=2;
 
 insert into question_insights (question_id, bullets, status, source, lean_yes_pct, lean_basis, reviewed_at)
 select id, jsonb_build_array(
- 'Spider-Man: Brand New Day earned an A CinemaScore this summer. An A or better is the usual result for a big Marvel crowd-pleaser.',
+ 'Spider-Man: Brand New Day earned an A CinemaScore this summer, not an A+. An A would be NO.',
+ 'Avengers: Endgame earned an A+, so the Russo brothers have done it before. This helps YES.',
  'Fans lined up in record numbers, with advance sales past $100 million. Eager fans tend to grade high. This helps YES.',
  'Early reactions were mixed on the story. One round-up called it the messiest Avengers film that still lands the team-up thrills. This helps NO.',
- 'Marvel''s recent run includes films that scored poorly, such as Eternals, Quantumania and Brave New World. This helps NO.',
- 'CinemaScore comes from opening night audiences on Dec. 18, so the grade is known that night. A- counts as NO.'),
- 'approved','claude',68,'Marqit estimate: fan-driven crowds usually grade A or A+, but reactions to the story were mixed.', now()
+ 'An A+ is rare, and the grade comes from opening night audiences on Dec. 18.'),
+ 'approved','claude',35,'Marqit estimate: the film is likely to land an A, but an A+ is rare and reactions to the story were mixed.', now()
 from daily_questions where question_date='2026-12-18' and slot=3;
 
 commit;
