@@ -8,21 +8,21 @@ delete from question_visuals where question_id in (select id from daily_question
 delete from daily_questions where question_date='2026-12-18' and not exists (select 1 from predictions p where p.question_id=daily_questions.id) and not exists (select 1 from guest_predictions g where g.question_id=daily_questions.id);
 
 insert into daily_questions (question_date, category, question_text, lock_time, slot, resolution_criteria) values
-('2026-12-18','pop_culture','Will Avengers: Doomsday earn more than $170 million on opening day?','2026-12-19 00:00:00+00',1,
- 'Resolves YES if Avengers: Doomsday''s domestic (US and Canada) opening day gross, including Thursday night previews, is more than $170 million for Friday, December 18, 2026, per the studio''s or Box Office Mojo''s reported figure (studio estimates count if no actuals are out by Sunday). Resolves NO if it is $170 million or less. Voided if the film does not open in US theaters that day.'),
+('2026-12-18','pop_culture','Will Avengers: Doomsday earn more than $185 million on opening day?','2026-12-19 00:00:00+00',1,
+ 'Resolves YES if Avengers: Doomsday''s domestic (US and Canada) opening day gross, including Thursday night previews, is more than $185 million for Friday, December 18, 2026, per the studio''s or Box Office Mojo''s reported figure (studio estimates count if no actuals are out by Sunday). Resolves NO if it is $185 million or less. Voided if the film does not open in US theaters that day.'),
 ('2026-12-18','sports','Will Indiana defeat BYU in the first round of the College Football Playoff?','2026-12-19 00:00:00+00',2,
  'Resolves YES if the Indiana Hoosiers defeat the BYU Cougars on Friday, December 18, 2026 (8:00 PM ET kickoff, LaVell Edwards Stadium, Provo, ESPN) per the official NCAA final score (overtime counts). Resolves NO if BYU wins. Voided if the game is postponed, canceled or not played that day.'),
-('2026-12-18','pop_culture','Will Avengers: Doomsday earn an A+ CinemaScore?','2026-12-19 00:00:00+00',3,
- 'Resolves YES if CinemaScore reports a grade of A+ for Avengers: Doomsday from its opening night on Friday, December 18, 2026 (as reported by CinemaScore, Deadline or Box Office Mojo). Resolves NO if the grade is A or lower. Voided if the film does not open in US theaters that day or CinemaScore does not publish a grade.');
+('2026-12-18','pop_culture','Will Avengers: Doomsday have a Rotten Tomatoes Popcornmeter of 90% or higher on Friday night?','2026-12-19 00:00:00+00',3,
+ 'Resolves YES if Avengers: Doomsday shows a Rotten Tomatoes Popcornmeter (audience score) of 90% or higher on its Rotten Tomatoes page at 11:59 PM Eastern on Friday, December 18, 2026. Resolves NO if it is 89% or lower or has no Popcornmeter by then. Voided if the film does not open in US theaters that day.');
 
 insert into question_insights (question_id, bullets, status, source, lean_yes_pct, lean_basis, reviewed_at)
 select id, jsonb_build_array(
- 'Spider-Man: Brand New Day set the record at $169.8 million on opening day, including $72 million in previews. $170 million would top it.',
+ 'Spider-Man: Brand New Day set the record at $169.8 million on opening day, including $72 million in previews. $185 million would top it by about $15 million.',
  'One forum tracker forecasts about $120 million in Thursday previews and $205 million on opening day. This helps YES.',
  'US advance ticket sales passed $100 million before opening. This helps YES.',
- 'Deadline''s $300 million weekend forecast is the lowest. At Brand New Day''s split, that is about $140 million on day one. This helps NO.',
+ 'Box Office Pro''s $370 million low end is about $175 million on day one at Brand New Day''s split. This helps NO.',
  'Dune: Part Three opens the same day and takes some screens and audience. This helps NO slightly.'),
- 'approved','claude',55,'Marqit estimate: most forecasts put the weekend at $300 million to $427 million, which puts opening day near $140 to $200 million.', now()
+ 'approved','claude',50,'Marqit estimate: Box Office Pro forecasts a $370 to $400 million weekend, which at Brand New Day''s split puts opening day near $175 to $190 million.', now()
 from daily_questions where question_date='2026-12-18' and slot=1;
 
 insert into question_insights (question_id, bullets, status, source, lean_yes_pct, lean_basis, reviewed_at)
@@ -37,12 +37,12 @@ from daily_questions where question_date='2026-12-18' and slot=2;
 
 insert into question_insights (question_id, bullets, status, source, lean_yes_pct, lean_basis, reviewed_at)
 select id, jsonb_build_array(
- 'Spider-Man: Brand New Day earned an A CinemaScore this summer, not an A+. An A would be NO.',
- 'Avengers: Endgame earned an A+, so the Russo brothers have done it before. This helps YES.',
- 'Fans lined up in record numbers, with advance sales past $100 million. Eager fans tend to grade high. This helps YES.',
+ 'Avengers: Endgame finished with a 90% Popcornmeter, right on this line.',
+ 'Big openings bring casual viewers, and big openings can pull the audience score down. This helps NO.',
+ 'Fans lined up in record numbers, with advance sales past $100 million. Eager fans score high early. This helps YES.',
  'Early reactions were mixed on the story. One round-up called it the messiest Avengers film that still lands the team-up thrills. This helps NO.',
- 'An A+ is rare, and the grade comes from opening night audiences on Dec. 18.'),
- 'approved','claude',35,'Marqit estimate: the film is likely to land an A, but an A+ is rare and reactions to the story were mixed.', now()
+ 'The score moves through the night as more verified ratings come in, so the 11:59 PM reading is the one that counts.'),
+ 'approved','claude',50,'Marqit estimate: fan-heavy opening crowds score high, but mixed story reactions make 90% a toss-up.', now()
 from daily_questions where question_date='2026-12-18' and slot=3;
 
 commit;
