@@ -2083,7 +2083,7 @@
       wrap.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;';
       wrap.innerHTML = '<div style="background:var(--paper);color:var(--ink);border-radius:14px;padding:20px;max-width:340px;width:100%;font-family:inherit;">' +
         '<div style="font-weight:700;font-size:17px;margin-bottom:6px;">Which state do you live in?</div>' +
-        '<div style="font-size:13.5px;color:var(--ink-soft);margin-bottom:12px;">Needed for the weekly group prize. You can change it later in your profile.</div>' +
+        '<div style="font-size:13.5px;color:var(--ink-soft);margin-bottom:12px;">Needed for prizes. You can change it later in your profile.</div>' +
         '<select id="mq-state-pick" style="width:100%;padding:10px;border:1.5px solid var(--line);border-radius:10px;font-family:inherit;font-size:15px;background:var(--panel);color:var(--ink);"><option value="">Choose a state</option>' +
         MQ_US_STATES.map(function(n){ return '<option>' + n + '</option>'; }).join('') + '</select>' +
         '<div style="display:flex;gap:8px;margin-top:12px;"><button type="button" id="mq-state-save" style="flex:1;padding:11px;border:none;border-radius:10px;background:var(--ink);color:var(--paper);font-weight:600;cursor:pointer;">Save</button>' +
@@ -6491,9 +6491,9 @@
       if(n === null) return;
       var goal = 100;
       document.getElementById('goal-bar').style.width = Math.min(100, Math.round(n / goal * 100)) + '%';
-      document.getElementById('goal-count').textContent = n >= goal ? 'We hit 100 players. The weekly prize is coming soon!' : n + ' / ' + goal + ' players · ' + (goal - n) + ' to unlock';
+      document.getElementById('goal-count').textContent = n + ' players are playing Marqit';
       box.style.display = 'block';
-      // Guests can play, but their calls never count toward the weekly prize.
+      // Guests can play, but their calls never count toward the daily prize.
       var guestNote = document.getElementById('goal-guest-note');
       var paintGuestNote = function(sess){ if(guestNote) guestNote.style.display = sess ? 'none' : 'block'; };
       try{ var gs = await sb.auth.getSession(); paintGuestNote(gs && gs.data && gs.data.session); }catch(e){ paintGuestNote(null); }
@@ -8811,7 +8811,7 @@
         if(!(mine && mine.data)){
           var fb = document.createElement('div');
           fb.style.cssText = 'position:fixed;left:12px;right:12px;bottom:16px;z-index:9999;max-width:460px;margin:0 auto;padding:14px;border-radius:14px;background:#1B1E24;color:#fff;border:1px solid rgba(255,255,255,.15);border-left:4px solid #F6C430;box-shadow:0 8px 30px rgba(0,0,0,.4);';
-          fb.innerHTML = '<div style="font-weight:700;font-size:15px;">That group is full (4 players max)</div><div style="font-size:13px;opacity:.8;margin:3px 0 10px;">Start your own group in 10 seconds and invite your friends. You can still play the weekly prize with them.</div><div style="display:flex;gap:8px;"><button type="button" data-go style="flex:1;border:0;border-radius:10px;background:#F6C430;color:#17191D;font-weight:700;font-size:14px;padding:11px;cursor:pointer;">Start my group</button><button type="button" data-x style="border:0;border-radius:10px;background:rgba(255,255,255,.1);color:#fff;font-size:14px;padding:11px 14px;cursor:pointer;">Not now</button></div>';
+          fb.innerHTML = '<div style="font-weight:700;font-size:15px;">That group is full (4 players max)</div><div style="font-size:13px;opacity:.8;margin:3px 0 10px;">Start your own group in 10 seconds and invite your friends. You can still play together.</div><div style="display:flex;gap:8px;"><button type="button" data-go style="flex:1;border:0;border-radius:10px;background:#F6C430;color:#17191D;font-weight:700;font-size:14px;padding:11px;cursor:pointer;">Start my group</button><button type="button" data-x style="border:0;border-radius:10px;background:rgba(255,255,255,.1);color:#fff;font-size:14px;padding:11px 14px;cursor:pointer;">Not now</button></div>';
           fb.querySelector('[data-x]').addEventListener('click', function(){ fb.remove(); });
           fb.querySelector('[data-go]').addEventListener('click', function(){
             fb.remove();
