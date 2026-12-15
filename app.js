@@ -6852,6 +6852,29 @@
       }
     }
 
+    // One-tap vote links: https://playmarqit.com/?v=2:y votes YES on today's call #2 as a guest.
+    // Shared in a post, chat or text, the link itself is the vote: it is counted right away and
+    // saved with the guest's picks, so it carries over if they sign up. Guests only, today only,
+    // and never over a pick they already made.
+    try{
+      if(!session && effectiveDate === today){
+        var lvm = /^([123]):([yn])$/i.exec(new URLSearchParams(location.search).get('v') || '');
+        if(lvm){
+          var lvQ = questions.filter(function(q){ return q.slot === Number(lvm[1]); })[0];
+          var lvPicks = mqGetGuestPicks(effectiveDate);
+          if(lvQ && !lvQ.voided && new Date() < new Date(lvQ.lock_time) && !lvPicks[lvQ.id]){
+            var lvChoice = lvm[2].toLowerCase() === 'y' ? 'yes' : 'no';
+            lvPicks[lvQ.id] = lvChoice;
+            mqSetGuestPicks(effectiveDate, lvPicks);
+            var lvDev = mqGuestDeviceId();
+            if(lvDev) await sb.rpc('submit_guest_predictions', { p_device_id: lvDev, p_answers: [{ question_id: lvQ.id, choice: lvChoice }] });
+            mqTrack('guest_link_vote', { slot: lvQ.slot, choice: lvChoice });
+          }
+          try{ var lvU = new URL(location.href); lvU.searchParams.delete('v'); history.replaceState(null, '', lvU.pathname + (lvU.search || '') + lvU.hash); }catch(e){}
+        }
+      }
+    }catch(e){}
+
     // Fetch everything first so we can figure out which question is most-called
     // before building any cards — needs the full picture, not a running total.
     const prepared = [];

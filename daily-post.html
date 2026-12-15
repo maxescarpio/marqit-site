@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Marqit daily post (internal)</title>
+<style>
+  body{margin:0;background:#17191D;color:#fff;font:16px/1.5 -apple-system,Helvetica,Arial,sans-serif}
+  .w{max-width:760px;margin:0 auto;padding:24px 18px 60px}
+  h1{font-size:24px;margin:0 0 4px} .m{color:#9aa3ad;font-size:14px;margin-bottom:18px}
+  label{font-size:14px;color:#9aa3ad} input[type=date]{background:#242830;color:#fff;border:1px solid #3a3f48;border-radius:8px;padding:8px 10px;font-size:16px;margin-left:8px}
+  .box{background:#242830;border:1px solid #3a3f48;border-radius:12px;padding:14px;margin:16px 0}
+  .box h2{font-size:15px;margin:0 0 8px;color:#8FD6B1}
+  pre{white-space:pre-wrap;word-break:break-word;margin:0 0 10px;font:15px/1.5 inherit;font-family:inherit}
+  button{background:#4FA37C;color:#fff;border:0;border-radius:10px;padding:11px 18px;font-weight:700;font-size:16px;cursor:pointer;min-height:44px}
+  .note{font-size:13px;color:#9aa3ad}
+  #msg{color:#f2b8b5;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="w">
+  <h1>Today's post, ready to paste</h1>
+  <div class="m">Each Yes and No link is a one-tap guest vote on playmarqit.com. Paste into X, LinkedIn, iMessage, WhatsApp or anywhere.</div>
+  <label>Day <input type="date" id="day"></label>
+  <div id="msg" role="status"></div>
+  <div class="box"><h2>X (one post)</h2><pre id="x"></pre><button type="button" data-c="x">Copy for X</button> <span class="note" id="xn"></span></div>
+  <div class="box"><h2>LinkedIn / iMessage / WhatsApp</h2><pre id="l"></pre><button type="button" data-c="l">Copy this one</button></div>
+</div>
+<script>
+(function(){
+  var SB='https://ivapcztkasjfetntkzxy.supabase.co', KEY='sb_publishable_S1DZQXDDpffETdJh2xJONQ_QSNjnunn';
+  var day=document.getElementById('day'), msg=document.getElementById('msg');
+  day.value=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York'}).format(new Date());
+  function clip(s,n){s=String(s||'').replace(/\s+/g,' ').trim();return s.length>n?s.slice(0,n-1).trimEnd()+'…':s;}
+  function build(qs){
+    var base='https://playmarqit.com/?v=';
+    var x="Today's 3 calls on Marqit. Free, same for everyone. Tap your pick:\n\n";
+    var l="Today's 3 calls on Marqit (free, no sign-up). Tap Yes or No:\n\n";
+    qs.forEach(function(q){
+      var t=q.question_text.replace(/\s+/g,' ').trim();
+      x+=q.slot+') '+clip(t,70)+'\nYes '+base+q.slot+':y\nNo '+base+q.slot+':n\n\n';
+      l+=q.slot+') '+t+'\nYes: '+base+q.slot+':y\nNo: '+base+q.slot+':n\n\n';
+    });
+    x+='Make an account when you want a username and streak.'; l+='Play all three free at playmarqit.com. Make an account when you want a username and streak.';
+    document.getElementById('x').textContent=x; document.getElementById('l').textContent=l;
+    document.getElementById('xn').textContent=x.length+' characters'+(x.length>280?' (over the 280 limit: X Premium or trim a question)':'');
+  }
+  function load(){
+    msg.textContent='';
+    fetch(SB+'/rest/v1/daily_questions?select=slot,question_text,voided&question_date=eq.'+day.value+'&order=slot.asc',{headers:{apikey:KEY}})
+      .then(function(r){return r.json();}).then(function(d){
+        var qs=(d||[]).filter(function(q){return !q.voided;});
+        if(qs.length<3){msg.textContent='No full slate for that day yet.';document.getElementById('x').textContent='';document.getElementById('l').textContent='';return;}
+        build(qs.slice(0,3));
+      }).catch(function(){msg.textContent='Could not load the questions. Try again.';});
+  }
+  day.addEventListener('change',load);
+  Array.prototype.forEach.call(document.querySelectorAll('button[data-c]'),function(b){
+    b.addEventListener('click',function(){
+      var t=document.getElementById(b.getAttribute('data-c')).textContent;
+      (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy';},1500);}).catch(function(){msg.textContent='Select the text and copy it.';});
+    });
+  });
+  load();
+})();
+</script>
+</body>
+</html>
