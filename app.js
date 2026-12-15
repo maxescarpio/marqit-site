@@ -6648,20 +6648,13 @@
       var ladder = MQ_LADDER.map(function(t){
         return '<span class="pl-step' + (n >= t.n ? ' on' : '') + '"><b>$' + t.usd + '</b><i>' + t.n.toLocaleString() + ' players</i></span>';
       }).join('');
-      var status = got ? 'Unlocked' : (closed ? 'Not unlocked' : 'Locked');
-      var later = MQ_LADDER.filter(function(t){ return t.usd > prize; }).map(function(t){ return '$' + t.usd + ' at ' + t.n.toLocaleString(); }).join(' · ');
+      var short = got ? (next ? (next.n - n) + ' more for $' + next.usd : 'Top prize unlocked') : (closed ? 'Not unlocked today' : (next.n - n) + ' more players to unlock');
       el.innerHTML =
-        '<div class="pz-label"><span>Today\'s prize · ' + status + '</span><em id="mq-pl-lock"></em></div>' +
-        '<div class="pz-main"><span class="pz-amt">$' + prize + '</span>' +
-        '<span class="pz-cnt"><b>' + n + (next ? '<small>/' + next.n + '</small>' : '') + '</b><span>players finished</span></span></div>' +
+        '<div class="pz-row"><span class="pz-amt">$' + prize + ' <small>daily prize</small></span>' +
+        '<span class="pz-cnt"><b>' + n + '</b>' + (next ? '/' + next.n : '') + ' players</span></div>' +
         '<div class="pz-bar"><i style="width:' + pct + '%"></i></div>' +
-        '<div class="pz-cap">' + line + '</div>' +
-        (later ? '<div class="pz-next">Bigger prizes: ' + later + '</div>' : '') +
-        (closed ? '' : '<button type="button" class="pl-invite" id="mq-pl-invite">Invite a friend</button>') +
-        '<details class="pl-how"><summary>How it works</summary><ol>' +
-        '<li>Sign up free and finish all 3 calls before they lock at 7:00 PM ET.</li>' +
-        '<li>When enough players finish, the day\'s prize unlocks: $10 at 30, $20 at 100, $50 at 2,000.</li>' +
-        '<li>The best score wins. Ties go to rarer correct calls, then to whoever finished first.</li></ol></details>';
+        '<div class="pz-foot"><span>' + short + '</span><em id="mq-pl-lock"></em></div>' +
+        (closed ? '' : '<button type="button" class="pl-invite" id="mq-pl-invite">Invite a friend</button>');
       if(!old) container.parentNode.insertBefore(el, container);
       var inv = el.querySelector('#mq-pl-invite');
       if(inv) inv.onclick = function(){
