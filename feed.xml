@@ -7,6 +7,13 @@
     <description>The three daily Marqit calls, the right answers and how the crowd voted.</description>
     <language>en-us</language>
     <item>
+      <title>Marqit calls for December 15, 2026</title>
+      <link>https://playmarqit.com/daily/2026-12-15</link>
+      <guid isPermaLink="true">https://playmarqit.com/daily/2026-12-15</guid>
+      <pubDate>Tue, 15 Dec 2026 17:00:00 GMT</pubDate>
+      <description>Will Victor Wembanyama score more than 32.5 points against the Cavaliers? Answer: Yes. Will Nikola Jokic have more than 8.5 assists against the Trail Blazers? Answer: No. Will Donovan Mitchell score more than 25.5 points against the Spurs? Answer: No.</description>
+    </item>
+    <item>
       <title>Marqit calls for December 14, 2026</title>
       <link>https://playmarqit.com/daily/2026-12-14</link>
       <guid isPermaLink="true">https://playmarqit.com/daily/2026-12-14</guid>
@@ -208,13 +215,6 @@
       <guid isPermaLink="true">https://playmarqit.com/daily/2026-11-16</guid>
       <pubDate>Mon, 16 Nov 2026 17:00:00 GMT</pubDate>
       <description>Will the Baltimore Ravens defeat the Los Angeles Chargers on Monday Night Football? Answer: No. Will Justin Herbert throw an interception against the Baltimore Ravens on Monday Night Football? Answer: No. Will Mariah Carey’s “All I Want for Christmas Is You” be in the Top 5 on Spotify’s U.S. daily chart on Monday? Answer: No.</description>
-    </item>
-    <item>
-      <title>Marqit calls for November 15, 2026</title>
-      <link>https://playmarqit.com/daily/2026-11-15</link>
-      <guid isPermaLink="true">https://playmarqit.com/daily/2026-11-15</guid>
-      <pubDate>Sun, 15 Nov 2026 17:00:00 GMT</pubDate>
-      <description>Will the Pittsburgh Steelers defeat the Cincinnati Bengals on Sunday Night Football? Answer: No. Will Spotify’s U.S. daily Top 10 feature two or more songs by Tate McRae on Sunday? Answer: No. Will Joe Burrow throw an interception against the Pittsburgh Steelers on Sunday Night Football? Answer: No.</description>
     </item>
   </channel>
 </rss>
