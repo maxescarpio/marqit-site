@@ -1798,3 +1798,18 @@ html.mq-in-app .sf2-app,html.mq-has-app .sf2-app{display:none !important}
 
 /* Rivals and golden stars were removed (owner decision, Dec 17): points only. */
 html body [id*="rival"],html body [class*="rival"],html body .mq-star,html body .boost-chip{display:none !important}
+
+/* Invite card (invite.js): flat strip, same look as the prize strip. */
+#mq-invite-card{max-width:480px;margin:18px 0 22px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+#mq-invite-card .iv-top{display:flex;align-items:center;gap:14px;}
+#mq-invite-card .iv-amt{font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:38px;line-height:1;color:#F6C430;}
+#mq-invite-card h3{margin:0;font-size:16px;font-weight:700;color:var(--ink);}
+#mq-invite-card p{margin:3px 0 0;font-size:13px;line-height:1.4;color:var(--ink-soft);}
+#mq-invite-card .iv-btns{display:flex;gap:8px;margin-top:12px;}
+#mq-invite-card button{flex:1;min-height:42px;border-radius:10px;font:700 14px 'Barlow',sans-serif;cursor:pointer;}
+#mq-invite-card .iv-send{background:#F6C430;color:#17191D;border:1px solid #F6C430;}
+#mq-invite-card .iv-copy{background:none;color:var(--ink);border:1px solid var(--line);}
+#mq-invite-card .iv-stat{margin-top:10px;color:var(--ink);font-weight:600;}
+#mq-invite-welcome{max-width:480px;margin:0 0 14px;font-size:14px;font-weight:600;color:var(--ink);}
+/* the card above replaces the small button that sat on the locked strip */
+html body #daily-timer .lk-invite{display:none;}
