@@ -2201,6 +2201,10 @@
         }catch(e){ /* best-effort -- still proceed to clear the DB rows below */ }
         await sb.from('push_subscriptions').delete().eq('user_id', session.user.id);
       }
+      // Remember an opt-out made in settings so the daily ask leaves them alone.
+      const askState = mqPushAskState(session.user.id);
+      askState.off = !nextOn;
+      mqPushAskSave(session.user.id, askState);
 
       const { error } = await sb.from('profiles').update({ notify_push: nextOn }).eq('id', session.user.id);
       if(error){
@@ -3840,10 +3844,10 @@
     return 'ok';
   }
 
-  // Ask schedule: the first ask comes at sign-in; every later ask comes right
-  // after they submit their picks (the moment they care most). A "Not now" is
-  // not final -- we ask again on a later day, up to 4 asks total, never twice in
-  // one day. Turning it on (or the browser blocking it) ends the asking.
+  // Ask schedule (owner, Dec 17): anyone signed in whose browser has no push set
+  // up is asked, at most once a day, until it is on (or the browser blocks it).
+  // notify_push defaults to on, so it can't tell us whether THIS browser can
+  // receive anything -- check for a real subscription instead.
   function mqPushAskState(uid){
     try{ return JSON.parse(localStorage.getItem('mq_push_ask_' + uid) || '{}') || {}; }catch(e){ return {}; }
   }
@@ -3858,14 +3862,18 @@
       if(!session) return;
       var uid = session.user.id;
       var st = mqPushAskState(uid);
-      var count = st.count || 0;
       var todayKey = new Date().toISOString().slice(0, 10);
-      if(count >= 4 || st.done || st.day === todayKey) return;
-      if(moment === 'signin' && count > 0) return; // repeat asks only come after submitting picks
+      if(st.off || st.day === todayKey) return;
       if(document.getElementById('mq-push-ask')) return;
-      var prof = await sb.from('profiles').select('notify_push').eq('id', uid).maybeSingle();
-      if(!prof.data || prof.data.notify_push) return;
-      st.count = count + 1; st.day = todayKey;
+      if(Notification.permission === 'granted'){
+        var reg = await swRegistrationPromise;
+        if(!reg || !reg.pushManager) return;
+        if(await reg.pushManager.getSubscription()){
+          var row = await sb.from('push_subscriptions').select('endpoint').eq('user_id', uid).limit(1);
+          if(row.error || (row.data && row.data.length)) return;
+        }
+      }
+      st.count = (st.count || 0) + 1; st.day = todayKey;
       mqPushAskSave(uid, st);
 
       var afterSubmit = moment === 'after_submit';
@@ -3884,7 +3892,6 @@
         this.textContent = 'One sec…';
         var r = await mqTurnOnPush(uid);
         mqTrack('push_ask_result', { result: r, moment: moment });
-        st.done = true; mqPushAskSave(uid, st);
         var msg = r === 'ok'
           ? '<strong>Notifications are on.</strong><span>You can turn them off any time in settings.</span>'
           : '<strong>Couldn’t turn them on.</strong><span>' + (r === 'blocked' ? 'Notifications are blocked in your browser settings.' : 'Your browser may not support it. You can try again in settings.') + '</span>';
