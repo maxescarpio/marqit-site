@@ -1,5 +1,7 @@
 # Marqit handoff (written Wed 2026-12-09, ~12:50 PM ET)
 
+Dec 17 (live): faster Play load (card data fetched in parallel, one buddy query, no second redraw); flat countdown and $10 strips; color launch badges; app card hidden in the app and for `profiles.has_app` accounts. app.min.js and redesign.css are `?v=20261217a`. Not checked: signed-in load time, real iPhone.
+
 Read CLAUDE.md first (standing rules), then this. Owner: Max. He wants short, plain replies ("like I'm 5"), no lawyer talk about giveaways, and never a PR (commit + push straight to `main`). Cloudflare deploys in ~60-80s; check https://playmarqit.com with `?r=N` cache-bust and report in a line or two.
 
 ## Setup facts
