@@ -2,7 +2,8 @@
 
 Dec 17 (live): faster Play load (card data fetched in parallel, one buddy query, no second redraw); flat countdown and $10 strips; color launch badges; app card hidden in the app and for `profiles.has_app` accounts. app.min.js and redesign.css are `?v=20261217a`. Not checked: signed-in load time, real iPhone.
 
-Dec 17 point limits (live, migration `points_limits_buddy_rival_invites`): buddy +25 only on correct matching calls, max 150/week; rival 1 duel/day, 3/week; invite reward only after the new friend plays all 3 on 3 days, 2/week, 10 total; milestones stop at 10. Open: `referral_credit` flag is off; buddy bonus reads old `profiles.buddy_user_id`, not the `buddies` table.
+Dec 17 FINAL points (agreed with Max, migration `final_points_system_dec17`, all daily, no weekly limits): right call 100; all 3 right +100; +25 per buddy who also finishes all 3 (max 5 buddies); invite +200 each for inviter and friend after the friend's 2nd full day, max 5 friends a day, no total cap. Rivals, golden stars, boosts and extra invite bonuses are removed. Winner: most right, then rarer right calls, then earliest submit. How to Play and the home page say this.
+OPEN: (1) `app_flags.referral_credit` is still false, so invite signups are not linked and never pay; turning it on was blocked by auto mode, needs Max's yes. (2) app.js still has old signed-in rival/star/invite-ladder text (rival and star elements are hidden by CSS). (3) "Remind" button next to buddies who have not played: not verified.
 
 Read CLAUDE.md first (standing rules), then this. Owner: Max. He wants short, plain replies ("like I'm 5"), no lawyer talk about giveaways, and never a PR (commit + push straight to `main`). Cloudflare deploys in ~60-80s; check https://playmarqit.com with `?r=N` cache-bust and report in a line or two.
 
