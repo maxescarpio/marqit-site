@@ -11,9 +11,14 @@
   document.documentElement.classList.add('mq-in-app');
   var P = C.Plugins || {};
 
-  // App-store rules: no web-paid subscription (Marqit+), no Google sign-in, no "bets" wording inside the app.
+  // Builds with the SocialLogin plugin sign in natively (auth.js), so Google can show there.
+  var nativeAuth = false;
+  try{ nativeAuth = capApp && C.isPluginAvailable('SocialLogin'); }catch(e){}
+  if(nativeAuth) document.documentElement.classList.add('mq-native-auth');
+
+  // App-store rules: no web-paid subscription (Marqit+), no web Google sign-in, no "bets" wording inside the app.
   var st = document.createElement('style');
-  st.textContent = '#google-auth-btn, #hamburger-plus-btn, .pagenav-tab[data-page="plus"], #page-plus { display:none !important; } details.cmt .cmt-body, details.cmt .cmt-chev, details.cmt .cmt-sum > span:first-child { display:none !important; }';
+  st.textContent = 'html:not(.mq-native-auth) #google-auth-btn, #hamburger-plus-btn, .pagenav-tab[data-page="plus"], #page-plus { display:none !important; } details.cmt .cmt-body, details.cmt .cmt-chev, details.cmt .cmt-sum > span:first-child { display:none !important; }';
   document.head.appendChild(st);
 
   // No third-party images in the app: drop real team logos (ESPN) and posters (TMDB); the made-up letter badges show instead.
@@ -101,8 +106,9 @@
   queueWiki();
 
 
-  // Sign-up in the app: Google is hidden, so email is the only way in. Make it the main button and fix the "No password with Google" note.
+  // Older app builds: Google is hidden, so email is the only way in. Make it the main button and fix the "No password with Google" note.
   function polishAppSignup(){
+    if(nativeAuth) return;
     try{
       var b = document.getElementById('show-email-form-btn');
       if(b && !b.getAttribute('data-app')){

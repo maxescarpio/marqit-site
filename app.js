@@ -130,11 +130,29 @@
   // Inner HTML for any avatar circle: the glyph if there is one, else the initial.
   function mqAvatarInner(raw, username){
     var photo = mqAvatarPhoto(raw);
-    if(photo) return '<img class="av-photo" src="' + escapeHtml(photo) + '" alt="" loading="lazy" decoding="async">';
+    var who = escapeHtml(String(username || '').trim().toLowerCase());
+    if(photo) return '<img class="av-photo" data-u="' + who + '" src="' + escapeHtml(photo) + '" alt="" loading="lazy" decoding="async">';
     // Old icon avatars now show the initial too.
     var ch = String(username || '?').trim().charAt(0).toUpperCase() || '?';
-    return '<span class="av-initial">' + escapeHtml(ch) + '</span>';
+    return '<span class="av-initial" data-u="' + who + '">' + escapeHtml(ch) + '</span>';
   }
+  // Crown (owner, Dec 17): the No. 1 player of the last finished day wears a crown
+  // above their initial, prize or not. A style rule, so avatars drawn before or
+  // after this answers all get it.
+  setTimeout(async function(){
+    try{
+      var res = await sb.rpc('get_crown_holder');
+      if(res.error || !res.data) return;
+      var u = String(res.data).trim().toLowerCase().replace(/["\\]/g, '\\$&');
+      var crown = 'url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 16\'%3E%3Cpath fill=\'%23F6C430\' stroke=\'%2317191D\' stroke-width=\'1\' d=\'M2 4l5 4 5-7 5 7 5-4-2 11H4z\'/%3E%3C/svg%3E")';
+      var st = document.createElement('style');
+      st.textContent = '.av-initial[data-u="' + u + '"]{position:relative;display:inline-block}' +
+        '.av-initial[data-u="' + u + '"]::before{content:"";position:absolute;left:50%;bottom:calc(100% - 3px);width:16px;height:11px;transform:translateX(-50%);background:' + crown + ' center/contain no-repeat}' +
+        ':has(> img.av-photo[data-u="' + u + '"]){position:relative}' +
+        ':has(> img.av-photo[data-u="' + u + '"])::after{content:"";position:absolute;left:50%;top:0;width:18px;height:12px;transform:translateX(-50%);background:' + crown + ' center/contain no-repeat}';
+      document.head.appendChild(st);
+    }catch(e){ /* a missing crown never breaks the page */ }
+  }, 0);
 
   // Real Web Push (arrives even with the tab/browser closed). Public key is
   // safe to ship client-side -- that's the point of VAPID's public/private
@@ -1116,6 +1134,7 @@
     }catch(e){ return null; }
   }
   async function mqGoogleSignIn(msgEl){
+    if(window.mqAuth && window.mqAuth.native) return window.mqAuth.signIn('google', msgEl);
     if(mqInAppGoogleBlocked(msgEl)) return;
     pendingSignupSource = 'organic';
     try{ sessionStorage.setItem('marqit_pending_signup_source', pendingSignupSource); }catch(e){}
@@ -1124,11 +1143,9 @@
   }
   // Share before signing up: plain text + link (the picture cards need an account).
   async function mqShareGuestPicks(summary, msgEl){
-    const lines = summary.map(function(r){ return (r.choice === 'yes' ? 'YES' : 'NO') + ' \u2014 ' + r.text; }).join('\n');
-    const url = 'https://playmarqit.com/';
-    const text = 'My Marqit picks today:\n' + lines + '\nThink I\u2019m wrong? Pick yours.';
+    const text = 'Marqit \u00B7 locked in\n' + summary.map(function(){ return '\u26AA'; }).join('');
     mqTrack('guest_share_click');
-    mqOpenShareSheet({ title: 'Share your picks', text: text, url: url });
+    mqOpenShareSheet({ title: 'Share your picks', text: text, noLink: true });
   }
 
   // Runs when someone lands back on the site after clicking their magic link,
@@ -3384,7 +3401,7 @@
   //   Phone:    "Share" opens the phone's own share sheet with the text; "Instagram Story" sends the 9:16 picture.
   function mqOpenShareSheet(opts){
     var old = document.getElementById('mq-share-sheet'); if(old) old.remove();
-    var url = opts.url || 'https://playmarqit.com/';
+    var url = opts.noLink ? '' : (opts.url || 'https://playmarqit.com/');
     var text = opts.text || '';
     var full = (text + '\n' + url).trim();
     var packaged = opts.packaged || null;
@@ -3396,7 +3413,7 @@
       var openFullSheet = function(){ mqOpenShareSheet(Object.assign({}, opts, { sheet: true, direct: false })); };
       if(isPhone && navigator.share){
         var canSendFile = !!(packaged && navigator.canShare && navigator.canShare({ files: [packaged.file] }));
-        var sharePayload = canSendFile ? { title: opts.title || 'Marqit', text: full, files: [packaged.file] } : { title: opts.title || 'Marqit', text: text, url: url };
+        var sharePayload = canSendFile ? { title: opts.title || 'Marqit', text: full, files: [packaged.file] } : opts.noLink ? { text: text } : { title: opts.title || 'Marqit', text: text, url: url };
         navigator.share(sharePayload).catch(function(e){ if(!e || e.name !== 'AbortError') openFullSheet(); });
         return;
       }
@@ -3425,7 +3442,7 @@
       send:'<path d="M12 15V4M7.500 8.500L12 4l4.500 4.500M5 13v5.500h14V13"/>'
     };
     function svg(k, n){ return '<svg viewBox="0 0 24 24" width="' + (n || 24) + '" height="' + (n || 24) + '" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ico[k] + '</svg>'; }
-    var xHref = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(url);
+    var xHref = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) + (url ? '&url=' + encodeURIComponent(url) : '');
     var tiles = [];
     if(isPhone) tiles.push({ k:'x', label:'X', c:'#C9CDD4', href:xHref });
     tiles.push({ k:'sms', label:'Messages', c:'#34C759', href:'sms:?&body=' + encodeURIComponent(full) });
@@ -3437,7 +3454,7 @@
       ? '<button type="button" class="mq-ss-ig dl" data-a="share"><span class="mq-ss-igi">' + svg('send', 20) + '</span><span class="mq-ss-igt">Share</span></button>'
       : '<a class="mq-ss-ig dl" data-a="x" href="' + escapeHtml(xHref) + '" target="_blank" rel="noopener"><span class="mq-ss-igi">' + svg('x', 18) + '</span><span class="mq-ss-igt">Post on X</span></a>';
     var hint = packaged && !isPhone ? 'Instagram Stories are posted from your phone.' : '';
-    var shown = escapeHtml(text) + '\n<i>' + escapeHtml(url.replace(/^https?:\/\//, '')) + '</i>';
+    var shown = escapeHtml(text) + (url ? '\n<i>' + escapeHtml(url.replace(/^https?:\/\//, '')) + '</i>' : '');
 
     var wrap = document.createElement('div');
     wrap.id = 'mq-share-sheet'; wrap.className = 'mq-ss' + (previewUrl ? ' has-prev' : '');
@@ -3460,7 +3477,7 @@
       // With a picture card: one tap sends the card AND the link text together (works in Messages, WhatsApp, Instagram, etc.).
       try{
         if(canFile){ try{ await navigator.share({ title: opts.title || 'Marqit', text: full, files: [packaged.file] }); done(); return; }catch(e2){ if(e2 && e2.name === 'AbortError') return; } }
-        await navigator.share({ title: opts.title || 'Marqit', text: text, url: url }); done();
+        await navigator.share(opts.noLink ? { text: text } : { title: opts.title || 'Marqit', text: text, url: url }); done();
       }
       catch(e){ /* canceled */ }
     });
@@ -3512,27 +3529,21 @@
     const session = data.session;
 
     const correctCount = data.questions.filter(function(q){ return data.predMap[q.id] && q.resolved && data.predMap[q.id] === q.correct_answer; }).length;
-    const refTag = mqGetReferralTag(session ? session.user.id : 'guest', 'daily_results', triggerName);
-    const shareUrl = 'https://playmarqit.com/?' + refTag;
     const live = data.questions.filter(function(q){ return !q.voided; });
     const grid = data.questions.map(function(q){
-      if(q.voided) return '\u2B1B';
+      if(q.voided) return '\u26AB';
       var pick = data.predMap[q.id];
-      if(!pick || !q.resolved) return '\u2B1C';
-      return pick === q.correct_answer ? '\uD83D\uDFE9' : '\uD83D\uDFE5';
+      if(!pick || !q.resolved) return '\u26AA';
+      return pick === q.correct_answer ? '\uD83D\uDFE2' : '\uD83D\uDD34';
     }).join('');
     var when = ''; try{ when = new Date(data.date + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); }catch(e){}
     const shareText = 'Marqit' + (when ? ' \u00B7 ' + when : '') + '\n' + grid + ' ' + correctCount + '/' + live.length +
-      (!data.guest && data.standing.streakDays > 1 ? '\n\uD83D\uDD25 ' + data.standing.streakDays + '-day streak' : '') + '\nCan you beat me? #playmarqit\n' + shareUrl;
-
-    await mqEnsureCardFonts();
-    const canvas = mqDrawResultsCard(1080, 1920, data); // story ratio is the default share
-    const packaged = await mqShareCanvasToFileAndCaption(canvas, 'marqit-results.png');
-    if(!packaged){ if(msgEl){ msgEl.className = 'form-msg err'; msgEl.textContent = 'Could not generate the image \u2014 try again.'; } return; }
+      (!data.guest && data.standing.streakDays > 1 ? '\n\uD83D\uDD25 ' + data.standing.streakDays + '-day streak' : '');
 
     if(session) mqLogCardShare(session.user.id, 'daily_results', triggerName);
 
-    mqOpenShareSheet({ title: data.guest ? 'Share your picks' : 'Share your results', text: shareText.replace('\n' + shareUrl, ''), url: shareUrl, packaged: packaged, filename: 'marqit-results.png' });
+    // Text only, like Wordle (owner, Dec 17): no link, so no link preview.
+    mqOpenShareSheet({ title: data.guest ? 'Share your picks' : 'Share your results', text: shareText, noLink: true });
   }
 
   document.getElementById('share-results-btn').addEventListener('click', function(){ mqShareResultsCard(null); });
@@ -3601,23 +3612,12 @@
     const session = sessionRes && sessionRes.session;
     if(!session || !__mqPreResultData || !__mqPreResultData.length) return;
 
-    const data = { picks: __mqPreResultData };
-    // Change 4 link rule: sign-up/play page for people without an account,
-    // today's calls for people who have one -- since app.js can't tell
-    // which the viewer is ahead of time, the homepage itself already
-    // branches on session state and shows the right thing either way.
-    const refTag = mqGetReferralTag(session.user.id, 'pre_result', null);
-    const shareUrl = 'https://playmarqit.com/?' + refTag;
-    const shareText = 'My picks today on Marqit. Think I\u2019m wrong?\n' + shareUrl;
-
-    await mqEnsureCardFonts();
-    const canvas = mqDrawPreResultCard(1080, 1920, data);
-    const packaged = await mqShareCanvasToFileAndCaption(canvas, 'marqit-picks.png');
-    if(!packaged) return;
+    // Same Wordle-style text as results; white dots until the answers are in.
+    const shareText = 'Marqit \u00B7 locked in\n' + __mqPreResultData.map(function(){ return '\u26AA'; }).join('');
 
     mqLogCardShare(session.user.id, 'pre_result', null);
 
-    mqOpenShareSheet({ title: 'Share your picks', text: shareText.replace('\n' + shareUrl, ''), url: shareUrl, packaged: packaged, filename: 'marqit-picks.png' });
+    mqOpenShareSheet({ title: 'Share your picks', text: shareText, noLink: true });
   }
 
   // --- Change 5: when to prompt sharing (post-result) ---------------------
