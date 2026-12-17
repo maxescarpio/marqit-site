@@ -1795,3 +1795,6 @@ html body #mq-players{order:-8;display:grid;grid-template-columns:auto 1fr auto;
 
 /* "Take Marqit with you" is only for people who play on the web. */
 html.mq-in-app .sf2-app,html.mq-has-app .sf2-app{display:none !important}
+
+/* Rivals and golden stars were removed (owner decision, Dec 17): points only. */
+html body [id*="rival"],html body [class*="rival"],html body .mq-star,html body .boost-chip{display:none !important}

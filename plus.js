@@ -55,7 +55,7 @@
     ]],
     ['Follow the sharps', [
       ['Sharp Feed', 'live', [
-        'One timeline of what the players you follow, your buddies and your rivals actually called, and whether they were right.',
+        'One timeline of what the players you follow, your buddies actually called, and whether they were right.',
         ['Calls show up the moment each question locks, so nobody can copy a pick that is still open.',
          'Last 7 days, newest first, with a green check or red X once each one settles.',
          'Players who keep their calls private never appear.'],
@@ -87,8 +87,8 @@
         ['The crowd side is whichever answer most players picked on a settled question.',
          'Questions with fewer than 5 pickers, ties and voided questions are left out.',
          'Only you can see your own score.']], 'contrarian'],
-      ['Head-to-head with buddies and rivals', 'live', [
-        'Your record against each buddy and each rival, counting only questions you both picked that have settled.',
+      ['Head-to-head with buddies', 'live', [
+        'Your record against each buddy, counting only questions you both picked that have settled.',
         ['A simple You vs. Buddy tally, with ties counted separately.',
          'No prizes involved. Just who has been calling it better.']], 'head'],
       ['My Teams and topics', 'live', [
@@ -428,15 +428,15 @@
     return c;
   }
 
-  // ---------- Head-to-head with buddies and rivals ----------
+  // ---------- Head-to-head with buddies ----------
   async function headCard(){
-    var c = section('Head-to-head with buddies and rivals', 'Your record against a buddy or rival on every question you both picked and that has settled. No prizes.');
+    var c = section('Head-to-head with buddies', 'Your record against a buddy on every question you both picked and that has settled. No prizes.');
     var r = await sb.from('buddies').select('buddy_id, profiles!buddies_buddy_id_fkey(username)').eq('user_id', session.user.id);
-    var rv = await sb.from('rivals').select('rival_id, profiles!rivals_rival_id_fkey(username)').eq('user_id', session.user.id);
+    var rv = { data: [] };
     var list = (r.data || []).map(function(x){ return { buddy_id: x.buddy_id, profiles: x.profiles, tag: 'buddy' }; });
     var seen = {}; list.forEach(function(x){ seen[x.buddy_id] = 1; });
     (rv.data || []).forEach(function(x){ if(!seen[x.rival_id]) list.push({ buddy_id: x.rival_id, profiles: x.profiles, tag: 'rival' }); else list.forEach(function(y){ if(y.buddy_id === x.rival_id) y.tag = 'buddy and rival'; }); });
-    if(!list.length){ c.appendChild(h('p', 'plus-empty', 'Add a buddy or rival from their profile and your record against them will show up here.')); return c; }
+    if(!list.length){ c.appendChild(h('p', 'plus-empty', 'Add a buddy from their profile and your record against them will show up here.')); return c; }
     var out = h('div', 'plus-h2h');
     list.forEach(function(b){
       var name = (b.profiles && b.profiles.username) || 'Player';
@@ -462,14 +462,14 @@
     return c;
   }
 
-  // ---------- Sharp Feed: latest locked calls from the people you follow, buddies and rivals ----------
+  // ---------- Sharp Feed: latest locked calls from the people you follow, buddies ----------
   async function feedCard(){
     var c = section('Sharp Feed', 'What your people called, and whether they were right. Calls appear after each question locks.');
     var r = await sb.rpc('sharp_feed', { p_limit: 40 });
     var rows = (r && r.data) || [];
     if(r && r.error){ c.appendChild(h('p', 'plus-empty', 'Could not load the feed right now. Try again in a minute.')); return c; }
     if(!rows.length){
-      c.appendChild(h('p', 'plus-empty', 'Nothing here yet. Tap any name on the leaderboard or in the comments and hit Follow, or add a buddy or rival, and their locked calls will show up here.'));
+      c.appendChild(h('p', 'plus-empty', 'Nothing here yet. Tap any name on the leaderboard or in the comments and hit Follow, or add a buddy, and their locked calls will show up here.'));
       return c;
     }
     var list = h('div', 'plus-feed');
@@ -668,7 +668,7 @@
     box.appendChild(h('p', 'plus-price-h plus-price-h2', 'What you get'));
     var list = h('ul', 'plus-price-list');
     [
-      ['Sharp Feed', 'See what the players you follow, your buddies and your rivals called, and whether they were right, the second each question locks.'],
+      ['Sharp Feed', 'See what the players you follow, your buddies called, and whether they were right, the second each question locks.'],
       ['History and lean on every question and game', 'Five bullets of history and a percentage lean under every daily question and every game. Open to everyone for now.'],
       ['My Stats Pro', 'Your record by category: where you are sharp, where you slip, and your streaks.'],
       ['Contrarian score', 'How often you go against the crowd, and whether it pays off. Find out if you are a contrarian or a follower.'],

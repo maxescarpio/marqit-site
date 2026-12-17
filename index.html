@@ -63,7 +63,7 @@
 <noscript><style>.cta-band,.site-foot{visibility:visible!important}</style></noscript>
 <link rel="stylesheet" href="style.css?v=20261206b">
 <link rel="stylesheet" href="refresh.css?v=20261202a">
-<link rel="stylesheet" href="redesign.css?v=20261217a">
+<link rel="stylesheet" href="redesign.css?v=20261217b">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -85,7 +85,7 @@
     "Three Yes/No calls a day on sports, entertainment and news",
     "Same three calls for every player worldwide",
     "Points, streaks and five tiers from Rookie to Legend",
-    "Buddies and rivals",
+    "Daily buddy bonus",
     "Verified public record of every call"
   ],
   "publisher": { "@id": "https://playmarqit.com/#org" },
@@ -468,7 +468,7 @@
       <details class="mq-fold" id="fold-buddies">
       <summary><span class="sec-ico" style="--rc:51,209,139;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><h3 class="ex-title">Your buddies</h3><span class="mq-fold-count" id="buddy-fold-count" style="display:none;"></span><svg class="mq-fold-chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
       <div class="mq-fold-body">
-      <p class="ex-sub">Same pick as a buddy: +25 each. They have to accept first.</p>
+      <p class="ex-sub">Up to 5 buddies. +25 for each who finishes today, when you do too.</p>
     <div style="max-width:420px; margin-top:0;" id="buddy-section">
       <!-- Add-a-buddy form: always visible. You can have as many buddies as
            you like, so this never gets hidden/blocked the way a single-slot
@@ -668,9 +668,9 @@
       <h3 class="hw-eyebrow">Points</h3>
       <div class="hw-pts">
         <div><b>100</b><span>Correct call</span></div>
-        <div><b>200</b><span>Boosted call</span></div>
-        <div><b>+100</b><span>Perfect day (3 for 3)</span></div>
-        <div><b>+25</b><span>Buddy bonus, per matching call</span></div>
+        <div><b>+100</b><span>All 3 right</span></div>
+        <div><b>+25</b><span>Each buddy who finishes (up to 5)</span></div>
+        <div><b>+200</b><span>Each friend you invite</span></div>
       </div>
 
       <h3 class="hw-eyebrow">Tiers</h3>
@@ -690,9 +690,11 @@
       </div>
       <div class="hw-facts">
         <div class="hw-fact" style="--rc:255,148,38;">
-          <h4>Best score wins the day</h4>
-          <p>Free to play. Sign up and finish all 3 calls. The more players, the bigger the prize.</p>
-          <p>Ties go to rarer correct calls, then to whoever finished first. Players must be 18 or older.</p>
+          <h4>How the winner is picked</h4>
+          <p><b>1.</b> Get the most right.</p>
+          <p><b>2.</b> Tied? A right call that most players missed counts for more.</p>
+          <p><b>3.</b> Still tied? Whoever submitted first.</p>
+          <p>Free to play. Players must be 18 or older.</p>
         </div>
       </div>
 
@@ -707,7 +709,7 @@
         <div class="hw-fact" style="--rc:51,209,139;">
           <h4>Friends</h4>
           <p>Follow a friend to see their calls and streak, and bring them in to unlock bigger prizes.</p>
-          <p>Buddy: pick the same correct call and you each get +25. Rival: whoever gets more of the day&rsquo;s calls right takes a golden star.</p>
+          <p>Buddies: up to 5. Each one who finishes is +25 for you.</p>
         </div>
       </div>
 
@@ -715,10 +717,8 @@
       <dl class="hw-faq">
         <div><dt>Is it free?</dt><dd>Yes. Marqit is free to play.</dd></div>
         <div><dt>Is money involved?</dt><dd>Playing is free and there is no wagering. When 30 or more players finish all 3 calls in a day, that day's best score wins $10. More players unlock bigger prizes.</dd></div>
-        <div><dt>How do I win the daily prize?</dt><dd>Sign up, finish all 3 calls, and get the best score of the day. New calls go live at 9:00 AM ET and lock at 7 PM ET. Ties go to rarer correct calls, then to whoever finished first.</dd></div>
-        <div><dt>What if I miss a day?</dt><dd>Your streak resets unless you have a Streak Freeze. Your points stay.</dd></div>
-        <div><dt>What about ties?</dt><dd>A tied Rival day changes nothing. No stars move.</dd></div>
-      </dl>
+        <div><dt>How do I win the daily prize?</dt><dd>Sign up, finish all 3 calls, and get the best score of the day. New calls go live at 9:00 AM ET and lock at 7 PM ET. Tied? A right call that most players missed counts for more, then whoever submitted first.</dd></div>
+        <div><dt>What if I miss a day?</dt><dd>Your streak resets unless you have a Streak Freeze. Your points stay.</dd></div>      </dl>
 
       <button type="button" class="hw-cta" id="hw-start">Start playing</button>
     </div>
@@ -1049,7 +1049,7 @@ setTimeout(go,7000)})();</script>
 <datalist id="us-states"><option value="Alabama"><option value="Alaska"><option value="Arizona"><option value="Arkansas"><option value="California"><option value="Colorado"><option value="Connecticut"><option value="Delaware"><option value="District of Columbia"><option value="Florida"><option value="Georgia"><option value="Hawaii"><option value="Idaho"><option value="Illinois"><option value="Indiana"><option value="Iowa"><option value="Kansas"><option value="Kentucky"><option value="Louisiana"><option value="Maine"><option value="Maryland"><option value="Massachusetts"><option value="Michigan"><option value="Minnesota"><option value="Mississippi"><option value="Missouri"><option value="Montana"><option value="Nebraska"><option value="Nevada"><option value="New Hampshire"><option value="New Jersey"><option value="New Mexico"><option value="New York"><option value="North Carolina"><option value="North Dakota"><option value="Ohio"><option value="Oklahoma"><option value="Oregon"><option value="Pennsylvania"><option value="Rhode Island"><option value="South Carolina"><option value="South Dakota"><option value="Tennessee"><option value="Texas"><option value="Utah"><option value="Vermont"><option value="Virginia"><option value="Washington"><option value="West Virginia"><option value="Wisconsin"><option value="Wyoming"></datalist>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 <script src="app.min.js?v=20261217b" defer></script>
-<script src="plus.js?v=20261112a" defer></script>
+<script src="plus.js?v=20261217a" defer></script>
 <script src="leagues.js?v=20261105a" defer></script>
 <script src="teams.js?v=20261106h" defer></script>
 
