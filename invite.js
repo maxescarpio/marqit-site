@@ -28,19 +28,17 @@
     el.id = 'mq-invite-card';
     el.setAttribute('aria-label', 'Invite a friend');
     el.innerHTML =
-      '<div class="iv-top"><b class="iv-amt">+200</b><div><h3>Invite a friend. You both get it.</h3>' +
-      '<p>Paid after they make all 3 calls on 2 days. Up to 5 friends a day.</p></div></div>' +
-      '<div class="iv-btns"><button type="button" class="iv-send" data-label="Send invite">Send invite</button>' +
-      '<button type="button" class="iv-copy" data-label="Copy link">Copy link</button></div>' +
+      '<div class="iv-top"><h3>Invite a friend, +200 each</h3>' +
+      '<p>After they make all 3 calls on 2 days. Up to 5 friends a day.</p></div>' +
+      '<button type="button" class="iv-send" data-label="Send">Send</button>' +
       '<p class="iv-stat" hidden></p>';
-    var send = el.querySelector('.iv-send'), cp = el.querySelector('.iv-copy');
+    var send = el.querySelector('.iv-send');
     send.onclick = function(){
       track('invite_card_send');
       if(navigator.share){
         navigator.share({ title: 'Play Marqit with me', text: 'Three yes/no calls a day. Play with me and we both get 200 points.', url: url }).catch(function(){});
       }else copy(url, send);
     };
-    cp.onclick = function(){ track('invite_card_copy'); copy(url, cp); };
     return el;
   }
 

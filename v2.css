@@ -12,41 +12,101 @@ html body .pick-dock:not(:has(button:not([style*="display: none"]):not([style*="
 
 #mq-menu-signout{display:block;width:100%;text-align:center}
 
-/* Today's prize */
-html body #mq-players,html body #mq-players.is-hunt{display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:14px;background:#F6C430;color:#17191D;border:0;border-radius:16px;box-shadow:none;padding:12px 16px 18px;position:relative}
-html body #mq-players .pz-amt{width:auto;height:auto;border-radius:0;background:none !important;color:#17191D !important;font:800 40px/1 'Big Shoulders Display',sans-serif;padding:0}
-html body #mq-players .pz-title{color:#17191D;font-size:16px;font-weight:800}
-html body #mq-players .pz-text{color:#4a3a05;font-size:12.5px}
-html body #mq-players .pz-cnt{background:#17191D !important;color:#fff !important;border-radius:12px;padding:6px 10px}
-html body #mq-players .pz-cnt *{color:#fff !important}
-html body #mq-players .pz-bar{left:16px;right:16px;bottom:8px;height:4px;background:rgba(23,25,29,.18)}
-html body #mq-players .pz-bar i{background:#17191D !important}
+/* Today's prize and invite: plain list rows, no boxes, no fills (owner, Dec 17) */
+html body #mq-players,html body #mq-players.is-hunt{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:center;background:none;color:var(--ink);border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;margin:0 0 12px;padding:4px 2px 14px}
+html body #mq-players .pz-mid{grid-column:1;grid-row:1 / span 2}
+html body #mq-players .pz-amt{grid-column:2;grid-row:1;justify-self:end;width:auto;height:auto;padding:0;border:0;border-radius:0;background:none !important;color:var(--ink) !important;font:700 20px/1.2 'Barlow',sans-serif}
+html body #mq-players .pz-title{color:var(--ink);font-size:16px;font-weight:700}
+html body #mq-players .pz-text{color:var(--ink-soft);font-size:13px}
+html body #mq-players .pz-cnt{grid-column:2;grid-row:2;flex-direction:row;justify-content:flex-end;gap:4px;background:none !important;border-radius:0;padding:0;font-size:12px;color:var(--ink-soft)}
+html body #mq-players .pz-cnt b,html body #mq-players .pz-cnt small{font:400 12px 'Barlow',sans-serif;color:var(--ink-soft) !important}
+html body #mq-players .pz-bar{display:none}
 
-/* Invite a friend */
-html body #mq-invite-card{background:#1f232c;border:0;border-radius:20px;padding:20px 18px;text-align:center}
-html body #mq-invite-card .iv-top{flex-direction:column;gap:4px}
-html body #mq-invite-card .iv-amt{font-size:56px}
-html body #mq-invite-card h3{font-size:18px}
-html body #mq-invite-card p{font-size:12px}
-html body #mq-invite-card .iv-btns{flex-direction:column;gap:4px;margin-top:14px}
-html body #mq-invite-card button.iv-send{min-height:50px;border-radius:100px;font-size:16px}
-html body #mq-invite-card button.iv-copy{border:0;min-height:36px;color:var(--ink-soft)}
+html body #mq-invite-card{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:center;background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;margin:14px 0 22px;padding:14px 2px;text-align:left}
+html body #mq-invite-card h3{font-size:16px;margin:0}
+html body #mq-invite-card p{font-size:13px;margin:2px 0 0}
+html body #mq-invite-card button.iv-send{min-height:40px;padding:0 4px;background:none;border:0;color:var(--ink);font-size:15px;text-decoration:underline;text-underline-offset:4px}
+html body #mq-invite-card .iv-stat{grid-column:1 / -1}
 
-#mq-tab-profile,#mq-tab-menu{display:none}
+#mq-tab-profile{display:none}
 @media(max-width:899px){
   /* Header: lock time left, Marqit centered */
-  html body nav > .wrap{position:relative;display:flex;align-items:center;justify-content:space-between;min-height:54px}
+  html body nav > .wrap{position:relative;display:flex;align-items:center;justify-content:space-between;min-height:68px}
   html body nav #nav-home-link{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0}
+  html body nav #nav-home-link img{height:40px !important;width:auto !important;max-width:none}
   html body nav > .wrap > div{flex:1;display:flex;align-items:center;justify-content:space-between}
   html body nav #top-clock:not([style*="display: none"]):not([style*="display:none"]){display:flex !important;flex-direction:column;align-items:flex-start;gap:0;line-height:1.1;margin:0}
   html body nav #top-clock .tc-l{display:block !important;font-size:10px;color:var(--ink-soft)}
   html body nav #top-clock .tc-v{font-size:18px;color:#F6C430}
-  html body nav #nav-signed-in,html body nav #hamburger-btn,html body nav #nav-signup-btn{display:none !important}
+  html body nav #nav-signed-in,html body nav #nav-signup-btn{display:none !important}
+  html body nav #hamburger-btn{display:flex !important;align-items:center;justify-content:center;width:36px;min-width:0;height:36px;padding:0 !important;font-size:0 !important;gap:0;border:0;background:none;margin-left:6px}
   html body nav #nav-signed-out{margin-left:auto}
-  /* Profile and Menu live in the bottom bar */
-  html body .pagenav .pagenav-row > button#mq-tab-profile,html body .pagenav .pagenav-row > button#mq-tab-menu{display:flex !important}
+  /* Bottom bar: Play, Leaderboard, Schedule, Profile. Menu sits top right. */
+  html body .pagenav .pagenav-row > button#mq-tab-profile{display:flex !important}
   #mq-tab-profile{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='7' r='5'/%3E%3Cpath d='M3 22c0-5 4-8 9-8s9 3 9 8z'/%3E%3C/svg%3E")}
-  #mq-tab-menu{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 5h18v2.500H3zM3 10.800h18v2.500H3zM3 16.500h18V19H3z'/%3E%3C/svg%3E")}
-  html body > #hamburger-menu{position:fixed !important;top:auto !important;right:12px !important;bottom:calc(env(safe-area-inset-bottom) + 86px);z-index:70 !important;max-height:65vh;overflow:auto;background:#20232b !important}
+  html body > #hamburger-menu{position:fixed !important;top:calc(env(safe-area-inset-top) + 130px) !important;right:12px !important;bottom:auto !important;z-index:70 !important;max-height:65vh;overflow:auto;background:#20232b !important}
 }
 /* Logo flash while the app opens (boot.js) */
+
+/* Owner sketch, Dec 17 evening */
+@media(max-width:899px){
+  html body nav #hamburger-btn span{display:none !important}
+  html body nav #hamburger-btn{position:absolute;right:12px;top:50%;transform:translateY(-50%);margin:0}
+  html body nav #nav-signed-out{position:absolute;right:54px;top:50%;transform:translateY(-50%);margin:0}
+  html body nav #nav-signed-out button{padding:6px 10px;font-size:13px}
+}
+
+/* Deep green bars (owner picked, Dec 17) */
+html body #mq-players,html body #mq-players.is-hunt,html body #mq-invite-card{background:#14402F;border:0;border-radius:10px;color:#fff;padding:12px 14px}
+html body #mq-players .pz-amt,html body #mq-players .pz-title,html body #mq-invite-card h3,html body #mq-invite-card button.iv-send{color:#fff !important}
+html body #mq-players .pz-text,html body #mq-players .pz-cnt,html body #mq-players .pz-cnt b,html body #mq-players .pz-cnt small,html body #mq-invite-card p{color:#A9CDBB !important}
+html body #mq-invite-card .iv-stat{color:#fff !important}
+
+/* Plain Leaderboard (owner, Dec 17) */
+html body #page-leaderboard .hero-lite{display:none}
+html body #page-leaderboard #lb-z2 > p,html body #page-leaderboard .lb-help,html body #page-leaderboard .ex-sub{display:none !important}
+html body #page-leaderboard .board,html body #page-leaderboard .board:hover,html body #page-leaderboard .recap-card{background:none !important;border:0 !important;box-shadow:none !important;border-radius:0 !important;padding-left:0 !important;padding-right:0 !important}
+html body #page-leaderboard .board > h3.ex-title{display:none}
+html body #page-leaderboard .brow{background:none !important;border:0 !important;border-bottom:1px solid var(--line) !important;border-radius:0 !important;box-shadow:none !important;margin:0 !important;padding-left:2px !important;padding-right:2px !important}
+/* Crown must not be clipped */
+html body .av-initial[data-u],html body .brow :has(> .av-initial[data-u]){overflow:visible !important}
+html body #page-leaderboard#page-leaderboard .board.board{background:none !important;border:0 !important}
+html body #page-leaderboard .board h3.ex-title{display:none}
+html body #page-leaderboard #lb-z2 p{display:none !important}
+
+/* Plain Profile (owner, Dec 17) */
+html body #profile-modal .mq-achievement-badge,html body #profile-modal .mq-achievement-badge.earned{background:none !important;border:0 !important;box-shadow:none !important;padding-left:2px;padding-right:2px}
+html body #profile-modal #mq-invite-btn{background:#14402F !important;border:0 !important;color:#fff !important;border-radius:10px}
+
+/* Notification ask after picks */
+#mq-push-ask{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 90px);z-index:80;display:flex;align-items:center;gap:8px;max-width:480px;margin:0 auto;padding:12px 14px;border-radius:10px;background:#14402F;color:#fff;font:700 15px 'Barlow',sans-serif}
+#mq-push-ask span{flex:1}
+#mq-push-ask button{min-height:38px;border:0;background:none;color:#A9CDBB;font:700 14px 'Barlow',sans-serif;cursor:pointer;padding:0 8px}
+#mq-push-ask button.pa-yes{color:#fff;text-decoration:underline;text-underline-offset:4px}
+
+/* Live tracker and result score */
+.mq-live{margin:10px 0 2px;font-size:14px;color:var(--ink)}
+.mq-live[hidden]{display:none}
+.mq-live > div{display:flex;justify-content:space-between;gap:10px;margin-bottom:6px}
+.mq-live .lv-text{font-weight:700}
+.mq-live .lv-when{color:var(--ink-soft);font-size:12px}
+.mq-live > b{display:block;height:5px;border-radius:3px;background:var(--line);overflow:hidden}
+.mq-live > b i{display:block;height:100%;background:#A9CDBB;transition:width .6s}
+.mq-live.lv-hit > b i{background:#58C494}
+#mq-beat{font:700 18px 'Barlow',sans-serif;color:var(--ink);margin:4px 0 8px;text-align:center}
+
+/* Computer layout: tabs beside the logo, news on the right */
+@media(min-width:900px){
+  html.mq-desk body nav > .wrap{display:flex;align-items:center;gap:22px}
+  html.mq-desk body nav > .wrap > .pagenav{position:static;margin:0;padding:0;border:0;background:none;box-shadow:none;width:auto;flex:none}
+  html.mq-desk body nav > .wrap > .pagenav .pagenav-row{margin:0;padding:0;border:0;background:none;width:auto;justify-content:flex-start;gap:4px}
+  html.mq-desk body nav > .wrap > .pagenav ~ div{margin-left:auto}
+}
+@media(min-width:1100px){
+  html body .mq-has-col{position:relative;max-width:1220px !important;padding-right:272px !important}
+  html body #mq-news-col{position:absolute;top:0;bottom:0;right:20px;width:232px;overflow:hidden;border-left:1px solid var(--line);padding-left:16px}
+  #mq-news-col h3{margin:0 0 6px;font-size:16px;font-weight:700;color:var(--ink)}
+  html body #mq-news-col .news-ticker-item{display:flex;align-items:flex-start;gap:8px;white-space:normal;padding:10px 0;margin:0;border:0;border-bottom:1px solid var(--line);font-size:13px;line-height:1.35;color:var(--ink);text-decoration:none;height:auto;cursor:pointer}
+  #mq-news-col .nt-logo{width:16px;height:16px;flex:none;margin-top:1px}
+  html.mq-newscol body #news-ticker{display:none !important}
+}
