@@ -6,6 +6,8 @@ Dec 17 FINAL points (agreed with Max, migration `final_points_system_dec17`, all
 Invite card: `invite.js` draws the card under today's calls for signed-in players, plus a welcome line for invite-link visitors; styles at the end of redesign.css. Signed-in view not yet seen for real.
 OPEN: (1) `app_flags.referral_credit` is still false, so invite signups are not linked and never pay; turning it on was blocked by auto mode, needs Max's yes. (2) app.js still has old signed-in rival/star/invite-ladder text (rival and star elements are hidden by CSS). (3) "Remind" button next to buddies who have not played: not verified.
 
+ON HOLD (Max, Dec 17): launch nothing until he fully understands it and says go. When it launches, do all of these together: (1) daily prize goes to most points earned that day, all invites count, up to 5 a day; (2) turn on invite credit; (3) anti-fake-account checks: verify the winner before paying, invites from the inviter's own device do not count, flag odd accounts for review; (4) update How to Play and home page wording to match.
+
 Read CLAUDE.md first (standing rules), then this. Owner: Max. He wants short, plain replies ("like I'm 5"), no lawyer talk about giveaways, and never a PR (commit + push straight to `main`). Cloudflare deploys in ~60-80s; check https://playmarqit.com with `?r=N` cache-bust and report in a line or two.
 
 ## Setup facts
