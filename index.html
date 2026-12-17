@@ -63,7 +63,7 @@
 <noscript><style>.cta-band,.site-foot{visibility:visible!important}</style></noscript>
 <link rel="stylesheet" href="style.css?v=20261206b">
 <link rel="stylesheet" href="refresh.css?v=20261202a">
-<link rel="stylesheet" href="redesign.css?v=20261214n">
+<link rel="stylesheet" href="redesign.css?v=20261217a">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -1048,7 +1048,7 @@ setTimeout(go,7000)})();</script>
 <script src="shared.js?v=20261211a" defer></script>
 <datalist id="us-states"><option value="Alabama"><option value="Alaska"><option value="Arizona"><option value="Arkansas"><option value="California"><option value="Colorado"><option value="Connecticut"><option value="Delaware"><option value="District of Columbia"><option value="Florida"><option value="Georgia"><option value="Hawaii"><option value="Idaho"><option value="Illinois"><option value="Indiana"><option value="Iowa"><option value="Kansas"><option value="Kentucky"><option value="Louisiana"><option value="Maine"><option value="Maryland"><option value="Massachusetts"><option value="Michigan"><option value="Minnesota"><option value="Mississippi"><option value="Missouri"><option value="Montana"><option value="Nebraska"><option value="Nevada"><option value="New Hampshire"><option value="New Jersey"><option value="New Mexico"><option value="New York"><option value="North Carolina"><option value="North Dakota"><option value="Ohio"><option value="Oklahoma"><option value="Oregon"><option value="Pennsylvania"><option value="Rhode Island"><option value="South Carolina"><option value="South Dakota"><option value="Tennessee"><option value="Texas"><option value="Utah"><option value="Vermont"><option value="Virginia"><option value="Washington"><option value="West Virginia"><option value="Wisconsin"><option value="Wyoming"></datalist>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
-<script src="app.min.js?v=20261215d" defer></script>
+<script src="app.min.js?v=20261217a" defer></script>
 <script src="plus.js?v=20261112a" defer></script>
 <script src="leagues.js?v=20261105a" defer></script>
 <script src="teams.js?v=20261106h" defer></script>
@@ -1057,6 +1057,15 @@ setTimeout(go,7000)})();</script>
 
 
 
+<script>(function(){
+/* Hide the "get the app" card for accounts that already use the app. */
+function go(){var sb=window.mqSb;if(!sb){return setTimeout(go,500)}var d=document.documentElement;
+function check(s){var u=s&&s.user;if(!u){d.classList.remove("mq-has-app");return}
+if(window.__mqInApp){sb.from("profiles").update({has_app:true}).eq("id",u.id).then(function(){},function(){});return}
+sb.from("profiles").select("has_app").eq("id",u.id).maybeSingle().then(function(r){d.classList.toggle("mq-has-app",!!(r.data&&r.data.has_app))},function(){})}
+/* setTimeout: Supabase calls must not run inside the auth callback itself. */
+sb.auth.onAuthStateChange(function(ev,s){if(ev==="INITIAL_SESSION"||ev==="SIGNED_IN"||ev==="SIGNED_OUT")setTimeout(function(){check(s)},0)})}
+document.addEventListener("DOMContentLoaded",go)})();</script>
 <div id="thread-view" class="thread-view" hidden role="dialog" aria-modal="true" aria-label="Discussion"><div class="thread-inner" id="thread-inner"></div></div>
 <script>(function(){var c=document.getElementById("top-clock"),o=document.getElementById("top-clock-v");if(!c||!o)return;function t(){var v=document.getElementById("daily-timer-value"),q=document.getElementById("daily-questions-container"),x=v&&v.textContent.trim();if(x&&q&&q.offsetParent!==null){if(o.textContent!==x)o.textContent=x;c.hidden=false}else c.hidden=true}setInterval(t,500);t()})();</script>
 <script>(function(){var g=document.getElementById("gb-lock"),o=document.getElementById("gb-lock-v");if(!g||!o)return;function t(){var v=document.getElementById("daily-timer-value"),q=document.getElementById("daily-questions-container"),x=v&&v.textContent.trim();if(x&&q&&q.offsetParent!==null){if(o.textContent!==x)o.textContent=x;g.hidden=false}else g.hidden=true}setInterval(t,500);t();var T={1:["Pick 3 questions","3 new calls every day."],2:["Submit your predictions","Lock them in below."],3:["Win $10 daily","Finish all 3 calls. The best score of the day wins a gift card once enough players finish."]};function pop(n){var d=document.getElementById("mq-step-pop");if(d)d.remove();d=document.createElement("div");d.id="mq-step-pop";var c=document.createElement("div");c.className="msp-c";var h=document.createElement("b");h.textContent=n+". "+T[n][0];var p=document.createElement("p");p.textContent=T[n][1];c.appendChild(h);c.appendChild(p);if(n===3){var b=document.createElement("button");b.type="button";b.textContent="Invite friends";b.onclick=function(){d.remove();var x=document.getElementById("goal-invite-btn");if(x)x.click()};c.appendChild(b)}var k=document.createElement("button");k.type="button";k.className="msp-x";k.setAttribute("aria-label","Close");k.textContent="\u00d7";k.onclick=function(){d.remove()};c.appendChild(k);d.appendChild(c);d.addEventListener("click",function(e){if(e.target===d)d.remove()});document.body.appendChild(d)}var ol=document.getElementById("mq-3steps");if(ol){ol.addEventListener("click",function(e){var l=e.target.closest("li[data-step]");if(l)pop(+l.getAttribute("data-step"))});ol.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){var l=e.target.closest("li[data-step]");if(l){e.preventDefault();pop(+l.getAttribute("data-step"))}}})}})();</script>

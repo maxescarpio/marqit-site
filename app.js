@@ -6457,6 +6457,7 @@
   // view reflects the latest sign-in state.
   var dailyLoading = false;
   var dailyReloadQueued = false;
+  var mqDailyUid = null; // who the last render was drawn for
   async function loadDailyQuestions(){
     if(dailyLoading){ dailyReloadQueued = true; return; }
     dailyLoading = true;
@@ -6466,7 +6467,14 @@
     } finally {
       dailyLoading = false;
       mqRenderSharePrompt(); // re-show any pending share prompt the render just wiped
-      if(dailyReloadQueued){ dailyReloadQueued = false; loadDailyQuestions(); }
+      if(dailyReloadQueued){
+        dailyReloadQueued = false;
+        // Only redraw if the signed-in player changed while we were loading.
+        sb.auth.getSession().then(function(r){
+          var u = r && r.data && r.data.session && r.data.session.user;
+          if(((u && u.id) || '') !== mqDailyUid) loadDailyQuestions();
+        });
+      }
     }
   }
 
@@ -6649,12 +6657,13 @@
         return '<span class="pl-step' + (n >= t.n ? ' on' : '') + '"><b>$' + t.usd + '</b><i>' + t.n.toLocaleString() + ' players</i></span>';
       }).join('');
       var short = got ? 'Unlocked! Best score wins $' + got.usd + '. Winner announced at 8:00 AM ET.' + (next ? ' ' + (next.n - n) + ' more players make it $' + next.usd + '.' : '') : (closed ? 'Only ' + n + ' of ' + next.n + ' players finished, so no prize today. New calls tomorrow at 9:00 AM ET.' : 'If ' + next.n + ' players finish all 3 calls, the best score wins $' + next.usd + '. ' + (next.n - n) + ' more needed.');
-      var tag = got ? 'unlocked' : (closed ? 'missed' : 'to win');
+      var title = got ? 'Today\'s prize is unlocked' : (closed ? 'No prize today' : 'Today\'s prize');
       el.innerHTML =
-        '<div class="pz-row"><span class="pz-amt">$' + prize + ' <small>' + tag + '</small></span>' +
-        '<span class="pz-cnt"><b>' + n + '</b>' + (next ? '/' + next.n : '') + ' finished</span></div>' +
+        '<span class="pz-amt">$' + prize + '</span>' +
+        '<div class="pz-mid"><b class="pz-title">' + title + '</b><span class="pz-text">' + short + '</span></div>' +
+        '<span class="pz-cnt"><b>' + n + (next ? '<small>/' + next.n + '</small>' : '') + '</b>finished</span>' +
         '<div class="pz-bar"><i style="width:' + pct + '%"></i></div>' +
-        '<div class="pz-foot"><span>' + short + '</span><em id="mq-pl-lock"></em></div>' +
+        '<em id="mq-pl-lock"></em>' +
         (closed ? '' : '<button type="button" class="pl-invite" id="mq-pl-invite">Invite a friend</button>');
       if(!old) container.parentNode.insertBefore(el, container);
       var inv = el.querySelector('#mq-pl-invite');
@@ -6690,7 +6699,7 @@
   function mqShowPreDropBanner(container){
     var el = document.createElement('div');
     el.id = 'mq-pre-drop';
-    el.innerHTML = '<span class="pd-k">Next calls go live at 9:00 AM ET</span><span class="pd-t" id="mq-pre-drop-t">--:--:--</span><span class="pd-s">Yesterday\'s calls and results are below.</span>';
+    el.innerHTML = '<div class="pd-l"><span class="pd-k">New calls at 9:00 AM ET</span><span class="pd-s">Yesterday\'s calls and results are below.</span></div><span class="pd-t" id="mq-pre-drop-t">--:--:--</span>';
     container.parentNode.insertBefore(el, container);
     var t = el.querySelector('#mq-pre-drop-t');
     function tick(){
@@ -6711,7 +6720,8 @@
     clearDailyTimers();
     const container = document.getElementById('daily-questions-container');
     if(!container) return;
-    container.innerHTML = mqSkeletonCardsHtml(3);
+    // Keep cards already on screen while refreshing; placeholders only on a blank list.
+    if(!container.querySelector('.predict-card')) container.innerHTML = mqSkeletonCardsHtml(3);
 
     const today = getETDateInfo().dateStr;
     let { data: questions, error } = await sb.from('daily_questions').select('*').eq('question_date', today).order('slot', { ascending: true }).order('lock_time', { ascending: true });
@@ -6789,7 +6799,8 @@
 
     const { data: sessionRes } = await sb.auth.getSession();
     const session = sessionRes && sessionRes.session;
-    await mqSyncFavFromProfile(session);
+    mqDailyUid = session ? session.user.id : '';
+    mqSyncFavFromProfile(session); // only affects card order; never hold up the page for it
 
     // Guest with saved picks: make sure the server has them (idempotent upsert),
     // so they count in the crowd even if an earlier submit didn't reach it.
@@ -6843,12 +6854,13 @@
       if(buddyRows && buddyRows.length){
         var seenBuddy = {};
         buddyRows = buddyRows.filter(function(b){ if(seenBuddy[b.buddy_id]) return false; seenBuddy[b.buddy_id] = 1; return true; });
-        buddyList = await Promise.all(buddyRows.map(async function(b){
-          const { data: buddyPreds } = await sb.from('predictions').select('question_id, choice, created_at').eq('user_id', b.buddy_id).in('question_id', questionIds);
+        const { data: allPreds } = await sb.from('predictions').select('user_id, question_id, choice, created_at').in('user_id', buddyRows.map(function(b){ return b.buddy_id; })).in('question_id', questionIds);
+        buddyList = buddyRows.map(function(b){
+          const preds = (allPreds || []).filter(function(p){ return p.user_id === b.buddy_id; });
           const buddyPickMap = {};
-          (buddyPreds || []).forEach(function(p){ buddyPickMap[p.question_id] = p.choice; });
-          return { id: b.buddy_id, username: b.profiles ? b.profiles.username : 'your buddy', picks: buddyPickMap, preds: buddyPreds || [], kind: 'buddy' };
-        }));
+          preds.forEach(function(p){ buddyPickMap[p.question_id] = p.choice; });
+          return { id: b.buddy_id, username: b.profiles ? b.profiles.username : 'your buddy', picks: buddyPickMap, preds: preds, kind: 'buddy' };
+        });
       }
     }
 
@@ -6877,23 +6889,22 @@
 
     // Fetch everything first so we can figure out which question is most-called
     // before building any cards — needs the full picture, not a running total.
-    const prepared = [];
-    for(let i = 0; i < questions.length; i++){
-      const q = questions[i];
+    // All cards' data is fetched at the same time, not one request after another.
+    const picksReq = session
+      ? sb.from('predictions').select('question_id, choice').eq('user_id', session.user.id).in('question_id', questions.map(function(q){ return q.id; }))
+      : Promise.resolve({ data: [] });
+    const [picksRes, votes] = await Promise.all([picksReq, Promise.all(questions.map(function(q){ return getVoteData(q.id); }))]);
+    const myPicks = {};
+    (picksRes.data || []).forEach(function(p){ myPicks[p.question_id] = p.choice; });
+    const prepared = questions.map(function(q, i){
       let myVote = null;
-      if(!session){
-        const gp = mqGetGuestPicks(effectiveDate)[q.id];
-        if(gp === 'yes' || gp === 'no') myVote = gp;
-      }
-      if(session){
-        const { data: existingVote } = await sb.from('predictions').select('choice').eq('question_id', q.id).eq('user_id', session.user.id).maybeSingle();
-        myVote = existingVote ? existingVote.choice : null;
-      }
-      const voteData = await getVoteData(q.id);
+      if(session){ myVote = myPicks[q.id] || null; }
+      else { const gp = mqGetGuestPicks(effectiveDate)[q.id]; if(gp === 'yes' || gp === 'no') myVote = gp; }
+      const voteData = votes[i];
       // A voided question is closed to new picks no matter what its lock time says.
       const isLocked = !!q.voided || new Date() >= new Date(q.lock_time);
-      prepared.push({ q: q, myVote: myVote, voteData: voteData, isLocked: isLocked, total: voteData.counts.yes + voteData.counts.no });
-    }
+      return { q: q, myVote: myVote, voteData: voteData, isLocked: isLocked, total: voteData.counts.yes + voteData.counts.no };
+    });
     // The player's favorite category leads; the rest keep their usual order.
     { var favCat = mqFav();
       if(favCat){ prepared.sort(function(a, b){ return (b.q.category === favCat ? 1 : 0) - (a.q.category === favCat ? 1 : 0); }); } }

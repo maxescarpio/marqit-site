@@ -1668,44 +1668,8 @@ html body .sf-legal{margin-top:36px !important;padding-top:20px !important;borde
 .mq-level{display:none !important}
 
 /* Daily drop banner + players-today prize bar (owner, Dec 14) */
-#mq-pre-drop{order:-7;width:100%;max-width:520px;box-sizing:border-box;margin:6px auto 10px;padding:12px 16px;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:#1e2127;text-align:center;display:flex;flex-direction:column;gap:2px}
-#mq-pre-drop .pd-k{font-size:13px;font-weight:600;color:var(--ink-soft)}
-#mq-pre-drop .pd-t{font-size:30px;font-weight:800;letter-spacing:1px;color:#F6C430;font-variant-numeric:tabular-nums}
-#mq-pre-drop .pd-s{font-size:12.5px;color:var(--ink-soft)}
 /* Daily prize hunt card (replaces the 1-2-3 strip). Order -8 so it sits first. */
 #mq-3steps{display:none !important}
-#mq-players{order:-8;width:100%;max-width:560px;box-sizing:border-box;margin:6px auto 14px;padding:16px 18px 14px;border:1px solid rgba(246,196,48,.45);border-radius:16px;background:linear-gradient(180deg,#242018,#1e2127 60%);box-shadow:0 0 0 1px rgba(246,196,48,.08),0 8px 28px rgba(246,196,48,.08)}
-#mq-players.is-open{border-color:rgba(79,163,124,.6);background:linear-gradient(180deg,#16261f,#1e2127 60%);box-shadow:0 8px 28px rgba(79,163,124,.12)}
-#mq-players.is-closed{border-color:rgba(255,255,255,.14);background:#1e2127;box-shadow:none}
-#mq-players .pl-top{display:flex;align-items:center;gap:14px}
-#mq-players .pl-big{flex:0 0 auto;font-family:'Big Shoulders Display','Barlow',sans-serif;font-weight:800;font-size:52px;line-height:.95;color:#F6C430;font-variant-numeric:tabular-nums}
-#mq-players.is-open .pl-big{color:#58C494}
-#mq-players .pl-big small{font-size:26px;color:var(--ink-soft);font-weight:700}
-#mq-players .pl-head{display:flex;flex-direction:column;gap:3px;min-width:0}
-#mq-players .pl-title{font-size:19px;font-weight:800;line-height:1.15;color:var(--ink)}
-#mq-players .pl-title b{color:#F6C430}
-#mq-players.is-open .pl-title b{color:#58C494}
-#mq-players .pl-lock{font-size:13px;font-weight:700;color:#F6C430;font-variant-numeric:tabular-nums}
-#mq-players .pl-bar{height:12px;border-radius:99px;background:rgba(255,255,255,.12);margin:12px 0 8px;overflow:hidden}
-#mq-players .pl-bar i{display:block;height:100%;min-width:6px;border-radius:99px;background:linear-gradient(90deg,#E8A317,#F6C430);transition:width .5s}
-#mq-players.is-open .pl-bar i{background:linear-gradient(90deg,#3B9C72,#58C494)}
-#mq-players .pl-cap{font-size:14px;line-height:1.4;color:var(--ink)}
-#mq-players .pl-cap b{color:#F6C430}
-#mq-players .pl-ladder{display:flex;gap:8px;margin-top:12px}
-#mq-players .pl-step{flex:1;display:flex;flex-direction:column;align-items:center;padding:7px 4px;border:1px solid rgba(255,255,255,.12);border-radius:10px;font-size:11.5px;color:var(--ink-soft)}
-#mq-players .pl-step b{font-size:16px;color:var(--ink)}
-#mq-players .pl-step i{font-style:normal}
-#mq-players .pl-step.on{border-color:rgba(88,196,148,.7);background:rgba(88,196,148,.12)}
-#mq-players .pl-step.on b{color:#58C494}
-#mq-players .pl-invite{display:block;width:100%;margin-top:12px;padding:13px 16px;border:0;border-radius:11px;background:#F6C430;color:#17191D;font:800 16px 'Barlow',sans-serif;cursor:pointer}
-#mq-players .pl-invite:active{transform:translateY(1px)}
-#mq-players .pl-how{margin-top:10px;font-size:13px;color:var(--ink-soft)}
-#mq-players .pl-how summary{cursor:pointer;font-weight:700;color:var(--ink-soft);list-style:none}
-#mq-players .pl-how summary::-webkit-details-marker{display:none}
-#mq-players .pl-how summary::after{content:' +'}
-#mq-players .pl-how[open] summary::after{content:' \2212'}
-#mq-players .pl-how ol{margin:8px 0 0;padding-left:18px;line-height:1.5}
-@media(max-width:640px){#mq-players{padding:14px 14px 12px;margin:4px 0 12px}#mq-players .pl-big{font-size:44px}#mq-players .pl-title{font-size:17px}}
 
 /* Dec 14 (owner): Request a prediction + Share results use the normal card color; date field is not boxed */
 html body #play-suggest > div > .sg-box,
@@ -1742,11 +1706,6 @@ html body .sf-legal{text-align:center;margin-top:22px !important;border-top:0 !i
 html body .sf-brand .word{display:block;height:auto;min-height:0;line-height:0}
 html body .sf-brand .logo{width:auto !important;height:34px !important;max-height:34px}
 @media(max-width:640px){
-  #mq-players .pl-ladder,#mq-players .pl-lock{display:none}
-  #mq-players .pl-bar{margin:9px 0 6px;height:10px}
-  #mq-players .pl-cap{font-size:13px}
-  #mq-players .pl-invite{margin-top:9px;padding:10px 14px;font-size:15px}
-  #mq-players .pl-how{margin-top:7px}
 }
 
 /* Dec 14 night (owner): footer v3 + prize card v2. No dotted lines anywhere. */
@@ -1774,8 +1733,8 @@ html body .sf2-row .sf-social{display:flex !important;gap:10px !important;margin
 html body .sf2-row .sf-social a{width:42px;height:42px;border-radius:50%;background:#1e2127;border:0;color:#E4E6EA;display:flex;align-items:center;justify-content:center}
 html body .sf2-row .sf-social a:hover{background:#2a2e36;color:#fff}
 html body .sf2-badges{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-html body .sf2-badges a{display:block;opacity:.45;filter:grayscale(1)}
-html body .sf2-badges a:hover{opacity:.8}
+html body .sf2-badges a{display:block}
+html body .sf2-badges a:hover{opacity:.85}
 html body .sf2-badges img{display:block;height:26px;width:auto;border-radius:6px}
 html body .sf-legal{text-align:left;margin-top:26px !important;border:0 !important;padding-top:0 !important;font-size:12.5px;color:#6E737D}
 @media(max-width:760px){
@@ -1785,55 +1744,13 @@ html body .sf-legal{text-align:left;margin-top:26px !important;border:0 !importa
 }
 
 /* Prize card v2: big prize on the left, players count on the right, one thick bar */
-html body #mq-players{max-width:560px;margin:8px auto 16px;padding:20px 22px 18px;border:0;border-radius:22px;background:linear-gradient(160deg,#2a2412,#1c1f26 62%);box-shadow:0 10px 30px rgba(0,0,0,.35)}
-html body #mq-players.is-open{background:linear-gradient(160deg,#173326,#1c1f26 62%)}
-html body #mq-players.is-closed{background:#1c1f26}
-#mq-players .pz-label{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#C9A640}
-#mq-players.is-open .pz-label{color:#58C494}
-#mq-players.is-closed .pz-label{color:#8B909A}
-#mq-players .pz-label em{font-style:normal;letter-spacing:0;text-transform:none;font-size:13px;color:#B5BAC4;font-variant-numeric:tabular-nums}
-#mq-players .pz-main{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:6px 0 14px}
-#mq-players .pz-amt{font-family:'Big Shoulders Display','Barlow',sans-serif;font-weight:800;font-size:76px;line-height:.9;color:#F6C430}
-#mq-players.is-open .pz-amt{color:#58C494}
-#mq-players.is-closed .pz-amt{color:#6E737D}
-#mq-players .pz-cnt{text-align:right;line-height:1}
-#mq-players .pz-cnt b{display:block;font-family:'Big Shoulders Display','Barlow',sans-serif;font-weight:800;font-size:44px;color:#fff;font-variant-numeric:tabular-nums}
-#mq-players .pz-cnt b small{font-size:24px;color:#8B909A;font-weight:700}
-#mq-players .pz-cnt span{display:block;margin-top:4px;font-size:13px;color:#B5BAC4}
-#mq-players .pz-bar{height:14px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
-#mq-players .pz-bar i{display:block;height:100%;min-width:8px;border-radius:99px;background:linear-gradient(90deg,#E8A317,#F6C430);transition:width .5s}
-#mq-players.is-open .pz-bar i{background:linear-gradient(90deg,#3B9C72,#58C494)}
-#mq-players .pz-cap{margin-top:12px;font-size:15px;line-height:1.4;color:#E4E6EA}
-#mq-players .pz-cap b{color:#fff}
-#mq-players .pz-next{margin-top:6px;font-size:13px;color:#8B909A}
-#mq-players .pl-invite{margin-top:14px;border-radius:14px}
-#mq-players .pl-how{margin-top:12px}
-#mq-players .pl-how summary{font-size:13px;color:#8B909A}
 @media(max-width:640px){
-  html body #mq-players{margin:6px 0 14px;padding:16px 16px 14px}
-  #mq-players .pz-amt{font-size:60px}
-  #mq-players .pz-cnt b{font-size:36px}
-  #mq-players .pz-next{display:none}
 }
 html body .sf2{width:100%;box-sizing:border-box;align-items:stretch}
 html body .sf2 > *{width:100%;max-width:none;box-sizing:border-box;margin:0}
 html body .sf2-col a,html body .sf2-col button{text-decoration:none !important}
 
 /* Prize card v3: small and simple (owner Dec 14 8:30 PM) */
-html body #mq-players{max-width:420px;margin:8px auto 14px;padding:12px 16px 12px;border-radius:14px;background:#1c1f26;box-shadow:none}
-html body #mq-players.is-open{background:#1a2a22}
-#mq-players .pz-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
-#mq-players .pz-amt{font:800 24px 'Barlow',sans-serif;line-height:1;color:#F6C430}
-#mq-players.is-open .pz-amt{color:#58C494}
-#mq-players.is-closed .pz-amt{color:#8B909A}
-#mq-players .pz-amt small{font-size:13px;font-weight:600;color:#B5BAC4}
-#mq-players .pz-cnt{font-size:14px;color:#B5BAC4;font-variant-numeric:tabular-nums}
-#mq-players .pz-cnt b{display:inline;font:800 18px 'Barlow',sans-serif;color:#fff}
-#mq-players .pz-bar{height:8px;margin:9px 0 7px}
-#mq-players .pz-foot{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:#B5BAC4}
-#mq-players .pz-foot em{font-style:normal;color:#8B909A;font-variant-numeric:tabular-nums}
-#mq-players .pl-invite{margin-top:10px;padding:9px 14px;font-size:14px;border-radius:10px}
-@media(max-width:640px){html body #mq-players{max-width:none;margin:4px 0 12px}}
 
 /* Locked strip v2: one plain line under the prize card, no box (owner Dec 14 8:32 PM) */
 html body #daily-timer.lock-card:not(:has(.lock-top)){max-width:420px !important;margin:0 auto 16px !important;padding:0 4px !important;border:0 !important;background:none !important;box-shadow:none !important;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;text-align:left}
@@ -1842,25 +1759,39 @@ html body #daily-timer.lock-card:not(:has(.lock-top)){max-width:420px !important
 #daily-timer .lk-s{font-size:12.5px;color:#8B909A}
 #daily-timer .lk-invite{margin:0}
 #daily-timer .lk-invite button{padding:8px 14px;border:0;border-radius:10px;background:#F6C430;color:#17191D;font:800 13px 'Barlow',sans-serif;cursor:pointer}
-html body #mq-players{margin-bottom:8px}
 @media(max-width:640px){html body #daily-timer.lock-card:not(:has(.lock-top)){max-width:none !important}}
 html body #daily-timer.lock-card:not(:has(.lock-top)){width:100% !important;box-sizing:border-box;padding:0 16px !important;margin-top:0 !important}
 html body #daily-timer.lock-card:not(:has(.lock-top)){grid-column:1 / -1 !important;justify-self:center;max-width:420px !important}
 
 /* v4 (owner 8:37 PM): the three calls must be visible first. Prize = one slim row; locked line + invite go below the calls. */
-html body #mq-players{display:grid !important;grid-template-columns:auto 1fr auto;align-items:center;gap:0 14px;max-width:none;padding:9px 16px !important;margin:4px 0 12px !important;border-radius:12px}
-#mq-players .pz-row{display:contents}
-#mq-players .pz-amt{grid-column:1;grid-row:1;font-size:20px}
-#mq-players .pz-amt small{font-size:12px}
-#mq-players .pz-bar{grid-column:2;grid-row:1;margin:0 !important;height:8px}
-#mq-players .pz-cnt{grid-column:3;grid-row:1;white-space:nowrap}
-#mq-players .pz-foot,#mq-players .pl-invite{display:none !important}
 html body #daily-timer.lock-card:not(:has(.lock-top)){order:50;grid-row:auto !important;grid-column:1 / -1 !important;justify-self:center;margin:6px auto 12px !important}
-@media(max-width:640px){#mq-players .pz-amt small{display:none}}
 
 /* v5 (owner 8:41 PM): explain the prize in one line; locked strip is a normal full-width card, never a floating box */
-#mq-players .pz-foot{display:block !important;grid-column:1 / -1;grid-row:2;margin-top:6px;font-size:12.5px;color:#B5BAC4}
-#mq-players .pz-foot em{display:none}
 html body #daily-timer.lock-card:not(:has(.lock-top)){width:100% !important;max-width:none !important;justify-self:stretch !important;margin:12px 0 !important;padding:12px 16px !important;box-sizing:border-box;background:#1e2127 !important;border:1px solid rgba(255,255,255,.12) !important;border-radius:14px !important;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px}
 #daily-timer .lk-line{flex-direction:row;align-items:baseline;gap:10px;flex-wrap:wrap}
-@media(max-width:640px){#mq-players .pz-amt small{display:inline !important}}
+
+/* Countdown and daily prize: flat full-width strips, same width as the cards below (Dec 17). */
+#mq-pre-drop,html body #mq-players{width:100%;max-width:none;box-sizing:border-box;margin:4px 0 12px;background:#1c1f26;border:1px solid rgba(255,255,255,.1);border-radius:10px;box-shadow:none}
+#mq-pre-drop{order:-7;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 16px;text-align:left}
+#mq-pre-drop .pd-l{display:flex;flex-direction:column;gap:2px;min-width:0}
+#mq-pre-drop .pd-k{font-size:15px;font-weight:700;color:#fff}
+#mq-pre-drop .pd-s{font-size:13px;color:#9AA0AB}
+#mq-pre-drop .pd-t{font:700 22px 'Barlow',sans-serif;color:#fff;font-variant-numeric:tabular-nums}
+html body #mq-players{order:-8;display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:16px;padding:14px 16px 0;overflow:hidden}
+#mq-players .pz-amt{font:800 40px 'Big Shoulders Display','Barlow',sans-serif;line-height:1;color:#F6C430;padding-right:16px;border-right:1px solid rgba(255,255,255,.12)}
+#mq-players .pz-mid{display:flex;flex-direction:column;gap:2px;min-width:0}
+#mq-players .pz-title{font-size:15px;font-weight:700;color:#fff}
+#mq-players .pz-text{font-size:13px;line-height:1.35;color:#9AA0AB}
+#mq-players .pz-cnt{display:flex;flex-direction:column;align-items:flex-end;font-size:12px;color:#9AA0AB;font-variant-numeric:tabular-nums}
+#mq-players .pz-cnt b{font:800 22px 'Barlow',sans-serif;line-height:1.1;color:#fff}
+#mq-players .pz-cnt small{font-size:14px;font-weight:600;color:#9AA0AB}
+#mq-players .pz-bar{grid-column:1/-1;height:4px;margin:14px -16px 0;background:rgba(255,255,255,.08)}
+#mq-players .pz-bar i{display:block;height:100%;background:#F6C430;transition:width .5s}
+#mq-players.is-open .pz-amt{color:#58C494}
+#mq-players.is-open .pz-bar i{background:#58C494}
+#mq-players.is-closed .pz-amt{color:#8B909A}
+#mq-players em,#mq-players .pl-invite{display:none}
+@media(max-width:640px){html body #mq-players{column-gap:12px;padding:12px 12px 0}#mq-players .pz-amt{font-size:32px;padding-right:12px}#mq-players .pz-text{font-size:12px}#mq-players .pz-bar{margin:12px -12px 0}}
+
+/* "Take Marqit with you" is only for people who play on the web. */
+html.mq-in-app .sf2-app,html.mq-has-app .sf2-app{display:none !important}
