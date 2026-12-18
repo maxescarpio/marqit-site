@@ -84,6 +84,47 @@
   }, true);
 })();
 
+/* After signing in: refresh a stale screen, and catch Apple "Hide My Email" second accounts */
+(function(){
+  if(window.__mqAfterSignIn) return; window.__mqAfterSignIn = true;
+  var tries = 0;
+  function signedOutOnScreen(){ var s = document.getElementById('nav-signed-in'); return !s || s.style.display === 'none'; }
+  function once(key){
+    try{ if(sessionStorage.getItem(key)) return false; sessionStorage.setItem(key, '1'); return true; }catch(e){ return false; }
+  }
+
+  function hiddenEmail(user){
+    if(!user || !/@privaterelay\.appleid\.com$/i.test(user.email || '')) return;
+    if(Date.now() - new Date(user.created_at).getTime() > 10 * 60000 || !once('mq_relay_note')) return;
+    var el = document.createElement('div');
+    el.setAttribute('role', 'dialog');
+    el.style.cssText = 'position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 90px);max-width:420px;margin:0 auto;z-index:100000;background:#14402F;color:#fff;border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.4';
+    el.innerHTML = '<strong>Already play Marqit?</strong><br>Apple hid your email, so this is a new account. Log in with Google or your email to get yours back.'
+      + '<div style="display:flex;gap:8px;margin-top:10px"><button type="button" data-a="switch" style="flex:1;padding:10px;border:0;border-radius:8px;background:#fff;color:#14402F;font-weight:700">Use my account</button>'
+      + '<button type="button" data-a="stay" style="flex:1;padding:10px;border:1px solid #A9CDBB;border-radius:8px;background:none;color:#fff">I\u2019m new</button></div>';
+    document.body.appendChild(el);
+    el.querySelector('[data-a="stay"]').addEventListener('click', function(){ el.remove(); });
+    el.querySelector('[data-a="switch"]').addEventListener('click', function(){
+      window.mqSb.auth.signOut().then(function(){ window.location.reload(); });
+    });
+  }
+
+  function hook(){
+    var sb = window.mqSb;
+    if(!sb){ if(++tries < 40) setTimeout(hook, 250); return; }
+    sb.auth.onAuthStateChange(function(event, session){
+      if(!session) return;
+      setTimeout(function(){ hiddenEmail(session.user); }, 1200);
+      var app = false;
+      try{ app = !!(window.Capacitor && window.Capacitor.isNativePlatform()); }catch(e){}
+      if(app && event === 'SIGNED_IN') setTimeout(function(){
+        if(signedOutOnScreen() && once('mq_signin_reload')) window.location.reload();
+      }, 2500);
+    });
+  }
+  hook();
+})();
+
 /* Hide the lock clock once it has run out */
 setInterval(function(){
   [].forEach.call(document.querySelectorAll('.top-clock'), function(c){
