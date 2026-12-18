@@ -110,3 +110,9 @@ html body #profile-modal #mq-invite-btn{background:#14402F !important;border:0 !
   #mq-news-col .nt-logo{width:16px;height:16px;flex:none;margin-top:1px}
   html.mq-newscol body #news-ticker{display:none !important}
 }
+
+/* Profile: crown sits above the initial, not cut off */
+html body #profile-modal-avatar{overflow:visible !important}
+html body #profile-modal-avatar .av-initial{display:flex !important;align-items:center;justify-content:center;line-height:1}
+/* No 00:00:00 clock once calls are locked */
+.top-clock.mq-v2-off{visibility:hidden}

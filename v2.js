@@ -83,3 +83,11 @@
     if(b && /^Submit your/.test((b.textContent || '').trim())) setTimeout(askPush, 2500);
   }, true);
 })();
+
+/* Hide the lock clock once it has run out */
+setInterval(function(){
+  [].forEach.call(document.querySelectorAll('.top-clock'), function(c){
+    var v = c.querySelector('.tc-v');
+    if(v) c.classList.toggle('mq-v2-off', v.textContent.trim() === '00:00:00');
+  });
+}, 1000);
