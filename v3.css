@@ -121,3 +121,7 @@ html body #mq-invite-card button.iv-send{color:#58C494 !important;text-decoratio
 .mq-us-n{font:800 28px/1 'Big Shoulders Display',sans-serif;text-transform:uppercase}
 .mq-us-r{display:flex;justify-content:space-between;padding:13px 0;border-top:1px solid #22252c;font-size:15px;font-weight:500}
 .mq-us-r span:first-child{color:#7d828d}
+@media(max-width:899px){
+  html body nav #nav-signed-out{grid-column:3 !important;grid-row:1 !important;justify-self:end !important;margin:0 46px 0 0 !important}
+  html body nav #top-clock{grid-column:1 !important;justify-self:start !important}
+}
