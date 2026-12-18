@@ -196,7 +196,7 @@
     q.then(function(r){
       var p = r && r.data && r.data[0]; var box = $('mq-us-rows'); if(!p || !box) return;
       var since = p.created_at ? new Date(p.created_at).toLocaleDateString('en-US', { month: 'short', year: 'numeric' }) : '';
-      box.innerHTML += row('Playing since', since) + row('State', p.state) + row('Favorite', p.favorite_category);
+      var fav = p.favorite_category === 'sports' ? 'Sports' : (p.favorite_category === 'pop_culture' ? 'Pop culture' : ''); box.innerHTML += row('Playing since', since) + row('Favorite', fav);
     }, function(){});
   }
   document.addEventListener('click', function(e){
