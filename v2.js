@@ -21,7 +21,7 @@
     out.type = 'button'; out.textContent = 'Sign out';
     var first = menu.querySelector('button');
     if(first) out.style.cssText = first.style.cssText;
-    out.addEventListener('click', function(){ var b = document.querySelector('.sign-out-btn'); if(b) b.click(); menu.style.display = 'none'; });
+    out.addEventListener('click', function(){ var b = document.getElementById('sign-out-btn'); if(b) b.click(); menu.style.display = 'none'; });
     out.id = 'mq-menu-signout';
     menu.appendChild(out);
   }
