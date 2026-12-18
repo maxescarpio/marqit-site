@@ -132,3 +132,10 @@ setInterval(function(){
     if(v) c.classList.toggle('mq-v2-off', v.textContent.trim() === '00:00:00');
   });
 }, 1000);
+
+/* v3 files load with a 5-minute cache key, so later design changes show up fast */
+(function(){
+  var k = Math.floor(Date.now() / 3e5);
+  var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/v3.css?k=' + k; document.head.appendChild(l);
+  var s = document.createElement('script'); s.src = '/v3.js?k=' + k; document.body.appendChild(s);
+})();
