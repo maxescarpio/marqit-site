@@ -160,7 +160,7 @@
   }, { passive: true });
 
   // No politics or heavy stories in the news ticker or news column.
-  var HEAVY = /\b(trump|biden|harris|vance|congress|senate|senator|democrat\w*|republican\w*|gop|white\s+house|election\w*|governor|supreme\s+court|immigra\w*|tariffs?|ukraine|russia|putin|israel|gaza|hamas|iran|nato|war|military|police|shutdown|lawmakers?|legislat\w*|politic\w*|president|court\s+rul\w*|lawsuit|trial|arrest\w*|inflation|economy|stocks?|layoffs?|wall\s+street)\b/i;
+  var HEAVY = /\b(trump|biden|harris|vance|congress|senate|senator|democrat\w*|republican\w*|gop|white\s+house|election\w*|governor|supreme\s+court|immigra\w*|tariffs?|ukraine|russia|putin|israel|gaza|hamas|iran|nato|war|military|police|shutdown|lawmakers?|legislat\w*|politic\w*|president|court\s+rul\w*|lawsuit|trial|arrest\w*|inflation|economy|stocks?|layoffs?|wall\s+street|betting|sportsbooks?|parlays?|odds|gambl\w*|fantasy\s+picks)\b/i;
   var OKHOST = /(^|\.)(espn\.com|sports\.yahoo\.com|bleacherreport\.com|cbssports\.com|si\.com|theathletic\.com|nfl\.com|nba\.com|mlb\.com|people\.com|eonline\.com|variety\.com|ew\.com|usmagazine\.com|tmz\.com|pagesix\.com|rollingstone\.com|billboard\.com|hollywoodreporter\.com|deadline\.com)$/i;
   var OKPATH = /\/(sports?|entertainment|celebrit(y|ies)|movies?|film|music|tv|television|nfl|nba|mlb|nhl|soccer|football|basketball|baseball|hockey|golf|tennis|culture)(\/|$)/i;
   function newsOk(it){
