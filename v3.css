@@ -182,3 +182,8 @@ html body .cta-band,html body .sf2-app{display:none !important}
 /* Buddy button in player sheet */
 .mq-us-b{display:block;width:100%;margin-top:14px;background:#1F9D55;color:#fff;border:0;border-radius:8px;padding:13px;font:600 15px 'Barlow',sans-serif;cursor:pointer}
 .mq-us-b[disabled]{background:#262a33;color:#9aa0ab}
+
+/* Tab buttons: color only, no bubble (owner picked A, Dec 18) */
+html body .pagenav .tab-ind{display:none !important}
+html body .pagenav .pagenav-tab,html body .pagenav .pagenav-tab.active,html body .pagenav .pagenav-tab:hover{background:none !important;box-shadow:none !important;border:0 !important;color:#7d828d !important}
+html body .pagenav .pagenav-tab.active{color:#58C494 !important}
