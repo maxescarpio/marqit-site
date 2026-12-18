@@ -108,3 +108,6 @@ A slate is three questions for ONE day, and every question must be about an even
 - NOT done: 8 AM winner push, official rules (draft for owner), terms.html and other pages still mention weekly $100 group prize, random "Drop bonus" window (daily_drops) still runs, owner must tap-confirm results in admin (suggestions written to result_proposals).
 - Buddy/rival: removed from How to play text only. Game still has them. Recommendation pending owner OK: keep Follow only, retire Buddy bonus + Rivals.
 - Fixed index.html profile popup markup (Achievements glitch + a broken line that was hiding the whole page once balanced). `scripts/check-html.py` now checks raw text and tag balance; run before every push.
+
+## Dec 17 (photo sheet, 7 PM run)
+- Sent Max the photo-picks link for Dec 18-19. Waiting for labels: A = Downey (Dec 18 Popcornmeter), B = Hemsworth (Dec 18 $185M opening). No DB writes. Other Dec 18-19 questions already have photos; C-G are optional swaps.
