@@ -11760,12 +11760,19 @@
         // Speed scales to actual content width (~70px/sec) instead of a fixed
         // duration, so it moves at a consistent, brisk pace whether there are
         // 6 headlines or 20 \u2014 a fixed duration would crawl with less content.
-        requestAnimationFrame(function(){
-          var singleSetWidth = trackEl.scrollWidth / 2;
-          var pxPerSecond = 70;
-          var duration = Math.max(12, singleSetWidth / pxPerSecond);
-          trackEl.style.animationDuration = duration + 's';
-        });
+        // Re-measure whenever the width changes (fonts, logos, app webview layout),
+        // and never go faster than ~45px/sec or shorter than 60s. A measurement taken
+        // too early used to leave a 12s loop over a very wide track (way too fast).
+        function setTickerSpeed(){
+          var w = trackEl.scrollWidth / 2;
+          if(!(w > 0)) return;
+          trackEl.style.animationDuration = Math.max(60, w / 45) + 's';
+        }
+        requestAnimationFrame(setTickerSpeed);
+        if(document.fonts && document.fonts.ready) document.fonts.ready.then(setTickerSpeed);
+        window.addEventListener('load', setTickerSpeed);
+        if(window.ResizeObserver) new ResizeObserver(setTickerSpeed).observe(trackEl);
+        else setTimeout(setTickerSpeed, 1500);
       }, function(){ /* fetch failed — stay hidden, fail silently */ });
     }
     loadTicker();

@@ -458,7 +458,7 @@ body.mq-evopen{overflow:hidden;}
 /* ---- iPhone notch / status bar: the ribbon is the first thing on the page, so it takes the safe-area
    space itself and the header below no longer adds its own (that was a big empty gap, and the ribbon
    sat underneath the status bar). ---- */
-.sched-today{padding-top:env(safe-area-inset-top);}
+.sched-today{padding-top:0;margin-top:env(safe-area-inset-top);}
 body:has(.sched-today:not([style*="none"])) nav{padding-top:28px;}
 @media (max-width:480px){
   body:has(.sched-today:not([style*="none"])) nav{padding-top:20px;}
