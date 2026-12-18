@@ -4,7 +4,7 @@
 (function(){
   var GOOGLE_IOS_ID = '59467705788-7e31hce7hscvlfqqg5fkk6sbh1djj9ag.apps.googleusercontent.com';
   // Website Apple sign-in needs the secret key saved in Supabase first. Set to true after that.
-  var APPLE_WEB = false;
+  var APPLE_WEB = true;
 
   var C = window.Capacitor;
   var isNative = false;
