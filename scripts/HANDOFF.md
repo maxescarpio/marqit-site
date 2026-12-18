@@ -1,5 +1,7 @@
 # Marqit handoff (written Wed 2026-12-09, ~12:50 PM ET)
 
+Dec 18: link-preview image (og-image.png) is now generic (no dated question) and its tag is ?v=4 on every page and in gen-daily/gen-today; X caches previews, so old shared posts may still show the old card.
+
 Dec 17 (live): faster Play load (card data fetched in parallel, one buddy query, no second redraw); flat countdown and $10 strips; color launch badges; app card hidden in the app and for `profiles.has_app` accounts. app.min.js and redesign.css are `?v=20261217a`. Not checked: signed-in load time, real iPhone.
 
 Dec 17 FINAL points (agreed with Max, migration `final_points_system_dec17`, all daily, no weekly limits): right call 100; all 3 right +100; +25 per buddy who also finishes all 3 (max 5 buddies); invite +200 each for inviter and friend after the friend's 2nd full day, max 5 friends a day, no total cap. Rivals, golden stars, boosts and extra invite bonuses are removed. Winner: most right, then rarer right calls, then earliest submit. How to Play and the home page say this.
