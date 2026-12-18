@@ -125,3 +125,60 @@ html body #mq-invite-card button.iv-send{color:#58C494 !important;text-decoratio
   html body nav #nav-signed-out{grid-column:3 !important;grid-row:1 !important;justify-self:end !important;margin:0 46px 0 0 !important}
   html body nav #top-clock{grid-column:1 !important;justify-self:start !important}
 }
+
+/* ===== v3c (Dec 18, evening) ===== */
+/* Scores strip stays on top, under the phone's status area */
+html body #sched-today{top:env(safe-area-inset-top,0px) !important}
+html body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--paper,#14161b);z-index:91;pointer-events:none}
+
+/* No stray strips: news bar hides when empty, pick bar only on Play and never over the footer */
+html.mq-tk-empty body #news-ticker{display:none !important}
+html body:has(.pagenav-tab[data-page="home"]:not(.active)) .pick-dock{display:none !important}
+html.mq-at-foot body .pick-dock{display:none !important}
+html.mq-profile-open body .pick-dock{display:none !important}
+
+/* Bottom bar: shrink the row only, always tappable */
+html body .pagenav{z-index:95 !important}
+html.mq-nav-min body .pagenav{transform:none !important}
+html body .pagenav .pagenav-row{transition:transform .2s ease;transform-origin:50% 100%}
+html.mq-nav-min body .pagenav .pagenav-row{transform:scale(.8)}
+html body .pagenav,html body .pagenav *{touch-action:manipulation}
+
+/* Locks: page behind never moves */
+html.mq-lock,html.mq-lock body{overflow:hidden !important;overscroll-behavior:none}
+html body #auth-panel{overflow:hidden !important;overscroll-behavior:none;touch-action:manipulation}
+@media(max-width:899px){
+  html body #auth-panel{padding-top:calc(env(safe-area-inset-top) + 20px) !important}
+  html body #auth-panel #auth-panel-title{margin-top:0 !important}
+}
+
+/* Profile page: nothing from Play behind it, centered header */
+html.mq-profile-open body .page,html.mq-profile-open body footer,html.mq-profile-open body .cta-band{display:none !important}
+html body #profile-modal-backdrop{background:#14161b !important;overscroll-behavior:contain}
+html body #profile-modal > div:first-child{flex-direction:column !important;align-items:center !important}
+html body #profile-modal > div:first-child > div:first-child{flex-direction:column !important;align-items:center !important;text-align:center;gap:12px !important}
+html body #profile-modal-avatar{width:88px !important;height:88px !important;font-size:40px !important;margin-top:12px}
+html body #profile-modal h3,html body #profile-modal h4,html body #profile-modal summary{font-family:'Big Shoulders Display',sans-serif !important;font-weight:800 !important;font-size:16px !important;letter-spacing:.06em;text-transform:uppercase;color:#9aa0ab !important}
+html body #profile-modal [class*="acc"],html body #profile-modal [class*="tile"]{border-radius:0 !important}
+
+/* Question card: points and lock time side by side, smaller */
+html body .mq-chips{display:flex !important;flex-wrap:nowrap !important;gap:6px !important;align-items:center}
+html body .mq-chips > *{font-size:12px !important;padding:5px 9px !important;white-space:nowrap;min-width:0;flex:0 1 auto}
+
+/* Record: framed card, rounded date squares, no extra lines */
+html body #page-leaderboard #record-card,html body #page-leaderboard #record-card.recap-card{border:1px solid #2a2e37 !important;border-radius:26px !important;background:#171a1f !important;padding:18px 16px 14px !important}
+html body #record-card .rc{border-radius:16px !important}
+html body #record-card .rec-legend i{border-radius:5px !important}
+html body #record-card .recap-head{border:0 !important;padding-bottom:0 !important;text-decoration:none !important}
+html body #record-card .recap-head::after{display:none !important}
+html body #page-leaderboard section,html body #page-leaderboard .wrap,html body #page-leaderboard .lb-zone,html body #page-leaderboard #lb-rank-wrap,html body #page-leaderboard #lb-rank-wrap > *{border-top:0 !important;border-bottom:0 !important}
+
+/* Invite welcome line: quiet */
+html body #mq-invite-welcome{background:none !important;border:0 !important;padding:6px 16px !important;margin:0 !important;font-size:13px !important;font-weight:400 !important;color:#9aa0ab !important;text-align:center;line-height:1.35}
+
+/* Signed out: no sales bands */
+html body .cta-band,html body .sf2-app{display:none !important}
+
+/* Buddy button in player sheet */
+.mq-us-b{display:block;width:100%;margin-top:14px;background:#1F9D55;color:#fff;border:0;border-radius:8px;padding:13px;font:600 15px 'Barlow',sans-serif;cursor:pointer}
+.mq-us-b[disabled]{background:#262a33;color:#9aa0ab}

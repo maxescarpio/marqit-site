@@ -5,11 +5,13 @@
   var phone = function(){ return window.matchMedia('(max-width:899px)').matches; };
   var bd = $('profile-modal-backdrop'), tab = $('mq-tab-profile');
   var prev = [];
+  var de0 = document.documentElement;
 
   function isOpen(){ return !!bd && bd.style.display !== 'none' && getComputedStyle(bd).display !== 'none'; }
   function sync(){
     if(!bd) return;
     var open = isOpen();
+    de0.classList.toggle('mq-profile-open', open); de0.classList.toggle('mq-lock', open);
     if(open){
       var nav = document.querySelector('nav'); window.scrollTo(0, 0);
       bd.style.setProperty('--mq-top', nav ? Math.max(0, Math.round(nav.getBoundingClientRect().bottom)) + 'px' : '0px');
@@ -139,30 +141,47 @@
   var de = document.documentElement;
   var $ = function(id){ return document.getElementById(id); };
 
-  // Bottom bar: smaller while scrolling down, back to full size scrolling up.
-  var lastY = window.scrollY || 0, tick = false;
+  // Bottom bar: smaller while scrolling down, full size scrolling up. Never changes right as you tap it.
+  var lastY = window.scrollY || 0, tick = false, acc = 0, hold = 0;
+  var pn = document.querySelector('.pagenav');
+  if(pn){ ['pointerdown', 'touchstart'].forEach(function(ev){ pn.addEventListener(ev, function(){ hold = Date.now() + 700; }, { passive: true }); }); }
   window.addEventListener('scroll', function(){
     if(tick) return; tick = true;
     requestAnimationFrame(function(){
-      var y = window.scrollY || 0, d = y - lastY;
-      if(y < 40) de.classList.remove('mq-nav-min');
-      else if(d > 6) de.classList.add('mq-nav-min');
-      else if(d < -6) de.classList.remove('mq-nav-min');
-      lastY = y; tick = false;
+      var y = window.scrollY || 0, d = y - lastY; lastY = y; tick = false;
+      var f = document.querySelector('footer.site-foot');
+      de.classList.toggle('mq-at-foot', !!f && f.getBoundingClientRect().top < window.innerHeight - 40);
+      if(Date.now() < hold) return;
+      if(y < 40){ de.classList.remove('mq-nav-min'); acc = 0; return; }
+      acc = (d > 0) === (acc > 0) ? acc + d : d;
+      if(acc > 36) de.classList.add('mq-nav-min');
+      else if(acc < -24) de.classList.remove('mq-nav-min');
     });
   }, { passive: true });
 
   // No politics or heavy stories in the news ticker or news column.
   var HEAVY = /\b(trump|biden|harris|vance|congress|senate|senator|democrat\w*|republican\w*|gop|white\s+house|election\w*|governor|supreme\s+court|immigra\w*|tariffs?|ukraine|russia|putin|israel|gaza|hamas|iran|nato|war|military|police|shutdown|lawmakers?|legislat\w*|politic\w*|president|court\s+rul\w*|lawsuit|trial|arrest\w*|inflation|economy|stocks?|layoffs?|wall\s+street)\b/i;
+  var OKHOST = /(^|\.)(espn\.com|sports\.yahoo\.com|bleacherreport\.com|cbssports\.com|si\.com|theathletic\.com|nfl\.com|nba\.com|mlb\.com|people\.com|eonline\.com|variety\.com|ew\.com|usmagazine\.com|tmz\.com|pagesix\.com|rollingstone\.com|billboard\.com|hollywoodreporter\.com|deadline\.com)$/i;
+  var OKPATH = /\/(sports?|entertainment|celebrit(y|ies)|movies?|film|music|tv|television|nfl|nba|mlb|nhl|soccer|football|basketball|baseball|hockey|golf|tennis|culture)(\/|$)/i;
+  function newsOk(it){
+    var host = '', path = '';
+    try{ var u = new URL(it.href); host = u.hostname.replace(/^www\./, ''); path = u.pathname; }catch(e){}
+    if(HEAVY.test(it.textContent || '')) return false;
+    return OKHOST.test(host) || OKPATH.test(path);
+  }
   function tidy(){
     var b = $('mq-invite-btn');
     if(b && b.textContent !== 'Invite friends+200 each') b.innerHTML = '<span>Invite friends</span><span class="iv-g">+200 each</span>';
+    var shown = 0;
     [].forEach.call(document.querySelectorAll('.news-ticker-item'), function(it){
-      var heavy = HEAVY.test(it.textContent || '');
-      if(heavy && it.style.display !== 'none') it.style.display = 'none';
-      else if(!heavy && it.style.display === 'none' && it.getAttribute('data-mqh')) it.style.display = '';
-      if(heavy) it.setAttribute('data-mqh', '1');
+      var ok = newsOk(it);
+      it.style.display = ok ? '' : 'none';
+      if(ok && it.closest('#news-ticker')) shown++;
     });
+    de.classList.toggle('mq-tk-empty', !!$('news-ticker') && shown === 0);
+    var a = $('auth-panel');
+    var authOpen = !!a && a.style.display !== 'none' && getComputedStyle(a).display !== 'none';
+    if(authOpen || !de.classList.contains('mq-profile-open')) de.classList.toggle('mq-lock', authOpen);
   }
   setInterval(tidy, 1500); setTimeout(tidy, 600);
 
@@ -197,11 +216,29 @@
       var p = r && r.data && r.data[0]; var box = $('mq-us-rows'); if(!p || !box) return;
       var since = p.created_at ? new Date(p.created_at).toLocaleDateString('en-US', { month: 'short', year: 'numeric' }) : '';
       var fav = p.favorite_category === 'sports' ? 'Sports' : (p.favorite_category === 'pop_culture' ? 'Pop culture' : ''); box.innerHTML += row('Playing since', since) + row('Favorite', fav);
+      var card = box.parentNode; if(card.querySelector('.mq-us-b')) return;
+      var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'mq-us-b'; btn.textContent = 'Add buddy'; card.appendChild(btn);
+      s.auth.getSession().then(function(sr){
+        var me = sr && sr.data && sr.data.session ? sr.data.session.user.id : null;
+        if(!me){ btn.textContent = 'Log in to add buddy'; btn.onclick = function(){ var o2 = $('mq-us'); if(o2) o2.remove(); var lb = $('nav-login-btn'); if(lb) lb.click(); }; return; }
+        if(me === p.id){ btn.remove(); return; }
+        btn.onclick = function(){
+          btn.disabled = true; btn.textContent = 'Sending...';
+          s.from('buddy_requests').insert({ from_user_id: me, to_user_id: p.id, status: 'pending' }).then(function(res){
+            btn.textContent = res && res.error ? 'Request already sent' : 'Request sent';
+          }, function(){ btn.textContent = 'Try again'; btn.disabled = false; });
+        };
+      }, function(){ btn.remove(); });
     }, function(){});
   }
   document.addEventListener('click', function(e){
-    var r = e.target.closest && e.target.closest('#page-leaderboard .brow, .bs-row[data-uid]');
+    var r = e.target.closest && e.target.closest('#page-leaderboard .brow, .bs-row[data-uid], .pv-u');
     if(!r || e.target.closest('button, a, input')) return;
+    if(r.classList.contains('pv-u')){
+      var vav = r.querySelector('.vtr-av');
+      openUser({ name: r.textContent.trim(), uid: '', rank: '', pts: '', streak: '', bg: vav && vav.style ? vav.style.background : '' });
+      return;
+    }
     var nm = r.querySelector('.lb-name-text, .bs-name'); if(!nm) return;
     var rk = r.querySelector('.lb-rank'), pt = r.querySelector('.lb-pts b'), st = r.querySelector('.lb-streak'), av = r.querySelector('.lb-av');
     openUser({ name: nm.textContent.trim(), uid: r.getAttribute('data-uid'), rank: rk ? rk.textContent.trim() : '', pts: pt ? pt.textContent.trim() : '', streak: st ? st.textContent.trim() : '', bg: av && av.style ? av.style.background : '' });
