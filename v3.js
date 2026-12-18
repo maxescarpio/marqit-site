@@ -8,7 +8,7 @@
 
   function isOpen(){ return !!bd && bd.style.display !== 'none' && getComputedStyle(bd).display !== 'none'; }
   function sync(){
-    if(!bd || !phone()) return;
+    if(!bd) return;
     var open = isOpen();
     if(open){
       var nav = document.querySelector('nav'); window.scrollTo(0, 0);
@@ -131,4 +131,79 @@
     if(g && !g.querySelector('.mq-disc')){ var d = g.querySelector('.gb-desc'); if(d && d.parentNode) d.parentNode.insertBefore(mk(), d.nextSibling); }
   }
   setInterval(put, 1500); setTimeout(put, 800);
+})();
+
+/* v3b (Dec 18): bottom bar shrinks on scroll, tidy invite row, pop culture and sports news only, giveaway popup, tap a player */
+(function(){
+  if(window.__mqV3b) return; window.__mqV3b = true;
+  var de = document.documentElement;
+  var $ = function(id){ return document.getElementById(id); };
+
+  // Bottom bar: smaller while scrolling down, back to full size scrolling up.
+  var lastY = window.scrollY || 0, tick = false;
+  window.addEventListener('scroll', function(){
+    if(tick) return; tick = true;
+    requestAnimationFrame(function(){
+      var y = window.scrollY || 0, d = y - lastY;
+      if(y < 40) de.classList.remove('mq-nav-min');
+      else if(d > 6) de.classList.add('mq-nav-min');
+      else if(d < -6) de.classList.remove('mq-nav-min');
+      lastY = y; tick = false;
+    });
+  }, { passive: true });
+
+  // No politics or heavy stories in the news ticker or news column.
+  var HEAVY = /\b(trump|biden|harris|vance|congress|senate|senator|democrat\w*|republican\w*|gop|white\s+house|election\w*|governor|supreme\s+court|immigra\w*|tariffs?|ukraine|russia|putin|israel|gaza|hamas|iran|nato|war|military|police|shutdown|lawmakers?|legislat\w*|politic\w*|president|court\s+rul\w*|lawsuit|trial|arrest\w*|inflation|economy|stocks?|layoffs?|wall\s+street)\b/i;
+  function tidy(){
+    var b = $('mq-invite-btn');
+    if(b && b.textContent !== 'Invite friends+200 each') b.innerHTML = '<span>Invite friends</span><span class="iv-g">+200 each</span>';
+    [].forEach.call(document.querySelectorAll('.news-ticker-item'), function(it){
+      var heavy = HEAVY.test(it.textContent || '');
+      if(heavy && it.style.display !== 'none') it.style.display = 'none';
+      else if(!heavy && it.style.display === 'none' && it.getAttribute('data-mqh')) it.style.display = '';
+      if(heavy) it.setAttribute('data-mqh', '1');
+    });
+  }
+  setInterval(tidy, 1500); setTimeout(tidy, 600);
+
+  // First visit on the website: the free $10 giveaway, said plainly. Not shown inside the iPhone app.
+  function signedIn(){ var s = $('nav-signed-in'); return !!s && s.style.display !== 'none'; }
+  function prizePop(){
+    if(window.__mqInApp || de.classList.contains('mq-in-app') || signedIn() || $('mq-pp')) return;
+    try{ if(localStorage.getItem('mq_prize_pop_v1')) return; localStorage.setItem('mq_prize_pop_v1', String(Date.now())); }catch(e){ return; }
+    var o = document.createElement('div'); o.id = 'mq-pp'; o.className = 'mq-pp'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'Free daily giveaway');
+    o.innerHTML = '<div class="mq-pp-c"><div class="mq-pp-k">Free daily giveaway</div><div class="mq-pp-a">$10</div><div class="mq-pp-h">Make 3 calls. Best score takes it.</div><div class="mq-pp-s">Unlocks when 30 players finish.</div><button type="button" class="mq-pp-b">Play free</button><div class="mq-pp-f">No purchase necessary. Visa e-gift card. US residents 18+, not Arizona. <a href="/official-rules">Official rules</a></div></div>';
+    document.body.appendChild(o);
+    var close = function(){ o.remove(); };
+    o.querySelector('.mq-pp-b').onclick = close;
+    o.addEventListener('click', function(e){ if(e.target === o) close(); });
+  }
+  setTimeout(prizePop, 3500);
+
+  // Tap a player to see their stats (never their picks).
+  function esc(t){ var d = document.createElement('div'); d.textContent = t == null ? '' : String(t); return d.innerHTML; }
+  function row(k, v){ return v ? '<div class="mq-us-r"><span>' + esc(k) + '</span><span>' + esc(v) + '</span></div>' : ''; }
+  function openUser(info){
+    var old = $('mq-us'); if(old) old.remove();
+    var o = document.createElement('div'); o.id = 'mq-us'; o.className = 'mq-us';
+    o.innerHTML = '<div class="mq-us-c"><div class="mq-us-h"><div class="mq-us-av" id="mq-us-av">' + esc((info.name || '?').charAt(0).toUpperCase()) + '</div><div class="mq-us-n">' + esc(info.name) + '</div></div><div id="mq-us-rows">' + row('Rank', info.rank ? '#' + info.rank : '') + row('Points', info.pts) + row('Streak', info.streak) + '</div></div>';
+    if(info.bg) o.querySelector('#mq-us-av').style.background = info.bg;
+    document.body.appendChild(o);
+    o.addEventListener('click', function(e){ if(e.target === o) o.remove(); });
+    var s = window.mqSb; if(!s) return;
+    var q = s.from('profiles').select('id,username,state,created_at,favorite_category').limit(1);
+    q = info.uid ? q.eq('id', info.uid) : q.eq('username', info.name);
+    q.then(function(r){
+      var p = r && r.data && r.data[0]; var box = $('mq-us-rows'); if(!p || !box) return;
+      var since = p.created_at ? new Date(p.created_at).toLocaleDateString('en-US', { month: 'short', year: 'numeric' }) : '';
+      box.innerHTML += row('Playing since', since) + row('State', p.state) + row('Favorite', p.favorite_category);
+    }, function(){});
+  }
+  document.addEventListener('click', function(e){
+    var r = e.target.closest && e.target.closest('#page-leaderboard .brow, .bs-row[data-uid]');
+    if(!r || e.target.closest('button, a, input')) return;
+    var nm = r.querySelector('.lb-name-text, .bs-name'); if(!nm) return;
+    var rk = r.querySelector('.lb-rank'), pt = r.querySelector('.lb-pts b'), st = r.querySelector('.lb-streak'), av = r.querySelector('.lb-av');
+    openUser({ name: nm.textContent.trim(), uid: r.getAttribute('data-uid'), rank: rk ? rk.textContent.trim() : '', pts: pt ? pt.textContent.trim() : '', streak: st ? st.textContent.trim() : '', bg: av && av.style ? av.style.background : '' });
+  });
 })();

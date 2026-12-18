@@ -39,3 +39,85 @@ html body #record-card .rc.sel{border-radius:50% !important}
 html body #record-card #rec-day,html body #record-card .rec-day{border-radius:20px !important}
 html body #record-card .rf-chip{border-radius:999px !important}
 html body #record-card button,html body #record-card select{border-radius:999px !important}
+
+/* ===== v3b (Dec 18): flat look, Sleeper + GeoGuessr ===== */
+html body #sched-today{position:sticky !important;top:0 !important;z-index:90 !important;background:var(--paper,#14161b) !important}
+
+/* Header */
+@media(max-width:899px){
+  html body nav #hamburger-btn{border:0 !important;background:none !important;box-shadow:none !important;border-radius:0 !important}
+  html body nav #nav-home-link img{height:26px !important}
+  html body nav #nav-signed-out button{border-radius:8px !important;border:1px solid #2f333c !important;background:none !important;color:#fff !important;font-weight:600 !important;padding:8px 14px !important}
+  html body nav #top-clock .tc-l{font-size:10px !important;letter-spacing:.08em;text-transform:uppercase;color:#7d828d !important}
+  html body nav #top-clock .tc-v{font-size:16px !important;font-weight:700}
+}
+
+/* Bottom bar shrinks on scroll down */
+html body .pagenav{transition:transform .22s ease !important;transform-origin:50% 100%}
+html.mq-nav-min body .pagenav{transform:scale(.78) !important}
+
+/* Menu: plain, lined up */
+html body > #hamburger-menu > div[style*="text-transform"],html body > #hamburger-menu > div[style*="padding:2px"],html body > #hamburger-menu #notify-resolve-msg{display:none !important}
+html body > #hamburger-menu button{font-weight:600 !important;color:#fff !important}
+html body > #hamburger-menu #mq-menu-signout{color:#7d828d !important}
+html body > #hamburger-menu #mq-menu-signout[style*="display: none"],html body > #hamburger-menu #mq-menu-signout[style*="display:none"]{display:none !important}
+
+/* Profile: flat page, same on web and app */
+html body #profile-modal{background:transparent !important;border:0 !important;border-radius:0 !important;box-shadow:none !important}
+html body #profile-modal-username{font-family:'Big Shoulders Display',sans-serif !important;font-weight:800 !important;font-size:30px !important;text-transform:uppercase;line-height:1 !important}
+html body #profile-modal-avatar{border:0 !important;background-color:#262a33}
+html body #profile-modal-stats{display:grid !important;grid-template-columns:repeat(3,1fr);gap:0 !important;border:0 !important;padding:0 !important;margin:20px 0 6px !important}
+html body #profile-modal-stats > div{background:none !important;border-radius:0 !important;padding:12px 14px !important;border-top:1px solid #22252c;border-bottom:1px solid #22252c;border-left:1px solid #22252c !important}
+html body #profile-modal-stats > div:nth-child(3n+1){border-left:0 !important;padding-left:0 !important}
+html body #profile-modal #mq-invite-btn{display:flex !important;justify-content:space-between;align-items:center;width:100%;background:none !important;border:0 !important;border-bottom:1px solid #22252c !important;border-radius:0 !important;padding:15px 0 !important;color:#fff !important;font-size:15px;font-weight:600;text-align:left}
+html body #profile-modal #mq-invite-btn .iv-g{color:#58C494}
+html body #mq-notif-card{margin:0 !important;padding:15px 0 !important;border-radius:0 !important;background:none !important;border-bottom:1px solid #22252c}
+@media(min-width:900px){
+  html body #profile-modal-backdrop{background:#14161b !important;top:var(--mq-top,0px) !important;z-index:50 !important;align-items:flex-start !important;padding:0 !important}
+  html body #profile-modal{max-width:640px !important;margin:0 auto !important;padding:28px 18px 60px !important}
+}
+
+/* Crown: flat, straight, centered. Initial dead center. */
+html body .av-initial[data-u]{display:flex !important;align-items:center;justify-content:center;line-height:1 !important;padding:0 !important}
+html body .av-initial[data-u]::before,html body :has(> img.av-photo[data-u])::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 16'%3E%3Cpath d='M1 15L0 3l7 5 6-7 6 7 7-5-1 12z' fill='%23F2B705'/%3E%3C/svg%3E") !important;background-repeat:no-repeat !important;background-position:center !important;background-size:contain !important;width:44% !important;min-width:12px;height:auto !important;aspect-ratio:26/16;left:50% !important;right:auto !important;bottom:calc(100% - 3px) !important;transform:translateX(-50%) !important}
+html body :has(> img.av-photo[data-u])::after{content:none !important;display:none !important}
+
+/* Leaderboard: no Your stats block, record is circles not a box */
+html body .lb-record-tail,html body #lb-z1{display:none !important}
+html body #page-leaderboard #record-card,html body #page-leaderboard #record-card.recap-card{background:none !important;border:0 !important;box-shadow:none !important;border-radius:0 !important;padding:0 0 8px !important}
+html body #record-card .rc,html body #record-card .rec-legend i{border-radius:50% !important}
+html body #record-card #rec-day,html body #record-card .rec-day{border-radius:16px !important}
+html body .brow{cursor:pointer}
+
+/* Play page invite: a plain row, not a green bar */
+html body #mq-invite-card{background:none !important;border:0 !important;border-top:1px solid #22252c !important;border-bottom:1px solid #22252c !important;border-radius:0 !important;padding:14px 0 !important}
+html body #mq-invite-card p,html body #mq-invite-card .iv-stat{color:#7d828d !important}
+html body #mq-invite-card button.iv-send{color:#58C494 !important;text-decoration:none !important;font-weight:700}
+
+/* Sign up: full screen, stacked buttons (phone and app) */
+@media(max-width:899px){
+  html body #auth-panel{position:fixed !important;inset:0 !important;width:auto !important;max-width:none !important;margin:0 !important;border:0 !important;border-radius:0 !important;background:#14161b !important;box-shadow:none !important;padding:calc(env(safe-area-inset-top) + 24px) 22px 28px !important;z-index:200 !important;overflow:auto}
+  html body #auth-panel #auth-panel-title{font-family:'Big Shoulders Display',sans-serif !important;font-weight:800 !important;font-size:34px !important;line-height:1 !important;text-transform:uppercase;color:#fff !important;margin-top:36px}
+  html body #auth-panel #auth-choice button,html body #auth-panel input{border-radius:8px !important}
+  html body #auth-panel #auth-choice{margin-top:12px}
+}
+
+/* First-visit giveaway popup (web) */
+.mq-pp{position:fixed;inset:0;z-index:99998;background:rgba(0,0,0,.62);display:flex;align-items:center;justify-content:center;padding:18px}
+.mq-pp-c{width:100%;max-width:340px;background:#14161b;border:1px solid #2a2e37;border-radius:12px;padding:22px 18px 16px;color:#fff;font-family:'Barlow',sans-serif}
+.mq-pp-k{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#7d828d;font-weight:600}
+.mq-pp-a{font:800 84px/1 'Big Shoulders Display',sans-serif;color:#58C494;margin:6px 0 2px}
+.mq-pp-h{font-size:15px;font-weight:600}
+.mq-pp-s{font-size:13px;color:#7d828d;margin:4px 0 16px}
+.mq-pp-b{display:block;width:100%;background:#1F9D55;color:#fff;border:0;border-radius:8px;padding:13px;font:600 15px 'Barlow',sans-serif;cursor:pointer}
+.mq-pp-f{font-size:11px;color:#7d828d;margin-top:11px;line-height:1.4}
+.mq-pp-f a{color:#7d828d;text-decoration:underline}
+
+/* Other players: tap a name */
+.mq-us{position:fixed;inset:0;z-index:99997;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}
+.mq-us-c{width:100%;max-width:520px;background:#14161b;border-top:1px solid #2a2e37;border-radius:16px 16px 0 0;padding:20px 18px calc(24px + env(safe-area-inset-bottom));color:#fff;font-family:'Barlow',sans-serif}
+.mq-us-h{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.mq-us-av{position:relative;width:56px;height:56px;border-radius:50%;background:#262a33;display:flex;align-items:center;justify-content:center;font:800 26px/1 'Big Shoulders Display',sans-serif;flex:none}
+.mq-us-n{font:800 28px/1 'Big Shoulders Display',sans-serif;text-transform:uppercase}
+.mq-us-r{display:flex;justify-content:space-between;padding:13px 0;border-top:1px solid #22252c;font-size:15px;font-weight:500}
+.mq-us-r span:first-child{color:#7d828d}
