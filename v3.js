@@ -117,3 +117,18 @@
   setTimeout(boot, 2500);
   setInterval(function(){ if(!uid){ me().then(function(id){ if(id){ uid = id; setTimeout(askPush, 4000); } }); } else { profileCard(); } }, 2000);
 })();
+
+/* v3 app-store disclosure (Dec 18): in the iPhone app, the free giveaway says so next to the prize (Apple guideline 5.3.x) */
+(function(){
+  if(window.__mqDisc) return; window.__mqDisc = true;
+  var TXT = 'Free daily giveaway. No purchase necessary. Not sponsored by or affiliated with Apple.';
+  function mk(){ var s = document.createElement('div'); s.className = 'mq-disc'; s.textContent = TXT; s.style.cssText = 'font-size:11px;line-height:1.35;color:#4B4E55;padding:6px 14px 0;text-align:center;'; return s; }
+  function put(){
+    if(!document.documentElement.classList.contains('mq-in-app')) return;
+    var a = document.getElementById('mq-players');
+    if(a && !(a.nextElementSibling && a.nextElementSibling.className === 'mq-disc')) a.parentNode.insertBefore(mk(), a.nextSibling);
+    var g = document.getElementById('goal-banner');
+    if(g && !g.querySelector('.mq-disc')){ var d = g.querySelector('.gb-desc'); if(d && d.parentNode) d.parentNode.insertBefore(mk(), d.nextSibling); }
+  }
+  setInterval(put, 1500); setTimeout(put, 800);
+})();
