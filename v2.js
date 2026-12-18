@@ -135,7 +135,7 @@ setInterval(function(){
 
 /* v3 files load with a 5-minute cache key, so later design changes show up fast */
 (function(){
-  var k = Math.floor(Date.now() / 3e5);
+  var k = Math.floor(Date.now() / 6e4);
   var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/v3.css?k=' + k; document.head.appendChild(l);
   var s = document.createElement('script'); s.src = '/v3.js?k=' + k; document.body.appendChild(s);
 })();

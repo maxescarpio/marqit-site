@@ -6,6 +6,15 @@
 # load check back with a fast conditional request (304 if unchanged, fresh
 # copy if it changed) so a new deploy shows up immediately without anyone
 # needing to manually purge Cloudflare's cache.
+/v2.js
+  Cache-Control: no-cache
+
+/v3.js
+  Cache-Control: no-cache
+
+/v3.css
+  Cache-Control: no-cache
+
 /app.js
   Cache-Control: no-cache
 
