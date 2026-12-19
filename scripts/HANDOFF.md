@@ -1,5 +1,12 @@
 # Marqit handoff (newest section first; this top section written Sat 2026-12-19)
 
+## DEC 19 midday (newest)
+- Slates for Dec 24-28 are INSERTED (3 per day, date check clean) with question_visuals rows (ESPN headshots, existing files for Tatum/Jokic/SGA, Vikings logo; Mariah and Jumanji have no photo).
+- Lines still to reset before each day (no votes yet, editing is fine): Jumanji Sat gross 14.5, Vikings margin 3.5, Goff 249.5, Stafford 274.5, Dak 274.5, Lawrence 224.5, Tatum 26.5 (Cavs at Celtics 8 PM ET came from one source, confirm), SGA 31.5, Jokic 24.5. Mariah 20M Christmas Eve streams (past record days 21-24M).
+- Recheck injuries: Dec 21 (Mahomes/Kelce search results were mixed), then each night via the 7:58 PM task. Angry Birds 3 confirmed Dec 23 US.
+- History & lean rows are written by the 6:20 AM task (2-day window), not by hand.
+- Still open: blank voter-avatar sheet (find which code opens it), profiles table privacy yes/no, promo text "Weekly group prize coming soon".
+
 ## DEC 18-19 (read this first)
 Owner Max wants VERY short replies, one step at a time, no long write-ups, and he hates anything that looks "AI" or scammy. Look: "mix of GeoGuessr and Sleeper" (flat, plain rows, site fonts Big Shoulders Display + Barlow, 8px-radius buttons). Show design options before big changes; he picks by letter.
 
