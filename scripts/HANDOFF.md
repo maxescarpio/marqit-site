@@ -23,8 +23,8 @@ Owner Max wants VERY short replies, one step at a time, no long write-ups, and h
 Profile page after v3d (ask Max for a screenshot), crown and initial centering, invite row, notification card, player sheet from the voter list, sending a buddy request end to end, bottom bar tappable on a real phone, in-app (Capacitor) path.
 
 ### Open items
-1. PRIVACY: `profiles` table is publicly readable, including notification flags. Max has NOT said yes/no to locking it down. Ask once; if yes, expose only a safe view (name, points, streak, since, favorite) and re-test the player sheet and leaderboard.
-2. Stop non-sports/pop-culture news at the source (edge function) instead of only hiding client-side. Offered, not done.
+1. DONE Dec 19 (Max said go): `profiles` locked down with column-level SELECT grants (migrations `profiles_column_lockdown_a/b/c`). anon + authenticated can only read: id, username, state, school, created_at, avatar_emoji, avatar_color, hide_from_leaderboard, banned, favorite_category, has_app, buddy_user_id, rival_user_id, hide_name_on_calls. notify_* are readable only by the owner through RPCs `my_notify_flags()` and `my_profile_full()` (used in v3.js, plus.js, app.js). A NEW profiles column is NOT readable until granted. Signed-in path not tested on a real account (only simulated in SQL): ask Max to open Profile and the notification toggle. Not checked: admin.html reads of profiles (admin only).
+2. Day-1 check done: daily-email cron ran 9:05 AM ET, function returned 200 (recipient count not verifiable, no log table). Stop non-sports/pop-culture news at the source (edge function) instead of only hiding client-side. Offered, not done.
 3. Sat Dec 19 about 9:05 AM ET: verify first daily-email send (about 81 recipients).
 4. Add daily questions before Dec 21 (exist through Sun Dec 20). Follow the daily-question rules in CLAUDE.md and run `scripts/check-question-dates.sql`.
 5. App Store promo text still says "Weekly group prize coming soon": ask Max before changing.
