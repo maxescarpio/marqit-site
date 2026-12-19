@@ -70,7 +70,7 @@
   }
   function askPush(force){
     if(!PN || !window.__mqInApp) return;
-    sb().from('profiles').select('notify_push').eq('id', uid).maybeSingle().then(function(r){
+    sb().rpc('my_notify_flags').maybeSingle().then(function(r){
       if(force !== true && r && r.data && r.data.notify_push === false) return;
       askPush2();
     }, function(){ askPush2(); });
@@ -99,7 +99,7 @@
     host.appendChild(c);
     var b = c.querySelector('#mq-n-toggle'), knob = b.firstChild, on = true;
     function paint(){ b.style.background = on ? '#1F9D55' : '#C9C8C0'; knob.style.left = on ? '25px' : '3px'; b.setAttribute('aria-checked', on); }
-    sb().from('profiles').select('notify_push,notify_morning_brief').eq('id', uid).maybeSingle().then(function(r){
+    sb().rpc('my_notify_flags').maybeSingle().then(function(r){
       if(r && r.data){ on = !!(r.data.notify_push || r.data.notify_morning_brief); paint(); }
     }, function(){});
     b.onclick = function(){

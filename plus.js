@@ -531,7 +531,7 @@
   async function briefCard(){
     var c = section('Morning brief email', 'A short email each morning with the history behind that day\u2019s questions. Off until you turn it on. Your weekly recap email is separate and free for everyone.');
     var say = msg(c);
-    var r = await sb.from('profiles').select('notify_morning_brief').eq('id', session.user.id).maybeSingle();
+    var r = await sb.rpc('my_notify_flags').maybeSingle();
     var on = !!(r.data && r.data.notify_morning_brief);
     var label = h('label', 'plus-check'); var cb = h('input'); cb.type = 'checkbox'; cb.checked = on;
     label.appendChild(cb); label.appendChild(h('span', null, 'Email me the morning brief'));

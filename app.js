@@ -1681,7 +1681,7 @@
     const session = sessionRes && sessionRes.session;
     if(!session) return;
 
-    const { data: profileRow } = await sb.from('profiles').select('notify_push').eq('id', session.user.id).maybeSingle();
+    const { data: profileRow } = await sb.rpc('my_notify_flags').maybeSingle();
     if(!profileRow) return;
 
     const pushOn = !!profileRow.notify_push;
@@ -1695,7 +1695,7 @@
     const session = sessionRes && sessionRes.session;
     if(!session) return;
 
-    const { data: profileRow } = await sb.from('profiles').select('username, created_at, avatar_emoji, avatar_color, notify_push, state, hide_from_leaderboard').eq('id', session.user.id).maybeSingle();
+    const { data: profileRow } = await sb.rpc('my_profile_full').maybeSingle();
     const { data: streakRow } = await sb.from('streaks').select('*').eq('user_id', session.user.id).maybeSingle();
     if(!profileRow) return;
 
