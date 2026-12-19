@@ -7,6 +7,14 @@
 - History & lean rows are written by the 6:20 AM task (2-day window), not by hand.
 - Still open: blank voter-avatar sheet (find which code opens it), profiles table privacy yes/no, promo text "Weekly group prize coming soon".
 
+## DEC 19 afternoon (newest)
+- Owner verified on iPhone: Profile, Leaderboard, player sheet (own row), notification toggle, Your buddies all work after the `profiles` column lockdown.
+- v3e (live): in the app (`html.mq-in-app`) the shell already pads for the status bar, so v3.css no longer adds it again (was an empty ~60pt band above the scores strip on Leaderboard/Profile). NOT yet confirmed on the phone: ask for one Leaderboard screenshot.
+- Add buddy: insert into `buddy_requests` as the signed-in user passes RLS (tested in SQL, rolled back). Not tapped on a real phone.
+- Link-preview card (`og-image.png?v=5`): universal question "Would you pick up $10 off the floor?" with Yes/No (owner picked, Dec 19). No real names, no prize wording.
+- Max's `favorite_category` is "news" (old value), so his player sheet hides the Favorite row by design.
+- Still Max-only: new Apple push key + 3 APNS secrets, web Apple sign-in test, Xcode archive. App Store 1.0.3 is Waiting for Review; the earlier 5.3.4 (real-money gaming) rejection was of the TestFlight beta build, Max already replied there.
+
 ## DEC 18-19 (read this first)
 Owner Max wants VERY short replies, one step at a time, no long write-ups, and he hates anything that looks "AI" or scammy. Look: "mix of GeoGuessr and Sleeper" (flat, plain rows, site fonts Big Shoulders Display + Barlow, 8px-radius buttons). Show design options before big changes; he picks by letter.
 
