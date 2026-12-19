@@ -1,4 +1,43 @@
-# Marqit handoff (written Wed 2026-12-09, ~12:50 PM ET)
+# Marqit handoff (newest section first; this top section written Sat 2026-12-19)
+
+## DEC 18-19 (read this first)
+Owner Max wants VERY short replies, one step at a time, no long write-ups, and he hates anything that looks "AI" or scammy. Look: "mix of GeoGuessr and Sleeper" (flat, plain rows, site fonts Big Shoulders Display + Barlow, 8px-radius buttons). Show design options before big changes; he picks by letter.
+
+### Done and live (pushed to main)
+- Notifications (push + daily email cron), App Store 1.0.3 build 7 submitted (watch Apple review; if rejected read the exact reason first).
+- UI overhaul as OVERRIDES only (`v3.css`, `v3.js`; `v2.js` loads them with a 1-minute cache key; index.html loads `v2.js?v=20261218a`). Do NOT edit `app.js`/`app.min.js` for design.
+  - Profile is a tab (same on web and app), flat page, centered avatar, crown + centered initial, stats 4-up (v3d), stray close button hidden. Page behind it hidden, scroll locked (`html.mq-profile-open`, `mq-lock`).
+  - Login/sign-up is a full-screen panel on phone, never scrolls (Apple, Google, email).
+  - Header: Marqit + clock only; cleaner hamburger menu; Invite friends row says "+200 each".
+  - Scores strip (`#sched-today`) is sticky at the top always (safe-area aware). Never hide it.
+  - Bottom bar: color-only tabs (option A, no bubble), shrinks on scroll down, grows on scroll up; hysteresis and tap hold so it stays clickable.
+  - No empty black strips: ticker hides itself when empty; pick-dock only shows on Play tab and hides at page foot.
+  - Record card: framed, rounded 26px, date cells are rounded squares (not circles). "Your stats" block and extra lines on the leaderboard removed.
+  - Question chips (points + lock time) side by side, smaller. Invite-welcome banner is a quiet one-liner. "Make your first call" band and app-promo band hidden when signed out.
+  - News ticker filtered client-side to sports + pop culture only (whitelist hosts/paths + blocks politics, war, courts, economy, betting). Source edge function `fetch-news-ticker` was NOT changed.
+  - First-visit "Free daily giveaway $10" popup: web only, signed-out, once per browser (`mq_prize_pop_v1`). Not in the app on purpose (Apple guideline 5.3.4).
+  - Tap any player (leaderboard row, buddy row, voter name) opens a sheet: rank, points, streak, playing since, favorite (Sports or Pop culture). "Add buddy" inserts into `buddy_requests` (from me, to them, status pending); signed-out shows "Log in to add buddy". No picks shown, no following.
+- Last commits: v3b, header overlap fix, player sheet trim, cache fix, v3c, no betting headlines, tab color-only, v3d (profile stats).
+
+### Not verified (needs Max signed in on a phone / the app)
+Profile page after v3d (ask Max for a screenshot), crown and initial centering, invite row, notification card, player sheet from the voter list, sending a buddy request end to end, bottom bar tappable on a real phone, in-app (Capacitor) path.
+
+### Open items
+1. PRIVACY: `profiles` table is publicly readable, including notification flags. Max has NOT said yes/no to locking it down. Ask once; if yes, expose only a safe view (name, points, streak, since, favorite) and re-test the player sheet and leaderboard.
+2. Stop non-sports/pop-culture news at the source (edge function) instead of only hiding client-side. Offered, not done.
+3. Sat Dec 19 about 9:05 AM ET: verify first daily-email send (about 81 recipients).
+4. Add daily questions before Dec 21 (exist through Sun Dec 20). Follow the daily-question rules in CLAUDE.md and run `scripts/check-question-dates.sql`.
+5. App Store promo text still says "Weekly group prize coming soon": ask Max before changing.
+6. Max-only: replace exposed Apple push key + APNS secrets; test web Apple sign-in; renew Apple sign-in secret within 6 months (key "Marqit Sign In"); Xcode Archive + Distribute. Never touch Apple keys or Supabase secrets.
+
+### Tips learned
+- Cloudflare serves max-age=14400 on js/css despite `_headers`; only versioned or keyed URLs bust cache. index.html is no-cache.
+- The shell cannot reach playmarqit.com; check the live site with the browser tool (fetch `/v3.css?x=...` from the page).
+- The privacy plugin blocks Bash that touches `app.js`, `index.html` or the contact email, and heredocs into HANDOFF.md. Use Read/Edit/Write instead; do not work around it.
+- Hard rules: never show city/building photos; never hide the schedule strip; never change sweepstakes rules, prizes or money without asking; never enter passwords/2FA; ask before messages, publishing, accounts, spending. Do not touch /Users/max/Desktop/marqit-site. Run `python3 scripts/check-html.py` (must say OK) before every push; push straight to `main`, never a PR.
+
+---
+# Older notes (Dec 9 and earlier sections below)
 
 Dec 18: link-preview image (og-image.png) is now generic (no dated question) and its tag is ?v=4 on every page and in gen-daily/gen-today; X caches previews, so old shared posts may still show the old card.
 
