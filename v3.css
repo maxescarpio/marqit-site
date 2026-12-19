@@ -199,3 +199,7 @@ html body #profile-modal-stats > div:first-child{border-left:0 !important;paddin
   html body #profile-modal-stats > div:nth-child(even){border-left:1px solid #22252c !important;padding-left:14px !important}
   html body #profile-modal-stats > div:nth-child(n+3){border-bottom:1px solid #22252c !important}
 }
+
+/* ===== v3e (Dec 19): in the iPhone app the shell already pads for the status bar, so do not add the safe area again (empty band above the scores strip) ===== */
+html.mq-in-app body #sched-today{top:0 !important;margin-top:0 !important}
+html.mq-in-app body::before{display:none !important}
