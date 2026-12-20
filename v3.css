@@ -203,3 +203,116 @@ html body #profile-modal-stats > div:first-child{border-left:0 !important;paddin
 /* ===== v3e (Dec 19): in the iPhone app the shell already pads for the status bar, so do not add the safe area again (empty band above the scores strip) ===== */
 html.mq-in-app body #sched-today{top:0 !important;margin-top:0 !important}
 html.mq-in-app body::before{display:none !important}
+
+/* ===== v3f (Dec 20) ===== */
+/* Record calendar: rounded squares again, not circles */
+html body #record-card .rec-cal .rc.rc,html body #page-leaderboard #record-card .rec-cal .rc.rc,html body #record-card .rc.sel.sel{border-radius:10px !important}
+html body #record-card .rec-legend i{border-radius:3px !important}
+
+/* Scores strip: always the top layer, opaque, nothing over it */
+html body #sched-today{position:sticky !important;top:env(safe-area-inset-top,0px) !important;z-index:1000 !important;background:#17191D !important;margin-top:0 !important}
+html body::before{z-index:1001 !important}
+html body .pagenav{z-index:60 !important}
+html.mq-in-app body #sched-today{top:env(safe-area-inset-top,0px) !important}
+html.mq-in-app body::before{display:block !important;content:"" !important;position:fixed !important;top:0 !important;left:0 !important;right:0 !important;bottom:auto !important;height:env(safe-area-inset-top,0px) !important;background:#17191D !important;opacity:1 !important;pointer-events:none}
+@media(min-width:900px){html body .pagenav{top:var(--mq-strip-h,0px) !important}}
+
+/* Pick bar: just the bar, no dark block behind it */
+html body .pick-dock{background:none !important;padding:0 12px !important;pointer-events:none}
+html body .pick-dock > *{pointer-events:auto}
+html body .pick-dock > .pick-progress{background:#1b1e24 !important;border:1px solid #2f333c;border-radius:12px}
+
+/* Bottom: no lighter strip under the page */
+html{background:#17191D !important}
+html body .site-foot{background:#17191D !important;border-top:1px solid #22252c !important}
+
+/* Free-giveaway line: once, centered */
+html body .mq-disc{display:block !important;width:100%;max-width:340px;margin:0 auto !important;padding:8px 16px !important;text-align:center !important;box-sizing:border-box}
+
+/* Desktop News column heading: same type as the other card headings */
+html body #mq-news-col h3{font-family:'Barlow',sans-serif !important;font-weight:800 !important;font-size:20px !important;letter-spacing:.01em !important;text-transform:none !important;color:#fff}
+
+/* No followers anywhere */
+html body .mq-sheet-counts,html body .mq-soc-counts,html body .mq-follow-btn,html body #mq-newfollowers,html body #mq-suggested,html body .mq-relline{display:none !important}
+
+/* Menu */
+@media(max-width:899px){
+  html body > #hamburger-menu:not([style*="display: none"]):not([style*="display:none"]){display:flex !important;flex-direction:column}
+  html body > #hamburger-menu{padding:calc(env(safe-area-inset-top,0px) + 8px) 0 calc(env(safe-area-inset-bottom,0px) + 18px) !important}
+  html body > #hamburger-menu::before{content:"Menu";display:block;order:-1;padding:18px 24px 16px;font:800 28px/1 'Big Shoulders Display',sans-serif;text-transform:uppercase;color:#fff;border-bottom:1px solid #22252c}
+  html body > #hamburger-menu button#hamburger-rankings-btn,html body > #hamburger-menu button#hamburger-how-btn,html body > #hamburger-menu button#hamburger-about-btn,html body > #hamburger-menu button#photo-credits-btn{justify-content:space-between !important;align-items:center;padding:19px 24px !important;border-bottom:1px solid #1e2128 !important;font-size:17px !important;font-weight:600 !important}
+  html body > #hamburger-menu button#hamburger-rankings-btn::after,html body > #hamburger-menu button#hamburger-how-btn::after,html body > #hamburger-menu button#hamburger-about-btn::after,html body > #hamburger-menu button#photo-credits-btn::after{content:"";width:18px;height:18px;flex:none;background:#5a606c;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 5l7 7-7 7' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 5l7 7-7 7' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+  html body > #hamburger-menu button#photo-credits-btn{order:1}
+  html body > #hamburger-menu button#hamburger-rankings-btn,html body > #hamburger-menu button#hamburger-how-btn,html body > #hamburger-menu button#hamburger-about-btn{order:0}
+  html body > #hamburger-menu button#mq-menu-signout{order:5;width:calc(100% - 48px) !important;margin:auto 24px 12px !important;padding:14px !important;justify-content:center !important;text-align:center !important;border:1px solid #343944 !important;border-radius:10px !important;font-size:16px !important;color:#fff !important}
+  html body > #hamburger-menu button#delete-account-btn{order:6;justify-content:center !important;width:100% !important;padding:10px 24px !important;border:0 !important;font-size:14px !important;font-weight:500 !important;color:#e5646a !important}
+  html body > #hamburger-menu #mq-ver{order:7;text-align:center;padding:6px 24px 0 !important;font-size:11px;color:#5a606c !important}
+}
+
+/* Invite card (Play page) */
+html body #mq-invite-card{display:flex !important;align-items:center;gap:14px;background:#171a1f !important;border:1px solid #2a2e37 !important;border-radius:12px !important;padding:16px !important;margin:14px 0 !important}
+html body #mq-invite-card .iv-ic{flex:none;width:44px;height:44px;border-radius:10px;background:rgba(88,196,148,.14);display:flex;align-items:center;justify-content:center}
+html body #mq-invite-card .iv-ic::before{content:"";width:24px;height:24px;background:#58C494;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+html body #mq-invite-card .iv-top{flex:1;min-width:0}
+html body #mq-invite-card h3{font:800 20px/1.1 'Big Shoulders Display',sans-serif !important;text-transform:uppercase;letter-spacing:.02em;color:#fff !important;margin:0 0 4px !important}
+html body #mq-invite-card h3 em{font-style:normal;color:#58C494}
+html body #mq-invite-card .iv-top p{margin:0 !important;font-size:13px !important;line-height:1.35;color:#8d929d !important}
+html body #mq-invite-card button.iv-send{flex:none;background:#1F9D55 !important;color:#fff !important;border:0 !important;border-radius:10px !important;padding:12px 20px !important;font:700 15px 'Barlow',sans-serif !important}
+html body #mq-invite-card .iv-stat{flex-basis:100%;margin:0 !important;font-size:12.5px;color:#58C494 !important}
+html body #mq-invite-card:has(.iv-stat:not([hidden])){flex-wrap:wrap}
+@media(max-width:420px){html body #mq-invite-card{flex-wrap:wrap}html body #mq-invite-card button.iv-send{width:100%}}
+
+/* Profile: page layout and tiles */
+html body #profile-modal{display:flex !important;flex-direction:column}
+html body #profile-modal > div:first-child{order:0}
+html body #profile-modal-stats{order:1}
+html body #profile-tier-progress-wrap{order:2}
+html body #mq-notif-card{order:3}
+html body #mq-social{order:4}
+html body #profile-modal > div:has(#profile-achievements-grid){order:5}
+html body #profile-modal > div:has(#profile-picks-list){order:6}
+html body #profile-modal > details.pm-settings{order:7}
+html body #profile-modal-avatar{width:96px !important;height:96px !important;font-size:44px !important;border:2px solid #2a2e37 !important}
+html body #profile-modal-username{font-size:36px !important;letter-spacing:.02em}
+html body #profile-modal-since{font-size:12px !important;letter-spacing:.1em;text-transform:uppercase;color:#7d828d !important}
+html body #profile-modal-stats{display:grid !important;grid-template-columns:repeat(2,1fr) !important;gap:10px !important;border:0 !important;padding:0 !important;margin:24px 0 14px !important}
+html body #profile-modal-stats > div{background:#171a1f !important;border:1px solid #2a2e37 !important;border-radius:12px !important;padding:16px !important;display:flex;flex-direction:column;gap:4px}
+html body #profile-modal-stats > div:first-child,html body #profile-modal-stats > div:nth-child(even){border-left:1px solid #2a2e37 !important;padding-left:16px !important}
+html body #profile-modal-stats > div > div:first-child{font:800 34px/1 'Big Shoulders Display',sans-serif !important;color:#fff}
+html body #profile-modal-stats > div > div:last-child{font-size:12px !important;letter-spacing:.1em;text-transform:uppercase;color:#7d828d !important}
+html body #profile-tier-progress-wrap{margin:0 0 14px !important;background:#171a1f;border:1px solid #2a2e37;border-radius:12px;padding:14px 16px}
+html body #profile-tier-progress-wrap > div:last-child{height:8px !important;border-radius:4px !important;background:#262a33 !important}
+html body #profile-tier-progress-bar{border-radius:4px !important;background:#58C494 !important}
+html body #profile-modal > div[style*="border-top"]{border-top:0 !important;padding-top:0 !important;margin-top:28px !important}
+html body #profile-modal > div > div[style*="Big Shoulders"]{font-size:13px !important;letter-spacing:.14em;text-transform:uppercase;color:#7d828d !important;margin-bottom:12px !important}
+html body #profile-modal > details.pm-settings{margin-top:28px !important;padding:16px !important;border:1px solid #2a2e37 !important;border-radius:12px;background:#171a1f}
+html body #profile-modal > details.pm-settings > summary{list-style:none;display:flex;justify-content:space-between;align-items:center}
+html body #profile-modal > details.pm-settings > summary::-webkit-details-marker{display:none}
+html body #mq-social{margin:0 0 14px}
+html body #profile-modal #mq-invite-btn{background:#171a1f !important;border:1px solid #2a2e37 !important;border-radius:12px !important;padding:16px !important;font-size:16px !important}
+html body #profile-modal #mq-invite-btn .iv-g{background:rgba(88,196,148,.14);color:#58C494;border-radius:6px;padding:4px 10px;font-size:13px}
+
+/* Notifications card + switch */
+html body #mq-notif-card{display:flex !important;align-items:center;gap:14px;margin:0 0 14px !important;padding:16px !important;background:#171a1f !important;border:1px solid #2a2e37 !important;border-radius:12px !important}
+html body #mq-notif-card .mq-nc-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+html body #mq-notif-card .mq-nc-t b{font-size:16px;font-weight:700;color:#fff}
+html body #mq-notif-card .mq-nc-t span{font-size:13px;color:#8d929d}
+.mq-sw{flex:none;width:52px;height:30px;border-radius:15px;border:0;padding:0;background:#3a3f4a;position:relative;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent;transition:background .15s}
+.mq-sw i{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .15s}
+.mq-sw.on{background:#1F9D55}
+.mq-sw.on i{transform:translateX(22px)}
+.mq-sw:focus-visible{outline:2px solid #58C494;outline-offset:2px}
+.mq-nc-back{position:fixed;inset:0;z-index:100001;background:rgba(0,0,0,.66);display:flex;align-items:center;justify-content:center;padding:20px}
+.mq-nc-box{width:100%;max-width:340px;background:#171a1f;border:1px solid #2a2e37;border-radius:14px;padding:22px 20px 14px;color:#fff;font-family:'Barlow',sans-serif}
+.mq-nc-box h4{font:800 24px/1.05 'Big Shoulders Display',sans-serif;text-transform:uppercase;margin:0 0 8px}
+.mq-nc-box p{font-size:14px;line-height:1.45;color:#a3a8b2;margin:0 0 18px}
+.mq-nc-keep{display:block;width:100%;background:#1F9D55;color:#fff;border:0;border-radius:10px;padding:14px;font:700 16px 'Barlow',sans-serif;cursor:pointer}
+.mq-nc-off{display:block;width:100%;background:none;border:0;color:#8d929d;padding:14px;font:600 14px 'Barlow',sans-serif;cursor:pointer}
+
+/* Achievements: square tiles */
+html body #profile-modal #profile-achievements-grid.mq-achievements-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px;max-width:none}
+html body #profile-modal #profile-achievements-grid .mq-achievement-badge{position:relative;aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:8px !important;background:#171a1f !important;border:1px solid #2a2e37 !important;border-radius:12px !important;box-sizing:border-box;text-align:center}
+html body #profile-modal #profile-achievements-grid .mq-achievement-badge.earned{background:rgba(242,183,5,.07) !important;border-color:rgba(242,183,5,.4) !important}
+html body #profile-modal #profile-achievements-grid .mq-achievement-badge:not(.earned){opacity:.6}
+html body #profile-modal #profile-achievements-grid .mq-ach-badge-label{font-size:11px !important}
+html body #profile-modal #profile-achievements-grid .mq-ach-badge-count{top:6px !important;right:6px !important;border-radius:5px !important}

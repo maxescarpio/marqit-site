@@ -94,19 +94,34 @@
     if(!bd || !uid || document.getElementById('mq-notif-card')) return;
     var host = bd.firstElementChild || bd;
     var c = document.createElement('div'); c.id = 'mq-notif-card';
-    c.style.cssText = 'margin:14px 16px;padding:14px 16px;border-radius:16px;background:#F7F6F1;display:flex;align-items:center;gap:12px;';
-    c.innerHTML = '<div style="flex:1"><div style="font-weight:800;font-size:15px">Notifications and emails</div><div style="font-size:13px;color:#4B4E55">Pick reminders and results</div></div><button id="mq-n-toggle" role="switch" aria-checked="true" style="width:52px;height:30px;border-radius:15px;border:0;background:#1F9D55;position:relative;flex:0 0 auto"><span style="position:absolute;top:3px;left:25px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .15s"></span></button>';
+    c.innerHTML = '<div class="mq-nc-t"><b>Notifications and emails</b><span>Reminders before picks lock, and your results</span></div><button type="button" id="mq-n-toggle" class="mq-sw on" role="switch" aria-checked="true" aria-label="Notifications and emails"><i></i></button>';
     host.appendChild(c);
-    var b = c.querySelector('#mq-n-toggle'), knob = b.firstChild, on = true;
-    function paint(){ b.style.background = on ? '#1F9D55' : '#C9C8C0'; knob.style.left = on ? '25px' : '3px'; b.setAttribute('aria-checked', on); }
+    var b = c.querySelector('#mq-n-toggle'), on = true;
+    function paint(){ b.classList.toggle('on', on); b.setAttribute('aria-checked', on); }
+    function save(v){
+      on = v; paint();
+      sb().from('profiles').update({ notify_push: on, notify_morning_brief: on, notify_on_resolve: on }).eq('id', uid).then(function(){}, function(){});
+      if(on) askPush(true);
+    }
+    function streakNow(){
+      var n = 0;
+      [].forEach.call(document.querySelectorAll('#profile-modal-stats > div'), function(d){ if(/current streak/i.test(d.textContent)){ n = parseInt((d.textContent.match(/\d[\d,]*/) || ['0'])[0].replace(/,/g, ''), 10) || 0; } });
+      return n;
+    }
+    function confirmOff(){
+      if(document.getElementById('mq-nc-ask')) return;
+      var n = streakNow();
+      var o = document.createElement('div'); o.id = 'mq-nc-ask'; o.className = 'mq-nc-back';
+      o.innerHTML = '<div class="mq-nc-box" role="alertdialog" aria-labelledby="mq-nc-h"><h4 id="mq-nc-h">Turn off notifications?</h4><p>' + (n > 1 ? 'You have a ' + n + '-day streak going. ' : '') + 'Without reminders you will miss the lock time and the moment your results come in. Most players who keep them on never miss a day.</p><button type="button" class="mq-nc-keep">Keep them on</button><button type="button" class="mq-nc-off">Turn off anyway</button></div>';
+      document.body.appendChild(o);
+      o.querySelector('.mq-nc-keep').onclick = function(){ o.remove(); };
+      o.querySelector('.mq-nc-off').onclick = function(){ o.remove(); save(false); };
+      o.addEventListener('click', function(e){ if(e.target === o) o.remove(); });
+    }
     sb().rpc('my_notify_flags').maybeSingle().then(function(r){
       if(r && r.data){ on = !!(r.data.notify_push || r.data.notify_morning_brief); paint(); }
     }, function(){});
-    b.onclick = function(){
-      on = !on; paint();
-      sb().from('profiles').update({ notify_push: on, notify_morning_brief: on, notify_on_resolve: on }).eq('id', uid).then(function(){}, function(){});
-      if(on) askPush(true);
-    };
+    b.onclick = function(){ if(on) confirmOff(); else save(true); };
   }
 
   function boot(){
@@ -127,10 +142,12 @@
   function mk(){ var s = document.createElement('div'); s.className = 'mq-disc'; s.textContent = TXT; s.style.cssText = 'font-size:11px;line-height:1.35;color:#4B4E55;padding:6px 14px 0;text-align:center;'; return s; }
   function put(){
     if(!document.documentElement.classList.contains('mq-in-app')) return;
-    var a = document.getElementById('mq-players');
-    if(a && !(a.nextElementSibling && a.nextElementSibling.className === 'mq-disc')) a.parentNode.insertBefore(mk(), a.nextSibling);
-    var g = document.getElementById('goal-banner');
-    if(g && !g.querySelector('.mq-disc')){ var d = g.querySelector('.gb-desc'); if(d && d.parentNode) d.parentNode.insertBefore(mk(), d.nextSibling); }
+    var all = document.querySelectorAll('.mq-disc'), g = document.getElementById('goal-banner'), a = document.getElementById('mq-players');
+    if(all.length > 1){ for(var i = 1; i < all.length; i++) all[i].remove(); }
+    if(all.length) return;
+    var d = g && g.querySelector('.gb-desc');
+    if(d && d.parentNode) d.parentNode.insertBefore(mk(), d.nextSibling);
+    else if(a) a.parentNode.insertBefore(mk(), a.nextSibling);
   }
   setInterval(put, 1500); setTimeout(put, 800);
 })();
@@ -243,4 +260,37 @@
     var rk = r.querySelector('.lb-rank'), pt = r.querySelector('.lb-pts b'), st = r.querySelector('.lb-streak'), av = r.querySelector('.lb-av');
     openUser({ name: nm.textContent.trim(), uid: r.getAttribute('data-uid'), rank: rk ? rk.textContent.trim() : '', pts: pt ? pt.textContent.trim() : '', streak: st ? st.textContent.trim() : '', bg: av && av.style ? av.style.background : '' });
   });
+})();
+
+/* v3f (Dec 20): crown follows the latest result (checked again every minute), strip height for the desktop tab bar */
+(function(){
+  if(window.__mqCrown2) return; window.__mqCrown2 = true;
+  var IMG = 'url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 26 16\'%3E%3Cpath d=\'M1 15L0 3l7 5 6-7 6 7 7-5-1 12z\' fill=\'%23F2B705\'/%3E%3C/svg%3E")';
+  var last = null;
+  function apply(u){
+    var st = document.getElementById('mq-crown2');
+    if(!st){ st = document.createElement('style'); st.id = 'mq-crown2'; document.head.appendChild(st); }
+    st.textContent = '.av-initial[data-u="' + u + '"]{position:relative;display:inline-block}' +
+      '.av-initial[data-u="' + u + '"]::before{content:"";position:absolute;left:50%;bottom:calc(100% - 3px);width:16px;height:11px;transform:translateX(-50%);background:' + IMG + ' center/contain no-repeat}' +
+      ':has(> img.av-photo[data-u="' + u + '"]){position:relative}' +
+      ':has(> img.av-photo[data-u="' + u + '"])::after{content:"";position:absolute;left:50%;top:0;width:18px;height:12px;transform:translateX(-50%);background:' + IMG + ' center/contain no-repeat}';
+  }
+  function refresh(){
+    var s = window.mqSb; if(!s || !s.rpc) return;
+    s.rpc('get_crown_holder').then(function(r){
+      if(!r || r.error || !r.data) return;
+      var u = String(r.data).trim().toLowerCase().replace(/["\\]/g, '\\$&');
+      [].forEach.call(document.head.querySelectorAll('style'), function(e){
+        if(e.id !== 'mq-crown2' && e.textContent.indexOf('bottom:calc(100% - 3px);width:16px;height:11px') > -1) e.remove();
+      });
+      if(u !== last){ last = u; apply(u); }
+    }, function(){});
+  }
+  setTimeout(refresh, 2500); setInterval(refresh, 60000);
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden) refresh(); });
+  function strip(){
+    var el = document.getElementById('sched-today'); if(!el) return;
+    document.documentElement.style.setProperty('--mq-strip-h', Math.round(el.getBoundingClientRect().height) + 'px');
+  }
+  setInterval(strip, 1500); setTimeout(strip, 800);
 })();

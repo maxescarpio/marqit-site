@@ -28,9 +28,9 @@
     el.id = 'mq-invite-card';
     el.setAttribute('aria-label', 'Invite a friend');
     el.innerHTML =
-      '<div class="iv-top"><h3>Invite a friend, +200 each</h3>' +
+      '<div class="iv-ic" aria-hidden="true"></div><div class="iv-top"><h3>Invite a friend, <em>+200 each</em></h3>' +
       '<p>After they make all 3 calls on 2 days. Up to 5 friends a day.</p></div>' +
-      '<button type="button" class="iv-send" data-label="Send">Send</button>' +
+      '<button type="button" class="iv-send" data-label="Invite">Invite</button>' +
       '<p class="iv-stat" hidden></p>';
     var send = el.querySelector('.iv-send');
     send.onclick = function(){
