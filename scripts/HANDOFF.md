@@ -1,6 +1,10 @@
 # Marqit handoff (newest section first; this top section written Sat 2026-12-19)
 
-## DEC 19 midday (newest)
+## DEC 20 (newest): v3f, overrides in v3.css/v3.js, invite.js ?v=20261220a
+- Done and live: calendar + achievements are rounded squares; strip always top layer (z 1000, sticky at safe-area top; in the app the status-bar filler `body::before` is back, because contentInset=always made the strip stick under the clock); one centered giveaway line (v3.js dedupes `.mq-disc`); desktop News column heading in Barlow; footer solid so no lighter band under the page; pick bar has no dark block; followers hidden everywhere by CSS (app.js untouched); crown refetched every minute (`get_crown_holder` was right, page only asked once); new menu, profile page (tiles, notification card moved up, switch + "Turn off notifications?" confirm), Play invite card; results email header is navy (notify-results v43, repo file matches).
+- NOT checked signed in or in the app: profile, menu, invite card, calendar, notification confirm, strip while scrolling in the app. Ask Max for screenshots.
+
+## DEC 19 midday
 - Slates for Dec 24-28 are INSERTED (3 per day, date check clean) with question_visuals rows (ESPN headshots, existing files for Tatum/Jokic/SGA, Vikings logo; Mariah and Jumanji have no photo).
 - Lines still to reset before each day (no votes yet, editing is fine): Jumanji Sat gross 14.5, Vikings margin 3.5, Goff 249.5, Stafford 274.5, Dak 274.5, Lawrence 224.5, Tatum 26.5 (Cavs at Celtics 8 PM ET came from one source, confirm), SGA 31.5, Jokic 24.5. Mariah 20M Christmas Eve streams (past record days 21-24M).
 - Recheck injuries: Dec 21 (Mahomes/Kelce search results were mixed), then each night via the 7:58 PM task. Angry Birds 3 confirmed Dec 23 US.
