@@ -426,3 +426,8 @@ html body .site-foot .sf2-row,html body .site-foot .sf2-cols{border-bottom:0 !im
 html body #mq-invite-welcome{display:flex !important;align-items:center;gap:12px;justify-content:space-between;text-align:left !important;margin:8px 16px 10px !important;padding:12px 14px !important;border-radius:14px !important;background:rgba(246,196,48,.10) !important;border:1px solid rgba(246,196,48,.35) !important}
 html body #mq-invite-welcome p{margin:0 !important;font-size:13.5px !important;line-height:1.35;color:#e8eaee !important;flex:1}
 html body #mq-invite-welcome .iv-join{flex:0 0 auto;border:0;border-radius:10px;background:#F6C430;color:#17191D;font:800 14px 'Barlow',sans-serif;padding:11px 16px;cursor:pointer}
+
+/* v3q (Dec 21): same layout, less tall. Question text a bit smaller so it fills the side space. */
+html body .mq-qrow{align-items:center}
+html body .mq-qrow .ticket-q{font-size:24px;line-height:1.04}
+@media (max-width:360px){html body .mq-qrow .ticket-q{font-size:22px}}
