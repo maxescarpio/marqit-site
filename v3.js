@@ -308,3 +308,17 @@
 (function(){
   ['t','b'].forEach(function(k){ if(!document.getElementById('mq-edge-'+k)){ var d=document.createElement('div'); d.id='mq-edge-'+k; document.body.appendChild(d); } });
 })();
+
+/* v3i test stamp: tiny label in the app so we can tell which code is running (remove once confirmed) */
+(function(){
+  if(!document.documentElement.classList.contains('mq-in-app') && !/[?&]stamp=1/.test(location.search)) { setTimeout(function(){ if(document.documentElement.classList.contains('mq-in-app')) add(); }, 800); return; }
+  add();
+  function add(){
+    if(document.getElementById('mq-stamp')) return;
+    var d = document.createElement('div'); d.id = 'mq-stamp';
+    d.style.cssText = 'position:fixed;left:8px;bottom:6px;z-index:99999;background:#e5484d;color:#fff;font:700 11px/1 sans-serif;padding:4px 7px;border-radius:6px;pointer-events:none';
+    var cut = (screen.height||0) - innerHeight;
+    d.textContent = 'v3i  top:' + (document.getElementById('sched-today') ? Math.round(document.getElementById('sched-today').getBoundingClientRect().top) : '?') + ' cut:' + Math.round(cut);
+    document.body.appendChild(d);
+  }
+})();
