@@ -482,7 +482,10 @@ html body #profile-modal-backdrop #profile-modal > div[style*="border-top"] > di
 html body #profile-modal-backdrop #profile-modal button[style*="background:var(--ink)"]{background:#fff !important;color:#17191D !important;border-radius:8px !important}
 html body #profile-modal-backdrop #profile-modal input[style*="border"]{border-radius:8px !important;border-width:1px !important}
 
-/* v3w (Dec 21): welcome and how-it-works cards sit bottom-right, same size, no dimmed screen, page stays usable */
-html body .mq-pp{background:none !important;pointer-events:none !important;align-items:flex-end !important;justify-content:flex-end !important;padding:0 14px calc(96px + env(safe-area-inset-bottom,0px)) !important}
-html body .mq-pp .mq-pp-c{pointer-events:auto;box-shadow:0 10px 34px rgba(0,0,0,.55)}
-@media(min-width:900px){html body .mq-pp{padding:0 24px 24px !important}}
+/* v3x (Dec 21): welcome and how-it-works cards are centered again; the notifications ask is smaller and sits bottom-right */
+html body #mq-push-ask{left:auto !important;right:14px !important;bottom:calc(env(safe-area-inset-bottom,0px) + 96px) !important;width:270px !important;max-width:calc(100% - 28px) !important;margin:0 !important;transform:none !important;padding:11px 12px !important;gap:6px !important;border-radius:10px}
+html body #mq-push-ask .mq-push-text strong,html body #mq-push-ask strong{font-size:14px !important;line-height:1.2}
+html body #mq-push-ask .mq-push-text span,html body #mq-push-ask span{font-size:11.5px !important;line-height:1.3 !important}
+html body #mq-push-ask .mq-push-yes{padding:8px 10px !important;font-size:13px !important;border-radius:8px !important}
+html body #mq-push-ask .mq-push-no{font-size:11.5px !important}
+@media(min-width:900px){html body #mq-push-ask{bottom:24px !important;right:24px !important}}
