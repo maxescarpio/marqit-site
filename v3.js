@@ -171,8 +171,7 @@
       if(Date.now() < hold) return;
       if(y < 40){ de.classList.remove('mq-nav-min'); acc = 0; return; }
       acc = (d > 0) === (acc > 0) ? acc + d : d;
-      if(acc > 36) de.classList.add('mq-nav-min');
-      else if(acc < -24) de.classList.remove('mq-nav-min');
+      de.classList.remove('mq-nav-min');
     });
   }, { passive: true });
 
@@ -293,4 +292,14 @@
     document.documentElement.style.setProperty('--mq-strip-h', Math.round(el.getBoundingClientRect().height) + 'px');
   }
   setInterval(strip, 1500); setTimeout(strip, 800);
+})();
+
+/* v3g: in the app, tell whether the page is already pushed below the status bar (then no extra offset) */
+(function(){
+  function chk(){
+    var de = document.documentElement; if(!de.classList.contains('mq-in-app')) return;
+    var cut = (window.screen && screen.height ? screen.height : 0) - window.innerHeight;
+    de.classList.toggle('mq-inset-web', cut < 50);
+  }
+  window.addEventListener('load', chk); window.addEventListener('resize', chk); setTimeout(chk, 300); setTimeout(chk, 1500);
 })();

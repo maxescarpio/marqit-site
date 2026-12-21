@@ -213,8 +213,11 @@ html body #record-card .rec-legend i{border-radius:3px !important}
 html body #sched-today{position:sticky !important;top:env(safe-area-inset-top,0px) !important;z-index:1000 !important;background:#17191D !important;margin-top:0 !important}
 html body::before{z-index:1001 !important}
 html body .pagenav{z-index:60 !important}
-html.mq-in-app body #sched-today{top:env(safe-area-inset-top,0px) !important}
-html.mq-in-app body::before{display:block !important;content:"" !important;position:fixed !important;top:0 !important;left:0 !important;right:0 !important;bottom:auto !important;height:env(safe-area-inset-top,0px) !important;background:#17191D !important;opacity:1 !important;pointer-events:none}
+html.mq-in-app body #sched-today{top:0 !important}
+html.mq-in-app body::before{display:none !important}
+/* only if the app does NOT inset the page itself (v3.js sets mq-inset-web) */
+html.mq-in-app.mq-inset-web body #sched-today{top:env(safe-area-inset-top,0px) !important}
+html.mq-in-app.mq-inset-web body::before{display:block !important;content:"" !important;position:fixed !important;top:0 !important;left:0 !important;right:0 !important;bottom:auto !important;height:env(safe-area-inset-top,0px) !important;background:#17191D !important;opacity:1 !important;pointer-events:none}
 @media(min-width:900px){html body .pagenav{top:var(--mq-strip-h,0px) !important}}
 
 /* Pick bar: just the bar, no dark block behind it */
@@ -316,3 +319,20 @@ html body #profile-modal #profile-achievements-grid .mq-achievement-badge.earned
 html body #profile-modal #profile-achievements-grid .mq-achievement-badge:not(.earned){opacity:.6}
 html body #profile-modal #profile-achievements-grid .mq-ach-badge-label{font-size:11px !important}
 html body #profile-modal #profile-achievements-grid .mq-ach-badge-count{top:6px !important;right:6px !important;border-radius:5px !important}
+
+/* ===== v3g (Dec 20, night) ===== */
+/* Bottom bar: one size, never shrinks */
+html body .pagenav,html.mq-nav-min body .pagenav,html body .pagenav .pagenav-row,html.mq-nav-min body .pagenav .pagenav-row{transform:none !important;transition:none !important}
+/* Same gap between every box on Play */
+html body #goal-banner{margin:0 0 14px !important}
+html body #daily-questions-container{gap:14px !important}
+html body #daily-questions-container > .lock-card,html body .lock-card{margin:0 !important}
+/* Profile: same gap between every box, and the last box clears the bottom bar */
+html body #profile-modal{gap:14px !important;padding-bottom:calc(150px + env(safe-area-inset-bottom,0px)) !important}
+html body #profile-modal > *{margin:0 !important}
+html body #profile-modal > div:first-child{margin-bottom:6px !important}
+html body #profile-modal > div[style*="border-top"]{margin:0 !important}
+html body #profile-modal > details.pm-settings{margin:0 !important}
+html body #profile-modal-stats,html body #profile-tier-progress-wrap,html body #mq-notif-card,html body #mq-social{margin:0 !important}
+/* Leaderboard and Schedule: last box also clears the bar */
+@media(max-width:899px){html body #page-leaderboard,html body #page-schedule{padding-bottom:24px}}
