@@ -8,6 +8,8 @@
 
 - Dec 20 9:30pm (v3h), from app screenshot: profile card was stretched to screen height so its bottom padding never showed (Profile Settings under bar) -> align-items:flex-start + height:auto. Bar sat ~77pt above the bottom = home-bar inset counted twice in the app -> `html.mq-in-app:not(.mq-inset-web)` bottom:10px. Header under strip slimmed (nav padding/min-height 52, solid bg).
 
+- Dec 20 late: v3i adds solid edge strips (#mq-edge-t/b) and an opaque bottom bar; a red test label (id mq-stamp, in v3.js, app only) shows 'v3i top: cut:' so we can see what code the app runs. REMOVE it once the owner confirms the gaps are fixed. Owner still sees the gap above the scores and under Profile in the app: unconfirmed. admin.html now has its own email-code sign-in and no hint text/footer; phone layout stacks rows. First-visit web popup now says 'Pick YES or NO on 3 daily questions. Win prizes.' (key mq_prize_pop_v2; not shown in app).
+
 ## DEC 19 midday
 - Slates for Dec 24-28 are INSERTED (3 per day, date check clean) with question_visuals rows (ESPN headshots, existing files for Tatum/Jokic/SGA, Vikings logo; Mariah and Jumanji have no photo).
 - Lines still to reset before each day (no votes yet, editing is fine): Jumanji Sat gross 14.5, Vikings margin 3.5, Goff 249.5, Stafford 274.5, Dak 274.5, Lawrence 224.5, Tatum 26.5 (Cavs at Celtics 8 PM ET came from one source, confirm), SGA 31.5, Jokic 24.5. Mariah 20M Christmas Eve streams (past record days 21-24M).
