@@ -94,6 +94,8 @@
       '#mq-sc .sc-t .n .ball{display:inline-block;margin:3px 0 0}',
       '#mq-sc .sc-f{gap:18px;padding:0 2px 8px}',
       '#mq-sc .sc-star{display:none!important}',
+      '#mq-sc .sc-game{background:none!important;border:0!important;border-top:1px solid #2C2F37!important;border-radius:0!important;margin:0!important}',
+      '#mq-sc .sc-sec{color:#9097A3;letter-spacing:.08em;margin:18px 2px 6px}',
       '#mq-sc .sc-chip,#mq-sc .sc-day{background:none!important;border:0!important;border-radius:0!important;border-bottom:2px solid transparent!important;padding:6px 2px!important;min-width:0!important;color:#7b818c!important}',
       '#mq-sc .sc-chip{font-size:15px!important;margin-right:14px!important}',
       '#mq-sc .sc-day{margin-right:12px!important;font-size:11px!important;text-transform:uppercase;letter-spacing:.04em}',
