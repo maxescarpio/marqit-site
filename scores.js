@@ -11,7 +11,7 @@
   ];
   var st = { lg: 0, day: 0, mode: 'scores', filter: 'all', open: null, tab: 'sum', data: null, timer: null, sum: {} };
   var root, favs;
-  try{ favs = JSON.parse(localStorage.getItem('mq_fav_teams') || '[]'); }catch(e){ favs = []; }
+  favs = [];
   function saveFavs(){ try{ localStorage.setItem('mq_fav_teams', JSON.stringify(favs)); }catch(e){} }
 
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -93,6 +93,13 @@
       '#mq-sc .sc-t .n .r{margin:2px 0 0;font:500 12px "Barlow",sans-serif}',
       '#mq-sc .sc-t .n .ball{display:inline-block;margin:3px 0 0}',
       '#mq-sc .sc-f{gap:18px;padding:0 2px 8px}',
+      '#mq-sc .sc-star{display:none!important}',
+      '#mq-sc .sc-chip,#mq-sc .sc-day{background:none!important;border:0!important;border-radius:0!important;border-bottom:2px solid transparent!important;padding:6px 2px!important;min-width:0!important;color:#7b818c!important}',
+      '#mq-sc .sc-chip{font-size:15px!important;margin-right:14px!important}',
+      '#mq-sc .sc-day{margin-right:12px!important;font-size:11px!important;text-transform:uppercase;letter-spacing:.04em}',
+      '#mq-sc .sc-day b{font-size:16px!important;color:#c9ccd2!important}',
+      '#mq-sc .sc-chip.on,#mq-sc .sc-day.on,#mq-sc .sc-day.on b{background:none!important;color:#fff!important;border-bottom-color:#3E9B5F!important}',
+      '#mq-sc #sc-days{border-top:1px solid #2C2F37;border-bottom:1px solid #2C2F37;padding:8px 0 0;margin:6px 0 10px}',
       '#mq-sc .sc-link{background:none;border:0;border-bottom:2px solid transparent;color:#7b818c;font:700 14px "Barlow",sans-serif;padding:4px 0;margin:0;cursor:pointer;flex:none}',
       '#mq-sc .sc-link.on{color:#fff;border-bottom-color:#3E9B5F}',
       '#mq-sc .sc-row{padding-bottom:8px}'
@@ -121,7 +128,7 @@
     return out + '</div>';
   }
   function filters(){
-    var f = [['all','All'],['live','Live'],['mine','Following']];
+    var f = [['all','All'],['live','Live']];
     return '<div class="sc-row sc-f">' + f.map(function(x){ return '<button class="sc-link' + (st.filter === x[0] && st.mode === 'scores' ? ' on' : '') + '" data-f="' + x[0] + '">' + x[1] + '</button>'; }).join('') +
       '<button class="sc-link' + (st.mode === 'stand' ? ' on' : '') + '" data-mode="' + (st.mode === 'stand' ? 'scores' : 'stand') + '" style="margin-left:auto">Standings</button></div>';
   }
