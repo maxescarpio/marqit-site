@@ -359,9 +359,9 @@ html.mq-in-app #mq-edge-t{top:-120px;z-index:2000}
 html.mq-in-app #mq-edge-b{bottom:-120px;z-index:55}
 html body .pagenav{background:#1c1f26 !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
 @media(max-width:899px){
-  html body .site-foot{padding-bottom:170px !important}
+  html body .site-foot{padding-bottom:108px !important}
   html body:has(.pick-dock .pick-submit:not([style*="display:none"]):not([style*="display: none"])) .site-foot{padding-bottom:230px !important}
-  html.mq-in-app:not(.mq-inset-web) body .site-foot{padding-bottom:170px !important}
+  html.mq-in-app:not(.mq-inset-web) body .site-foot{padding-bottom:108px !important}
 }
 
 /* Intro popup (one line, plain) */
@@ -446,3 +446,11 @@ html body .ticket-foot .foot-count{flex:0 0 auto;padding-right:8px}
   html body .ticket-foot .foot-players .av:nth-child(4):not(.av-more){display:none}
   html body .ticket-foot .foot-players .av:nth-child(3):not(.av-more){display:none}
 }
+
+/* v3t (Dec 21): footer spacing. No stray line under the links; legal text sits evenly between the icons above and the floating bar below */
+html body .site-foot .sf2-nav,html body .site-foot .sf2-col,html body .site-foot .sf2-col *,html body .site-foot .sf2-brand,html body .site-foot .sf2-cols{border:0 !important;box-shadow:none !important;background-image:none}
+html body .site-foot .sf2-nav::after,html body .site-foot .sf2-nav::before,html body .site-foot .sf2-cols::after,html body .site-foot .sf2-col::after{display:none !important;content:none !important}
+html body .site-foot .sf2{gap:28px !important}
+html body .site-foot .sf2-row,html body .site-foot .sf-social,html body .site-foot .sf2-badges{border:0 !important;box-shadow:none !important}
+html body .site-foot .sf2-nav{padding-bottom:4px}
+html body .sf-legal{padding:0 20px !important;margin:34px 0 0 !important}
