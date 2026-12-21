@@ -222,7 +222,8 @@ Deno.serve(async (req: Request) => {
         </div>
       `;
 
-      const subject = total > 0 ? `You called it ${correct}/${total} ${when}` : 'Your results are in';
+      // The date in the subject keeps each day in its own Gmail thread, so Gmail never folds the content behind "...".
+      const subject = total > 0 ? `You called it ${correct}/${total} \u00b7 ${pretty}` : `Your results are in \u00b7 ${pretty}`;
       // Brevo first (300/day free), Resend as the fallback. Login codes stay on Resend.
       let emailRes: Response | null = null;
       if (brevoApiKey) {
