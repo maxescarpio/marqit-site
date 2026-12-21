@@ -201,10 +201,10 @@
   }
   setInterval(tidy, 1500); setTimeout(tidy, 600);
 
-  // First visit on the website: the free $10 giveaway, said plainly. Not shown inside the iPhone app.
+  // First visit on the website: the free $10 giveaway, said plainly. Shown in the iPhone app too.
   function signedIn(){ var s = $('nav-signed-in'); return !!s && s.style.display !== 'none'; }
   function prizePop(){
-    if(window.__mqInApp || de.classList.contains('mq-in-app') || signedIn() || $('mq-pp')) return;
+    if(signedIn() || $('mq-pp')) return;
     try{ if(localStorage.getItem('mq_prize_pop_v2')) return; localStorage.setItem('mq_prize_pop_v2', String(Date.now())); }catch(e){ return; }
     var o = document.createElement('div'); o.id = 'mq-pp'; o.className = 'mq-pp'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'Welcome to Marqit');
     o.innerHTML = '<div class="mq-pp-c"><div class="mq-pp-k">Welcome to Marqit</div><div class="mq-pp-t">Pick YES or NO on 3 daily questions.</div><div class="mq-pp-w">Win prizes.</div><button type="button" class="mq-pp-b">Play free</button><div class="mq-pp-f">No purchase necessary. Visa e-gift card. US residents 18+, not Arizona. <a href="/official-rules">Official rules</a></div></div>';
