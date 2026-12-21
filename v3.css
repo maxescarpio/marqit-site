@@ -367,3 +367,7 @@ html body .pagenav{background:#1c1f26 !important;-webkit-backdrop-filter:none !i
 /* Intro popup (one line, plain) */
 .mq-pp-t{font:800 36px/1.05 'Big Shoulders Display',sans-serif;text-transform:uppercase;color:#fff;margin:10px 0 8px}
 .mq-pp-w{font:700 20px/1.2 'Barlow',sans-serif;color:#58C494;margin:0 0 18px}
+
+/* ===== v3j: strip pinned at its measured rest position; cover above it travels with it ===== */
+html.mq-in-app body #sched-today,html.mq-in-app.mq-inset-web body #sched-today{top:var(--mq-st,0px) !important;box-shadow:0 -160px 0 #17191D !important}
+html.mq-in-app #mq-edge-t,html.mq-in-app #mq-edge-b{display:none !important}

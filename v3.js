@@ -304,21 +304,17 @@
   window.addEventListener('load', chk); window.addEventListener('resize', chk); setTimeout(chk, 300); setTimeout(chk, 1500);
 })();
 
-/* v3i: solid dark strips just outside the app's viewport so scrolled content never shows above the scores or under the bar */
+/* v3j: pin the scores strip where it really sits at rest, in any app/web-view geometry, and paint over anything that scrolls above it */
 (function(){
-  ['t','b'].forEach(function(k){ if(!document.getElementById('mq-edge-'+k)){ var d=document.createElement('div'); d.id='mq-edge-'+k; document.body.appendChild(d); } });
-})();
-
-/* v3i test stamp: tiny label in the app so we can tell which code is running (remove once confirmed) */
-(function(){
-  if(!document.documentElement.classList.contains('mq-in-app') && !/[?&]stamp=1/.test(location.search)) { setTimeout(function(){ if(document.documentElement.classList.contains('mq-in-app')) add(); }, 800); return; }
-  add();
-  function add(){
-    if(document.getElementById('mq-stamp')) return;
-    var d = document.createElement('div'); d.id = 'mq-stamp';
-    d.style.cssText = 'position:fixed;left:8px;bottom:6px;z-index:99999;background:#e5484d;color:#fff;font:700 11px/1 sans-serif;padding:4px 7px;border-radius:6px;pointer-events:none';
-    var cut = (screen.height||0) - innerHeight;
-    d.textContent = 'v3i  top:' + (document.getElementById('sched-today') ? Math.round(document.getElementById('sched-today').getBoundingClientRect().top) : '?') + ' cut:' + Math.round(cut);
-    document.body.appendChild(d);
+  var de = document.documentElement;
+  function measure(){
+    if(!de.classList.contains('mq-in-app')) return;
+    var st = document.getElementById('sched-today'); if(!st) return;
+    if((window.scrollY || 0) > 2) return;
+    var prev = st.style.position; st.style.setProperty('position','relative','important');
+    var t = Math.round(st.getBoundingClientRect().top);
+    st.style.removeProperty('position'); if(prev) st.style.position = prev;
+    if(t >= 0 && t < 120) de.style.setProperty('--mq-st', t + 'px');
   }
+  setTimeout(measure, 400); setTimeout(measure, 1500); window.addEventListener('load', function(){ setTimeout(measure, 300); });
 })();
