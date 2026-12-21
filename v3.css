@@ -371,3 +371,15 @@ html body .pagenav{background:#1c1f26 !important;-webkit-backdrop-filter:none !i
 /* ===== v3j: strip pinned at its measured rest position; cover above it travels with it ===== */
 html.mq-in-app body #sched-today,html.mq-in-app.mq-inset-web body #sched-today{top:var(--mq-st,0px) !important;box-shadow:0 -160px 0 #17191D !important}
 html.mq-in-app #mq-edge-t,html.mq-in-app #mq-edge-b{display:none !important}
+
+/* ===== v3k (Dec 21): from the owner's app screenshot ===== */
+/* No empty grid cell between the prize box, Calls locked and the cards */
+html body #daily-questions-container > .activity-ticker:empty,html body #daily-questions-container > .activity-ticker:not(:has(*)):not(:has(a)){display:none !important}
+html body #goal-banner{margin:0 0 14px !important}
+/* App: slim header and no extra gaps under the strip */
+html.mq-in-app body nav{padding:0 !important}
+html.mq-in-app body nav > .wrap{min-height:44px !important}
+html.mq-in-app body #news-ticker{margin-top:0 !important}
+/* App: bottom bar sits just above the home bar, not 44pt up */
+html.mq-in-app body .pagenav{bottom:max(10px, calc(env(safe-area-inset-bottom,0px) - 12px)) !important}
+html.mq-in-app body .pick-dock{bottom:calc(max(10px, env(safe-area-inset-bottom,0px) - 12px) + 74px) !important}
