@@ -314,7 +314,7 @@
     var prev = st.style.position; st.style.setProperty('position','relative','important');
     var t = Math.round(st.getBoundingClientRect().top);
     st.style.removeProperty('position'); if(prev) st.style.position = prev;
-    if(t >= 0 && t < 120) de.style.setProperty('--mq-st', t + 'px');
+    de.style.setProperty('--mq-st', '0px'); /* the app's scroll port is already below the status bar: any measured offset doubles it */
   }
   setTimeout(measure, 400); setTimeout(measure, 1500); window.addEventListener('load', function(){ setTimeout(measure, 300); });
 })();

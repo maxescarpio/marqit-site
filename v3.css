@@ -383,3 +383,6 @@ html.mq-in-app body #news-ticker{margin-top:0 !important}
 /* App: bottom bar sits just above the home bar, not 44pt up */
 html.mq-in-app body .pagenav{bottom:max(10px, calc(env(safe-area-inset-bottom,0px) - 12px)) !important}
 html.mq-in-app body .pick-dock{bottom:calc(max(10px, env(safe-area-inset-bottom,0px) - 12px) + 74px) !important}
+
+/* v3l: the app's sticky port already starts below the status bar, so the strip sticks at 0 */
+html.mq-in-app body #sched-today,html.mq-in-app.mq-inset-web body #sched-today{top:0 !important}
