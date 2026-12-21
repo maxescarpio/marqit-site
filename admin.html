@@ -6,7 +6,8 @@
 <title>Marqit Admin</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="color-scheme" content="dark">
-<link rel="icon" href="/favicon.ico?v=5" sizes="any">
+<link rel="icon" href="/admin-icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="/admin-icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -15,9 +16,9 @@
   /* Marqit admin: same dark look as the app.
      Colour variable names are shared with the scripts below, so keep them. */
   :root{
-    --ink:#F4F4F1; --ink-soft:#A8ABB3; --paper:#111318; --panel:#1B1E24; --line:#2C2F37;
+    --ink:#F4F4F1; --ink-soft:#A8ABB3; --paper:#17191D; --panel:#1D2026; --line:#2C2F37;
     --yes:#2DBE7E; --yes-bg:rgba(45,190,126,.16); --no:#E5533F; --no-bg:rgba(229,83,63,.16);
-    --gold:#F6C430; --gold-deep:#F6C430; --bg:#111318; --head:#111318; --raise:#252932;
+    --gold:#3E9B5F; --gold-deep:#3E9B5F; --bg:#17191D; --head:#17191D; --raise:#262A31;
   }
   *{box-sizing:border-box;}
   html{-webkit-text-size-adjust:100%;}
@@ -29,15 +30,15 @@
   .top-in,.tabs{max-width:960px;margin:0 auto;padding-left:20px;padding-right:20px;}
   .top-in{display:flex;align-items:center;gap:12px;padding-top:calc(14px + env(safe-area-inset-top));padding-bottom:8px;}
   .top .logo{height:26px;width:auto;display:block;}
-  .top .tag{font:700 12px 'Barlow',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--head);background:var(--gold);padding:3px 9px;border-radius:6px;}
+  .top .tag{font:700 12px "Barlow",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#C9CBD1;background:none;border:1.5px solid #3a3e47;padding:2px 8px;border-radius:6px;}
   .top .viewsite{margin-left:auto;color:#C9CBD1;font-size:13px;font-weight:600;text-decoration:none;}
   .top .viewsite:hover{color:#fff;}
   .tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
   .tabs::-webkit-scrollbar{display:none;}
   .tab{margin:0;padding:11px 16px;border:none;border-bottom:3px solid transparent;border-radius:0;background:none;color:#A9ACB4;font:600 14px 'Barlow',sans-serif;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:7px;}
   .tab:hover{color:#fff;opacity:1;}
-  .tab.active{color:#fff;border-bottom-color:var(--gold);}
-  .pip{display:none;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--gold);color:var(--head);font:700 11px/18px 'Barlow',sans-serif;text-align:center;}
+  .tab.active{color:#fff;border-bottom-color:#fff;}
+  .pip{display:none;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--gold);color:#fff;font:700 11px/18px 'Barlow',sans-serif;text-align:center;}
   .pip.on{display:inline-block;}
 
   /* ---------- Page + cards ---------- */
@@ -90,12 +91,12 @@
   button{margin-top:14px;padding:10px 18px;border:none;border-radius:10px;background:var(--raise);color:var(--ink);font:700 14px 'Barlow',sans-serif;cursor:pointer;transition:background .15s,opacity .15s;}
   button:hover{opacity:.88;}
   button:disabled{opacity:.45;cursor:default;}
-  button.primary{background:var(--gold);color:var(--head);}
+  button.primary{background:var(--gold);color:#fff;}
   button.ghost,.btn-edit,.btn-boost,.btn-void{background:transparent;border:1.5px solid var(--line);color:var(--ink);}
   .btn-yes{background:var(--yes-bg);color:var(--yes);}
   .btn-no{background:var(--no-bg);color:var(--no);}
   .btn-delete,button.danger{background:transparent;border:1.5px solid var(--no);color:var(--no);}
-  .btn-boost.on{background:var(--gold);border-color:var(--gold);color:#111318;}
+  .btn-boost.on{background:var(--gold);border-color:var(--gold);color:#fff;}
   .btn-undo{background:none;border:1.5px solid var(--line);color:var(--ink-soft);margin-left:8px;}
   .btn-void{color:var(--ink-soft);}
 
@@ -116,14 +117,14 @@
   .daychip{flex:none;min-width:64px;text-align:center;border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:6px 8px;font-size:12px;line-height:1.25;cursor:pointer;color:var(--ink);font-family:inherit;margin:0;}
   .daychip b{display:block;font-size:13px;}
   .daychip em{display:block;font-style:normal;font-size:11px;font-weight:700;margin-top:2px;}
-  .daychip.sel{outline:2px solid var(--gold);}
+  .daychip.sel{outline:2px solid #fff;}
   .daychip.done{background:var(--yes-bg);border-color:var(--yes);} .daychip.done em{color:var(--yes);}
-  .daychip.wait{background:rgba(246,196,48,.12);border-color:var(--gold);} .daychip.wait em{color:var(--gold);}
+  .daychip.wait{background:rgba(62,155,95,.14);border-color:var(--gold);} .daychip.wait em{color:#7fd6a3;}
   .daychip.part em{color:var(--ink-soft);}
   .daychip.none em{color:var(--ink-soft);font-weight:500;}
   .daystamp{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-radius:10px;padding:10px 14px;margin:2px 0 8px;font-size:14px;font-weight:700;border:1px solid var(--line);}
   .daystamp.done{background:var(--yes-bg);border-color:var(--yes);color:var(--yes);}
-  .daystamp.wait{background:rgba(246,196,48,.12);border-color:var(--gold);color:var(--gold);}
+  .daystamp.wait{background:rgba(62,155,95,.14);border-color:var(--gold);color:#7fd6a3;}
   .daystamp.part,.daystamp.none{background:var(--panel);color:var(--ink-soft);}
   .daystamp .big{font-size:20px;line-height:1;}
   .qrow.is-resolved{border-left:4px solid var(--yes);}
@@ -134,7 +135,7 @@
   .sug button{margin-top:0;}
   .sug-ok{background:var(--yes-bg);border:1px solid var(--yes);}
   .sug-wait{background:rgba(128,136,150,.12);color:var(--ink-soft);}
-  .sug-human{background:rgba(242,193,78,.22);color:var(--ink);}
+  .sug-human{background:rgba(168,171,179,.14);color:var(--ink);}
 
 
   /* "Needs you" strip: shows only what is waiting right now; each chip jumps to its card. */
@@ -142,7 +143,7 @@
   .needs-h{font:700 20px/1 'Big Shoulders Display',sans-serif;letter-spacing:.02em;}
   .needs-chips{display:flex;gap:8px;flex-wrap:wrap;flex:1;min-width:0;}
   .needs-chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:7px 13px 7px 8px;font:600 13.5px 'Barlow',sans-serif;cursor:pointer;}
-  .needs-chip b{min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--gold);color:var(--head);font:700 12px/20px 'Barlow',sans-serif;text-align:center;}
+  .needs-chip b{min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--gold);color:#fff;font:700 12px/20px 'Barlow',sans-serif;text-align:center;}
   .needs-chip.red{border-color:var(--no);background:var(--no-bg);}
   .needs-chip.red b{background:var(--no);color:#fff;}
   .needs-chip:hover{border-color:var(--gold-deep);}
@@ -168,6 +169,13 @@
   /* ---------- Footer ---------- */
   footer{max-width:960px;margin:0 auto;padding:6px 20px calc(30px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;color:var(--ink-soft);font-size:12.5px;}
   footer img{width:34px;height:34px;border-radius:8px;display:block;}
+
+  /* v3q (Dec 21): closer to the site, no gold */
+  .card>summary,.needs-h{text-transform:uppercase;letter-spacing:.04em;}
+  .card{border-radius:12px;}
+  .qrow{border-radius:10px;}
+  button{border-radius:8px;}
+  button.primary{letter-spacing:.01em;}
 
   /* ---------- Clean-up (Dec 20): nothing overlaps, phone first ---------- */
   .row>*{min-width:0;}
