@@ -72,7 +72,16 @@
     text.innerHTML = 'Nothing has changed. You\u2019ll keep getting your Marqit emails. <a href="https://playmarqit.com">Back to Marqit</a>';
   });
 
+  var asked = false;
   yesBtn.addEventListener('click', function(){
+    if(!asked){
+      asked = true;
+      heading.textContent = 'Before you go';
+      text.textContent = 'These emails tell you when your results are in and protect your streak. Without them you can miss a day and lose it. Still want to unsubscribe?';
+      yesBtn.textContent = 'Yes, unsubscribe me';
+      noBtn.textContent = 'No, keep my emails';
+      return;
+    }
     yesBtn.disabled = true; noBtn.disabled = true;
     yesBtn.textContent = 'Unsubscribing\u2026';
     sb.rpc(isBrief ? 'unsubscribe_from_morning_brief' : 'unsubscribe_from_resolve_email', { p_user_id: uid, p_token: token }).then(function(res){

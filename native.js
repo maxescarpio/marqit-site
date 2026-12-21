@@ -177,6 +177,50 @@
   try{ new MutationObserver(hideUpsells).observe(document.documentElement, { childList: true, subtree: true }); }catch(e){}
   hideUpsells();
 
+  // Three steps before an account is deleted: what you lose, then a final warning, then type DELETE.
+  function askDeleteSteps(){
+    return new Promise(function(resolve){
+      var ov = document.createElement('div');
+      ov.style.cssText = 'position:fixed;inset:0;z-index:100002;background:rgba(0,0,0,.78);display:flex;align-items:center;justify-content:center;padding:20px;';
+      var box = document.createElement('div');
+      box.style.cssText = 'background:#1B1E24;color:#E4E7EC;border:1px solid #2a2e37;border-radius:16px;max-width:380px;width:100%;padding:22px 20px 14px;font:500 15px/1.45 Barlow,system-ui,sans-serif;';
+      ov.appendChild(box); document.body.appendChild(ov);
+      function done(v){ ov.remove(); resolve(v); }
+      function btn(label, kind, fn){
+        var b = document.createElement('button'); b.type = 'button'; b.textContent = label;
+        var base = 'display:block;width:100%;border:0;border-radius:10px;padding:14px;margin-top:10px;font:700 16px Barlow,system-ui,sans-serif;cursor:pointer;';
+        b.style.cssText = base + (kind === 'keep' ? 'background:#1F9D55;color:#fff;' : kind === 'danger' ? 'background:none;color:#e5646a;border:1px solid #5a2a2d;' : 'background:none;color:#8d929d;');
+        b.addEventListener('click', fn); box.appendChild(b); return b;
+      }
+      function head(t, body){
+        box.innerHTML = '';
+        var h = document.createElement('div'); h.textContent = t; h.style.cssText = "font:800 26px/1.05 'Big Shoulders Display',sans-serif;text-transform:uppercase;color:#fff;margin-bottom:10px;"; box.appendChild(h);
+        var p = document.createElement('div'); p.innerHTML = body; p.style.cssText = 'color:#a3a8b2;'; box.appendChild(p);
+      }
+      function step1(){
+        head('Leave Marqit?', 'You will lose your <b style="color:#fff">streak</b>, your <b style="color:#fff">points and rank</b>, your <b style="color:#fff">history of picks</b> and your <b style="color:#fff">giveaway entries</b>.');
+        btn('Keep my account', 'keep', function(){ done(false); });
+        btn('Continue', 'quiet', step2);
+      }
+      function step2(){
+        head('This cannot be undone', 'Everything is erased for good. We cannot restore it. A new account starts again at zero, with no streak and no points.<br><br>Just need a break? Turn off notifications instead and keep everything.');
+        btn('Keep my account', 'keep', function(){ done(false); });
+        btn('I still want to delete', 'quiet', step3);
+      }
+      function step3(){
+        head('Last step', 'Type <b style="color:#fff">DELETE</b> to permanently delete your account.');
+        var inp = document.createElement('input'); inp.type = 'text'; inp.autocapitalize = 'characters'; inp.autocomplete = 'off'; inp.placeholder = 'DELETE';
+        inp.style.cssText = 'width:100%;box-sizing:border-box;margin-top:12px;padding:13px;font:600 16px Barlow,system-ui,sans-serif;background:#14161b;color:#fff;border:1px solid #343944;border-radius:10px;';
+        box.appendChild(inp);
+        btn('Keep my account', 'keep', function(){ done(false); });
+        var del = btn('Delete forever', 'danger', function(){ if(inp.value.trim().toUpperCase() === 'DELETE') done(true); });
+        del.disabled = true; del.style.opacity = '.45';
+        inp.addEventListener('input', function(){ var ok = inp.value.trim().toUpperCase() === 'DELETE'; del.disabled = !ok; del.style.opacity = ok ? '1' : '.45'; });
+      }
+      step1();
+    });
+  }
+
   // Delete account (required by Apple 5.1.1(v)). Shown in the menu only when signed in.
   function addDeleteButton(){
     var menu = document.getElementById('hamburger-menu');
@@ -191,7 +235,7 @@
     document.addEventListener('click', function(){ setTimeout(show, 0); }, true);
     show();
     btn.addEventListener('click', async function(){
-      if(!confirm('Delete your Marqit account? This permanently removes your account, picks and streak. It cannot be undone.')) return;
+      if(!(await askDeleteSteps())) return;
       btn.disabled = true; btn.textContent = 'Deleting…';
       var res = await sb.functions.invoke('delete-account');
       if(res.error || (res.data && res.data.error)){
