@@ -221,7 +221,7 @@
     if(a && a.style.display !== 'none' && getComputedStyle(a).display !== 'none') return false;
     if(de.classList.contains('mq-profile-open')) return false;
     if(rs && !rs.hidden && getComputedStyle(rs).display !== 'none') return false;
-    if(document.querySelector('#mq-notif-sheet, .mq-nc-back, #mq-us, #mq-ach-info, [role="dialog"][aria-modal="true"]')) return false;
+    if(document.querySelector('#mq-notif-sheet, .mq-nc-back, #mq-us, #mq-ach-info, [role="dialog"][aria-modal="true"]:not([hidden])')) return false;
     return !!document.querySelector('.mq-qrow, .predict-card');
   }
   (function waitCalm(){
