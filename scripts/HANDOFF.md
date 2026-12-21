@@ -1,5 +1,10 @@
 # Marqit handoff (newest section first)
 
+## DEC 21 SEO
+- App Store subtitle and keywords saved in App Store Connect (1.0.3 left in review). See APP-STORE.md; check they appear after release.
+- Search Console already set up (sitemap OK). Added plain text to the About page. Owner wants posts to end with "Search Marqit."
+- Offered, not yet approved: name each day's questions in /daily headlines (scripts/gen-daily.mjs).
+
 ## DEC 21 evening (newest)
 - Invite/share simplified (invite.js, de33125). Admin restyled: site dark look, no gold, own icon (admin-icon-*.png, 947cddf). Question row: text 24px, photo top-aligned (v3q/v3r); vote row overlap-proof (v3s).
 - iOS: CURRENT_PROJECT_VERSION bumped to 9, build 9 uploaded 2:41 PM. Max must pick build 9 in App Store Connect 1.0.3 (replace 7), Save, Add for Review, Submit.

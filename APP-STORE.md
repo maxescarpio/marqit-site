@@ -10,7 +10,7 @@ Android: Build > Generate Signed Bundle (AAB). Add google-services.json (Firebas
 ## Store listing
 
 **Name:** Marqit: Daily Predictions
-**Subtitle (iOS, 30 chars):** Call the day's 3 big stories
+**Subtitle (iOS, 30 chars):** Sports & Pop Culture Picks
 **Short description (Android, 80 chars):** Free daily prediction game. Make 3 calls a day, same 3 worldwide.
 
 **Full description:**
@@ -24,7 +24,7 @@ Marqit is a free daily prediction game. Every day there are three big stories an
 
 No money, no odds, no betting. Marqit never holds money or settles anything. It is just you, your judgment and a streak to protect.
 
-**Keywords (iOS, 100 chars):** predictions,daily game,news,streak,trivia,forecast,leaderboard,friends,quiz,calls
+**Keywords (iOS, 100 chars):** game,pickem,streak,trivia,poll,guess,forecast,friends,leaderboard,news (no league or rival app names)
 **Category:** Games > Trivia (alternative: News)
 **Age rating:** 12+ / Teen is safest; the questions cover news, sports and entertainment. Answer the rating questionnaire "none" for gambling (no real or simulated gambling, no stakes).
 **Support URL:** https://playmarqit.com
