@@ -114,3 +114,15 @@
 /.well-known/apple-app-site-association
   Content-Type: application/json
   Cache-Control: public, max-age=300
+
+/
+  Cache-Control: no-cache
+
+/native.js
+  Cache-Control: no-cache
+
+/invite.js
+  Cache-Control: no-cache
+
+/shared.js
+  Cache-Control: no-cache
