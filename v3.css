@@ -431,3 +431,8 @@ html body #mq-invite-welcome .iv-join{flex:0 0 auto;border:0;border-radius:10px;
 html body .mq-qrow{align-items:center}
 html body .mq-qrow .ticket-q{font-size:24px;line-height:1.04}
 @media (max-width:360px){html body .mq-qrow .ticket-q{font-size:22px}}
+
+/* v3r (Dec 21): photo circle always starts at the top of the question text */
+html body .mq-qrow{align-items:flex-start}
+html body .mq-qrow .mq-photo{margin-top:2px}
+html body .mq-qrow .ticket-q{margin-top:0;padding-top:0}
