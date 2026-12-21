@@ -393,3 +393,31 @@ html.mq-in-app body::before{display:block !important;content:"" !important;posit
 
 /* v3n: when the app does NOT inset the page (contentInset "never"), the strip sits below the status bar via env() */
 html.mq-in-app.mq-inset-web body #sched-today{top:env(safe-area-inset-top,0px) !important}
+
+/* v3o (Dec 21) */
+/* Signed in: your record + accuracy come first on Leaderboard, rankings after */
+html:has(#nav-signed-in:not([style*="none"])) body #page-leaderboard:not([style*="none"]){display:flex !important;flex-direction:column}
+html:has(#nav-signed-in:not([style*="none"])) body #page-leaderboard > section:nth-child(3){order:-1}
+/* Votes row: always one steady line */
+html body .ticket-foot{display:flex !important;flex-wrap:nowrap !important;align-items:center !important;justify-content:space-between !important;gap:10px !important;min-height:40px}
+html body .ticket-foot .foot-left{flex:0 1 auto !important;min-width:0;white-space:nowrap !important}
+html body .ticket-foot .foot-count{white-space:nowrap !important;display:inline-flex;align-items:center}
+html body .ticket-foot .foot-latest{flex:0 0 auto !important;white-space:nowrap !important;font-variant-numeric:tabular-nums;min-width:0}
+@media(max-width:420px){html body .ticket-foot{font-size:11.5px !important;gap:6px !important}html body .ticket-foot .foot-latest{gap:4px !important}}
+/* Footer legal line: clean, centered, never on top of a rule */
+html body .sf-legal{display:block !important;text-align:center !important;line-height:1.6 !important;padding:18px 20px 6px !important;margin:18px 0 0 !important;border:0 !important;box-shadow:none !important;text-wrap:balance;font-size:12px !important;color:#7b818c !important}
+html body .site-foot .sf2-row,html body .site-foot .sf2-cols{border-bottom:0 !important}
+/* Achievements: tappable, with an info popup */
+.mq-achievement-badge{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mq-ai{position:fixed;inset:0;z-index:100001;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(8,10,14,.72);animation:mqAiIn .16s ease-out}
+.mq-ai-c{width:100%;max-width:330px;text-align:center;padding:26px 22px 20px;border-radius:20px;background:#1B1E24;border:1px solid rgba(255,255,255,.14);box-shadow:0 20px 60px rgba(0,0,0,.5);color:#fff}
+.mq-ai-i{margin:0 auto 12px;width:76px;height:76px;border-radius:50%;background:rgba(245,195,54,.14);border:2px solid #F5C336;display:flex;align-items:center;justify-content:center;font-size:36px;color:#F5C336}
+.mq-ai-i.off{background:rgba(255,255,255,.06);border-color:#3a3f49;color:#6e7480}
+.mq-ai-n{font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:28px;line-height:1.05}
+.mq-ai-s{display:inline-block;margin:8px 0 2px;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700}
+.mq-ai-s.on{background:rgba(31,157,85,.18);color:#4cc98a}.mq-ai-s.off{background:rgba(255,255,255,.07);color:#9aa1ad}
+.mq-ai-d{font-size:14.5px;line-height:1.45;opacity:.8;margin:8px 0 18px}
+.mq-ai-b{width:100%;border:0;border-radius:12px;background:#F6C430;color:#17191D;font-weight:800;font-size:16px;padding:13px;cursor:pointer}
+@keyframes mqAiIn{from{opacity:0}to{opacity:1}}
+/* Welcome popup: fade in once, no flash */
+.mq-pp{animation:mqAiIn .18s ease-out}

@@ -128,6 +128,7 @@
   // Guard against doubled top spacing on iPhone: the ticker should sit just under the status bar.
   function fixTopGap(){
     try{
+      if(document.documentElement.classList.contains('mq-inset-web')) return;
       var t = document.getElementById('sched-today') || document.querySelector('.sched-today');
       if(!t) return;
       t.style.marginTop = '0px';

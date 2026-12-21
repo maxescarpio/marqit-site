@@ -61,6 +61,7 @@
   // Friendly pre-prompt (iOS only shows its own box once, so ask nicely first).
   function sheet(onYes){
     if(document.getElementById('mq-notif-sheet')) return;
+    if(document.getElementById('mq-pp') || document.getElementById('mq-ach-info')){ setTimeout(function(){ sheet(onYes); }, 2000); return; }
     var d = document.createElement('div'); d.id = 'mq-notif-sheet';
     d.style.cssText = 'position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:99999;background:#fff;color:#17191D;border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.25);padding:16px;font-family:inherit;';
     d.innerHTML = '<div style="font-weight:800;font-size:16px;margin-bottom:4px">Never miss a pick</div><div style="font-size:14px;color:#4B4E55;margin-bottom:12px">Get a nudge before picks lock and when results are in. Turn off any time in Profile.</div><div style="display:flex;gap:8px"><button id="mq-n-yes" style="flex:1;background:#1F9D55;color:#fff;border:0;border-radius:10px;padding:11px;font-weight:800;font-size:15px">Turn on</button><button id="mq-n-no" style="flex:0 0 auto;background:#F1F0EA;color:#17191D;border:0;border-radius:10px;padding:11px 16px;font-weight:700;font-size:15px">Not now</button></div>';
@@ -213,7 +214,21 @@
     o.querySelector('.mq-pp-b').onclick = close;
     o.addEventListener('click', function(e){ if(e.target === o) close(); });
   }
-  setTimeout(prizePop, 3500);
+  // Show it only when the calls are on screen and nothing else is open; one popup at a time, no flash.
+  var calmTries = 0;
+  function calm(){
+    var a = $('auth-panel'), rs = $('results-sheet');
+    if(a && a.style.display !== 'none' && getComputedStyle(a).display !== 'none') return false;
+    if(de.classList.contains('mq-profile-open')) return false;
+    if(rs && !rs.hidden && getComputedStyle(rs).display !== 'none') return false;
+    if(document.querySelector('#mq-notif-sheet, .mq-nc-back, #mq-us, #mq-ach-info, [role="dialog"][aria-modal="true"]')) return false;
+    return !!document.querySelector('.mq-qrow, .predict-card');
+  }
+  (function waitCalm(){
+    if(signedIn()) return;
+    if(calm() || ++calmTries > 30){ if(calm()) prizePop(); return; }
+    setTimeout(waitCalm, 700);
+  })();
 
   // Tap a player to see their stats (never their picks).
   function esc(t){ var d = document.createElement('div'); d.textContent = t == null ? '' : String(t); return d.innerHTML; }
@@ -317,4 +332,51 @@
     de.style.setProperty('--mq-st', '0px'); /* the app's scroll port is already below the status bar: any measured offset doubles it */
   }
   setTimeout(measure, 400); setTimeout(measure, 1500); window.addEventListener('load', function(){ setTimeout(measure, 300); });
+})();
+
+
+/* v3o (Dec 21): tap an achievement to see what it means */
+(function(){
+  if(window.__mqAchInfo) return; window.__mqAchInfo = true;
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('.mq-achievement-badge');
+    if(!b || document.getElementById('mq-ach-info')) return;
+    var lab = b.querySelector('.mq-ach-badge-label'), ic = b.querySelector('.mq-ach-badge-icon');
+    var earned = b.classList.contains('earned');
+    var desc = (b.getAttribute('title') || b.getAttribute('data-desc') || '').replace(/\s*\(not yet earned\)\s*$/i, '').trim();
+    if(!b.getAttribute('data-desc') && desc) b.setAttribute('data-desc', desc);
+    b.removeAttribute('title');
+    var o = document.createElement('div'); o.id = 'mq-ach-info'; o.className = 'mq-ai';
+    o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true');
+    o.innerHTML = '<div class="mq-ai-c"><div class="mq-ai-i"></div><div class="mq-ai-n"></div><div class="mq-ai-s"></div><div class="mq-ai-d"></div><button type="button" class="mq-ai-b">Got it</button></div>';
+    o.querySelector('.mq-ai-i').innerHTML = ic ? ic.innerHTML : '';
+    o.querySelector('.mq-ai-n').textContent = lab ? lab.textContent : 'Achievement';
+    var s = o.querySelector('.mq-ai-s'); s.textContent = earned ? 'Earned' : 'Not earned yet'; s.className = 'mq-ai-s ' + (earned ? 'on' : 'off');
+    o.querySelector('.mq-ai-d').textContent = desc || 'Keep playing to unlock this one.';
+    if(!earned) o.querySelector('.mq-ai-i').classList.add('off');
+    document.body.appendChild(o);
+    var close = function(){ o.remove(); };
+    o.querySelector('.mq-ai-b').onclick = close;
+    o.addEventListener('click', function(ev){ if(ev.target === o) close(); });
+  }, true);
+})();
+
+/* v3o: the prize card's Invite button carries the player's own link, so friends are credited */
+(function(){
+  if(window.__mqPzInv) return; window.__mqPzInv = true;
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('#mq-pl-invite'); if(!b) return;
+    var s = window.mqSb; if(!s || !s.auth) return;
+    e.stopImmediatePropagation(); e.preventDefault();
+    s.auth.getSession().then(function(r){
+      var u = r && r.data && r.data.session ? r.data.session.user.id : null;
+      var url = location.origin + '/' + (u ? '?ref=' + u + '~invite~prize' : '');
+      var left = (b.parentNode.querySelector('.pz-cnt small') || {}).textContent;
+      var txt = 'Three quick yes/no calls a day. Play with me and we both get 200 points.';
+      var done = function(){ b.textContent = 'Link copied'; setTimeout(function(){ b.textContent = 'Invite a friend'; }, 2000); };
+      if(navigator.share){ navigator.share({ title: 'Play Marqit with me', text: txt, url: url }).catch(function(){}); }
+      else if(navigator.clipboard){ navigator.clipboard.writeText(txt + ' ' + url).then(done, function(){ window.prompt('Copy your invite link', url); }); }
+      else window.prompt('Copy your invite link', url);
+    }, function(){});
+  }, true);
 })();

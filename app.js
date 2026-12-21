@@ -6663,7 +6663,7 @@
       var ladder = MQ_LADDER.map(function(t){
         return '<span class="pl-step' + (n >= t.n ? ' on' : '') + '"><b>$' + t.usd + '</b><i>' + t.n.toLocaleString() + ' players</i></span>';
       }).join('');
-      var short = got ? 'Unlocked! Best score wins $' + got.usd + '. Winner announced at 8:00 AM ET.' + (next ? ' ' + (next.n - n) + ' more players make it $' + next.usd + '.' : '') : (closed ? 'Only ' + n + ' of ' + next.n + ' players finished, so no prize today. New calls tomorrow at 9:00 AM ET.' : 'If ' + next.n + ' players finish all 3 calls, the best score wins $' + next.usd + '. ' + (next.n - n) + ' more needed.');
+      var short = got ? 'Unlocked! Best score wins $' + got.usd + '. Winner announced at 8:00 AM ET.' + (next ? ' ' + (next.n - n) + ' more players make it $' + next.usd + '.' : '') : (closed ? 'Needed ' + next.n + ' players to finish all 3 calls. Only ' + n + ' did. New calls tomorrow at 9:00 AM ET.' : 'Unlocks when ' + next.n + ' players finish all 3 calls. ' + (next.n - n) + ' more to go. Best score wins.');
       var title = got ? 'Today\'s prize is unlocked' : (closed ? 'No prize today' : 'Today\'s prize');
       el.innerHTML =
         '<span class="pz-amt">$' + prize + '</span>' +
