@@ -6,6 +6,8 @@
 
 - Dec 20 night (v3g): in the app the strip is back to `top:0` with no status-bar filler (v3f's offset made a ~60pt empty band because the app shell already insets the page; `mq-inset-web` class re-adds it only if the page is not inset). Bottom bar no longer shrinks. One 14px gap between boxes on Play and Profile. Profile bottom padding 150px. Still unseen: the thin dark band under the strip in the app (unknown cause); ask Max for a new screenshot.
 
+- Dec 20 9:30pm (v3h), from app screenshot: profile card was stretched to screen height so its bottom padding never showed (Profile Settings under bar) -> align-items:flex-start + height:auto. Bar sat ~77pt above the bottom = home-bar inset counted twice in the app -> `html.mq-in-app:not(.mq-inset-web)` bottom:10px. Header under strip slimmed (nav padding/min-height 52, solid bg).
+
 ## DEC 19 midday
 - Slates for Dec 24-28 are INSERTED (3 per day, date check clean) with question_visuals rows (ESPN headshots, existing files for Tatum/Jokic/SGA, Vikings logo; Mariah and Jumanji have no photo).
 - Lines still to reset before each day (no votes yet, editing is fine): Jumanji Sat gross 14.5, Vikings margin 3.5, Goff 249.5, Stafford 274.5, Dak 274.5, Lawrence 224.5, Tatum 26.5 (Cavs at Celtics 8 PM ET came from one source, confirm), SGA 31.5, Jokic 24.5. Mariah 20M Christmas Eve streams (past record days 21-24M).

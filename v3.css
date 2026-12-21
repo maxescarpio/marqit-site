@@ -17,7 +17,7 @@
   html body > #hamburger-menu > div[style*="height:1px"]{display:none}
 
   /* Profile: a page under the bottom bar, not a pop up */
-  html body #profile-modal-backdrop{position:fixed !important;inset:0 !important;top:var(--mq-top,0px) !important;padding:0 !important;align-items:stretch !important;justify-content:flex-start !important;background:#17191d !important;z-index:50 !important;animation:none !important;transition:none !important;overscroll-behavior:contain}
+  html body #profile-modal-backdrop{position:fixed !important;inset:0 !important;top:var(--mq-top,0px) !important;padding:0 !important;align-items:flex-start !important;justify-content:flex-start !important;background:#17191d !important;z-index:50 !important;animation:none !important;transition:none !important;overscroll-behavior:contain}
   html body #profile-modal{background:transparent !important;border:0 !important;border-radius:0 !important;box-shadow:none !important;max-width:none !important;width:100% !important;margin:0 !important;padding:22px 18px calc(env(safe-area-inset-bottom) + 130px) !important;animation:none !important;transition:none !important;transform:none !important}
   html body #profile-modal-close{display:none !important}
   html body #profile-modal-avatar{width:72px !important;height:72px !important;font-size:32px !important;border:0 !important}
@@ -336,3 +336,18 @@ html body #profile-modal > details.pm-settings{margin:0 !important}
 html body #profile-modal-stats,html body #profile-tier-progress-wrap,html body #mq-notif-card,html body #mq-social{margin:0 !important}
 /* Leaderboard and Schedule: last box also clears the bar */
 @media(max-width:899px){html body #page-leaderboard,html body #page-schedule{padding-bottom:24px}}
+
+/* ===== v3h (Dec 20, 9:30pm): from the owner's app screenshot ===== */
+/* Profile page: the card is as tall as its content, so the scroll really ends below Profile Settings */
+html body #profile-modal-backdrop{align-items:flex-start !important}
+html body #profile-modal{flex:none !important;height:auto !important;min-height:0 !important}
+/* Header under the strip: slim, solid, no textured band */
+@media(max-width:899px){
+  html body nav{padding-top:4px !important;padding-bottom:0 !important;background:#17191D !important;background-image:none !important;border-bottom:1px solid #22252c !important;box-shadow:none !important}
+  html body nav > .wrap{min-height:52px !important}
+}
+/* In the app the shell already insets the bottom too: do not add the home-bar space twice */
+html.mq-in-app:not(.mq-inset-web) body .pagenav{bottom:10px !important}
+html.mq-in-app:not(.mq-inset-web) body .pick-dock{bottom:84px !important}
+html.mq-in-app:not(.mq-inset-web) body #profile-modal{padding-bottom:120px !important}
+html.mq-in-app:not(.mq-inset-web) body .site-foot{padding-bottom:100px !important}
