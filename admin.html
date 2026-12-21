@@ -168,6 +168,28 @@
   /* ---------- Footer ---------- */
   footer{max-width:960px;margin:0 auto;padding:6px 20px calc(30px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;color:var(--ink-soft);font-size:12.5px;}
   footer img{width:34px;height:34px;border-radius:8px;display:block;}
+
+  /* ---------- Clean-up (Dec 20): nothing overlaps, phone first ---------- */
+  .row>*{min-width:0;}
+  input[type=date],input[type=datetime-local],input[type=time]{-webkit-appearance:none;appearance:none;min-width:0;max-width:100%;height:42px;display:block;text-align:left;}
+  img,video{max-width:100%;height:auto;}
+  .qrow,.sug,.leanbox,.note{overflow-wrap:anywhere;}
+  .qrow .actions button{flex:1 1 auto;}
+  .row>div{flex:1 1 140px;}
+  @media (max-width:640px){
+    .row{flex-direction:column;align-items:stretch;gap:0;}
+    .row>*,.row>div{flex:none;width:100%;min-width:0;}
+    .row>button,.row>input+button{width:100%;margin-top:10px;}
+    .needs{display:block;padding:14px;}
+    .needs-h{margin-bottom:10px;}
+    .needs-chip{width:100%;}
+    .needs-chips{display:flex;flex-direction:column;}
+    .qrow .actions{display:grid;grid-template-columns:1fr 1fr;}
+    .qrow .actions button{width:100%;margin-left:0;}
+    .btn-undo{margin-left:0;}
+    #contest-actions{flex-direction:column;}
+    main{padding-bottom:calc(40px + env(safe-area-inset-bottom));}
+  }
 </style>
 </head>
 <body>
@@ -211,7 +233,6 @@
         <div id="question-list"></div>
         <div class="row" style="margin-top:6px;">
           <button id="score-btn">Run scoring for this date</button>
-          <span class="note" style="flex:1;margin:0;">Results emails go out automatically when scoring finishes.</span>
         </div>
         <p id="score-msg" class="note"></p>
       </div>
@@ -260,7 +281,6 @@
     <details class="card" data-count="#drafts-list .qrow" data-tab-pip="daily">
       <summary>AI-drafted questions <span class="pip"></span></summary>
       <div class="body">
-        <p class="hint">Drafted each morning by Claude from real web search. Edit anything; nothing posts until you approve it.</p>
         <div id="drafts-list"></div>
       </div>
     </details>
@@ -268,7 +288,6 @@
     <details class="card" data-count="#insights-list .qrow" data-tab-pip="daily">
       <summary>Marqit+ insights <span class="pip"></span></summary>
       <div class="body">
-        <p class="hint">Drafted by Claude from real web search for the next 3 days of questions. A red LOPSIDED banner (lean under 25% or over 75%) means the question has nothing left to predict: change it before it goes live. Check every stat before approving; edit freely. Only approved insights show on the card, as the Marqit+ dropdown for signed-in players.</p>
         <p class="hint" id="waitlist-count">Marqit+ waitlist: loading&hellip;</p>
         <div id="insights-list"></div>
       </div>
@@ -277,7 +296,6 @@
     <details class="card" data-count="#suggestions-list .qrow" data-tab-pip="daily">
       <summary>Question suggestions <span class="pip"></span></summary>
       <div class="body">
-        <p class="hint">Submitted by users when today's calls are locked. Only visible to you.</p>
         <div id="suggestions-list"></div>
       </div>
     </details>
@@ -285,7 +303,6 @@
     <details class="card" data-count="#event-insights-list .qrow" data-tab-pip="daily">
       <summary>Game &amp; event leans <span class="pip"></span></summary>
       <div class="body">
-        <p class="hint">History and lean for scheduled games, reports and events that are not daily questions. Historical data only: no betting lines. Shown to signed-in players inside the event panel.</p>
         <div id="event-insights-list"></div>
       </div>
     </details>
@@ -293,7 +310,6 @@
     <details class="card" data-count="#report-requests-list .qrow" data-tab-pip="daily">
       <summary>Report requests <span class="pip"></span></summary>
       <div class="body">
-        <p class="hint">A player asked for a full report on a game or event. Write it from historical data only (no betting lines or odds), paste it below, and it appears on their Marqit+ page. Blank lines start a new paragraph.</p>
         <div id="report-requests-list"></div>
       </div>
     </details>
@@ -305,7 +321,6 @@
     <details class="card" open data-count="#review-list .qrow" data-tab-pip="moderation">
       <summary>Comments to review <span class="pip"></span></summary>
       <div class="body">
-        <p class="hint">Comments the word filter held back, plus any hidden after 3 reports. Held comments are only visible to their author until you approve them. Covers News and the daily questions.</p>
         <div id="review-list">Loading&hellip;</div>
       </div>
     </details>
@@ -326,7 +341,6 @@
     <details class="card">
       <summary>Blocked words</summary>
       <div class="body">
-        <p class="hint"><b>Block</b> rejects the comment. <b>Hold</b> posts it for the author only and queues it under Comments to review. Links, emails and phone numbers are always blocked. Use a word or a simple lower-case pattern (e.g. <code>kill\s+him</code>); letter swaps like 0 for o are caught automatically.</p>
         <div class="row">
           <input type="text" id="term-input" placeholder="word or pattern" style="flex:2;">
           <select id="term-mode" style="flex:1;"><option value="hold">Hold</option><option value="block">Block</option></select>
@@ -345,7 +359,6 @@
     <details class="card" open>
       <summary>Marqit Champion</summary>
       <div class="body">
-        <p class="hint">Crown a group. Every member gets a permanent champion frame on their avatar site-wide plus a shareable Champion card. Clearing removes the title from everyone immediately.</p>
         <div id="champion-current" class="note" style="margin-bottom:6px;">Loading&hellip;</div>
         <div>
           <label>Crown a group</label>
@@ -362,7 +375,6 @@
     <details class="card">
       <summary>All groups</summary>
       <div class="body">
-        <p class="hint">Every group on the Top Groups, Head-to-Head and weekly matchup boards.</p>
         <div id="groups-list">Loading&hellip;</div>
       </div>
     </details>
@@ -409,7 +421,6 @@
     <details class="card" open>
       <summary>Free mail-in entries</summary>
       <div class="body">
-        <p class="hint">Each weekly drawing has a mail-by date and a receive-by date. Type in every handwritten card that arrives. One entry per person per drawing. Entrants must be 18+, and late cards are refused. Run supabase/launch/20261104_amoe_mail_in_entries_LAUNCH.sql first.</p>
         <div id="gw-setup" class="note" style="display:none; margin-bottom:10px;"></div>
         <div class="row" style="gap:8px; align-items:flex-end;">
           <div style="flex:2;"><label>Drawing</label><select id="gw-drawing"></select></div>
@@ -445,10 +456,6 @@
 </div>
 </main>
 
-<footer>
-  <img src="/grand-media-group-logo.png" alt="Grand Media Group">
-  <span>Marqit is a Grand Media Group product.</span>
-</footer>
 
 <script>
 (function(){
