@@ -36,7 +36,8 @@
     send.onclick = function(){
       track('invite_card_send');
       if(navigator.share){
-        navigator.share({ title: 'Play Marqit with me', text: 'Three yes/no calls a day. Play with me and we both get 200 points.', url: url }).catch(function(){});
+        navigator.share({ title: 'Play Marqit with me', text: 'Three yes/no calls a day. Play with me and we both get 200 points.', url: url })
+          .catch(function(err){ if(!err || err.name !== 'AbortError') copy(url, send); });
       }else copy(url, send);
     };
     return el;
@@ -69,9 +70,14 @@
       }
     }
     if(!uid && !welcome && invited()){
-      welcome = document.createElement('p');
+      welcome = document.createElement('div');
       welcome.id = 'mq-invite-welcome';
-      welcome.textContent = 'A friend invited you. Sign up and make all 3 calls on 2 days, and you both get +200.';
+      welcome.innerHTML = '<p>A friend invited you. Make all 3 calls on 2 days and you both get +200.</p><button type="button" class="iv-join">Play free</button>';
+      welcome.querySelector('.iv-join').onclick = function(){
+        track('invite_welcome_join');
+        var b = document.getElementById('nav-signup-btn');
+        if(b) b.click();
+      };
       box.parentNode.insertBefore(welcome, box);
     }else if(uid && welcome){ welcome.remove(); welcome = null; }
   }
