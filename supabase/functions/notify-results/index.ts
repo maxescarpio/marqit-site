@@ -89,6 +89,7 @@ Deno.serve(async (req: Request) => {
   const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
   const serviceRoleKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
   const resendApiKey = Deno.env.get('RESEND_API_KEY');
+  const brevoApiKey = Deno.env.get('BREVO_API_KEY');
 
   if (!resendApiKey) {
     return new Response(JSON.stringify({ error: 'RESEND_API_KEY secret is not set.' }), { status: 500, headers: CORS_HEADERS });
@@ -221,19 +222,25 @@ Deno.serve(async (req: Request) => {
         </div>
       `;
 
-      const emailRes = await fetch('https://api.resend.com/emails', {
-        method: 'POST',
-        headers: {
-          'Authorization': `Bearer ${resendApiKey}`,
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-          from: FROM_ADDRESS,
-          to: email,
-          subject: total > 0 ? `You called it ${correct}/${total} ${when}` : 'Your results are in',
-          html: html
-        })
-      });
+      const subject = total > 0 ? `You called it ${correct}/${total} ${when}` : 'Your results are in';
+      // Brevo first (300/day free), Resend as the fallback. Login codes stay on Resend.
+      let emailRes: Response | null = null;
+      if (brevoApiKey) {
+        try {
+          emailRes = await fetch('https://api.brevo.com/v3/smtp/email', {
+            method: 'POST',
+            headers: { 'api-key': brevoApiKey, 'Content-Type': 'application/json', 'accept': 'application/json' },
+            body: JSON.stringify({ sender: { name: 'Marqit', email: 'noreply@playmarqit.com' }, to: [{ email }], subject, htmlContent: html })
+          });
+        } catch (_e) { emailRes = null; }
+      }
+      if (!emailRes || !emailRes.ok) {
+        emailRes = await fetch('https://api.resend.com/emails', {
+          method: 'POST',
+          headers: { 'Authorization': `Bearer ${resendApiKey}`, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ from: FROM_ADDRESS, to: email, subject, html })
+        });
+      }
 
       if (emailRes.ok) sent++; else failed++;
     }
