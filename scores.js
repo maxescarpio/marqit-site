@@ -141,6 +141,48 @@
   }
   function ev_state(c){ return c.__state; }
 
+
+  function tcol(t){ var c = t && t.team && t.team.color; return c && /^[0-9a-f]{6}$/i.test(c) ? '#' + c : '#2C2F37'; }
+  function fieldHtml(ev){
+    var c = comp(ev), sit = c.situation;
+    if(!sit || LG[st.lg][1].indexOf('football') !== 0) return '';
+    var away = teamOf(c, 'away'), home = teamOf(c, 'home');
+    var txt = sit.possessionText || sit.shortDownDistanceText || '';
+    var m = String(sit.possessionText || '').match(/^([A-Z]+)\s+(\d+)$/);
+    var ab = away.team && away.team.abbreviation, hb = home.team && home.team.abbreviation;
+    var poss = (sit.possession || '') + '';
+    var posTeam = poss === (away.team && away.team.id) ? away : (poss === (home.team && home.team.id) ? home : null);
+    var pos = null;
+    if(m){ var n = +m[2]; pos = (m[1] === ab) ? n : (m[1] === hb ? 100 - n : null); }
+    var W = 340, H = 118, EZ = 26, FW = W - 2 * EZ, X = function(y){ return EZ + FW * y / 100; };
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="Field position" style="display:block;margin-top:8px;border-radius:8px;background:#1c3a2a">';
+    svg += '<rect x="0" y="0" width="' + EZ + '" height="' + H + '" fill="' + tcol(away) + '"/><rect x="' + (W - EZ) + '" y="0" width="' + EZ + '" height="' + H + '" fill="' + tcol(home) + '"/>';
+    svg += '<text x="' + (EZ / 2) + '" y="' + (H / 2) + '" fill="#fff" font-size="11" font-weight="700" text-anchor="middle" transform="rotate(-90 ' + (EZ / 2) + ' ' + (H / 2) + ')">' + esc(ab) + '</text>';
+    svg += '<text x="' + (W - EZ / 2) + '" y="' + (H / 2) + '" fill="#fff" font-size="11" font-weight="700" text-anchor="middle" transform="rotate(90 ' + (W - EZ / 2) + ' ' + (H / 2) + ')">' + esc(hb) + '</text>';
+    for(var y = 0; y <= 100; y += 10){
+      svg += '<line x1="' + X(y) + '" y1="0" x2="' + X(y) + '" y2="' + H + '" stroke="#fff" stroke-opacity="' + (y % 50 === 0 ? '.5' : '.22') + '"/>';
+      if(y > 0 && y < 100) svg += '<text x="' + X(y) + '" y="' + (H - 6) + '" fill="#fff" fill-opacity=".45" font-size="9" text-anchor="middle">' + (y <= 50 ? y : 100 - y) + '</text>';
+    }
+    if(pos != null && posTeam){
+      var dir = posTeam === away ? 1 : -1, d = +sit.distance || 0;
+      var bx = X(pos), fx = X(Math.max(0, Math.min(100, pos + dir * d)));
+      if(d > 0 && !(sit.shortDownDistanceText || '').match(/goal/i)){
+        svg += '<rect x="' + Math.min(bx, fx) + '" y="40" width="' + Math.abs(fx - bx) + '" height="38" fill="#F6C430" fill-opacity=".16"/>';
+        svg += '<line x1="' + fx + '" y1="0" x2="' + fx + '" y2="' + H + '" stroke="#F6C430" stroke-width="2.5"/>';
+      }
+      svg += '<line x1="' + bx + '" y1="0" x2="' + bx + '" y2="' + H + '" stroke="#5ea0ff" stroke-width="2.5"/>';
+      svg += '<ellipse cx="' + bx + '" cy="59" rx="9" ry="5.5" fill="#8a5a2b" stroke="#fff" stroke-width="1.2"/>';
+      var ax = bx + dir * 20;
+      svg += '<path d="M' + (ax + dir * 8) + ' 59 L' + ax + ' 52 L' + ax + ' 66 Z" fill="#fff"/>';
+    }
+    svg += '</svg>';
+    var dd = sit.downDistanceText || sit.shortDownDistanceText || '';
+    var who = posTeam ? ((posTeam.team && posTeam.team.shortDisplayName) || '') + ' ball' : '';
+    var line = [dd, who && (dd ? '' : '') + who].filter(Boolean).join(' \u00b7 ');
+    var lp = sit.lastPlay && sit.lastPlay.text ? '<div class="sc-play" style="border:0;padding:6px 0 0">' + esc(sit.lastPlay.text) + '</div>' : '';
+    return '<div style="padding:0 14px 12px">' + svg + '<div style="display:flex;justify-content:space-between;margin-top:6px;font:700 13px Barlow,sans-serif"><span>' + esc(line) + '</span>' + (sit.isRedZone ? '<span style="color:#E5533F">Red zone</span>' : '') + '</div>' + lp + '</div>';
+  }
+
   function gameHtml(ev){
     var c = comp(ev), state = ev.status.type.state; c.__state = state;
     var final = state === 'post', live = state === 'in';
@@ -153,12 +195,13 @@
       wp = '<div class="sc-wp" title="Win probability"><i style="width:' + (100 - sm.wp) + '%;background:#5a6b8c"></i><i style="width:' + sm.wp + '%;background:#3E9B5F"></i></div>';
     }
     var det = (st.open === ev.id) ? '<div class="sc-det" data-det="' + esc(ev.id) + '">' + detailHtml(ev) + '</div>' : '';
-    return '<div class="sc-game" data-id="' + esc(ev.id) + '">' + top + '<div class="sc-body" role="button" tabindex="0" data-open="' + esc(ev.id) + '">' + rows + '</div>' + wp + det + '</div>';
+    return '<div class="sc-game" data-id="' + esc(ev.id) + '">' + top + '<div class="sc-body" role="button" tabindex="0" data-open="' + esc(ev.id) + '">' + rows + '</div>' + (live ? fieldHtml(ev) : '') + wp + det + '</div>';
   }
 
   function detailHtml(ev){
     var sm = st.sum[ev.id];
     var tabs = [['sum','Game'],['leaders','Leaders'],['stats','Team stats'],['plays','Plays']];
+    if(LG[st.lg][1].indexOf('basketball') === 0) tabs.splice(3, 0, ['shots','Shots']);
     var h = '<div class="sc-tabs">' + tabs.map(function(t){ return '<button class="sc-tab' + (st.tab === t[0] ? ' on' : '') + '" data-tab="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div>';
     if(!sm){ return h + '<div class="sc-empty">Loading…</div>'; }
     if(sm.err){ return h + '<div class="sc-empty">Details are not available for this game yet.</div>'; }
@@ -194,6 +237,20 @@
         return '<div class="sc-bar"><span class="l">' + esc(x.a) + '</span><span class="m">' + esc(x.label) + '</span><span class="rr">' + esc(x.h) + '</span></div>';
       }).join('') + '<div class="sc-note">' + esc(sm.statNames || '') + '</div>';
     }
+    if(st.tab === 'shots'){
+      if(!sm.shots || !sm.shots.length) return h + '<div class="sc-empty">The shot chart shows once the game starts.</div>';
+      var c2 = comp(ev), aw = teamOf(c2, 'away'), hm2 = teamOf(c2, 'home');
+      var cw = 340, ch = 182;
+      var sv = '<svg viewBox="0 0 ' + cw + ' ' + ch + '" width="100%" role="img" aria-label="Shot chart" style="display:block;border-radius:8px;background:#2a2118">';
+      sv += '<rect x="2" y="2" width="' + (cw - 4) + '" height="' + (ch - 4) + '" fill="none" stroke="#fff" stroke-opacity=".4"/><line x1="' + (cw / 2) + '" y1="2" x2="' + (cw / 2) + '" y2="' + (ch - 2) + '" stroke="#fff" stroke-opacity=".4"/><circle cx="' + (cw / 2) + '" cy="' + (ch / 2) + '" r="22" fill="none" stroke="#fff" stroke-opacity=".4"/>';
+      sv += '<rect x="2" y="' + (ch / 2 - 30) + '" width="62" height="60" fill="none" stroke="#fff" stroke-opacity=".4"/><rect x="' + (cw - 64) + '" y="' + (ch / 2 - 30) + '" width="62" height="60" fill="none" stroke="#fff" stroke-opacity=".4"/>';
+      sm.shots.forEach(function(p){
+        var px = Math.max(4, Math.min(cw - 4, p.y / 94 * cw)), py = Math.max(4, Math.min(ch - 4, p.x / 50 * ch));
+        sv += p.made ? '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="3.2" fill="#3E9B5F"/>' : '<path d="M' + (px - 2.5).toFixed(1) + ' ' + (py - 2.5).toFixed(1) + 'l5 5m0 -5l-5 5" stroke="#E5533F" stroke-width="1.4"/>';
+      });
+      sv += '</svg>';
+      return h + sv + '<div class="sc-note">Green = made, red x = missed. Every shot this game.</div>';
+    }
     if(!sm.plays || !sm.plays.length) return h + '<div class="sc-empty">Plays show once the game starts.</div>';
     return h + sm.plays.map(function(p){ return '<div class="sc-play"><b>' + esc(p.t) + '</b>' + esc(p.x) + '</div>'; }).join('');
   }
@@ -224,6 +281,11 @@
         });
         o.statNames = ((away.team && away.team.abbreviation) || '') + ' left, ' + ((home.team && home.team.abbreviation) || '') + ' right';
       }
+      o.shots = [];
+      (j.plays || []).forEach(function(p){
+        var co = p.coordinate;
+        if(p.shootingPlay && co && co.x > -50 && co.y > -50 && co.x < 200 && co.y < 200) o.shots.push({ x: co.x, y: co.y, made: !!p.scoringPlay, team: p.team && p.team.id });
+      });
       var pl = j.plays || (j.drives && j.drives.current && j.drives.current.plays) || [];
       o.plays = pl.slice(-12).reverse().map(function(p){
         return { t: ((p.period && p.period.displayValue) || '') + (p.clock && p.clock.displayValue ? ' \u00b7 ' + p.clock.displayValue : ''), x: p.text || '' };
@@ -350,6 +412,8 @@
     if(!st.data) load(); else paint(true);
     if(!st.timer) st.timer = setInterval(refresh, 20000);
   }
+
+  window.__mqScoresDbg = { fieldHtml: function(ev, i){ st.lg = i == null ? st.lg : i; return fieldHtml(ev); } };
 
   function init(){
     var pg = document.getElementById('page-schedule');
