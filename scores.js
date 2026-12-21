@@ -94,14 +94,14 @@
       '#mq-sc .sc-t .n .ball{display:inline-block;margin:3px 0 0}',
       '#mq-sc .sc-f{gap:18px;padding:0 2px 8px}',
       '#mq-sc .sc-star{display:none!important}',
-      '#mq-sc .sc-game{background:none!important;border:0!important;border-top:1px solid #2C2F37!important;border-radius:0!important;margin:0!important}',
       '#mq-sc .sc-sec{color:#9097A3;letter-spacing:.08em;margin:18px 2px 6px}',
-      '#mq-sc .sc-chip,#mq-sc .sc-day{background:none!important;border:0!important;border-radius:0!important;border-bottom:2px solid transparent!important;padding:6px 2px!important;min-width:0!important;color:#7b818c!important}',
-      '#mq-sc .sc-chip{font-size:15px!important;margin-right:14px!important}',
-      '#mq-sc .sc-day{margin-right:12px!important;font-size:11px!important;text-transform:uppercase;letter-spacing:.04em}',
-      '#mq-sc .sc-day b{font-size:16px!important;color:#c9ccd2!important}',
-      '#mq-sc .sc-chip.on,#mq-sc .sc-day.on,#mq-sc .sc-day.on b{background:none!important;color:#fff!important;border-bottom-color:#3E9B5F!important}',
-      '#mq-sc #sc-days{border-top:1px solid #2C2F37;border-bottom:1px solid #2C2F37;padding:8px 0 0;margin:6px 0 10px}',
+      '#mq-sc .sc-chip,#mq-sc .sc-day{background:#1D2026!important;border:1px solid #2C2F37!important;border-radius:999px!important;padding:7px 14px!important;color:#A8ABB3!important;min-width:0!important}',
+      '#mq-sc .sc-chip{font-size:14px!important;margin-right:8px!important}',
+      '#mq-sc .sc-day{margin-right:8px!important;font-size:11px!important;text-transform:uppercase;letter-spacing:.04em;padding:6px 12px!important}',
+      '#mq-sc .sc-day b{font-size:16px!important;color:#E4E6EA!important}',
+      '#mq-sc .sc-chip.on,#mq-sc .sc-day.on{background:#2C2F37!important;border-color:#fff!important;color:#fff!important}',
+      '#mq-sc .sc-day.on b{color:#fff!important}',
+      '#mq-sc .sc-game{background:#1D2026!important;border:1px solid #2C2F37!important;border-radius:12px!important;margin-bottom:10px!important}',
       '#mq-sc .sc-link{background:none;border:0;border-bottom:2px solid transparent;color:#7b818c;font:700 14px "Barlow",sans-serif;padding:4px 0;margin:0;cursor:pointer;flex:none}',
       '#mq-sc .sc-link.on{color:#fff;border-bottom-color:#3E9B5F}',
       '#mq-sc .sc-row{padding-bottom:8px}'
@@ -130,9 +130,7 @@
     return out + '</div>';
   }
   function filters(){
-    var f = [['all','All'],['live','Live']];
-    return '<div class="sc-row sc-f">' + f.map(function(x){ return '<button class="sc-link' + (st.filter === x[0] && st.mode === 'scores' ? ' on' : '') + '" data-f="' + x[0] + '">' + x[1] + '</button>'; }).join('') +
-      '<button class="sc-link' + (st.mode === 'stand' ? ' on' : '') + '" data-mode="' + (st.mode === 'stand' ? 'scores' : 'stand') + '" style="margin-left:auto">Standings</button></div>';
+    return '<div class="sc-row sc-f"><button class="sc-link' + (st.mode === 'stand' ? ' on' : '') + '" data-mode="' + (st.mode === 'stand' ? 'scores' : 'stand') + '" style="margin-left:auto">' + (st.mode === 'stand' ? 'Back to scores' : 'Standings') + '</button></div>';
   }
 
   function comp(ev){ return (ev.competitions && ev.competitions[0]) || {}; }
