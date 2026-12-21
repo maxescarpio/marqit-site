@@ -179,3 +179,8 @@ A slate is three questions for ONE day, and every question must be about an even
 
 ## Dec 17 (photo sheet, 7 PM run)
 - Sent Max the photo-picks link for Dec 18-19. Waiting for labels: A = Downey (Dec 18 Popcornmeter), B = Hemsworth (Dec 18 $185M opening). No DB writes. Other Dec 18-19 questions already have photos; C-G are optional swaps.
+
+## Dec 21 (v3j-v3m, app strip still unresolved on owner's iPhone)
+- v3j/k/l/m: app scores strip + bottom bar geometry. Strip top forced to 0 (app scroll port already below status bar), no big box-shadow, fixed dark cover over status area. Owner's 9:01 screenshot still showed a blank strip (cards not drawn) before v3m; unverified after. I cannot test on a real iPhone. Check menu "App version" = 20261221a first.
+- Added: 3-step account delete (native.js), 2-step email unsubscribe, _headers no-cache for / and app scripts, navy email header image (assets/email-navy.png, notify-results v44), admin own OTP login, first-visit popup (web only).
+- Red test label already removed.
