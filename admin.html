@@ -551,7 +551,8 @@
     const app = document.getElementById('app');
 
     if(!session){
-      gate.textContent = 'Not signed in. Sign in at playmarqit.com first, then reload this page.';
+      var ks = []; try{ for(var i=0;i<localStorage.length;i++){ var k = localStorage.key(i); if(/auth|sb-/.test(k)) ks.push(k); } }catch(e){ ks.push('storage blocked'); }
+      gate.textContent = 'Not signed in. Sign in at playmarqit.com first, then reload this page. [keys: ' + (ks.join(', ') || 'none') + ']';
       return false;
     }
     if(session.user.email !== ADMIN_EMAIL){
