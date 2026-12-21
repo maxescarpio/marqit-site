@@ -74,7 +74,20 @@
       '#mq-sc .sc-play{padding:7px 0;border-bottom:1px solid #23262d;font:500 13px/1.35 "Barlow",sans-serif;color:#C9CBD1}',
       '#mq-sc .sc-play b{color:#7b818c;font-size:11px;display:block}',
       '#mq-sc .sc-empty{padding:30px 10px;text-align:center;color:#7b818c;font:500 14px "Barlow",sans-serif}',
-      '#mq-sc .sc-note{margin:6px 2px;font:500 11px "Barlow",sans-serif;color:#5d626c;text-align:center}'
+      '#mq-sc .sc-note{margin:6px 2px;font:500 11px "Barlow",sans-serif;color:#5d626c;text-align:center}',
+      '#mq-sc .sc-t{position:relative;padding-left:0}',
+      '#mq-sc .sc-t .lg{position:relative;width:38px;height:38px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;overflow:hidden}',
+      '#mq-sc .sc-t .lg b{font:800 11px "Barlow",sans-serif;color:#fff;letter-spacing:.02em}',
+      '#mq-sc .sc-t .lg img{position:absolute;inset:4px;width:30px;height:30px;object-fit:contain}',
+      '#mq-sc .sc-t img{width:30px;height:30px}',
+      '#mq-sc .sc-game{border-radius:10px}',
+      '#mq-sc .sc-chip{border-radius:8px;padding:6px 12px;background:none;border:1px solid #2C2F37}',
+      '#mq-sc .sc-chip.on{background:#3E9B5F;border-color:#3E9B5F;color:#fff}',
+      '#mq-sc .sc-day{border-radius:8px;background:none}',
+      '#mq-sc .sc-day.on{background:#3E9B5F;border-color:#3E9B5F}',
+      '#mq-sc .sc-day.on,#mq-sc .sc-day.on b{color:#fff}',
+      '#mq-sc .sc-tab.on{background:#3E9B5F;border-color:#3E9B5F;color:#fff}',
+      '#mq-sc .sc-h{display:none}'
     ].join('');
     document.head.appendChild(s);
   }
@@ -128,13 +141,16 @@
     return t.shortDetail || t.detail || '';
   }
 
+  function logoUrl(u){ return u ? u.replace('/500/', '/500-dark/') : ''; }
   function teamRow(c, side, final){
     var t = teamOf(c, side), tm = t.team || {};
     var rec = (t.records && t.records[0] && t.records[0].summary) || '';
     var lose = final && t.winner === false;
     var starOn = favs.indexOf(tm.id) > -1;
-    return '<div class="sc-t' + (lose ? ' lose' : '') + '">' +
-      (tm.logo ? '<img src="' + esc(tm.logo) + '" alt="" loading="lazy">' : '<img alt="">') +
+    var col = tcol(t), initials = esc(tm.abbreviation || '');
+    var img = tm.logo ? '<img src="' + esc(logoUrl(tm.logo)) + '" alt="" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=\'' + esc(tm.logo) + '\'}else{this.remove()}">' : '';
+    return '<div class="sc-t' + (lose ? ' lose' : '') + '" style="--tc:' + col + '">' +
+      '<span class="lg" style="background:' + col + '33"><b>' + initials + '</b>' + img + '</span>' +
       '<span class="n">' + esc(tm.displayName || tm.shortDisplayName || '') + '<span class="r">' + esc(rec) + '</span></span>' +
       '<button class="sc-star' + (starOn ? ' on' : '') + '" data-fav="' + esc(tm.id) + '" aria-label="Follow team">' + (starOn ? '\u2605' : '\u2606') + '</button>' +
       '<span class="s">' + esc(t.score != null && (ev_state(c) !== 'pre') ? t.score : '') + '</span></div>';
