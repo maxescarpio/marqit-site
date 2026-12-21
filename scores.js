@@ -43,7 +43,7 @@
       '#mq-sc .sc-live i{width:7px;height:7px;border-radius:50%;background:#E5533F;animation:mqScP 1.4s infinite}',
       '@keyframes mqScP{50%{opacity:.25}}',
       '#mq-sc .sc-close{color:#F6C430}',
-      '#mq-sc .sc-body{width:100%;display:block;background:none;border:0;text-align:left;color:inherit;padding:8px 14px 12px;margin:0;cursor:pointer;font:inherit}',
+      '#mq-sc .sc-body{width:100%;display:block;box-sizing:border-box;text-align:left;color:inherit;padding:8px 14px 12px;margin:0;cursor:pointer}',
       '#mq-sc .sc-t{display:flex;align-items:center;gap:10px;padding:5px 0}',
       '#mq-sc .sc-t img{width:30px;height:30px;object-fit:contain;flex:none}',
       '#mq-sc .sc-t .n{flex:1;min-width:0;font:700 17px "Barlow",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
@@ -153,7 +153,7 @@
       wp = '<div class="sc-wp" title="Win probability"><i style="width:' + (100 - sm.wp) + '%;background:#5a6b8c"></i><i style="width:' + sm.wp + '%;background:#3E9B5F"></i></div>';
     }
     var det = (st.open === ev.id) ? '<div class="sc-det" data-det="' + esc(ev.id) + '">' + detailHtml(ev) + '</div>' : '';
-    return '<div class="sc-game" data-id="' + esc(ev.id) + '">' + top + '<button class="sc-body" data-open="' + esc(ev.id) + '">' + rows + '</button>' + wp + det + '</div>';
+    return '<div class="sc-game" data-id="' + esc(ev.id) + '">' + top + '<div class="sc-body" role="button" tabindex="0" data-open="' + esc(ev.id) + '">' + rows + '</div>' + wp + det + '</div>';
   }
 
   function detailHtml(ev){
@@ -323,7 +323,7 @@
   }
 
   function onClick(e){
-    var t = e.target.closest('button'); if(!t || !root.contains(t)) return;
+    var t = e.target.closest('button,[data-open]'); if(!t || !root.contains(t)) return;
     if(t.dataset.lg != null){ st.lg = +t.dataset.lg; st.open = null; st.sum = {}; load(); return; }
     if(t.dataset.mode){ st.mode = t.dataset.mode; st.open = null; load(); return; }
     if(t.dataset.day != null){ st.day = +t.dataset.day; st.open = null; st.sum = {}; load(); return; }
