@@ -454,3 +454,7 @@ html body .site-foot .sf2{gap:28px !important}
 html body .site-foot .sf2-row,html body .site-foot .sf-social,html body .site-foot .sf2-badges{border:0 !important;box-shadow:none !important}
 html body .site-foot .sf2-nav{padding-bottom:4px}
 html body .sf-legal{padding:0 20px !important;margin:34px 0 0 !important}
+/* v3u: footer bottom gap = top gap (the pick dock is hidden at the footer, so it needs no extra room) */
+@media(max-width:899px){
+  html.mq-at-foot body .site-foot,html.mq-at-foot body:has(.pick-dock .pick-submit:not([style*="display:none"]):not([style*="display: none"])) .site-foot,html.mq-in-app.mq-at-foot:not(.mq-inset-web) body .site-foot{padding-bottom:112px !important}
+}
