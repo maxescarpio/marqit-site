@@ -552,7 +552,28 @@
 
     if(!session){
       var ks = []; try{ for(var i=0;i<localStorage.length;i++){ var k = localStorage.key(i); if(/auth|sb-/.test(k)) ks.push(k); } }catch(e){ ks.push('storage blocked'); }
-      gate.textContent = 'Not signed in. Sign in at playmarqit.com first, then reload this page. [keys: ' + (ks.join(', ') || 'none') + ']';
+      gate.innerHTML = '<div style="font-weight:700;margin-bottom:10px">Sign in</div>' +
+        '<input id="adm-em" type="email" inputmode="email" autocomplete="email" placeholder="Admin email" style="width:100%;box-sizing:border-box;padding:14px;font-size:16px;border-radius:10px;border:1px solid #343944;background:#14161b;color:#fff;margin-bottom:10px">' +
+        '<button id="adm-send" style="width:100%;padding:14px;font-size:16px;font-weight:700;border-radius:10px;border:0;background:#f0c94d;color:#111">Email me a code</button>' +
+        '<div id="adm-code-wrap" style="display:none;margin-top:12px"><input id="adm-code" inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit code" style="width:100%;box-sizing:border-box;padding:14px;font-size:16px;border-radius:10px;border:1px solid #343944;background:#14161b;color:#fff;margin-bottom:10px"><button id="adm-go" style="width:100%;padding:14px;font-size:16px;font-weight:700;border-radius:10px;border:0;background:#1F9D55;color:#fff">Sign in</button></div>' +
+        '<div id="adm-msg" style="margin-top:10px;font-size:14px;color:#9aa0ab"></div>';
+      var admMsg = function(t){ document.getElementById('adm-msg').textContent = t; };
+      document.getElementById('adm-send').onclick = async function(){
+        var em = document.getElementById('adm-em').value.trim();
+        if(!em){ admMsg('Enter your email.'); return; }
+        admMsg('Sending…');
+        var r = await sb.auth.signInWithOtp({ email: em, options: { shouldCreateUser: false } });
+        if(r.error){ admMsg(r.error.message); return; }
+        document.getElementById('adm-code-wrap').style.display = 'block';
+        admMsg('Code sent. Type it here (do not tap the email link).');
+      };
+      document.getElementById('adm-go').onclick = async function(){
+        var em = document.getElementById('adm-em').value.trim(), code = document.getElementById('adm-code').value.trim();
+        admMsg('Checking…');
+        var r = await sb.auth.verifyOtp({ email: em, token: code, type: 'email' });
+        if(r.error){ admMsg(r.error.message); return; }
+        location.reload();
+      };
       return false;
     }
     if(session.user.email !== ADMIN_EMAIL){
