@@ -230,6 +230,34 @@
     setTimeout(waitCalm, 700);
   })();
 
+  // After sign-up: a short "how it works" card, three taps, so nobody wonders what the game is. Same corner as the welcome card.
+  function howPop(){
+    if(!signedIn() || $('mq-ht') || $('mq-pp')) return;
+    try{ if(localStorage.getItem('mq_howto_v1')) return; localStorage.setItem('mq_howto_v1', String(Date.now())); }catch(e){ return; }
+    var steps = [
+      ['1 of 3', 'Make 3 calls a day.', 'Each one is a YES or NO on a real event in sports, pop culture or news. Everyone gets the same three.'],
+      ['2 of 3', 'Right calls earn points.', 'Go 3 for 3 and you get a +100 bonus. Points add up on the leaderboard.'],
+      ['3 of 3', 'Calls lock before the event.', 'Make your picks before the timer runs out. The top score wins the daily prize.']
+    ];
+    var i = 0;
+    var o = document.createElement('div'); o.id = 'mq-ht'; o.className = 'mq-pp'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'How Marqit works');
+    document.body.appendChild(o);
+    function paint(){
+      var st = steps[i], last = i === steps.length - 1;
+      o.innerHTML = '<div class="mq-pp-c"><div class="mq-pp-k">How it works \u00b7 ' + st[0] + '</div><div class="mq-pp-t">' + st[1] + '</div><div class="mq-pp-w" style="color:#C3C7D0;font-size:15px;font-weight:500;line-height:1.4">' + st[2] + '</div><button type="button" class="mq-pp-b">' + (last ? 'Got it' : 'Next') + '</button></div>';
+      o.querySelector('.mq-pp-b').onclick = function(){ if(last) o.remove(); else { i++; paint(); } };
+    }
+    paint();
+  }
+  (function waitHow(){
+    var tries = 0;
+    (function t(){
+      if(!signedIn()){ if(++tries < 120) setTimeout(t, 1000); return; }
+      if(calm()){ setTimeout(howPop, 1200); return; }
+      if(++tries < 120) setTimeout(t, 800);
+    })();
+  })();
+
   // Tap a player to see their stats (never their picks).
   function esc(t){ var d = document.createElement('div'); d.textContent = t == null ? '' : String(t); return d.innerHTML; }
   function row(k, v){ return v ? '<div class="mq-us-r"><span>' + esc(k) + '</span><span>' + esc(v) + '</span></div>' : ''; }

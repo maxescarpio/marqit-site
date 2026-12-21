@@ -481,3 +481,8 @@ html body #profile-modal-backdrop #profile-modal > div[style*="border-top"],html
 html body #profile-modal-backdrop #profile-modal > div[style*="border-top"] > div:first-child,html body #profile-modal-backdrop #profile-modal summary{font-size:12px !important;letter-spacing:.12em !important;text-transform:uppercase;color:#9097A3 !important;font-weight:700 !important}
 html body #profile-modal-backdrop #profile-modal button[style*="background:var(--ink)"]{background:#fff !important;color:#17191D !important;border-radius:8px !important}
 html body #profile-modal-backdrop #profile-modal input[style*="border"]{border-radius:8px !important;border-width:1px !important}
+
+/* v3w (Dec 21): welcome and how-it-works cards sit bottom-right, same size, no dimmed screen, page stays usable */
+html body .mq-pp{background:none !important;pointer-events:none !important;align-items:flex-end !important;justify-content:flex-end !important;padding:0 14px calc(96px + env(safe-area-inset-bottom,0px)) !important}
+html body .mq-pp .mq-pp-c{pointer-events:auto;box-shadow:0 10px 34px rgba(0,0,0,.55)}
+@media(min-width:900px){html body .mq-pp{padding:0 24px 24px !important}}
