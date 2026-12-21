@@ -23,7 +23,7 @@
     if(document.getElementById('mq-sc-css')) return;
     var s = document.createElement('style'); s.id = 'mq-sc-css';
     s.textContent = [
-      '#page-schedule #sched-title,#page-schedule #sched-chips,#page-schedule #sched-days,#page-schedule #sched-list{display:none!important}',
+      'html body #page-schedule #sched-title,html body #page-schedule #sched-chips,html body #page-schedule #sched-days,html body #page-schedule #sched-list{display:none!important}',
       '#mq-sc{padding:4px 0 90px;color:#F4F4F1}',
       '#mq-sc .sc-h{font:800 30px/1 "Big Shoulders Display",sans-serif;text-transform:uppercase;letter-spacing:.02em;margin:6px 0 12px}',
       '#mq-sc .sc-row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0 10px;-webkit-overflow-scrolling:touch}',
@@ -87,7 +87,15 @@
       '#mq-sc .sc-day.on{background:#3E9B5F;border-color:#3E9B5F}',
       '#mq-sc .sc-day.on,#mq-sc .sc-day.on b{color:#fff}',
       '#mq-sc .sc-tab.on{background:#3E9B5F;border-color:#3E9B5F;color:#fff}',
-      '#mq-sc .sc-h{display:none}'
+      '#mq-sc .sc-h{display:none}',
+      '#mq-sc .sc-t .n{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;white-space:normal;overflow:visible;line-height:1.15}',
+      '#mq-sc .sc-t .n .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}',
+      '#mq-sc .sc-t .n .r{margin:2px 0 0;font:500 12px "Barlow",sans-serif}',
+      '#mq-sc .sc-t .n .ball{display:inline-block;margin:3px 0 0}',
+      '#mq-sc .sc-f{gap:18px;padding:0 2px 8px}',
+      '#mq-sc .sc-link{background:none;border:0;border-bottom:2px solid transparent;color:#7b818c;font:700 14px "Barlow",sans-serif;padding:4px 0;margin:0;cursor:pointer;flex:none}',
+      '#mq-sc .sc-link.on{color:#fff;border-bottom-color:#3E9B5F}',
+      '#mq-sc .sc-row{padding-bottom:8px}'
     ].join('');
     document.head.appendChild(s);
   }
@@ -101,9 +109,7 @@
   }
 
   function head(){
-    var h = '<div class="sc-h">Scores</div>';
-    h += '<div class="sc-row" id="sc-lg">' + LG.map(function(l, i){ return '<button class="sc-chip' + (i === st.lg ? ' on' : '') + '" data-lg="' + i + '">' + l[0] + '</button>'; }).join('') + '</div>';
-    h += '<div class="sc-modes"><button class="sc-mode' + (st.mode === 'scores' ? ' on' : '') + '" data-mode="scores">Scores</button><button class="sc-mode' + (st.mode === 'stand' ? ' on' : '') + '" data-mode="stand">Standings</button></div>';
+    var h = '<div class="sc-row" id="sc-lg">' + LG.map(function(l, i){ return '<button class="sc-chip' + (i === st.lg ? ' on' : '') + '" data-lg="' + i + '">' + l[0] + '</button>'; }).join('') + '</div>';
     return h;
   }
   function days(){
@@ -115,8 +121,9 @@
     return out + '</div>';
   }
   function filters(){
-    var f = [['all','All'],['live','Live now'],['close','Close games'],['mine','My teams']];
-    return '<div class="sc-row">' + f.map(function(x){ return '<button class="sc-chip' + (st.filter === x[0] ? ' on' : '') + '" data-f="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>';
+    var f = [['all','All'],['live','Live'],['mine','Following']];
+    return '<div class="sc-row sc-f">' + f.map(function(x){ return '<button class="sc-link' + (st.filter === x[0] && st.mode === 'scores' ? ' on' : '') + '" data-f="' + x[0] + '">' + x[1] + '</button>'; }).join('') +
+      '<button class="sc-link' + (st.mode === 'stand' ? ' on' : '') + '" data-mode="' + (st.mode === 'stand' ? 'scores' : 'stand') + '" style="margin-left:auto">Standings</button></div>';
   }
 
   function comp(ev){ return (ev.competitions && ev.competitions[0]) || {}; }
@@ -141,6 +148,8 @@
     return t.shortDetail || t.detail || '';
   }
 
+  var BALL = '<svg class="ball" viewBox="0 0 24 14" width="16" height="10" aria-label="Has the ball"><ellipse cx="12" cy="7" rx="11" ry="6" fill="#8a5a2b" stroke="#fff" stroke-width="1.2"/><path d="M8 7h8M10 5v4M12 5v4M14 5v4" stroke="#fff" stroke-width="1"/></svg>';
+  function hasBall(c, tm){ return c.__state === 'in' && c.situation && c.situation.possession && (c.situation.possession + '') === (tm.id + ''); }
   function logoUrl(u){ return u ? u.replace('/500/', '/500-dark/') : ''; }
   function teamRow(c, side, final){
     var t = teamOf(c, side), tm = t.team || {};
@@ -151,7 +160,7 @@
     var img = tm.logo ? '<img src="' + esc(logoUrl(tm.logo)) + '" alt="" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=\'' + esc(tm.logo) + '\'}else{this.remove()}">' : '';
     return '<div class="sc-t' + (lose ? ' lose' : '') + '" style="--tc:' + col + '">' +
       '<span class="lg" style="background:' + col + '33"><b>' + initials + '</b>' + img + '</span>' +
-      '<span class="n">' + esc(tm.displayName || tm.shortDisplayName || '') + '<span class="r">' + esc(rec) + '</span></span>' +
+      '<span class="n"><span class="nm">' + esc(tm.displayName || tm.shortDisplayName || '') + '</span>' + (hasBall(c, tm) ? BALL : '') + '<span class="r">' + esc(rec) + '</span></span>' +
       '<button class="sc-star' + (starOn ? ' on' : '') + '" data-fav="' + esc(tm.id) + '" aria-label="Follow team">' + (starOn ? '\u2605' : '\u2606') + '</button>' +
       '<span class="s">' + esc(t.score != null && (ev_state(c) !== 'pre') ? t.score : '') + '</span></div>';
   }
@@ -368,7 +377,7 @@
   function paint(keepScroll){
     if(!root) return;
     var y = window.scrollY;
-    root.innerHTML = head() + (st.mode === 'stand' ? renderStand() : renderScores());
+    root.innerHTML = head() + (st.mode === 'stand' ? filters() + renderStand() : renderScores());
     if(keepScroll) window.scrollTo(0, y);
   }
 
@@ -405,7 +414,7 @@
     if(t.dataset.lg != null){ st.lg = +t.dataset.lg; st.open = null; st.sum = {}; load(); return; }
     if(t.dataset.mode){ st.mode = t.dataset.mode; st.open = null; load(); return; }
     if(t.dataset.day != null){ st.day = +t.dataset.day; st.open = null; st.sum = {}; load(); return; }
-    if(t.dataset.f){ st.filter = t.dataset.f; paint(true); return; }
+    if(t.dataset.f){ st.filter = t.dataset.f; if(st.mode === 'stand'){ st.mode = 'scores'; load(); } else paint(true); return; }
     if(t.dataset.fav){
       e.stopPropagation();
       var i = favs.indexOf(t.dataset.fav); if(i > -1) favs.splice(i, 1); else favs.push(t.dataset.fav);
