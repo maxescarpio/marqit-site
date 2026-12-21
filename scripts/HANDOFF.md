@@ -1,5 +1,15 @@
 # Marqit handoff (newest section first; this top section written Sat 2026-12-19)
 
+## DEC 21 afternoon (newest): v3o, live (fa27442)
+- Leaderboard, signed in: Your record, this week, accuracy and my calls come BEFORE the rankings (CSS order on #page-leaderboard). Signed out still shows rankings first. Not checked signed in.
+- Vote row (.ticket-foot) is one nowrap line. Footer copyright line (.sf-legal) is centered with no rule above it.
+- Popups: first-visit welcome waits until the calls are on screen and nothing else is open (calm() in v3.js); the notification pre-prompt waits for it. Achievement badges open an info popup.
+- Prize card wording changed only (rules unchanged: 30 players unlock $10). Its Invite button now shares the player's own referral link.
+- back.js: Back to Marqit bar on privacy, terms, official-rules, about, ambassador, text-reminders (adds viewport-fit=cover).
+- native.js fixTopGap skips when mq-inset-web. App contentInset is "never"; checked in the Xcode simulator. Real phone needs the new App Store build (1.0.3 build 8, re-add for review).
+- NOT done yet: question-card layout ideas, ESPN-style live hub, invite redesign, admin app cleanup and new admin icon (owner will send screenshots).
+- Shell note: a privacy plugin blocks Bash commands that print lines of app.js or app.min.js. Use Read, plain grep -n or -c, and the Edit tool.
+
 ## DEC 20 (newest): v3f, overrides in v3.css/v3.js, invite.js ?v=20261220a
 - Done and live: calendar + achievements are rounded squares; strip always top layer (z 1000, sticky at safe-area top; in the app the status-bar filler `body::before` is back, because contentInset=always made the strip stick under the clock); one centered giveaway line (v3.js dedupes `.mq-disc`); desktop News column heading in Barlow; footer solid so no lighter band under the page; pick bar has no dark block; followers hidden everywhere by CSS (app.js untouched); crown refetched every minute (`get_crown_holder` was right, page only asked once); new menu, profile page (tiles, notification card moved up, switch + "Turn off notifications?" confirm), Play invite card; results email header is navy (notify-results v43, repo file matches).
 - NOT checked signed in or in the app: profile, menu, invite card, calendar, notification confirm, strip while scrolling in the app. Ask Max for screenshots.
