@@ -303,3 +303,8 @@
   }
   window.addEventListener('load', chk); window.addEventListener('resize', chk); setTimeout(chk, 300); setTimeout(chk, 1500);
 })();
+
+/* v3i: solid dark strips just outside the app's viewport so scrolled content never shows above the scores or under the bar */
+(function(){
+  ['t','b'].forEach(function(k){ if(!document.getElementById('mq-edge-'+k)){ var d=document.createElement('div'); d.id='mq-edge-'+k; document.body.appendChild(d); } });
+})();

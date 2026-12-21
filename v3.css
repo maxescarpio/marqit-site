@@ -351,3 +351,15 @@ html.mq-in-app:not(.mq-inset-web) body .pagenav{bottom:10px !important}
 html.mq-in-app:not(.mq-inset-web) body .pick-dock{bottom:84px !important}
 html.mq-in-app:not(.mq-inset-web) body #profile-modal{padding-bottom:120px !important}
 html.mq-in-app:not(.mq-inset-web) body .site-foot{padding-bottom:100px !important}
+
+/* ===== v3i: solid edges + footer clears the bar (app) ===== */
+#mq-edge-t,#mq-edge-b{display:none}
+html.mq-in-app #mq-edge-t,html.mq-in-app #mq-edge-b{display:block;position:fixed;left:0;right:0;height:120px;background:#17191D;pointer-events:none}
+html.mq-in-app #mq-edge-t{top:-120px;z-index:2000}
+html.mq-in-app #mq-edge-b{bottom:-120px;z-index:55}
+html body .pagenav{background:#1c1f26 !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+@media(max-width:899px){
+  html body .site-foot{padding-bottom:170px !important}
+  html body:has(.pick-dock .pick-submit:not([style*="display:none"]):not([style*="display: none"])) .site-foot{padding-bottom:230px !important}
+  html.mq-in-app:not(.mq-inset-web) body .site-foot{padding-bottom:170px !important}
+}
