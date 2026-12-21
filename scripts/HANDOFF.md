@@ -1,4 +1,11 @@
-# Marqit handoff (newest section first; this top section written Sat 2026-12-19)
+# Marqit handoff (newest section first)
+
+## DEC 21 evening (newest)
+- Invite/share simplified (invite.js, de33125). Admin restyled: site dark look, no gold, own icon (admin-icon-*.png, 947cddf). Question row: text 24px, photo top-aligned (v3q/v3r); vote row overlap-proof (v3s).
+- iOS: CURRENT_PROJECT_VERSION bumped to 9, build 9 uploaded 2:41 PM. Max must pick build 9 in App Store Connect 1.0.3 (replace 7), Save, Add for Review, Submit.
+- NEW scores.js (loaded in index.html, ?v=20261221c): Scores hub inside #page-schedule (tab renamed Scores). ESPN feeds, leagues NFL/NBA/NHL/NCAAF/NCAAM/EPL/MLS/MLB, day strip, filters (Live now, Close games, My teams via star, stored in localStorage mq_fav_teams), box score tabs (Game, Leaders, Team stats, Plays, NBA Shots), standings, 20s auto refresh while live. Live NFL/NCAAF cards draw a field (ball, first-down line, down and distance, red zone) from scoreboard situation. Field checked only with a mocked situation; NBA shot chart and real live data NOT yet seen. Check during tonight's NE at KC game.
+- X assets (profile, banner, video) made in /home/claude/x, sent to Max to upload himself.
+
 
 ## DEC 21 afternoon (newest): v3o, live (fa27442)
 - Leaderboard, signed in: Your record, this week, accuracy and my calls come BEFORE the rankings (CSS order on #page-leaderboard). Signed out still shows rankings first. Not checked signed in.
