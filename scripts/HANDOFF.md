@@ -185,3 +185,9 @@ A slate is three questions for ONE day, and every question must be about an even
 - Added: 3-step account delete (native.js), 2-step email unsubscribe, _headers no-cache for / and app scripts, navy email header image (assets/email-navy.png, notify-results v44), admin own OTP login, first-visit popup (web only).
 - Red test label already removed.
 - Dec 21: Resend free cap (100/day) hit. Results emails now go via Brevo (free 300/day) when BREVO_API_KEY secret is set, Resend fallback; login codes stay on Resend. playmarqit.com authenticated in Brevo (DNS via Cloudflare). notify-results v45. Test email arrived 10:07. TODO: owner confirms it shows in Brevo Transactional > Logs, then deletes the old Brevo key (it was pasted in chat) and makes a new one for the secret. Intro popup now also shows in the iPhone app. App strip/spacing issues dropped by owner.
+
+## Dec 21 (late) - app spacing
+- capacitor.config.json: ios.contentInset = "never" (web page owns all spacing). v3n puts #sched-today below the status bar in that mode (html.mq-in-app.mq-inset-web).
+- Verified in Xcode iOS Simulator (iPhone 17e): strip under status bar, no blank bands, bottom bar fine, intro popup shows in app.
+- Real iPhone/App Store still needs a new build: run `npx cap sync ios`, then Xcode > Product > Archive > upload.
+- notify-results v48: Brevo first, Resend fallback; subject includes the date. Supabase MCP secret storage is paused: add secrets by hand in the dashboard. Old Brevo key deleted, "marqit2" active.
