@@ -1,5 +1,14 @@
 # Marqit handoff (newest section first)
 
+## DEC 21 late (newest)
+- Scores tab (scores.js v=20261221j): neutral pill league + day tabs (white outline = selected, no green), only a "Standings" link, boxed game cards, team-color logo chips, small football next to the team with the ball in live NFL/NCAAF. Old top scope row hidden.
+- Footer: stray line removed; legal text is 34px below the icons and 33px above the floating bar (v3.css v3t/v3u).
+- Achievements: Showdown Winner and Golden Touch removed from ACHIEVEMENTS in app.js; added Hot Week (hot_week, one tier per 7 days with a correct call, added to award_achievement in Supabase) and Quick Draw (speed_demon, already in the function).
+- Crown on the top player's avatar is now jeweled (inline SVG in app.js near line 147).
+- STILL OPEN: Profile page redesign (owner dislikes how it looks; needs a reference site or a signed-in look); football field and possession ball not yet seen on a real live game (a check is scheduled for 8:50 PM ET); NBA shot chart unverified; Apple build 1.0.3 (9) in review.
+- Gotcha: after a push the edge can serve the OLD file under the new ?v= for about a minute. Bump ?v= again if the page looks stale.
+- Gotcha: auto mode blocks scanning app.js with scripts; use the Read tool for app.js.
+
 ## DEC 21 SEO
 - App Store subtitle and keywords saved in App Store Connect (1.0.3 left in review). See APP-STORE.md; check they appear after release.
 - Search Console already set up (sitemap OK). Added plain text to the About page. Owner wants posts to end with "Search Marqit."
