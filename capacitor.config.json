@@ -7,5 +7,5 @@
     "url": "https://playmarqit.com",
     "allowNavigation": ["playmarqit.com", "*.playmarqit.com", "*.supabase.co", "accounts.google.com"]
   },
-  "ios": { "contentInset": "always" }
+  "ios": { "contentInset": "never" }
 }

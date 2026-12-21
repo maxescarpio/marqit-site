@@ -390,3 +390,6 @@ html.mq-in-app body #sched-today,html.mq-in-app.mq-inset-web body #sched-today{t
 /* v3m: no giant shadow on the sticky strip (it can blank the strip on iPhone); the fixed cover above the strip does that job */
 html.mq-in-app body #sched-today,html.mq-in-app.mq-inset-web body #sched-today{box-shadow:none !important}
 html.mq-in-app body::before{display:block !important;content:"" !important;position:fixed !important;top:0 !important;left:0 !important;right:0 !important;bottom:auto !important;height:env(safe-area-inset-top,0px) !important;background:#17191D !important;opacity:1 !important;pointer-events:none;z-index:1001 !important}
+
+/* v3n: when the app does NOT inset the page (contentInset "never"), the strip sits below the status bar via env() */
+html.mq-in-app.mq-inset-web body #sched-today{top:env(safe-area-inset-top,0px) !important}
