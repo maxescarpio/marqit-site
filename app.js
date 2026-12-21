@@ -144,12 +144,12 @@
       var res = await sb.rpc('get_crown_holder');
       if(res.error || !res.data) return;
       var u = String(res.data).trim().toLowerCase().replace(/["\\]/g, '\\$&');
-      var crown = 'url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 16\'%3E%3Cpath fill=\'%23F6C430\' stroke=\'%2317191D\' stroke-width=\'1\' d=\'M2 4l5 4 5-7 5 7 5-4-2 11H4z\'/%3E%3C/svg%3E")';
+      var crown = 'url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 32 22\'%3E%3Cpath d=\'M3 17L1.5 6l7.5 5L16 2l7 9 7.5-5L29 17z\' fill=\'%23F6C430\' stroke=\'%2317191D\' stroke-width=\'1\' stroke-linejoin=\'round\'/%3E%3Crect x=\'3\' y=\'16\' width=\'26\' height=\'4.2\' rx=\'1\' fill=\'%23D9A21B\' stroke=\'%2317191D\' stroke-width=\'1\'/%3E%3Ccircle cx=\'1.8\' cy=\'5.6\' r=\'1.9\' fill=\'%23FFE27A\' stroke=\'%2317191D\' stroke-width=\'.8\'/%3E%3Ccircle cx=\'16\' cy=\'2.3\' r=\'2.1\' fill=\'%23FFE27A\' stroke=\'%2317191D\' stroke-width=\'.8\'/%3E%3Ccircle cx=\'30.2\' cy=\'5.6\' r=\'1.9\' fill=\'%23FFE27A\' stroke=\'%2317191D\' stroke-width=\'.8\'/%3E%3Ccircle cx=\'16\' cy=\'18.1\' r=\'1.7\' fill=\'%23E5533F\' stroke=\'%2317191D\' stroke-width=\'.7\'/%3E%3Ccircle cx=\'9\' cy=\'18.1\' r=\'1.3\' fill=\'%234C8DF6\' stroke=\'%2317191D\' stroke-width=\'.7\'/%3E%3Ccircle cx=\'23\' cy=\'18.1\' r=\'1.3\' fill=\'%234C8DF6\' stroke=\'%2317191D\' stroke-width=\'.7\'/%3E%3Ccircle cx=\'16\' cy=\'11\' r=\'1.3\' fill=\'%233E9B5F\' stroke=\'%2317191D\' stroke-width=\'.7\'/%3E%3C/svg%3E")';
       var st = document.createElement('style');
       st.textContent = '.av-initial[data-u="' + u + '"]{position:relative;display:inline-block}' +
-        '.av-initial[data-u="' + u + '"]::before{content:"";position:absolute;left:50%;bottom:calc(100% - 3px);width:16px;height:11px;transform:translateX(-50%);background:' + crown + ' center/contain no-repeat}' +
+        '.av-initial[data-u="' + u + '"]::before{content:"";position:absolute;left:50%;bottom:calc(100% - 3px);width:20px;height:14px;transform:translateX(-50%);background:' + crown + ' center/contain no-repeat}' +
         ':has(> img.av-photo[data-u="' + u + '"]){position:relative}' +
-        ':has(> img.av-photo[data-u="' + u + '"])::after{content:"";position:absolute;left:50%;top:0;width:18px;height:12px;transform:translateX(-50%);background:' + crown + ' center/contain no-repeat}';
+        ':has(> img.av-photo[data-u="' + u + '"])::after{content:"";position:absolute;left:50%;top:0;width:22px;height:15px;transform:translateX(-50%);background:' + crown + ' center/contain no-repeat}';
       document.head.appendChild(st);
     }catch(e){ /* a missing crown never breaks the page */ }
   }, 0);
@@ -1443,7 +1443,7 @@
   const ACHIEVEMENTS = {
     perfect_day:   { icon: 'target', label: 'Perfect Day',   desc: 'Went 3-for-3 on a single day\u2019s calls.' },
     buddy_bonus:   { icon: 'link', label: 'Buddy Bonus',   desc: 'Matched a pick with a buddy.' },
-    rival_win:     { icon: 'trophy', label: 'Showdown Winner', desc: 'Won a Rival Showdown.' },
+    hot_week:      { icon: 'flame', label: 'Hot Week', desc: 'Every 7 days you got at least one call right earns another tier.', tiered: true, tierSize: 7, tierUnit: 'days with a correct call' },
     // Starter badges: quick wins in the first days, when people drop off.
     first_pick:    { icon: 'sprout', label: 'First Call',    desc: 'Locked in your first pick.' },
     first_correct: { icon: 'check', label: 'On the Board',  desc: 'Got your first call right.' },
@@ -1455,7 +1455,7 @@
     sharp_shooter: { icon: 'crosshair', label: 'Sharp Shooter', desc: 'Every 10 lifetime correct calls earns another tier.', tiered: true, tierSize: 10, tierUnit: 'correct calls' },
     century_club:  { icon: 'stack', label: 'Century Club',  desc: 'Every 100 lifetime predictions earns another tier.', tiered: true, tierSize: 100, tierUnit: 'predictions' },
     iron_streak:   { icon: 'link', label: 'Iron Streak',   desc: 'Every 14-day streak milestone your best-ever streak passes earns another tier.', tiered: true, tierSize: 14, tierUnit: 'day streak' },
-    golden_touch:  { icon: 'star', label: 'Golden Touch',  desc: 'Every golden star you earn is its own tier.', tiered: true, tierSize: 1, tierUnit: 'golden star' },
+    speed_demon:   { icon: 'rocket', label: 'Quick Draw', desc: 'Every 5 correct calls made right when the questions drop earns another tier.', tiered: true, tierSize: 5, tierUnit: 'early correct calls' },
     point_baron:   { icon: 'crown', label: 'Point Baron',   desc: 'Every 1,000 lifetime points earns another tier.', tiered: true, tierSize: 1000, tierUnit: 'points' },
     regular:       { icon: 'calendar', label: 'Regular',       desc: 'Every 30 days you\u2019ve made a pick earns another tier.', tiered: true, tierSize: 30, tierUnit: 'days played' }
   };
