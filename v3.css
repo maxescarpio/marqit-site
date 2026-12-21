@@ -363,3 +363,7 @@ html body .pagenav{background:#1c1f26 !important;-webkit-backdrop-filter:none !i
   html body:has(.pick-dock .pick-submit:not([style*="display:none"]):not([style*="display: none"])) .site-foot{padding-bottom:230px !important}
   html.mq-in-app:not(.mq-inset-web) body .site-foot{padding-bottom:170px !important}
 }
+
+/* Intro popup (one line, plain) */
+.mq-pp-t{font:800 36px/1.05 'Big Shoulders Display',sans-serif;text-transform:uppercase;color:#fff;margin:10px 0 8px}
+.mq-pp-w{font:700 20px/1.2 'Barlow',sans-serif;color:#58C494;margin:0 0 18px}

@@ -205,9 +205,9 @@
   function signedIn(){ var s = $('nav-signed-in'); return !!s && s.style.display !== 'none'; }
   function prizePop(){
     if(window.__mqInApp || de.classList.contains('mq-in-app') || signedIn() || $('mq-pp')) return;
-    try{ if(localStorage.getItem('mq_prize_pop_v1')) return; localStorage.setItem('mq_prize_pop_v1', String(Date.now())); }catch(e){ return; }
-    var o = document.createElement('div'); o.id = 'mq-pp'; o.className = 'mq-pp'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'Free daily giveaway');
-    o.innerHTML = '<div class="mq-pp-c"><div class="mq-pp-k">Free daily giveaway</div><div class="mq-pp-a">$10</div><div class="mq-pp-h">Make 3 calls. Best score takes it.</div><div class="mq-pp-s">Unlocks when 30 players finish.</div><button type="button" class="mq-pp-b">Play free</button><div class="mq-pp-f">No purchase necessary. Visa e-gift card. US residents 18+, not Arizona. <a href="/official-rules">Official rules</a></div></div>';
+    try{ if(localStorage.getItem('mq_prize_pop_v2')) return; localStorage.setItem('mq_prize_pop_v2', String(Date.now())); }catch(e){ return; }
+    var o = document.createElement('div'); o.id = 'mq-pp'; o.className = 'mq-pp'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'Welcome to Marqit');
+    o.innerHTML = '<div class="mq-pp-c"><div class="mq-pp-k">Welcome to Marqit</div><div class="mq-pp-t">Pick YES or NO on 3 daily questions.</div><div class="mq-pp-w">Win prizes.</div><button type="button" class="mq-pp-b">Play free</button><div class="mq-pp-f">No purchase necessary. Visa e-gift card. US residents 18+, not Arizona. <a href="/official-rules">Official rules</a></div></div>';
     document.body.appendChild(o);
     var close = function(){ o.remove(); };
     o.querySelector('.mq-pp-b').onclick = close;
