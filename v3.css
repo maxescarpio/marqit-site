@@ -436,3 +436,13 @@ html body .mq-qrow .ticket-q{font-size:24px;line-height:1.04}
 html body .mq-qrow{align-items:flex-start}
 html body .mq-qrow .mq-photo{margin-top:2px}
 html body .mq-qrow .ticket-q{margin-top:0;padding-top:0}
+
+/* v3s (Dec 21): vote row can never overlap, at any width */
+html body .ticket-foot .foot-left{min-width:0;flex:1 1 auto;overflow:hidden;gap:8px}
+html body .ticket-foot .foot-players{flex:0 0 auto}
+html body .ticket-foot .foot-latest{flex:0 0 auto;margin-left:8px;position:relative;z-index:1;gap:6px}
+html body .ticket-foot .foot-count{flex:0 0 auto;padding-right:8px}
+@media (max-width:400px){
+  html body .ticket-foot .foot-players .av:nth-child(4):not(.av-more){display:none}
+  html body .ticket-foot .foot-players .av:nth-child(3):not(.av-more){display:none}
+}
