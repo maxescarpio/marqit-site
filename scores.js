@@ -133,7 +133,7 @@
   }
   function days(){
     var out = '<div class="sc-row" id="sc-days">', names = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-    for(var n = -2; n <= 4; n++){
+    for(var n = -2; n <= 11; n++){
       var d = dayDate(n);
       out += '<button class="sc-day' + (n === st.day ? ' on' : '') + '" data-day="' + n + '">' + (n === 0 ? 'Today' : names[d.getDay()]) + '<b>' + d.getDate() + '</b></button>';
     }

@@ -96,15 +96,15 @@
   function score(){
     var sheet = document.getElementById('results-sheet');
     if(!sheet || sheet.hidden || !window.mqSb || sheet.querySelector('#mq-beat')) return;
-    var title = document.getElementById('results-title');
-    if(!title) return;
-    var line = document.createElement('p'); line.id = 'mq-beat'; line.hidden = true;
-    title.parentNode.insertBefore(line, title.nextSibling);
+    var tiles = sheet.querySelector('.rs-tiles');
+    if(!tiles) return;
+    var line = document.createElement('div'); line.id = 'mq-beat'; line.className = 'rs-tile'; line.hidden = true;
+    tiles.appendChild(line);
     var day = new Date(Date.now() - 864e5).toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
     window.mqSb.rpc('get_my_beat', { p_date: day }).then(function(r){
       var row = r && r.data && r.data[0];
       if(!row || row.players < 5 || row.beat < 1) return;
-      line.textContent = 'You beat ' + row.beat + '% of players.';
+      line.innerHTML = '<b>' + (Number(row.beat) || 0) + '%</b><span>players beat</span>';
       line.hidden = false;
     }, function(){});
   }
