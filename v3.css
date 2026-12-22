@@ -534,3 +534,6 @@ html body #profile-modal-backdrop #profile-modal-stats{background:#1D2026 !impor
 html body #profile-modal-backdrop #profile-modal details.pm-settings{margin-bottom:24px !important}
 #mq-reqpop .mq-pp-t{font-size:26px!important;line-height:1.1;margin:8px 0 0}
 .mq-rq-err{margin-top:12px;font-size:13px;font-weight:600;color:#E5533F;line-height:1.3}
+
+/* v3z3: hard lock. A result/live line can never sit inside the photo+question row */
+html body .mq-qrow .mq-live{display:none !important}

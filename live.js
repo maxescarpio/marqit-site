@@ -77,7 +77,10 @@
       var p = parse((q.textContent || '').trim());
       if(!p || !q.offsetParent) return;
       var row = q.parentElement;
-      var anchor = row.querySelector('img') && !row.querySelector('button') ? row : q;
+      var qrow = q.closest('.mq-qrow');
+      /* The result line always goes UNDER the photo+question row, never inside it (inside it squeezes the question into a thin column). */
+      if(qrow){ [].forEach.call(qrow.querySelectorAll('.mq-live'), function(x){ x.remove(); }); }
+      var anchor = qrow ? qrow : (row.querySelector('img') && !row.querySelector('button') ? row : q);
       var el = anchor.nextElementSibling;
       if(!el || !el.classList.contains('mq-live')){
         el = document.createElement('div');
