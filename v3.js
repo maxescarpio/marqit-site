@@ -697,13 +697,13 @@
     try{ return new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'America/New_York' }); }catch(e){ return ''; }
   }
   function url(){ return location.origin + '/?ref=' + (uid ? uid + '~invite~calls' : 'guest~calls'); }
+  /* Spoiler-free: never says which way the player went. */
   function text(list){
-    var t = 'My Marqit calls, ' + day() + '\n';
-    list.forEach(function(c){ t += (c.side === 'YES' ? '\uD83D\uDFE2 YES' : '\uD83D\uDD34 NO') + ' \u00B7 ' + c.q + '\n'; });
-    return t + 'Think I\u2019m wrong? Make your calls:';
+    var sq = list.map(function(){ return '\uD83D\uDFE9'; }).join('');
+    return 'Marqit, ' + day() + ' ' + sq + '\nMy 3 calls are in. Make yours before I tell you mine:';
   }
   function copy(s, btn){
-    var done = function(){ btn.textContent = 'Copied'; setTimeout(function(){ btn.textContent = 'Share my calls'; }, 2000); };
+    var done = function(){ btn.textContent = 'Copied'; setTimeout(function(){ btn.textContent = 'Share with friends'; }, 2000); };
     if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(s).then(done, function(){ window.prompt('Copy your calls', s); });
     else window.prompt('Copy your calls', s);
   }
@@ -711,7 +711,7 @@
     var s = document.createElement('section');
     s.id = 'mq-sharecalls';
     s.setAttribute('aria-label', 'Share my calls');
-    s.innerHTML = '<div class="sc-t"><h3>Share your calls</h3><p>Send them to the group chat. See who agrees.</p></div><button type="button" class="sc-b">Share my calls</button>';
+    s.innerHTML = '<div class="sc-t"><h3>Share your calls</h3><p>No spoilers. Friends see your picks only if you tell them.</p></div><button type="button" class="sc-b">Share with friends</button>';
     var b = s.querySelector('.sc-b');
     b.onclick = function(){
       var list = calls(); if(!list.length) return;
@@ -767,4 +767,35 @@
     }, function(){});
   }
   setTimeout(refresh, 2500); setInterval(refresh, 60000); setInterval(draw, 1500);
+})();
+
+/* v3af (Dec 22): guests. The third pick sends the calls by itself, so the crowd split shows right away. */
+(function(){
+  if(window.__mqAutoSend) return; window.__mqAutoSend = true;
+  var t = null;
+  document.addEventListener('click', function(e){
+    if(!(e.target && e.target.closest && e.target.closest('#daily-questions-container .opt'))) return;
+    clearTimeout(t);
+    t = setTimeout(function(){
+      var b = document.getElementById('guest-submit-btn');
+      if(b && !b.disabled && b.classList.contains('is-ready')) b.click();
+    }, 600);
+  });
+})();
+
+/* v3af: iPhone app card under the share card. Not shown inside the app or on Android. */
+(function(){
+  if(window.__mqGetApp) return; window.__mqGetApp = true;
+  if(/Android/i.test(navigator.userAgent)) return;
+  setInterval(function(){
+    var share = document.getElementById('mq-sharecalls'), el = document.getElementById('mq-getapp');
+    var inApp = document.documentElement.classList.contains('mq-in-app') || (document.body && document.body.classList.contains('mq-in-app')) || !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+    if(!share || inApp){ if(el) el.remove(); return; }
+    if(el){ if(share.nextSibling !== el) share.parentNode.insertBefore(el, share.nextSibling); return; }
+    el = document.createElement('a');
+    el.id = 'mq-getapp'; el.href = 'https://apps.apple.com/us/app/marqit-daily-predictions/id6840437189'; el.target = '_blank'; el.rel = 'noopener';
+    el.innerHTML = '<span class="ga-t"><b>Get the iPhone app</b><i>Sign in there for alerts when your calls settle and before your streak ends.</i></span><span class="ga-b">Download</span>';
+    el.addEventListener('click', function(){ try{ if(window.mqTrack) window.mqTrack('get_ios_app'); }catch(e){} });
+    share.parentNode.insertBefore(el, share.nextSibling);
+  }, 1000);
 })();

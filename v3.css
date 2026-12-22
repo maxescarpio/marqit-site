@@ -670,3 +670,12 @@ html body #profile-modal-backdrop #profile-modal #profile-modal-stats{grid-templ
 html body #profile-modal-backdrop #profile-modal #profile-modal-stats > div:nth-child(n){border:0 !important;padding:0 !important}
 html body #profile-modal-backdrop #profile-modal #profile-modal-stats > div:nth-child(n) > :first-child{color:#fff !important}
 html body #results-sheet .rs-tiles > #mq-beat.rs-tile{margin:0 !important;align-self:stretch !important;justify-content:flex-start !important}
+
+/* v3af: iPhone app card; the guest "Share my picks" link gave the picks away */
+#mq-getapp{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:10px 0 0;padding:16px;background:#1D2026;border:1px solid #2C2F37;border-radius:14px;box-sizing:border-box;max-width:100%;text-decoration:none}
+#mq-getapp .ga-t{min-width:0;flex:1 1 auto}
+#mq-getapp b{display:block;margin:0 0 4px;font:700 22px/1.1 'Big Shoulders Display',sans-serif;color:#fff;letter-spacing:.2px}
+#mq-getapp i{display:block;font:500 14px/1.35 'Barlow',sans-serif;font-style:normal;color:#7b818c}
+#mq-getapp .ga-b{flex:0 0 auto;min-height:44px;padding:0 18px;border:1px solid #3E9B5F;border-radius:10px;color:#58C494;font:700 16px/1 'Barlow',sans-serif;display:inline-flex;align-items:center}
+@media (max-width:380px){#mq-getapp{flex-direction:column;align-items:stretch}#mq-getapp .ga-b{justify-content:center}}
+#guest-share-btn{display:none !important}
