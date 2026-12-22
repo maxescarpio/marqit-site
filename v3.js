@@ -584,7 +584,7 @@
   var demo = /[?&]demo=creator(&|$)/.test(location.search);
   function demoCard(){
     var d = document.createElement('div'); d.id = 'mq-collab';
-    d.innerHTML = '<div class="mq-co-logo">YOUR<br>LOGO</div><div class="mq-co-txt"><b>Marqit <i>\u00d7</i> Creator</b><span>All 3 of today\u2019s questions, picked by @creator</span></div>';
+    d.innerHTML = '<div class="mq-co-mark"><img src="/marqit-logo-white.svg?v=3" alt="Marqit"><i>\u00d7</i><span class="mq-co-logo">YOUR<br>LOGO</span><b>Creator</b></div><span class="mq-co-sub">All 3 of today\u2019s questions, created by Creator</span>';
     return d;
   }
   function today(){
@@ -600,6 +600,12 @@
     if(demo){
       if(!el) el = demoCard();
       if(el.nextSibling !== box || el.parentNode !== box.parentNode) box.parentNode.insertBefore(el, box);
+      [].forEach.call(box.querySelectorAll('.predict-card'), function(c){
+        if(c.querySelector('.mq-by')) return;
+        var q = c.querySelector('.mq-qrow') || c.querySelector('.ticket-q'); if(!q) return;
+        var l = document.createElement('div'); l.className = 'mq-by'; l.textContent = 'Created by - Creator';
+        q.parentNode.insertBefore(l, q);
+      });
       return;
     }
     ask();
