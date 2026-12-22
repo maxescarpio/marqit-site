@@ -235,9 +235,9 @@
     if(!signedIn() || $('mq-ht') || $('mq-pp')) return;
     try{ if(localStorage.getItem('mq_howto_v1')) return; localStorage.setItem('mq_howto_v1', String(Date.now())); }catch(e){ return; }
     var steps = [
-      ['1 of 3', 'Make 3 calls a day.', 'Each one is a YES or NO on a real event in sports, pop culture or news. Everyone gets the same three.'],
-      ['2 of 3', 'Right calls earn points.', 'Go 3 for 3 and you get a +100 bonus. Points add up on the leaderboard.'],
-      ['3 of 3', 'Calls lock before the event.', 'Make your picks before the timer runs out. The top score wins the daily prize.']
+      ['1 of 3', 'Make 3 calls a day.', 'YES or NO on real sports, pop culture and news events. Same three for everyone.'],
+      ['2 of 3', 'Right calls earn points.', 'Go 3 for 3 for a +100 bonus.'],
+      ['3 of 3', 'Beat the lock.', 'Calls close before each event. Top score wins the daily prize.']
     ];
     var i = 0;
     var o = document.createElement('div'); o.id = 'mq-ht'; o.className = 'mq-pp'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'How Marqit works');

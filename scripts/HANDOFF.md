@@ -1,6 +1,15 @@
 # Marqit handoff (newest section first)
 
-## DEC 22 (newest)
+## DEC 22 later (newest)
+- NEW "Share my calls" card (v3.js v3aa + v3.css): shows under the questions after 3 picks (guest or signed in). Shares the 3 calls as text + link (signed in: ?ref=<uid>~invite~calls; guest: ?ref=guest~calls = share_guest). Checked live signed-out at phone width, share text verified. NOT checked in the iPhone app. Not built yet: a "Share my score" on the results sheet after the day settles.
+- Guest flow reviewed: 0 taps to see questions, 1 tap per pick, 3 picks + Submit, then the Save your picks sheet (Not now allowed). Guest picks vanish on reload (only kept after Submit) - possible fix.
+- Retention already live: lock-reminder, streak-reminder, push-results, notify-results, push-winner, weekly-recap, welcome-nudge, daily-email edge functions.
+- How-it-works post-signup card copy shortened (v3.js howPop). Guests only see the 3-step strip; no guest rules card yet.
+- Growth research: GeoSports 53% share rate, ~98% word of mouth, guest hosts write one day's questions and retweet. Marqit: 91 users, 1 via share.
+- Buddy limit removed (DB trigger no-op); live.js qrow fix; challenge-a-friend per card; game popup redesign (v3z4-z8) and site-wide no-sideways lock (v3z6).
+- Open: lock_time is 7 PM ET next day for all questions (not per game start); Approve not tapped by owner yet; app path unchecked for all Dec 22 work.
+
+## DEC 22 (earlier)
 - Done: player popup (#mq-us) rebuilt (stats grid, X, Ask to be buddies); buddy-request popup on load (v3.js #mq-reqpop); category + state boards fetch 10 (fold 5 + dropdown via mqAutoFold); Scores tabs flat/underlined, 7-day strip, old scope row hard-hidden inline, logo initials only when no logo; game detail capped 300px; popups fit screen + sticky X; profile color + bottom padding.
 - NOT verified signed in or in the iPhone app: player popup, buddy popup, Approve click (card now z-index 30 + 120px bottom margin), profile look, ticker badge initials (CSS :has hides letters when img present), 10-row boards.
 - Gotchas: auto mode blocks scans of app.js (use Edit/Read). Old scope row needs inline display:none (refresh.css !important).
