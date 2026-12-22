@@ -639,3 +639,31 @@
   setInterval(function(){ if(!got && window.mqSb) { var s = window.mqSb; if(s.auth){ got = true; s.auth.getSession().then(function(r){ uid = r && r.data && r.data.session && r.data.session.user ? r.data.session.user.id : null; }, function(){}); s.auth.onAuthStateChange(function(_e, ss){ uid = ss && ss.user ? ss.user.id : null; }); } } tick(); }, 1000);
   tick();
 })();
+
+/* v3 (Dec 22): if the crown holder is not in the top 10 shown, name them above the leaderboard */
+(function(){
+  if(window.__mqCrownLine) return; window.__mqCrownLine = true;
+  var holder = '';
+  var CROWN = '<svg viewBox="0 0 26 16" width="22" height="14" aria-hidden="true" style="flex:none"><path d="M1 15L0 3l7 5 6-7 6 7 7-5-1 12z" fill="#F2B705"/></svg>';
+  function draw(){
+    var rows = document.getElementById('big-board-rows'); if(!rows) return;
+    var line = document.getElementById('mq-crown-line');
+    var names = [].slice.call(rows.querySelectorAll('.lb-name-text'), 0, 10).map(function(n){ return n.textContent.trim().toLowerCase(); });
+    if(!holder || !names.length || names.indexOf(holder.toLowerCase()) > -1){ if(line) line.remove(); return; }
+    if(!line){
+      line = document.createElement('div'); line.id = 'mq-crown-line';
+      line.style.cssText = 'display:flex;align-items:center;gap:10px;padding:10px 12px;margin:10px 0;border:1px solid rgba(242,183,5,.45);border-radius:12px;background:rgba(242,183,5,.08);font-size:14px';
+      line.innerHTML = CROWN + '<b style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></b><span style="margin-left:auto;flex:none;opacity:.7;font-size:12px">Holds the crown</span>';
+      rows.parentNode.insertBefore(line, rows);
+    }
+    var b = line.querySelector('b'); if(b.textContent !== holder) b.textContent = holder;
+  }
+  function refresh(){
+    var s = window.mqSb; if(!s || !s.rpc) return;
+    s.rpc('get_crown_holder').then(function(r){
+      if(!r || r.error) return;
+      holder = String(r.data || '').trim(); draw();
+    }, function(){});
+  }
+  setTimeout(refresh, 2500); setInterval(refresh, 60000); setInterval(draw, 1500);
+})();
