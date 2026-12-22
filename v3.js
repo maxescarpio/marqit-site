@@ -575,6 +575,36 @@
   fix();
 })();
 
+/* v3ad (Dec 22): "Today's slate by <creator>" label, from the slate_hosts table (one row per date). Nothing shows when there is no row. */
+(function(){
+  if(window.__mqSlateHost) return; window.__mqSlateHost = true;
+  var box = document.getElementById('daily-questions-container'); if(!box) return;
+  var el = null, host = undefined, asked = false;
+  function today(){
+    try{ var p = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); return p; }catch(e){ return null; }
+  }
+  function ask(){
+    var sb = window.mqSb; if(asked || !sb) return; asked = true;
+    var d = today(); if(!d){ host = null; return; }
+    sb.from('slate_hosts').select('host_name,host_handle,host_url').eq('question_date', d).maybeSingle().then(function(r){ host = r && r.data ? r.data : null; }, function(){ host = null; });
+  }
+  function safeUrl(u){ return /^https:\/\//i.test(u || '') ? u : null; }
+  function tick(){
+    ask();
+    if(!host){ if(el){ el.remove(); el = null; } return; }
+    if(!el){
+      el = document.createElement('div'); el.id = 'mq-slatehost';
+      var k = document.createElement('span'); k.textContent = 'Today\u2019s slate by';
+      var n = document.createElement(safeUrl(host.host_url) ? 'a' : 'b');
+      n.textContent = host.host_name + (host.host_handle ? '  ' + host.host_handle : '');
+      if(safeUrl(host.host_url)){ n.href = host.host_url; n.target = '_blank'; n.rel = 'noopener'; }
+      el.appendChild(k); el.appendChild(n);
+    }
+    if(el.nextSibling !== box || el.parentNode !== box.parentNode) box.parentNode.insertBefore(el, box);
+  }
+  setInterval(tick, 1500); tick();
+})();
+
 /* v3ac (Dec 22): streak bar on top of Play (signed in, streak 1+). Flame + days, and whether today's calls are in. */
 (function(){
   if(window.__mqStreakBar) return; window.__mqStreakBar = true;
