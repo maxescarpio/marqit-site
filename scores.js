@@ -394,6 +394,7 @@
     if(!root) return;
     var y = window.scrollY;
     ['sched-title','sched-chips','sched-days','sched-list'].forEach(function(id){ var e = document.getElementById(id); if(e) e.style.setProperty('display','none','important'); });
+    ['sched-title','sched-chips','sched-days','sched-list'].forEach(function(i){ var e = document.getElementById(i); if(e) e.style.setProperty('display','none','important'); });
     root.innerHTML = head() + (st.mode === 'stand' ? filters() + renderStand() : renderScores());
     if(keepScroll) window.scrollTo(0, y);
   }
