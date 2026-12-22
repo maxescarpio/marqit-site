@@ -575,6 +575,35 @@
   fix();
 })();
 
+/* v3ac (Dec 22): streak bar on top of Play (signed in, streak 1+). Flame + days, and whether today's calls are in. */
+(function(){
+  if(window.__mqStreakBar) return; window.__mqStreakBar = true;
+  var bar = null, days = 0, uid = null, asked = false;
+  var FLAME = '<svg width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"><path d="M10 1c.5 3.2 4.5 5.2 4.5 10.3A5.9 5.9 0 0 1 10 17a5.9 5.9 0 0 1-4.5-5.7c0-1.8.8-3.2 1.7-4.2.2 1.4 1 2.2 1.8 2.5C8.4 6.6 8.9 3.4 10 1z" fill="#F6C430"/><path d="M10 21c-3.3 0-6-2.4-6-5.6 0-1.1.4-2.1 1-2.9 1 1.6 2.7 2.4 3.6 2.3.1-1.6-.5-2.7-1.1-3.6C9.2 10.600 10.600 9.700 10 8c3 1.700 6 4.500 6 7.400 0 3.200-2.700 5.600-6 5.600z" fill="#E5533F" opacity=".0"/></svg>';
+  function done(){
+    return [].some.call(document.querySelectorAll('span, div'), function(e){ return !e.children.length && e.textContent.trim() === '3 of 3 picked'; });
+  }
+  function ask(){
+    var sb = window.mqSb; if(asked || !sb || !sb.auth) return; asked = true;
+    sb.auth.getSession().then(function(r){
+      var s = r && r.data && r.data.session; if(!s) { asked = false; return; }
+      uid = s.user.id;
+      return sb.from('streaks').select('current_streak').eq('user_id', uid).maybeSingle().then(function(x){ days = x && x.data ? Number(x.data.current_streak) || 0 : 0; });
+    }, function(){ asked = false; });
+  }
+  function tick(){
+    ask();
+    var host = document.getElementById('mq-players');
+    if(!uid || days < 1 || !host){ if(bar){ bar.remove(); bar = null; } return; }
+    if(!bar){ bar = document.createElement('div'); bar.id = 'mq-streakbar'; }
+    var n = days, msg = done() ? 'Today\u2019s calls are in' : 'Make today\u2019s 3 calls to keep it';
+    var html = FLAME + '<b>' + n + (n === 1 ? '-day streak' : '-day streak') + '</b><span>' + msg + '</span>';
+    if(bar.getAttribute('data-h') !== html){ bar.innerHTML = html; bar.setAttribute('data-h', html); }
+    if(bar.parentNode !== host.parentNode || bar.nextSibling !== host) host.parentNode.insertBefore(bar, host);
+  }
+  setInterval(tick, 1200); tick();
+})();
+
 /* v3ab (Dec 22): "Share my score" on the results sheet. Reads the player's latest settled day straight from the database
  * (own predictions + resolved questions), so it does not depend on how the sheet was drawn. Text pastes into chats and X. */
 (function(){

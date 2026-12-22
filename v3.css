@@ -616,3 +616,9 @@ html body .evp .cmp-v.win{color:#58C494 !important}
 /* v3ab: Share my score button on the results sheet */
 #mq-sharescore{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin:0 0 10px;padding:0 16px;box-sizing:border-box;background:transparent;border:1px solid #3E9B5F;border-radius:12px;color:#58C494;font:700 17px/1 'Barlow',sans-serif;cursor:pointer}
 #mq-sharescore[hidden]{display:none}
+
+/* v3ac: streak bar above the prize card */
+#mq-streakbar{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:12px 16px;background:#1D2026;border:1px solid #2C2F37;border-radius:14px;box-sizing:border-box;max-width:100%;min-width:0}
+#mq-streakbar svg{flex:0 0 auto}
+#mq-streakbar b{flex:0 0 auto;font:700 22px/1 'Big Shoulders Display',sans-serif;color:#fff;letter-spacing:.2px}
+#mq-streakbar span{flex:1 1 auto;min-width:0;text-align:right;font:500 14px/1.2 'Barlow',sans-serif;color:#7b818c;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
