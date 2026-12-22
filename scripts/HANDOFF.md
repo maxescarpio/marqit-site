@@ -3,7 +3,8 @@
 ## DEC 22 creator talks (keep noted)
 - Owner is talking to creators now. First mockup made and sent in chat (creator name kept out of this public repo): full Play page, Marqit x their logo, "Created by" banner, one question. Photo only, not on the site.
 - Before a real creator day: slate_hosts needs a logo and the live screen needs the logo header + "Created by" (today it is only a text label). Get their original logo file and OK to use it. Agree: date, one or three questions, no betting promo codes.
-- Check: no guest picks recorded for Dec 17-22 (3 a day on Dec 15-16). Test the signed-out pick flow before creator traffic arrives.
+- FIXED Dec 22 evening: guest picks work. welcome.js (added Dec 17) popped the sign-up screen at "3 of 3 picked", over the Submit button; it now shows after Submit (welcome.js?v=20261222a). Live popup timing not seen (tested locally). One test guest (3 picks, device b9009b08-..., Dec 22) is from this check.
+- Owner: Dec 24-28 lines are SET. Do not bring them up again (older notes below about resetting them are out of date).
 - Daily questions exist through Jan 1.
 
 ## DEC 22 owner edits
