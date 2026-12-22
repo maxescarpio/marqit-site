@@ -596,7 +596,7 @@
     var host = document.getElementById('mq-players');
     if(!uid || days < 1 || !host){ if(bar){ bar.remove(); bar = null; } return; }
     if(!bar){ bar = document.createElement('div'); bar.id = 'mq-streakbar'; }
-    var n = days, msg = done() ? 'Today\u2019s calls are in' : 'Make today\u2019s 3 calls to keep it';
+    var n = days, msg = done() ? 'Calls are in' : 'Make 3 calls today';
     var html = FLAME + '<b>' + n + (n === 1 ? '-day streak' : '-day streak') + '</b><span>' + msg + '</span>';
     if(bar.getAttribute('data-h') !== html){ bar.innerHTML = html; bar.setAttribute('data-h', html); }
     if(bar.parentNode !== host.parentNode || bar.nextSibling !== host) host.parentNode.insertBefore(bar, host);
