@@ -537,3 +537,9 @@ html body #profile-modal-backdrop #profile-modal details.pm-settings{margin-bott
 
 /* v3z3: hard lock. A result/live line can never sit inside the photo+question row */
 html body .mq-qrow .mq-live{display:none !important}
+
+/* challenge button + landing */
+html body .mq-challenge{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;margin:10px 0 0;padding:0 16px;background:none;border:1px solid #3E9B5F;color:#58C494;border-radius:10px;font:700 15px 'Barlow',sans-serif;cursor:pointer;text-align:center;line-height:1}
+html body .mq-challenge:active{background:rgba(62,155,95,.14)}
+html body .mq-chal-target{box-shadow:0 0 0 2px #F6C430}
+#mq-chal-note{margin:0 0 8px;padding:10px 14px;border-radius:10px;background:#1D2026;border:1px solid #F6C430;color:#fff;font:700 15px 'Barlow',sans-serif;text-align:center}

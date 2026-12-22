@@ -486,3 +486,66 @@
     setTimeout(function(){ if(busy()){ shown = false; tries++; setTimeout(t, 2000); } else check(); }, 2500);
   })();
 })();
+
+/* v3 challenge (Dec 22): "Challenge a friend" on every call you've made. Shares YOUR pick on ONE question; the link opens that question for them. */
+(function(){
+  if(window.__mqChallenge) return; window.__mqChallenge = true;
+  var uidCache = null;
+  function uid(cb){
+    if(uidCache) return cb(uidCache);
+    var s = window.mqSb; if(!s) return cb(null);
+    s.auth.getSession().then(function(r){ uidCache = r && r.data && r.data.session ? r.data.session.user.id : null; cb(uidCache); }, function(){ cb(null); });
+  }
+  function track(n){ try{ if(window.mqTrack) window.mqTrack(n); }catch(e){} }
+  function qText(card){ var p = card.querySelector('.ticket-q'); return p ? p.textContent.trim() : ''; }
+  function mount(){
+    [].forEach.call(document.querySelectorAll('.predict-card[data-question-id]'), function(card){
+      var yes = card.classList.contains('pick-yes'), no = card.classList.contains('pick-no');
+      var has = card.querySelector('.mq-challenge');
+      if(!(yes || no)){ if(has) has.remove(); return; }
+      var side = yes ? 'YES' : 'NO';
+      if(has){ if(has.getAttribute('data-side') === side) return; has.remove(); }
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'mq-challenge'; b.setAttribute('data-side', side);
+      b.textContent = 'Challenge a friend';
+      b.addEventListener('click', function(e){
+        e.stopPropagation();
+        uid(function(me){
+          if(!me) return;
+          var url = location.origin + '/?ref=' + me + '~invite~card&c=' + encodeURIComponent(card.getAttribute('data-question-id')) + '&pk=' + side;
+          var text = 'I\u2019m taking ' + side + ': ' + qText(card) + ' Make your call.';
+          track('challenge_share');
+          if(navigator.share){ navigator.share({ title: 'Marqit', text: text, url: url }).catch(function(err){ if(!err || err.name !== 'AbortError') cp(url, b); }); }
+          else cp(url, b);
+        });
+      });
+      var foot = card.querySelector('.ticket-foot') || card;
+      foot.parentNode.insertBefore(b, foot);
+    });
+  }
+  function cp(url, b){
+    var old = b.textContent;
+    function done(){ b.textContent = 'Link copied'; setTimeout(function(){ b.textContent = old; }, 2000); }
+    if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, function(){ window.prompt('Copy this link', url); });
+    else window.prompt('Copy this link', url);
+  }
+  // Landing from a challenge link: take them straight to that question.
+  function landing(){
+    var q; try{ q = new URLSearchParams(location.search); }catch(e){ return; }
+    var id = q.get('c'), pk = (q.get('pk') || '').toUpperCase();
+    if(!id) return;
+    var tries = 0;
+    (function t(){
+      var card = document.querySelector('.predict-card[data-question-id="' + id.replace(/[^\w-]/g, '') + '"]');
+      if(!card){ if(++tries < 40) setTimeout(t, 500); return; }
+      card.scrollIntoView({ block: 'center' });
+      card.classList.add('mq-chal-target');
+      if(!document.getElementById('mq-chal-note')){
+        var n = document.createElement('div'); n.id = 'mq-chal-note';
+        n.textContent = (pk === 'YES' || pk === 'NO') ? 'Your friend took ' + pk + '. What\u2019s your call?' : 'Your friend challenged you. What\u2019s your call?';
+        card.parentNode.insertBefore(n, card);
+      }
+    })();
+  }
+  setInterval(mount, 1500); mount(); landing();
+})();
