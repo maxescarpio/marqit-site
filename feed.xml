@@ -7,6 +7,13 @@
     <description>The three daily Marqit calls, the right answers and how the crowd voted.</description>
     <language>en-us</language>
     <item>
+      <title>Marqit calls for December 21, 2026</title>
+      <link>https://playmarqit.com/daily/2026-12-21</link>
+      <guid isPermaLink="true">https://playmarqit.com/daily/2026-12-21</guid>
+      <pubDate>Mon, 21 Dec 2026 17:00:00 GMT</pubDate>
+      <description>Will Patrick Mahomes throw for more than 254.5 passing yards on Monday Night Football? Answer: No. Will Travis Kelce score a touchdown on Monday Night Football? Answer: No. Will LaMelo Ball score more than 21.5 points against the Phoenix Suns? Answer: Yes.</description>
+    </item>
+    <item>
       <title>Marqit calls for December 20, 2026</title>
       <link>https://playmarqit.com/daily/2026-12-20</link>
       <guid isPermaLink="true">https://playmarqit.com/daily/2026-12-20</guid>
@@ -208,13 +215,6 @@
       <guid isPermaLink="true">https://playmarqit.com/daily/2026-11-22</guid>
       <pubDate>Sun, 22 Nov 2026 17:00:00 GMT</pubDate>
       <description>Will the San Francisco 49ers defeat the Minnesota Vikings on Sunday Night Football? Answer: Yes. Will the 49ers and Vikings combine for more than one turnover on Sunday Night Football? Answer: Yes. Will Elon Musk post more than 35 times on X on Sunday? Answer: Yes.</description>
-    </item>
-    <item>
-      <title>Marqit calls for November 21, 2026</title>
-      <link>https://playmarqit.com/daily/2026-11-21</link>
-      <guid isPermaLink="true">https://playmarqit.com/daily/2026-11-21</guid>
-      <pubDate>Sat, 21 Nov 2026 17:00:00 GMT</pubDate>
-      <description>Will the LSU Tigers defeat the Tennessee Volunteers on Saturday? Answer: No. Will the Kentucky Wildcats defeat the Missouri Tigers on Saturday? Answer: No. Will Max Verstappen win the Las Vegas Grand Prix? Answer: Yes.</description>
     </item>
   </channel>
 </rss>
