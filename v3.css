@@ -532,3 +532,4 @@ html body #profile-modal-backdrop #profile-modal-stats > div:nth-child(3) > :fir
 html body #profile-modal-backdrop #profile-modal-stats > div:nth-child(4) > :first-child{color:#fff !important}
 html body #profile-modal-backdrop #profile-modal-stats{background:#1D2026 !important;border:1px solid #2C2F37 !important;border-radius:12px !important;padding:14px 4px !important}
 html body #profile-modal-backdrop #profile-modal details.pm-settings{margin-bottom:24px !important}
+#mq-reqpop .mq-pp-t{font-size:26px!important;line-height:1.1;margin:8px 0 0}
