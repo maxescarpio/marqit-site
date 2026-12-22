@@ -467,7 +467,15 @@
       b.disabled = true;
       var id = rows[i].id;
       var p = b.getAttribute('data-a') === 'yes' ? s.rpc('accept_buddy_request', { p_request_id: id }) : s.from('buddy_requests').update({ status: 'declined' }).eq('id', id);
-      p.then(function(){ next(); }, function(){ next(); });
+      p.then(function(res){
+        if(res && res.error){
+          b.disabled = false;
+          var msg = /5 buddies/i.test(res.error.message || '') ? 'You already have 5 buddies. Remove one in your Profile to add this person.' : 'Could not do that right now. Try again.';
+          var n = o.querySelector('.mq-rq-err'); if(!n){ n = document.createElement('div'); n.className = 'mq-rq-err'; o.querySelector('.mq-rq-row').insertAdjacentElement('afterend', n); }
+          n.textContent = msg; return;
+        }
+        next();
+      }, function(){ next(); });
     });
     paint(); document.body.appendChild(o);
   }

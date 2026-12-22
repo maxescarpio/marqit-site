@@ -2737,7 +2737,14 @@
         btn.disabled = true;
         const reqType = btn.getAttribute('data-type');
         if(reqType === 'buddy'){
-          await sb.rpc('accept_buddy_request', { p_request_id: btn.getAttribute('data-id') });
+          const accRes = await sb.rpc('accept_buddy_request', { p_request_id: btn.getAttribute('data-id') });
+          if(accRes && accRes.error){
+            btn.disabled = false;
+            let note = btn.parentNode.parentNode.querySelector('.req-err');
+            if(!note){ note = document.createElement('div'); note.className = 'req-err'; note.style.cssText = 'flex-basis:100%;font-size:12.5px;color:#E5533F;font-weight:600'; btn.parentNode.parentNode.appendChild(note); }
+            note.textContent = /5 buddies/i.test(accRes.error.message || '') ? 'You already have 5 buddies. Remove one in your Profile to add this person.' : 'Could not accept right now. Try again.';
+            return;
+          }
           loadBuddySection();
         }else if(reqType === 'rival'){
           await sb.rpc('accept_rival_request', { p_request_id: btn.getAttribute('data-id') });
