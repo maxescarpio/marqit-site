@@ -534,3 +534,8 @@ html body #profile-modal-backdrop #profile-modal-stats{background:#1D2026 !impor
 html body #profile-modal-backdrop #profile-modal details.pm-settings{margin-bottom:24px !important}
 #mq-reqpop .mq-pp-t{font-size:26px!important;line-height:1.1;margin:8px 0 0}
 .mq-rq-err{margin-top:12px;font-size:13px;font-weight:600;color:#E5533F;line-height:1.3}
+
+/* v3z2: a result/live line never squeezes the question text into a narrow column */
+html body .mq-qrow{flex-wrap:wrap !important}
+html body .mq-qrow > .mq-live,html body .mq-qrow > [class*="lv-"]{flex:1 1 100% !important;width:100% !important;order:5}
+html body .mq-qrow > :not(.mq-live):not([class*="lv-"]):not(img):not([class*="av"]){min-width:0;flex:1 1 60%}
