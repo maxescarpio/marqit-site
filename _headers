@@ -126,3 +126,6 @@
 
 /shared.js
   Cache-Control: no-cache
+
+/scores.js
+  Cache-Control: no-cache
