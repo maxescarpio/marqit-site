@@ -103,9 +103,10 @@
       '#mq-sc #sc-lg{gap:22px!important;border-bottom:1px solid #2C2F37;padding:0!important;margin-bottom:0}',
       '#mq-sc .sc-chip{flex:none;background:none!important;border:0!important;border-radius:0!important;border-bottom:2px solid transparent!important;margin:0!important;padding:10px 0 9px!important;font:700 15px "Barlow",sans-serif!important;color:#7b818c!important}',
       '#mq-sc .sc-chip.on{color:#fff!important;border-bottom-color:#F6C430!important}',
+      '#page-schedule .wrap > *:not(#mq-sc){display:none!important}',
       '#mq-sc .sc-cal{display:flex;align-items:stretch;border-bottom:1px solid #2C2F37;margin:0 0 4px}',
-      '#mq-sc #sc-days{flex:1;min-width:0;display:flex;gap:0!important;padding:0!important;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}',
-      '#mq-sc #sc-days .sc-day{flex:0 0 76px;min-width:0!important;scroll-snap-align:center;background:none!important;border:0!important;border-radius:0!important;border-bottom:3px solid transparent!important;margin:0!important;padding:10px 0 9px!important;font:700 11px/1.3 "Barlow",sans-serif!important;letter-spacing:.08em;text-transform:uppercase;color:#7b818c!important;text-align:center;cursor:pointer}',
+      '#mq-sc #sc-days{flex:1;min-width:0;display:flex;gap:0!important;padding:0!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}',
+      '#mq-sc #sc-days .sc-day{flex:0 0 calc(100% / 11);min-width:0!important;scroll-snap-align:start;background:none!important;border:0!important;border-radius:0!important;border-bottom:3px solid transparent!important;margin:0!important;padding:10px 0 9px!important;font:700 11px/1.3 "Barlow",sans-serif!important;letter-spacing:.08em;text-transform:uppercase;color:#7b818c!important;text-align:center;cursor:pointer}',
       '#mq-sc #sc-days .sc-day b{display:block;font:700 14px/1.3 "Barlow",sans-serif!important;color:#C9CCD2!important;letter-spacing:.02em;white-space:nowrap}',
       '#mq-sc #sc-days .sc-day.on{border-bottom-color:#F6C430!important;color:#fff!important}',
       '#mq-sc #sc-days .sc-day.on b{color:#fff!important;font-weight:800!important}',
@@ -113,7 +114,8 @@
       '#mq-sc .sc-pick{position:relative;flex:0 0 42px;display:flex;align-items:center;justify-content:center;color:#C9CCD2;border-left:1px solid #2C2F37;cursor:pointer;margin:0}',
       '#mq-sc .sc-pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;padding:0;border:0;cursor:pointer}',
       '#mq-sc .sc-pick input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}',
-      '@media (max-width:560px){#mq-sc .sc-arr{display:none}#mq-sc #sc-days .sc-day{flex-basis:64px}}',
+      '@media (max-width:560px){#mq-sc .sc-arr{display:none}#mq-sc #sc-days .sc-day{flex-basis:20%}}',
+      '@media (min-width:561px) and (max-width:900px){#mq-sc #sc-days .sc-day{flex-basis:calc(100% / 7)}}',
       '#mq-sc .sc-date{font:800 24px/1.15 "Big Shoulders Display",sans-serif;color:#fff;margin:14px 2px 0;letter-spacing:.2px}',
       '#mq-sc .sc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:0 10px;align-items:start}',
       '#mq-sc .sc-pre{display:flex;align-items:center;gap:12px}',
@@ -475,7 +477,7 @@
 
   function onClick(e){
     var t = e.target.closest('button,[data-open]'); if(!t || !root.contains(t)) return;
-    if(t.dataset.scroll){ var row = document.getElementById('sc-days'); if(row) row.scrollBy({ left: +t.dataset.scroll * row.clientWidth * 0.8, behavior: 'smooth' }); return; }
+    if(t.dataset.scroll){ var row = document.getElementById('sc-days'); if(row) row.scrollBy({ left: +t.dataset.scroll * row.clientWidth, behavior: 'smooth' }); return; }
     if(t.dataset.lg != null){ st.lg = +t.dataset.lg; st.open = null; st.sum = {}; load(); return; }
     if(t.dataset.mode){ st.mode = t.dataset.mode; st.open = null; load(); return; }
     if(t.dataset.day != null){ st.day = +t.dataset.day; st.open = null; st.sum = {}; load(); return; }
