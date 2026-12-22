@@ -252,3 +252,5 @@ A slate is three questions for ONE day, and every question must be about an even
 - Verified in Xcode iOS Simulator (iPhone 17e): strip under status bar, no blank bands, bottom bar fine, intro popup shows in app.
 - Real iPhone/App Store still needs a new build: run `npx cap sync ios`, then Xcode > Product > Archive > upload.
 - notify-results v48: Brevo first, Resend fallback; subject includes the date. Supabase MCP secret storage is paused: add secrets by hand in the dashboard. Old Brevo key deleted, "marqit2" active.
+
+- DEC 22 demo v2 (live, commit 3e21775): /?demo=creator shows the real Marqit logo x "YOUR LOGO" Creator and "Created by - Creator" on each question. Tall demo photo sent to owner.
