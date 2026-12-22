@@ -574,3 +574,68 @@
   try{ new MutationObserver(fix).observe(document.body, { childList: true, subtree: true }); }catch(e){}
   fix();
 })();
+
+/* v3aa (Dec 22): "Share my calls". Once all 3 picks are made (guest or signed in) a card sits right under the questions.
+ * One tap shares a text block that pastes cleanly into group chats and X: the 3 calls plus a link.
+ * Signed in: the player's own invite link (friends credited). Guest: ?ref=guest~calls (counted as share_guest). */
+(function(){
+  if(window.__mqShareCalls) return; window.__mqShareCalls = true;
+  var box = document.getElementById('daily-questions-container'); if(!box) return;
+  var el = null, uid = null, got = false;
+
+  function calls(){
+    var out = [];
+    [].forEach.call(document.querySelectorAll('.predict-card[data-question-id]'), function(c){
+      var side = c.classList.contains('pick-yes') ? 'YES' : (c.classList.contains('pick-no') ? 'NO' : null);
+      var q = c.querySelector('.ticket-q');
+      if(side && q) out.push({ side: side, q: q.textContent.replace(/\s+/g, ' ').trim() });
+    });
+    return out;
+  }
+  function day(){
+    try{ return new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'America/New_York' }); }catch(e){ return ''; }
+  }
+  function url(){ return location.origin + '/?ref=' + (uid ? uid + '~invite~calls' : 'guest~calls'); }
+  function text(list){
+    var t = 'My Marqit calls, ' + day() + '\n';
+    list.forEach(function(c){ t += (c.side === 'YES' ? '\uD83D\uDFE2 YES' : '\uD83D\uDD34 NO') + ' \u00B7 ' + c.q + '\n'; });
+    return t + 'Think I\u2019m wrong? Make your calls:';
+  }
+  function copy(s, btn){
+    var done = function(){ btn.textContent = 'Copied'; setTimeout(function(){ btn.textContent = 'Share my calls'; }, 2000); };
+    if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(s).then(done, function(){ window.prompt('Copy your calls', s); });
+    else window.prompt('Copy your calls', s);
+  }
+  function build(){
+    var s = document.createElement('section');
+    s.id = 'mq-sharecalls';
+    s.setAttribute('aria-label', 'Share my calls');
+    s.innerHTML = '<div class="sc-t"><h3>Share your calls</h3><p>Send them to the group chat. See who agrees.</p></div><button type="button" class="sc-b">Share my calls</button>';
+    var b = s.querySelector('.sc-b');
+    b.onclick = function(){
+      var list = calls(); if(!list.length) return;
+      try{ if(window.mqTrack) window.mqTrack('share_calls'); }catch(e){}
+      var tx = text(list), u = url();
+      if(navigator.share){
+        navigator.share({ title: 'My Marqit calls', text: tx, url: u }).catch(function(err){ if(!err || err.name !== 'AbortError') copy(tx + '\n' + u, b); });
+      }else copy(tx + '\n' + u, b);
+    };
+    return s;
+  }
+  function tick(){
+    var n = calls().length, want = n >= 3;
+    if(want && !el){ el = build(); box.parentNode.insertBefore(el, box.nextSibling); }
+    else if(!want && el){ el.remove(); el = null; }
+    else if(el && el.previousElementSibling !== box && box.nextSibling !== el){ box.parentNode.insertBefore(el, box.nextSibling); }
+  }
+  (function start(){
+    var sb = window.mqSb;
+    if(sb && sb.auth && !got){
+      got = true;
+      sb.auth.getSession().then(function(r){ uid = r && r.data && r.data.session && r.data.session.user ? r.data.session.user.id : null; }, function(){});
+      sb.auth.onAuthStateChange(function(_e, s){ uid = s && s.user ? s.user.id : null; });
+    }
+  })();
+  setInterval(function(){ if(!got && window.mqSb) { var s = window.mqSb; if(s.auth){ got = true; s.auth.getSession().then(function(r){ uid = r && r.data && r.data.session && r.data.session.user ? r.data.session.user.id : null; }, function(){}); s.auth.onAuthStateChange(function(_e, ss){ uid = ss && ss.user ? ss.user.id : null; }); } } tick(); }, 1000);
+  tick();
+})();
