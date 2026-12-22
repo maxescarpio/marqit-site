@@ -799,3 +799,30 @@
     share.parentNode.insertBefore(el, share.nextSibling);
   }, 1000);
 })();
+
+/* Profile header (Dec 22): cover banner, big picture overlapping it, camera button, pill actions */
+(function(){
+  if(window.__mqProfileHead) return; window.__mqProfileHead = true;
+  var $ = function(id){ return document.getElementById(id); };
+  var box = $('profile-modal'), av = $('profile-modal-avatar'), input = $('avatar-photo-input');
+  if(!box || !av || !input) return;
+  var head = box.firstElementChild;
+  var CAM = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.4h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.4"/></svg>';
+  function el(tag, cls, html){ var e = document.createElement(tag); e.className = cls; if(html) e.innerHTML = html; if(tag === 'button') e.type = 'button'; return e; }
+  box.classList.add('mq-pf');
+  var cover = el('div', 'mq-pf-cover'); box.insertBefore(cover, head);
+  var cam = el('button', 'mq-pf-cam', CAM); cam.setAttribute('aria-label', 'Change profile picture');
+  av.parentNode.insertBefore(cam, av.nextSibling);
+  var acts = el('div', 'mq-pf-acts'), edit = el('button', 'mq-pf-btn main', 'Edit profile'), share = el('button', 'mq-pf-btn', 'Share profile');
+  acts.appendChild(edit); acts.appendChild(share); box.insertBefore(acts, head.nextSibling);
+  var msg = $('avatar-photo-msg'); if(msg){ msg.classList.add('mq-pf-msg'); box.insertBefore(msg, acts.nextSibling); }
+  cam.onclick = av.onclick = function(){ input.click(); };
+  edit.onclick = function(){ var d = box.querySelector('details.pm-settings'); if(d){ d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'start' }); } };
+  share.onclick = function(){
+    var link = ($('profile-record-link') || {}).value || 'https://playmarqit.com';
+    if(navigator.share){ navigator.share({ title: 'My Marqit record', url: link }).catch(function(){}); return; }
+    navigator.clipboard.writeText(link).then(function(){ share.textContent = 'Link copied'; setTimeout(function(){ share.textContent = 'Share profile'; }, 2000); }, function(){ var c = $('copy-record-link-btn'); if(c) c.click(); });
+  };
+  function tint(){ var c = av.style.backgroundColor; if(c) cover.style.setProperty('--pf', c); }
+  new MutationObserver(tint).observe(av, { attributes: true, attributeFilter: ['style'] }); tint();
+})();

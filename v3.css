@@ -685,3 +685,20 @@ html body .predict-card .ticket-foot,html body .ticket-foot{display:flex;flex-wr
 html body .ticket-foot .foot-left{flex:0 0 auto !important;max-width:100%;overflow:visible !important;flex-wrap:wrap}
 html body .ticket-foot .foot-count{flex:0 0 auto !important;white-space:nowrap !important;overflow:visible !important;text-overflow:clip !important;max-width:none !important;width:auto !important;min-width:max-content}
 html body .ticket-foot .foot-latest{margin-left:0 !important;white-space:nowrap}
+
+/* v3ah (Dec 22): profile header like a social profile: cover, overlapping picture, pill buttons */
+html body #profile-modal-backdrop #profile-modal.mq-pf > .mq-pf-cover{--pf:#2f6b4f;order:-2;flex:0 0 auto;height:128px;margin:0;border-radius:16px 16px 0 0;background:radial-gradient(120% 140% at 85% 0%,rgba(255,255,255,.22),transparent 55%),repeating-linear-gradient(135deg,rgba(255,255,255,.06) 0 2px,transparent 2px 14px),linear-gradient(135deg,var(--pf),#171a1f 130%)}
+html body #profile-modal-backdrop #profile-modal.mq-pf > div:first-of-type + div{order:-1;position:relative;display:flex !important;flex-direction:row !important;align-items:flex-start !important;justify-content:space-between !important;margin:-60px 0 0 !important;padding:0 16px !important;border:0 !important}
+html body #profile-modal-backdrop #profile-modal.mq-pf > div:first-of-type + div > div:first-child{position:relative;display:flex !important;flex-direction:column !important;align-items:flex-start !important;text-align:left !important;gap:10px !important;min-width:0}
+html body #profile-modal-backdrop #profile-modal.mq-pf #profile-modal-avatar{width:120px !important;height:120px !important;font-size:54px !important;margin:0 !important;border:5px solid #14161b !important;box-shadow:none !important;cursor:pointer;box-sizing:border-box}
+html body #profile-modal-backdrop #profile-modal.mq-pf .mq-pf-cam{position:absolute;left:84px;top:82px;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;padding:0;margin:0;background:#262a33;color:#fff;border:3px solid #14161b;cursor:pointer;z-index:4}
+html body #profile-modal-backdrop #profile-modal.mq-pf #profile-modal-username{font-size:34px !important;line-height:1.05 !important;overflow-wrap:anywhere}
+html body #profile-modal-backdrop #profile-modal.mq-pf #profile-modal-close{position:relative;top:-60px;margin:0;width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.4) !important;color:#fff !important;flex:none}
+html body #profile-modal-backdrop #profile-modal.mq-pf > .mq-pf-acts{order:0;display:flex;gap:10px;margin:22px 16px 0}
+html body #profile-modal-backdrop #profile-modal.mq-pf .mq-pf-btn{flex:1;min-height:44px;border-radius:100px;border:1.5px solid #4a505c;background:none;color:#fff;font:700 15px 'Barlow',sans-serif;cursor:pointer;margin:0}
+html body #profile-modal-backdrop #profile-modal.mq-pf .mq-pf-btn.main{background:#58C494;border-color:#58C494;color:#0d1a13}
+html body #profile-modal-backdrop #profile-modal.mq-pf > .mq-pf-msg{order:0;margin:8px 16px 0 !important}
+html body #profile-modal-backdrop #profile-modal.mq-pf > .mq-pf-msg:empty{display:none}
+html body #profile-modal-backdrop #profile-modal.mq-pf #profile-modal-stats{grid-template-columns:repeat(auto-fit,minmax(78px,1fr)) !important;gap:0 !important;margin:18px 0 0 !important;background:#171a1f !important;border:1px solid #2a2e37 !important;border-radius:14px !important;overflow:hidden}
+html body #profile-modal-backdrop #profile-modal.mq-pf #profile-modal-stats > div{background:none !important;border:0 !important;border-radius:0 !important;padding:14px 8px !important;text-align:center;align-items:center;min-width:0}
+html body #profile-modal-backdrop #profile-modal.mq-pf #profile-modal-stats > div.mq-v2-gone{display:none !important}
