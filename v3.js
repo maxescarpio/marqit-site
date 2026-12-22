@@ -580,6 +580,13 @@
   if(window.__mqSlateHost) return; window.__mqSlateHost = true;
   var box = document.getElementById('daily-questions-container'); if(!box) return;
   var el = null, host = undefined, asked = false;
+  /* v3ae: ?demo=creator shows a sample "Marqit x Creator" header, only for people who open that link. No data is read or written. */
+  var demo = /[?&]demo=creator(&|$)/.test(location.search);
+  function demoCard(){
+    var d = document.createElement('div'); d.id = 'mq-collab';
+    d.innerHTML = '<div class="mq-co-logo">YOUR<br>LOGO</div><div class="mq-co-txt"><b>Marqit <i>\u00d7</i> Creator</b><span>All 3 of today\u2019s questions, picked by @creator</span></div>';
+    return d;
+  }
   function today(){
     try{ var p = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); return p; }catch(e){ return null; }
   }
@@ -590,6 +597,11 @@
   }
   function safeUrl(u){ return /^https:\/\//i.test(u || '') ? u : null; }
   function tick(){
+    if(demo){
+      if(!el) el = demoCard();
+      if(el.nextSibling !== box || el.parentNode !== box.parentNode) box.parentNode.insertBefore(el, box);
+      return;
+    }
     ask();
     if(!host){ if(el){ el.remove(); el = null; } return; }
     if(!el){

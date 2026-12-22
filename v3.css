@@ -628,3 +628,11 @@ html body .evp .cmp-v.win{color:#58C494 !important}
 #mq-slatehost span{font:500 14px/1.2 'Barlow',sans-serif;color:#7b818c}
 #mq-slatehost b,#mq-slatehost a{font:700 22px/1.1 'Big Shoulders Display',sans-serif;color:#fff;text-decoration:none;letter-spacing:.2px;min-width:0;overflow-wrap:anywhere}
 #mq-slatehost a{color:#58C494}
+
+/* v3ae: creator collab header (demo link only for now) */
+#mq-collab{display:flex;align-items:center;gap:14px;margin:0 0 12px;padding:14px 16px;background:#1D2026;border:1px solid #58C494;border-radius:14px;box-sizing:border-box;max-width:100%}
+#mq-collab .mq-co-logo{flex:0 0 58px;height:58px;border-radius:50%;border:2px dashed #7b818c;display:flex;align-items:center;justify-content:center;text-align:center;font:700 12px/1.05 'Big Shoulders Display',sans-serif;color:#7b818c;letter-spacing:.6px}
+#mq-collab .mq-co-txt{display:flex;flex-direction:column;gap:4px;min-width:0}
+#mq-collab b{font:800 28px/1 'Big Shoulders Display',sans-serif;color:#fff;letter-spacing:.3px}
+#mq-collab b i{font-style:normal;color:#58C494}
+#mq-collab span{font:500 14px/1.25 'Barlow',sans-serif;color:#9aa0ab}
