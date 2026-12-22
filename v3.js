@@ -575,6 +575,59 @@
   fix();
 })();
 
+/* v3ab (Dec 22): "Share my score" on the results sheet. Reads the player's latest settled day straight from the database
+ * (own predictions + resolved questions), so it does not depend on how the sheet was drawn. Text pastes into chats and X. */
+(function(){
+  if(window.__mqShareScore) return; window.__mqShareScore = true;
+  function esc(s){ return String(s == null ? '' : s); }
+  function load(){
+    var sb = window.mqSb; if(!sb || !sb.auth) return Promise.resolve(null);
+    return sb.auth.getSession().then(function(r){
+      var s = r && r.data && r.data.session; if(!s) return null;
+      var uid = s.user.id;
+      return sb.from('predictions').select('question_id,choice,created_at').eq('user_id', uid).order('created_at', { ascending: false }).limit(12).then(function(p){
+        var rows = (p && p.data) || []; if(!rows.length) return null;
+        return sb.from('daily_questions').select('id,question_date,question_text,resolved,correct_answer,voided').in('id', rows.map(function(x){ return x.question_id; })).then(function(q){
+          var qs = (q && q.data) || [], by = {};
+          qs.forEach(function(x){ by[x.id] = x; });
+          var days = {};
+          rows.forEach(function(x){ var d = by[x.question_id]; if(d && d.resolved && !d.voided && d.correct_answer){ (days[d.question_date] = days[d.question_date] || []).push({ ok: String(x.choice).toLowerCase() === String(d.correct_answer).toLowerCase(), q: d.question_text }); } });
+          var keys = Object.keys(days).sort(); if(!keys.length) return null;
+          var date = keys[keys.length - 1];
+          return { uid: uid, date: date, list: days[date] };
+        });
+      });
+    }, function(){ return null; });
+  }
+  function dayLabel(d){
+    try{ var p = d.split('-'); return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2], 12)).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' }); }catch(e){ return d; }
+  }
+  function add(sheet){
+    if(sheet.querySelector('#mq-sharescore')) return;
+    var go = sheet.querySelector('#results-go'); if(!go) return;
+    var b = document.createElement('button'); b.type = 'button'; b.id = 'mq-sharescore'; b.textContent = 'Share my score'; b.hidden = true;
+    go.parentNode.insertBefore(b, go);
+    var data = null;
+    load().then(function(d){ if(d && d.list.length){ data = d; b.hidden = false; } });
+    b.onclick = function(){
+      if(!data) return;
+      try{ if(window.mqTrack) window.mqTrack('share_score'); }catch(e){}
+      var right = data.list.filter(function(x){ return x.ok; }).length;
+      var t = 'Marqit ' + dayLabel(data.date) + ': ' + right + '/' + data.list.length + '\n';
+      data.list.forEach(function(x){ t += (x.ok ? '\uD83D\uDFE9 ' : '\uD83D\uDFE5 ') + esc(x.q).replace(/\s+/g, ' ').trim() + '\n'; });
+      t += 'Beat my score:';
+      var u = location.origin + '/?ref=' + data.uid + '~invite~score';
+      if(navigator.share){ navigator.share({ title: 'My Marqit score', text: t, url: u }).catch(function(err){ if(!err || err.name !== 'AbortError') cp(t + '\n' + u); }); }
+      else cp(t + '\n' + u);
+      function cp(s){ if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(s).then(function(){ b.textContent = 'Copied'; setTimeout(function(){ b.textContent = 'Share my score'; }, 2000); }, function(){ window.prompt('Copy your score', s); }); else window.prompt('Copy your score', s); }
+    };
+  }
+  setInterval(function(){
+    var s = document.getElementById('results-sheet');
+    if(s && !s.hidden) add(s);
+  }, 700);
+})();
+
 /* v3aa (Dec 22): "Share my calls". Once all 3 picks are made (guest or signed in) a card sits right under the questions.
  * One tap shares a text block that pastes cleanly into group chats and X: the 3 calls plus a link.
  * Signed in: the player's own invite link (friends credited). Guest: ?ref=guest~calls (counted as share_guest). */

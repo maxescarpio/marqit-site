@@ -612,3 +612,7 @@ html body .evp .cmp-v.win{color:#58C494 !important}
 #mq-sharecalls p{margin:0;font:500 14px/1.35 'Barlow',sans-serif;color:#7b818c}
 #mq-sharecalls .sc-b{flex:0 0 auto;min-height:44px;padding:0 18px;border:0;border-radius:10px;background:#3E9B5F;color:#fff;font:700 16px/1 'Barlow',sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
 @media (max-width:380px){#mq-sharecalls{flex-direction:column;align-items:stretch}#mq-sharecalls .sc-b{width:100%}}
+
+/* v3ab: Share my score button on the results sheet */
+#mq-sharescore{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin:0 0 10px;padding:0 16px;box-sizing:border-box;background:transparent;border:1px solid #3E9B5F;border-radius:12px;color:#58C494;font:700 17px/1 'Barlow',sans-serif;cursor:pointer}
+#mq-sharescore[hidden]{display:none}
