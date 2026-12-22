@@ -575,3 +575,20 @@ html body #mq-sc .sc-det{overflow-x:hidden !important}
 html body #mq-sc .sc-det table{width:100%;table-layout:fixed}
 html body #mq-sc .sc-det td,html body #mq-sc .sc-det th{overflow:hidden;text-overflow:ellipsis}
 html body img,html body video,html body svg{max-width:100%}
+
+/* v3z7: game popup, ESPN-style: compact scoreboard header + only the stats that matter, fits one screen */
+html body .evp-bar{display:none !important}
+html body .evp{padding:0 16px 14px !important;overflow-y:auto !important}
+html body .evp-kicker{margin-top:16px !important;font-size:11px !important;letter-spacing:.1em !important;color:#7b818c !important;text-transform:uppercase}
+html body .evp .gh{background:none !important;border:0 !important;border-bottom:1px solid #2C2F37 !important;border-radius:0 !important;padding:12px 0 14px !important;margin:6px 0 0 !important}
+html body .evp .gh-abbr{font-size:34px !important;border-bottom:0 !important;padding-bottom:0 !important}
+html body .evp .gh-name{font-size:13px !important;color:#A8ABB3 !important;font-weight:600 !important}
+html body .evp .gh-at{color:#7b818c !important;font-size:12px !important}
+html body .evp .gh-status{display:block !important;background:none !important;padding:10px 0 0 !important;margin:0 !important;border-radius:0 !important;color:#fff !important;font:700 15px 'Barlow',sans-serif !important;letter-spacing:0 !important;text-align:left !important}
+html body .evp .evp-desc{display:none !important}
+html body .evp .kp-head{color:#7b818c !important;font:700 11px 'Barlow',sans-serif !important;letter-spacing:.1em;text-transform:uppercase;margin:14px 0 4px !important}
+html body .evp .kp-ph{display:none !important}
+html body .evp .kp-row{padding:8px 0 !important}
+html body .evp .cmp-row{padding:7px 0 !important}
+html body .evp .cmp-row:nth-child(2),html body .evp .cmp-row:nth-child(5),html body .evp .cmp-row:nth-child(n+7){display:none !important}
+html body .evp .cmp-bars{display:none !important}
