@@ -1,5 +1,5 @@
 // Sign up after you play (owner, Dec 17). Signed-out visitors see this once they have
-// picked all three calls. It only presses the site's own sign-in buttons.
+// submitted all three calls. It only presses the site's own sign-in buttons.
 // Apple shows only where auth.js says it works.
 (function(){
   var SEEN = 'mq_welcome_seen';
@@ -33,16 +33,16 @@
     el.querySelector('.w-email').addEventListener('click', function(e){ e.stopPropagation(); close(); press('nav-signup-btn'); });
     el.querySelector('.w-guest').addEventListener('click', close);
   }
-  var seen = false;
-  function check(){
-    if(seen) return;
-    var done = [].some.call(document.querySelectorAll('span, div'), function(e){
-      return !e.children.length && e.textContent.trim() === '3 of 3 picked';
-    });
-    if(!done) return;
-    seen = true; mo.disconnect(); setTimeout(show, 700);
-  }
-  var mo = new MutationObserver(check);
-  mo.observe(document.body, { childList: true, subtree: true, characterData: true });
-  check();
+  // Only after Submit has saved the picks. Showing it at "3 of 3 picked" covered the
+  // Submit button, and visitors left without their picks ever being saved.
+  var sent = false;
+  var mo = new MutationObserver(function(){
+    if(!sent || !document.getElementById('guest-signup-btn')) return; // "Your calls are in"
+    mo.disconnect(); setTimeout(show, 1500);
+  });
+  document.addEventListener('click', function(e){
+    var b = e.target && e.target.closest && e.target.closest('#guest-submit-btn');
+    if(b && b.classList.contains('is-ready')) sent = true;
+  }, true);
+  mo.observe(document.body, { childList: true, subtree: true });
 })();
