@@ -381,7 +381,7 @@
 
   function renderScores(){
     var evs = (st.data && st.data.events) || [];
-    var h = days() + filters() + '<h2 class="sc-date">' + (st.day === 0 ? 'Today, ' : '') + esc(longDay(st.day)) + '</h2>';
+    var h = days() + filters() + '<div class="sc-date" role="heading" aria-level="2">' + (st.day === 0 ? 'Today, ' : '') + esc(longDay(st.day)) + '</div>';
     var list = evs.filter(function(ev){
       if(st.filter === 'live') return isLive(ev);
       if(st.filter === 'close') return isClose(ev);
