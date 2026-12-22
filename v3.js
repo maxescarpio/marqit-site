@@ -264,23 +264,48 @@
   function openUser(info){
     var old = $('mq-us'); if(old) old.remove();
     var o = document.createElement('div'); o.id = 'mq-us'; o.className = 'mq-us';
-    o.innerHTML = '<div class="mq-us-c"><div class="mq-us-h"><div class="mq-us-av" id="mq-us-av">' + esc((info.name || '?').charAt(0).toUpperCase()) + '</div><div class="mq-us-n">' + esc(info.name) + '</div></div><div id="mq-us-rows">' + row('Rank', info.rank ? '#' + info.rank : '') + row('Points', info.pts) + row('Streak', info.streak) + '</div></div>';
+    var ini = esc((info.name || '?').charAt(0).toUpperCase());
+    o.innerHTML = '<div class="mq-us-c" role="dialog" aria-modal="true" aria-label="Player"><button type="button" class="mq-us-x" aria-label="Close">&times;</button>' +
+      '<div class="mq-us-h"><div class="mq-us-av" id="mq-us-av">' + ini + '</div><div><div class="mq-us-n">' + esc(info.name) + '</div><div class="mq-us-sub" id="mq-us-sub"></div></div></div>' +
+      '<div class="mq-us-grid" id="mq-us-grid">' +
+        '<div><b>' + esc(info.rank || '-') + '</b><span>Rank</span></div>' +
+        '<div><b>' + esc(info.pts || '-') + '</b><span>Points</span></div>' +
+        '<div><b>' + esc((info.streak || '-').replace(/[^\d]/g, '') || '-') + '</b><span>Streak</span></div>' +
+        '<div><b id="mq-us-ach">-</b><span>Badges</span></div>' +
+      '</div><div id="mq-us-rows"></div><div class="mq-us-act" id="mq-us-act"></div></div>';
     if(info.bg) o.querySelector('#mq-us-av').style.background = info.bg;
     document.body.appendChild(o);
-    o.addEventListener('click', function(e){ if(e.target === o) o.remove(); });
+    function close(){ o.remove(); }
+    o.addEventListener('click', function(e){ if(e.target === o || e.target.closest('.mq-us-x')) close(); });
     var s = window.mqSb; if(!s) return;
-    var q = s.from('profiles').select('id,username,state,created_at,favorite_category').limit(1);
+    var q = s.from('profiles').select('id,username,state,created_at,favorite_category,avatar_color,avatar_emoji').limit(1);
     q = info.uid ? q.eq('id', info.uid) : q.eq('username', info.name);
     q.then(function(r){
       var p = r && r.data && r.data[0]; var box = $('mq-us-rows'); if(!p || !box) return;
+      var av = $('mq-us-av');
+      if(av){ if(p.avatar_color) av.style.background = p.avatar_color; if(p.avatar_emoji) av.textContent = p.avatar_emoji; }
       var since = p.created_at ? new Date(p.created_at).toLocaleDateString('en-US', { month: 'short', year: 'numeric' }) : '';
-      var fav = p.favorite_category === 'sports' ? 'Sports' : (p.favorite_category === 'pop_culture' ? 'Pop culture' : ''); box.innerHTML += row('Playing since', since) + row('Favorite', fav);
-      var card = box.parentNode; if(card.querySelector('.mq-us-b')) return;
-      var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'mq-us-b'; btn.textContent = 'Add buddy'; card.appendChild(btn);
+      var fav = p.favorite_category === 'sports' ? 'Sports' : (p.favorite_category === 'pop_culture' ? 'Pop culture' : '');
+      var sub = $('mq-us-sub'); if(sub) sub.textContent = [p.state, since ? 'Since ' + since : ''].filter(Boolean).join(' \u00b7 ');
+      box.innerHTML = row('Favorite', fav);
+      s.from('streaks').select('current_streak,longest_streak,total_points,golden_stars').eq('user_id', p.id).limit(1).then(function(sr){
+        var st = sr && sr.data && sr.data[0]; var b2 = $('mq-us-rows'); if(!st || !b2) return;
+        var g = $('mq-us-grid');
+        if(g){ var bs = g.querySelectorAll('b'); if(bs[1] && (bs[1].textContent === '-')) bs[1].textContent = String(st.total_points); if(bs[2] && bs[2].textContent === '-') bs[2].textContent = String(st.current_streak); }
+        b2.innerHTML += row('Best streak', st.longest_streak != null ? st.longest_streak + ' days' : '') + row('Golden stars', st.golden_stars ? String(st.golden_stars) : '');
+      }, function(){});
+      s.from('user_achievements').select('achievement_key').eq('user_id', p.id).then(function(ar){
+        var n = ar && ar.data ? ar.data.length : 0; var e = $('mq-us-ach'); if(e) e.textContent = String(n);
+      }, function(){});
+      var act = $('mq-us-act'); if(!act || act.querySelector('.mq-us-b')) return;
+      var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'mq-us-b'; btn.textContent = 'Ask to be buddies'; act.appendChild(btn);
       s.auth.getSession().then(function(sr){
         var me = sr && sr.data && sr.data.session ? sr.data.session.user.id : null;
-        if(!me){ btn.textContent = 'Log in to add buddy'; btn.onclick = function(){ var o2 = $('mq-us'); if(o2) o2.remove(); var lb = $('nav-login-btn'); if(lb) lb.click(); }; return; }
+        if(!me){ btn.textContent = 'Log in to add buddies'; btn.onclick = function(){ close(); var lb = $('nav-login-btn'); if(lb) lb.click(); }; return; }
         if(me === p.id){ btn.remove(); return; }
+        s.from('buddies').select('buddy_id').eq('user_id', me).eq('buddy_id', p.id).limit(1).then(function(br){
+          if(br && br.data && br.data.length){ btn.textContent = 'Already buddies'; btn.disabled = true; }
+        }, function(){});
         btn.onclick = function(){
           btn.disabled = true; btn.textContent = 'Sending...';
           s.from('buddy_requests').insert({ from_user_id: me, to_user_id: p.id, status: 'pending' }).then(function(res){
@@ -407,4 +432,49 @@
       else window.prompt('Copy your invite link', url);
     }, function(){});
   }, true);
+})();
+
+/* v3y: pop-up when someone is waiting on you (buddy / rival / group requests) */
+(function(){
+  if(window.__mqReqPop) return; window.__mqReqPop = true;
+  var $ = function(i){ return document.getElementById(i); };
+  function signedIn(){ var s = $('nav-signed-in'); return !!s && s.style.display !== 'none'; }
+  function busy(){ return !!document.querySelector('#mq-pp,#mq-ht,#mq-us,#mq-notif-sheet,#mq-welcome,.mq-pp'); }
+  function esc(t){ var d = document.createElement('div'); d.textContent = t == null ? '' : String(t); return d.innerHTML; }
+  var shown = false;
+  function check(){
+    var s = window.mqSb; if(!s || shown) return;
+    s.auth.getSession().then(function(r){
+      var ses = r && r.data && r.data.session; if(!ses) return;
+      s.from('buddy_requests').select('id, profiles!buddy_requests_from_user_id_fkey(username)').eq('to_user_id', ses.user.id).eq('status', 'pending').then(function(res){
+        var rows = res && res.data || []; if(!rows.length || shown) return;
+        try{ var k = 'mq_reqpop_' + rows[0].id; if(sessionStorage.getItem(k)) return; sessionStorage.setItem(k, '1'); }catch(e){}
+        shown = true; show(rows, s);
+      }, function(){});
+    }, function(){});
+  }
+  function show(rows, s){
+    var o = document.createElement('div'); o.id = 'mq-reqpop'; o.className = 'mq-pp';
+    var i = 0;
+    function paint(){
+      var r = rows[i], nm = (r.profiles && r.profiles.username) || 'Someone';
+      o.innerHTML = '<div class="mq-pp-c" role="dialog" aria-modal="true" style="position:relative"><button type="button" class="mq-rq-x" aria-label="Close">&times;</button><div class="mq-pp-k">Buddy request</div><div class="mq-pp-t">' + esc(nm) + ' wants to be your buddy</div><div class="mq-rq-row"><button type="button" class="mq-pp-b" data-a="yes">Approve</button><button type="button" class="mq-rq-no" data-a="no">Decline</button></div></div>';
+    }
+    function next(){ i++; if(i >= rows.length){ o.remove(); var l = window.loadPendingRequests; if(typeof l === 'function') try{ l(); }catch(e){} return; } paint(); }
+    o.addEventListener('click', function(e){
+      if(e.target === o || e.target.closest('.mq-rq-x')){ o.remove(); return; }
+      var b = e.target.closest('button[data-a]'); if(!b) return;
+      b.disabled = true;
+      var id = rows[i].id;
+      var p = b.getAttribute('data-a') === 'yes' ? s.rpc('accept_buddy_request', { p_request_id: id }) : s.from('buddy_requests').update({ status: 'declined' }).eq('id', id);
+      p.then(function(){ next(); }, function(){ next(); });
+    });
+    paint(); document.body.appendChild(o);
+  }
+  var tries = 0;
+  (function t(){
+    if(!signedIn() || !window.mqSb){ if(++tries < 90) setTimeout(t, 1000); return; }
+    if(busy()){ if(++tries < 90) setTimeout(t, 1500); return; }
+    setTimeout(function(){ if(busy()){ shown = false; tries++; setTimeout(t, 2000); } else check(); }, 2500);
+  })();
 })();

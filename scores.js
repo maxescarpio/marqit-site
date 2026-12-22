@@ -95,13 +95,22 @@
       '#mq-sc .sc-f{gap:18px;padding:0 2px 8px}',
       '#mq-sc .sc-star{display:none!important}',
       '#mq-sc .sc-sec{color:#9097A3;letter-spacing:.08em;margin:18px 2px 6px}',
-      '#mq-sc .sc-chip,#mq-sc .sc-day{background:#1D2026!important;border:1px solid #2C2F37!important;border-radius:999px!important;padding:7px 14px!important;color:#A8ABB3!important;min-width:0!important}',
-      '#mq-sc .sc-chip{font-size:14px!important;margin-right:8px!important}',
-      '#mq-sc .sc-day{margin-right:8px!important;font-size:11px!important;text-transform:uppercase;letter-spacing:.04em;padding:6px 12px!important}',
-      '#mq-sc .sc-day b{font-size:16px!important;color:#E4E6EA!important}',
-      '#mq-sc .sc-chip.on,#mq-sc .sc-day.on{background:#2C2F37!important;border-color:#fff!important;color:#fff!important}',
-      '#mq-sc .sc-day.on b{color:#fff!important}',
-      '#mq-sc .sc-game{background:#1D2026!important;border:1px solid #2C2F37!important;border-radius:12px!important;margin-bottom:10px!important}',
+      '#mq-sc .sc-det{max-height:300px;overflow-y:auto;-webkit-overflow-scrolling:touch;border-top:1px solid #2C2F37}',
+      '#mq-sc .sc-det .sc-empty{padding:14px}',
+      '#mq-sc .sc-t .lg b{display:none!important}',
+      '#mq-sc .sc-t .lg.nologo b{display:block!important}',
+      '#mq-sc #sc-lg{gap:22px!important;border-bottom:1px solid #2C2F37;padding:0!important;margin-bottom:0}',
+      '#mq-sc .sc-chip{flex:none;background:none!important;border:0!important;border-radius:0!important;border-bottom:2px solid transparent!important;margin:0!important;padding:10px 0 9px!important;font:700 15px "Barlow",sans-serif!important;color:#7b818c!important}',
+      '#mq-sc .sc-chip.on{color:#fff!important;border-bottom-color:#F6C430!important}',
+      '#mq-sc #sc-days{display:grid!important;grid-template-columns:repeat(7,1fr);gap:0!important;overflow:visible!important;padding:0!important;margin:0 0 6px;border-bottom:1px solid #2C2F37}',
+      '#mq-sc #sc-days .sc-day{flex:none;min-width:0!important;width:auto;background:none!important;border:0!important;border-radius:0!important;border-bottom:2px solid transparent!important;margin:0!important;padding:8px 0 7px!important;font:700 10.5px/1.2 "Barlow",sans-serif!important;letter-spacing:.06em;text-transform:uppercase;color:#7b818c!important;text-align:center}',
+      '#mq-sc #sc-days .sc-day b{display:block;font:800 18px/1.2 "Big Shoulders Display",sans-serif!important;color:#C9CCD2!important;letter-spacing:0}',
+      '#mq-sc #sc-days .sc-day.on{border-bottom-color:#F6C430!important;color:#fff!important}',
+      '#mq-sc #sc-days .sc-day.on b{color:#fff!important}',
+      '#mq-sc .sc-game{background:#1D2026!important;border:1px solid #2C2F37!important;border-radius:10px!important;margin-bottom:10px!important}',
+      '#mq-sc .sc-tabs{gap:22px!important;border-bottom:1px solid #2C2F37;padding:0 14px}',
+      '#mq-sc .sc-tab{flex:none!important;background:none!important;border:0!important;border-radius:0!important;border-bottom:2px solid transparent!important;padding:10px 0 9px!important;color:#7b818c!important;font:700 14px "Barlow",sans-serif!important}',
+      '#mq-sc .sc-tab.on{background:none!important;color:#fff!important;border-bottom-color:#F6C430!important}',
       '#mq-sc .sc-link{background:none;border:0;border-bottom:2px solid transparent;color:#7b818c;font:700 14px "Barlow",sans-serif;padding:4px 0;margin:0;cursor:pointer;flex:none}',
       '#mq-sc .sc-link.on{color:#fff;border-bottom-color:#3E9B5F}',
       '#mq-sc .sc-row{padding-bottom:8px}'
@@ -123,7 +132,7 @@
   }
   function days(){
     var out = '<div class="sc-row" id="sc-days">', names = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-    for(var n = -3; n <= 7; n++){
+    for(var n = -2; n <= 4; n++){
       var d = dayDate(n);
       out += '<button class="sc-day' + (n === st.day ? ' on' : '') + '" data-day="' + n + '">' + (n === 0 ? 'Today' : names[d.getDay()]) + '<b>' + d.getDate() + '</b></button>';
     }
@@ -164,9 +173,9 @@
     var lose = final && t.winner === false;
     var starOn = favs.indexOf(tm.id) > -1;
     var col = tcol(t), initials = esc(tm.abbreviation || '');
-    var img = tm.logo ? '<img src="' + esc(logoUrl(tm.logo)) + '" alt="" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=\'' + esc(tm.logo) + '\'}else{this.remove()}">' : '';
+    var img = tm.logo ? '<img src="' + esc(logoUrl(tm.logo)) + '" alt="" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=\'' + esc(tm.logo) + '\'}else{this.parentNode.classList.add(\'nologo\');this.remove()}">' : '';
     return '<div class="sc-t' + (lose ? ' lose' : '') + '" style="--tc:' + col + '">' +
-      '<span class="lg" style="background:' + col + '33"><b>' + initials + '</b>' + img + '</span>' +
+      '<span class="lg' + (tm.logo ? '' : ' nologo') + '" style="background:' + col + '33"><b>' + initials + '</b>' + img + '</span>' +
       '<span class="n"><span class="nm">' + esc(tm.displayName || tm.shortDisplayName || '') + '</span>' + (hasBall(c, tm) ? BALL : '') + '<span class="r">' + esc(rec) + '</span></span>' +
       '<button class="sc-star' + (starOn ? ' on' : '') + '" data-fav="' + esc(tm.id) + '" aria-label="Follow team">' + (starOn ? '\u2605' : '\u2606') + '</button>' +
       '<span class="s">' + esc(t.score != null && (ev_state(c) !== 'pre') ? t.score : '') + '</span></div>';
@@ -384,6 +393,7 @@
   function paint(keepScroll){
     if(!root) return;
     var y = window.scrollY;
+    ['sched-title','sched-chips','sched-days','sched-list'].forEach(function(id){ var e = document.getElementById(id); if(e) e.style.setProperty('display','none','important'); });
     root.innerHTML = head() + (st.mode === 'stand' ? filters() + renderStand() : renderScores());
     if(keepScroll) window.scrollTo(0, y);
   }

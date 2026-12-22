@@ -7913,7 +7913,7 @@
 
     const profMap = {};
     (profiles || []).forEach(function(p){ profMap[p.id] = p; });
-    const visibleRanked = ranked.filter(function(r){ return !!profMap[r.user_id]; }).slice(0, 5);
+    const visibleRanked = ranked.filter(function(r){ return !!profMap[r.user_id]; }).slice(0, 10);
 
     if(visibleRanked.length === 0){
       el.innerHTML = '<div class="brow"><span>No correct calls yet.</span></div>';
@@ -8302,7 +8302,7 @@
 
     // Top 5 chosen in the database (state_top_players) instead of downloading
     // everyone in the state and sorting here.
-    const { data: topPlayers, error: stateErr } = await sb.rpc('state_top_players', { p_state: myState, p_limit: 5 });
+    const { data: topPlayers, error: stateErr } = await sb.rpc('state_top_players', { p_state: myState, p_limit: 10 });
     if(stateErr){
       rowsEl.innerHTML = '<div class="brow"><span>Leaderboard unavailable right now.</span></div>';
       return;

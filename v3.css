@@ -489,3 +489,46 @@ html body #mq-push-ask .mq-push-text span,html body #mq-push-ask span{font-size:
 html body #mq-push-ask .mq-push-yes{padding:8px 10px !important;font-size:13px !important;border-radius:8px !important}
 html body #mq-push-ask .mq-push-no{font-size:11.5px !important}
 @media(min-width:900px){html body #mq-push-ask{bottom:24px !important;right:24px !important}}
+
+/* v3y: player popup, never cut off, always an X */
+html body .mq-us{align-items:center!important;padding:16px;overflow-y:auto}
+html body .mq-us-c{position:relative;max-height:calc(100dvh - 32px);overflow-y:auto;border:1px solid #2a2e37;border-radius:16px;padding:22px 18px 20px}
+.mq-us-x{position:absolute;top:8px;right:8px;width:38px;height:38px;border:0;border-radius:50%;background:#22252c;color:#fff;font-size:24px;line-height:1;cursor:pointer}
+.mq-us-h{padding-right:40px}
+.mq-us-av{width:72px!important;height:72px!important;font-size:34px!important;border:3px solid #3E9B5F}
+.mq-us-n{word-break:break-word}
+.mq-us-sub{margin-top:4px;font-size:13px;color:#7d828d;font-weight:600}
+.mq-us-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:2px 0 10px}
+.mq-us-grid>div{background:#1D2026;border:1px solid #2C2F37;border-radius:10px;padding:10px 4px;text-align:center}
+.mq-us-grid b{display:block;font:800 24px/1 'Big Shoulders Display',sans-serif;color:#fff}
+.mq-us-grid span{display:block;margin-top:4px;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7d828d}
+.mq-us-b{margin-top:10px}
+
+.mq-rq-x{position:absolute;top:8px;right:8px;width:36px;height:36px;border:0;border-radius:50%;background:#22252c;color:#fff;font-size:22px;line-height:1;cursor:pointer}
+.mq-rq-row{display:flex;gap:10px;margin-top:16px}
+.mq-rq-row button{flex:1;margin:0}
+.mq-rq-no{border:1px solid #2C2F37;background:none;color:#C3C7D0;border-radius:10px;padding:13px;font:700 15px 'Barlow',sans-serif;cursor:pointer}
+/* waiting-on-you card: sits above everything, clear of the floating nav */
+html body #pending-requests-card{position:relative;z-index:30;margin-bottom:120px!important}
+html body #pending-requests-card button{min-height:40px;padding:8px 16px!important;touch-action:manipulation}
+/* nothing hides under the floating bottom nav */
+html body .page{padding-bottom:max(110px,calc(env(safe-area-inset-bottom) + 100px))}
+html body #profile-modal,html body #profile-modal-backdrop{scroll-padding-bottom:120px}
+html body #profile-modal{padding-bottom:calc(120px + env(safe-area-inset-bottom))!important}
+
+/* v3z: ticker game popup never taller than the screen, X always reachable */
+html body .evp-back{padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))!important;align-items:center!important}
+html body .evp{max-height:calc(100dvh - 24px);overflow-y:auto;-webkit-overflow-scrolling:touch}
+html body .evp-x{position:sticky;top:0;float:right;margin:-10px -8px 0 0;z-index:3;background:#22252B;color:#fff}
+html body [role="dialog"]{max-height:100dvh}
+html body .sstrip-badge:has(img),html body .tk-badge:has(img){font-size:0!important;color:transparent!important}
+
+/* v3z: profile gets color and a bit of life (still flat) */
+html body #profile-modal-backdrop #profile-modal{border-top:4px solid #3E9B5F !important;background:linear-gradient(180deg,#1b2a24 0,#17191D 190px) !important}
+html body #profile-modal-backdrop #profile-modal-avatar{box-shadow:0 0 0 3px #3E9B5F,0 0 0 6px rgba(62,155,95,.22) !important}
+html body #profile-modal-backdrop #profile-modal-stats > div:nth-child(1) > :first-child{color:#58C494 !important}
+html body #profile-modal-backdrop #profile-modal-stats > div:nth-child(2) > :first-child{color:#F6C430 !important}
+html body #profile-modal-backdrop #profile-modal-stats > div:nth-child(3) > :first-child{color:#E5533F !important}
+html body #profile-modal-backdrop #profile-modal-stats > div:nth-child(4) > :first-child{color:#fff !important}
+html body #profile-modal-backdrop #profile-modal-stats{background:#1D2026 !important;border:1px solid #2C2F37 !important;border-radius:12px !important;padding:14px 4px !important}
+html body #profile-modal-backdrop #profile-modal details.pm-settings{margin-bottom:24px !important}
