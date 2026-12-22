@@ -1,6 +1,12 @@
 # Marqit handoff (newest section first)
 
-## DEC 22 later (newest)
+## DEC 22 creator slates (newest)
+- Owner DM'd small sports creators (message: they pick the 3 questions for one day, name goes live on the site and app, we send results). No replies yet.
+- slate_hosts table (question_date PK, host_name, host_handle, host_url https only; public read). v3.js v3ad shows "Today's slate by <name> <handle>" above the questions only when a row exists for today (ET). Tested live then test row deleted. To add a host: insert into slate_hosts(question_date, host_name, host_handle, host_url) values ('YYYY-MM-DD','Name','@handle','https://...').
+- Also live: streak bar on Play (v3ac), Share my score on results sheet (v3ab), Share my calls (v3aa). None checked in the iPhone app.
+- Rules for creator questions: same as daily_questions rules (event ON that date ET, "defeat", day named, lines stated); run scripts/check-question-dates.sql after insert.
+
+## DEC 22 later
 - NEW "Share my calls" card (v3.js v3aa + v3.css): shows under the questions after 3 picks (guest or signed in). Shares the 3 calls as text + link (signed in: ?ref=<uid>~invite~calls; guest: ?ref=guest~calls = share_guest). Checked live signed-out at phone width, share text verified. NOT checked in the iPhone app. Not built yet: a "Share my score" on the results sheet after the day settles.
 - Guest flow reviewed: 0 taps to see questions, 1 tap per pick, 3 picks + Submit, then the Save your picks sheet (Not now allowed). Guest picks vanish on reload (only kept after Submit) - possible fix.
 - Retention already live: lock-reminder, streak-reminder, push-results, notify-results, push-winner, weekly-recap, welcome-nudge, daily-email edge functions.
