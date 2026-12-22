@@ -702,3 +702,5 @@ html body #profile-modal-backdrop #profile-modal.mq-pf > .mq-pf-msg:empty{displa
 html body #profile-modal-backdrop #profile-modal.mq-pf #profile-modal-stats{grid-template-columns:repeat(auto-fit,minmax(78px,1fr)) !important;gap:0 !important;margin:18px 0 0 !important;background:#171a1f !important;border:1px solid #2a2e37 !important;border-radius:14px !important;overflow:hidden}
 html body #profile-modal-backdrop #profile-modal.mq-pf #profile-modal-stats > div{background:none !important;border:0 !important;border-radius:0 !important;padding:14px 8px !important;text-align:center;align-items:center;min-width:0}
 html body #profile-modal-backdrop #profile-modal.mq-pf #profile-modal-stats > div.mq-v2-gone{display:none !important}
+html body #profile-modal-backdrop #profile-modal.mq-pf > .mq-pf-acts{margin-top:22px !important}
+html body #profile-modal-backdrop #profile-modal.mq-pf #profile-modal-since{margin-bottom:0 !important}

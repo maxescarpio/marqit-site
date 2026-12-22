@@ -267,3 +267,9 @@ A slate is three questions for ONE day, and every question must be about an even
 - notify-results v48: Brevo first, Resend fallback; subject includes the date. Supabase MCP secret storage is paused: add secrets by hand in the dashboard. Old Brevo key deleted, "marqit2" active.
 
 - DEC 22 demo v2 (live, commit 3e21775): /?demo=creator shows the real Marqit logo x "YOUR LOGO" Creator and "Created by - Creator" on each question. Tall demo photo sent to owner.
+
+## Dec 22 evening (owner edits, live)
+- Scores: one swipeable date row + calendar (scores.js), day heading, "Next games" button on empty days, full team names, old All/NBA/NHL filter row hidden.
+- Question boxes: "N voted" never clips (footer row wraps, v3.css v3ag).
+- Profile: cover banner, big picture with camera button, Edit/Share pills (v3.js + v3.css v3ah). Not verified signed in.
+- iOS: NSCameraUsageDescription added to Info.plist; needs the next app build (without it "Take Photo" can crash the app).
