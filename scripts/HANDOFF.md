@@ -1,5 +1,11 @@
 # Marqit handoff (newest section first)
 
+## DEC 22 creator talks (keep noted)
+- Owner is talking to creators now. First mockup made and sent in chat (creator name kept out of this public repo): full Play page, Marqit x their logo, "Created by" banner, one question. Photo only, not on the site.
+- Before a real creator day: slate_hosts needs a logo and the live screen needs the logo header + "Created by" (today it is only a text label). Get their original logo file and OK to use it. Agree: date, one or three questions, no betting promo codes.
+- Check: no guest picks recorded for Dec 17-22 (3 a day on Dec 15-16). Test the signed-out pick flow before creator traffic arrives.
+- Daily questions exist through Jan 1.
+
 ## DEC 22 owner edits
 - Live: streak bar removed; results "beat %" is a third tile (live.js); game popup max 400px; Scores shows 14 days (2 rows); profile plain (v3.css v3af).
 - Checked live on web: Scores dates, game popup. Profile and results checked only in local previews with sample data. iPhone app not seen on a device.
