@@ -592,3 +592,15 @@ html body .evp .kp-row{padding:8px 0 !important}
 html body .evp .cmp-row{padding:7px 0 !important}
 html body .evp .cmp-row:nth-child(2),html body .evp .cmp-row:nth-child(5),html body .evp .cmp-row:nth-child(n+7){display:none !important}
 html body .evp .cmp-bars{display:none !important}
+
+/* v3z8: X inside the box (the box itself never scrolls, only its body), team colors back, no corner bar */
+html body .evp{position:relative !important;overflow:hidden !important;display:flex !important;flex-direction:column;max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 76px) !important}
+html body .evp .evp-body{overflow-y:auto !important;flex:1 1 auto;min-height:0;-webkit-overflow-scrolling:touch}
+html body .evp .evp-x,html body .evp-back > .evp-x{position:absolute !important;top:10px !important;right:10px !important;left:auto !important;width:40px !important;height:40px !important;background:#2C2F37 !important;z-index:5 !important}
+html body .evp .gh{background:linear-gradient(90deg,color-mix(in srgb,var(--tcA,#3E9B5F) 28%,transparent),transparent 45%,transparent 55%,color-mix(in srgb,var(--tcH,#3E9B5F) 28%,transparent)) !important;border-radius:12px !important;border:1px solid #2C2F37 !important;padding:14px 12px !important;margin-top:10px !important}
+html body .evp .gh-abbr{color:#fff}
+html body .evp .gh-status{color:#58C494 !important}
+html body .evp .kp-head{color:#58C494 !important}
+html body .evp .kp-row .kp.a .kp-t,html body .evp .kp-row .kp.h .kp-t{color:#fff}
+html body .evp .cmp-v{color:#fff}
+html body .evp .cmp-v.win{color:#58C494 !important}

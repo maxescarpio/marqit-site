@@ -557,11 +557,13 @@
     var back = document.getElementById('mq-evpanel'); if(!back) return;
     var ev = back.querySelector('.evp'); if(!ev) return;
     var x = ev.querySelector('.evp-x');
-    if(x){ back.appendChild(x); }
+    if(x && x.parentElement !== ev){ ev.insertBefore(x, ev.firstChild); }
     [].forEach.call(ev.querySelectorAll('.cmp-v, .cmp-vals span, .tp-grid b'), function(e){
       var t = (e.textContent || '').trim();
       if(/^-?\d+\.\d{3,}$/.test(t)) e.textContent = (Math.round(parseFloat(t) * 10) / 10).toFixed(1);
     });
+    var ga = ev.querySelector('.gh-team.a'), gh2 = ev.querySelector('.gh-team.h'), gg = ev.querySelector('.gh');
+    if(gg && ga && gh2){ gg.style.setProperty('--tcA', ga.style.getPropertyValue('--tc') || '#3E9B5F'); gg.style.setProperty('--tcH', gh2.style.getPropertyValue('--tc') || '#3E9B5F'); }
     var bar = ev.querySelector('.evp-bar');
     var a = ev.querySelector('.gh-team.a'), h = ev.querySelector('.gh-team.h');
     if(bar && a && h && !bar.getAttribute('data-c')){
