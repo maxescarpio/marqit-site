@@ -549,3 +549,26 @@
   }
   setInterval(mount, 1500); mount(); landing();
 })();
+
+/* v3 popup (Dec 22): game popup can never scroll sideways, its X lives on the fixed overlay (never scrolls away), numbers are rounded, team-color header */
+(function(){
+  if(window.__mqEvpFix) return; window.__mqEvpFix = true;
+  function fix(){
+    var back = document.getElementById('mq-evpanel'); if(!back) return;
+    var ev = back.querySelector('.evp'); if(!ev) return;
+    var x = ev.querySelector('.evp-x');
+    if(x){ back.appendChild(x); }
+    [].forEach.call(ev.querySelectorAll('.cmp-v, .cmp-vals span, .tp-grid b'), function(e){
+      var t = (e.textContent || '').trim();
+      if(/^-?\d+\.\d{3,}$/.test(t)) e.textContent = (Math.round(parseFloat(t) * 10) / 10).toFixed(1);
+    });
+    var bar = ev.querySelector('.evp-bar');
+    var a = ev.querySelector('.gh-team.a'), h = ev.querySelector('.gh-team.h');
+    if(bar && a && h && !bar.getAttribute('data-c')){
+      bar.setAttribute('data-c', '1');
+      bar.style.background = 'linear-gradient(90deg,' + a.style.getPropertyValue('--tc') + ' 0 50%,' + h.style.getPropertyValue('--tc') + ' 50% 100%)';
+    }
+  }
+  try{ new MutationObserver(fix).observe(document.body, { childList: true, subtree: true }); }catch(e){}
+  fix();
+})();

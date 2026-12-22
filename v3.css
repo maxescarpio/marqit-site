@@ -548,3 +548,22 @@ html body .mq-chal-target{box-shadow:0 0 0 2px #F6C430}
 html body .evp-back{z-index:2147483000 !important;padding:calc(env(safe-area-inset-top) + 56px) 12px calc(env(safe-area-inset-bottom) + 16px) !important;align-items:flex-start !important}
 html body .evp{max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 76px) !important;overflow-y:auto !important;padding-top:56px !important}
 html body .evp-x{position:fixed !important;top:calc(env(safe-area-inset-top) + 8px) !important;right:12px !important;float:none !important;margin:0 !important;width:44px !important;height:44px !important;border-radius:50% !important;background:#2C2F37 !important;color:#fff !important;font-size:28px !important;display:flex !important;align-items:center;justify-content:center;z-index:2147483001 !important;line-height:1;padding:0}
+
+/* v3z5: game popup: no sideways scroll, no animation transform, a bit of life */
+html body .evp{animation:none !important;overflow-x:hidden !important;max-width:100%;border-radius:16px !important;padding:0 18px 22px !important;background:#17191D !important}
+html body .evp *{min-width:0;box-sizing:border-box}
+html body .evp-x{position:fixed !important}
+html body .evp-back > .evp-x{position:fixed !important;top:calc(env(safe-area-inset-top) + 8px) !important;right:12px !important;z-index:2147483002 !important}
+html body .evp-bar{height:6px !important;margin:0 -18px 0 !important;background:#3E9B5F;border-radius:16px 16px 0 0}
+html body .evp-kicker{margin-top:16px !important;padding-right:56px !important;font-size:11px !important;letter-spacing:.12em !important;color:#7b818c !important}
+html body .evp .gh{display:grid !important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) !important;align-items:center;gap:8px;margin:14px 0 4px;padding:16px 12px;border-radius:14px;background:#1D2026;border:1px solid #2C2F37}
+html body .evp .gh-team{display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+html body .evp .gh-team.h{align-items:flex-end;text-align:right}
+html body .evp .gh-abbr{font:800 40px/1 'Big Shoulders Display',sans-serif !important;color:#fff;padding-bottom:6px;border-bottom:3px solid var(--tc,#3E9B5F)}
+html body .evp .gh-name{font:700 14px 'Barlow',sans-serif;color:#E6E8EC}
+html body .evp .gh-rec{font:600 13px 'Barlow',sans-serif;color:#7b818c}
+html body .evp .gh-at{font:800 13px 'Barlow',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#F6C430}
+html body .evp .gh-status{display:inline-block;margin:10px auto 6px;padding:6px 14px;border-radius:999px;background:rgba(246,196,48,.12);color:#F6C430;font:800 14px 'Barlow',sans-serif;letter-spacing:.04em;text-align:center}
+html body .evp .evp-body{overflow-wrap:anywhere}
+html body .evp .kp-head{color:#58C494 !important}
+html body .evp .cmp-v{font-variant-numeric:tabular-nums;white-space:nowrap}
