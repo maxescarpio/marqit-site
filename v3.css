@@ -679,3 +679,9 @@ html body #results-sheet .rs-tiles > #mq-beat.rs-tile{margin:0 !important;align-
 #mq-getapp .ga-b{flex:0 0 auto;min-height:44px;padding:0 18px;border:1px solid #3E9B5F;border-radius:10px;color:#58C494;font:700 16px/1 'Barlow',sans-serif;display:inline-flex;align-items:center}
 @media (max-width:380px){#mq-getapp{flex-direction:column;align-items:stretch}#mq-getapp .ga-b{justify-content:center}}
 #guest-share-btn{display:none !important}
+
+/* v3ag (Dec 22): "N voted" is never cut. The row wraps instead of squeezing */
+html body .predict-card .ticket-foot,html body .ticket-foot{display:flex;flex-wrap:wrap !important;align-items:center;justify-content:space-between;column-gap:8px;row-gap:10px;height:auto !important;max-height:none !important;overflow:visible !important}
+html body .ticket-foot .foot-left{flex:0 0 auto !important;max-width:100%;overflow:visible !important;flex-wrap:wrap}
+html body .ticket-foot .foot-count{flex:0 0 auto !important;white-space:nowrap !important;overflow:visible !important;text-overflow:clip !important;max-width:none !important;width:auto !important;min-width:max-content}
+html body .ticket-foot .foot-latest{margin-left:0 !important;white-space:nowrap}
