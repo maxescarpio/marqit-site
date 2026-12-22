@@ -1,5 +1,9 @@
 # Marqit handoff (newest section first)
 
+## DEC 22 creator demo
+- https://playmarqit.com/?demo=creator shows a sample "Marqit x Creator" header (placeholder logo) over today's questions (v3.js v3ae). Only on that link; no data written. Checked on web at 500px wide, not in the iPhone app (the app does not open that link).
+- Real creator days still use the old text label; slate_hosts has no logo column yet.
+
 ## DEC 22 creator slates (newest)
 - Owner DM'd small sports creators (message: they pick the 3 questions for one day, name goes live on the site and app, we send results). No replies yet.
 - slate_hosts table (question_date PK, host_name, host_handle, host_url https only; public read). v3.js v3ad shows "Today's slate by <name> <handle>" above the questions only when a row exists for today (ET). Tested live then test row deleted. To add a host: insert into slate_hosts(question_date, host_name, host_handle, host_url) values ('YYYY-MM-DD','Name','@handle','https://...').
