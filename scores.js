@@ -176,10 +176,14 @@
     var lg = st.lg, day = st.day, key = lg + '|' + day;
     if(st.next && st.next.key === key) return;
     st.next = { key: key, day: null };
-    get(B + LG[lg][1] + '/scoreboard?limit=300&dates=' + ymd(dayDate(day + 1)) + '-' + ymd(dayDate(day + 21))).then(function(j){
-      var t = (j.events || []).map(function(e){ return offsetOf(new Date(e.date)); }).filter(function(n){ return n > day; }).sort(function(x, y){ return x - y; })[0];
-      if(t != null && st.lg + '|' + st.day === key){ st.next.day = t; paint(true); }
-    }).catch(function(){});
+    /* one day at a time: the same request the page already uses */
+    (function step(i){
+      if(i > 14 || st.lg + '|' + st.day !== key) return;
+      get(B + LG[lg][1] + '/scoreboard?dates=' + ymd(dayDate(day + i))).then(function(j){
+        if(!(j.events || []).length) return step(i + 1);
+        if(st.lg + '|' + st.day === key){ st.next.day = day + i; paint(true); }
+      }).catch(function(){});
+    })(1);
   }
   function filters(){
     return '<div class="sc-row sc-f"><button class="sc-link' + (st.mode === 'stand' ? ' on' : '') + '" data-mode="' + (st.mode === 'stand' ? 'scores' : 'stand') + '" style="margin-left:auto">' + (st.mode === 'stand' ? 'Back to scores' : 'Standings') + '</button></div>';
