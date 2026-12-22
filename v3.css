@@ -543,3 +543,8 @@ html body .mq-challenge{display:flex;align-items:center;justify-content:center;w
 html body .mq-challenge:active{background:rgba(62,155,95,.14)}
 html body .mq-chal-target{box-shadow:0 0 0 2px #F6C430}
 #mq-chal-note{margin:0 0 8px;padding:10px 14px;border-radius:10px;background:#1D2026;border:1px solid #F6C430;color:#fff;font:700 15px 'Barlow',sans-serif;text-align:center}
+
+/* v3z4: game/event popup sits ABOVE the ticker and header, its X is pinned to the screen and can never scroll away */
+html body .evp-back{z-index:2147483000 !important;padding:calc(env(safe-area-inset-top) + 56px) 12px calc(env(safe-area-inset-bottom) + 16px) !important;align-items:flex-start !important}
+html body .evp{max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 76px) !important;overflow-y:auto !important;padding-top:56px !important}
+html body .evp-x{position:fixed !important;top:calc(env(safe-area-inset-top) + 8px) !important;right:12px !important;float:none !important;margin:0 !important;width:44px !important;height:44px !important;border-radius:50% !important;background:#2C2F37 !important;color:#fff !important;font-size:28px !important;display:flex !important;align-items:center;justify-content:center;z-index:2147483001 !important;line-height:1;padding:0}
