@@ -97,6 +97,7 @@
       '#mq-sc .sc-sec{color:#9097A3;letter-spacing:.08em;margin:18px 2px 6px}',
       '#mq-sc .sc-det{max-height:300px;overflow-y:auto;-webkit-overflow-scrolling:touch;border-top:1px solid #2C2F37}',
       '#mq-sc .sc-det .sc-empty{padding:14px}',
+      '#mq-sc .sc-t .r .ab{color:#C9CCD2;font-weight:800;letter-spacing:.04em}',
       '#mq-sc .sc-t .lg b{display:none!important}',
       '#mq-sc .sc-t .lg.nologo b{display:block!important}',
       '#mq-sc #sc-lg{gap:22px!important;border-bottom:1px solid #2C2F37;padding:0!important;margin-bottom:0}',
@@ -176,7 +177,7 @@
     var img = tm.logo ? '<img src="' + esc(logoUrl(tm.logo)) + '" alt="" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=\'' + esc(tm.logo) + '\'}else{this.parentNode.classList.add(\'nologo\');this.remove()}">' : '';
     return '<div class="sc-t' + (lose ? ' lose' : '') + '" style="--tc:' + col + '">' +
       '<span class="lg' + (tm.logo ? '' : ' nologo') + '" style="background:' + col + '33"><b>' + initials + '</b>' + img + '</span>' +
-      '<span class="n"><span class="nm">' + esc(tm.displayName || tm.shortDisplayName || '') + '</span>' + (hasBall(c, tm) ? BALL : '') + '<span class="r">' + esc(rec) + '</span></span>' +
+      '<span class="n"><span class="nm">' + esc(tm.displayName || tm.shortDisplayName || '') + '</span>' + (hasBall(c, tm) ? BALL : '') + '<span class="r"><strong class="ab">' + initials + '</strong>' + (rec ? ' \u00b7 ' + esc(rec) : '') + '</span></span>' +
       '<button class="sc-star' + (starOn ? ' on' : '') + '" data-fav="' + esc(tm.id) + '" aria-label="Follow team">' + (starOn ? '\u2605' : '\u2606') + '</button>' +
       '<span class="s">' + esc(t.score != null && (ev_state(c) !== 'pre') ? t.score : '') + '</span></div>';
   }
