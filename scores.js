@@ -103,11 +103,27 @@
       '#mq-sc #sc-lg{gap:22px!important;border-bottom:1px solid #2C2F37;padding:0!important;margin-bottom:0}',
       '#mq-sc .sc-chip{flex:none;background:none!important;border:0!important;border-radius:0!important;border-bottom:2px solid transparent!important;margin:0!important;padding:10px 0 9px!important;font:700 15px "Barlow",sans-serif!important;color:#7b818c!important}',
       '#mq-sc .sc-chip.on{color:#fff!important;border-bottom-color:#F6C430!important}',
-      '#mq-sc #sc-days{display:grid!important;grid-template-columns:repeat(7,1fr);gap:0!important;overflow:visible!important;padding:0!important;margin:0 0 6px;border-bottom:1px solid #2C2F37}',
-      '#mq-sc #sc-days .sc-day{flex:none;min-width:0!important;width:auto;background:none!important;border:0!important;border-radius:0!important;border-bottom:2px solid transparent!important;margin:0!important;padding:8px 0 7px!important;font:700 10.5px/1.2 "Barlow",sans-serif!important;letter-spacing:.06em;text-transform:uppercase;color:#7b818c!important;text-align:center}',
-      '#mq-sc #sc-days .sc-day b{display:block;font:800 18px/1.2 "Big Shoulders Display",sans-serif!important;color:#C9CCD2!important;letter-spacing:0}',
+      '#mq-sc .sc-cal{display:flex;align-items:stretch;border-bottom:1px solid #2C2F37;margin:0 0 4px}',
+      '#mq-sc #sc-days{flex:1;min-width:0;display:flex;gap:0!important;padding:0!important;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}',
+      '#mq-sc #sc-days .sc-day{flex:0 0 76px;min-width:0!important;scroll-snap-align:center;background:none!important;border:0!important;border-radius:0!important;border-bottom:3px solid transparent!important;margin:0!important;padding:10px 0 9px!important;font:700 11px/1.3 "Barlow",sans-serif!important;letter-spacing:.08em;text-transform:uppercase;color:#7b818c!important;text-align:center;cursor:pointer}',
+      '#mq-sc #sc-days .sc-day b{display:block;font:700 14px/1.3 "Barlow",sans-serif!important;color:#C9CCD2!important;letter-spacing:.02em;white-space:nowrap}',
       '#mq-sc #sc-days .sc-day.on{border-bottom-color:#F6C430!important;color:#fff!important}',
-      '#mq-sc #sc-days .sc-day.on b{color:#fff!important}',
+      '#mq-sc #sc-days .sc-day.on b{color:#fff!important;font-weight:800!important}',
+      '#mq-sc .sc-arr{flex:0 0 32px;background:none;border:0;margin:0;padding:0;color:#C9CCD2;font:400 28px/1 "Barlow",sans-serif;cursor:pointer}',
+      '#mq-sc .sc-pick{position:relative;flex:0 0 42px;display:flex;align-items:center;justify-content:center;color:#C9CCD2;border-left:1px solid #2C2F37;cursor:pointer;margin:0}',
+      '#mq-sc .sc-pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;padding:0;border:0;cursor:pointer}',
+      '#mq-sc .sc-pick input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}',
+      '@media (max-width:560px){#mq-sc .sc-arr{display:none}#mq-sc #sc-days .sc-day{flex-basis:64px}}',
+      '#mq-sc .sc-date{font:800 24px/1.15 "Big Shoulders Display",sans-serif;color:#fff;margin:14px 2px 0;letter-spacing:.2px}',
+      '#mq-sc .sc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:0 10px;align-items:start}',
+      '#mq-sc .sc-pre{display:flex;align-items:center;gap:12px}',
+      '#mq-sc .sc-teams{flex:1;min-width:0}',
+      '#mq-sc .sc-pre .sc-t .s{display:none}',
+      '#mq-sc .sc-t .n .nm{white-space:normal;overflow:visible;text-overflow:clip}',
+      '#mq-sc .sc-when{flex:0 0 auto;min-width:70px;text-align:right;border-left:1px solid #2C2F37;padding:6px 0 6px 12px}',
+      '#mq-sc .sc-when b{display:block;font:700 15px "Barlow",sans-serif;color:#fff;white-space:nowrap}',
+      '#mq-sc .sc-when span{display:block;margin-top:3px;font:600 12px "Barlow",sans-serif;color:#7b818c;max-width:110px}',
+      '#mq-sc .sc-next{margin:14px 0 0;min-height:44px;padding:0 18px;background:none;border:1px solid #3E9B5F;border-radius:10px;color:#58C494;font:700 15px "Barlow",sans-serif;cursor:pointer}',
       '#mq-sc .sc-game{background:#1D2026!important;border:1px solid #2C2F37!important;border-radius:10px!important;margin-bottom:10px!important}',
       '#mq-sc .sc-tabs{gap:22px!important;border-bottom:1px solid #2C2F37;padding:0 14px}',
       '#mq-sc .sc-tab{flex:none!important;background:none!important;border:0!important;border-radius:0!important;border-bottom:2px solid transparent!important;padding:10px 0 9px!important;color:#7b818c!important;font:700 14px "Barlow",sans-serif!important}',
@@ -131,13 +147,37 @@
     var h = '<div class="sc-row" id="sc-lg">' + LG.map(function(l, i){ return '<button class="sc-chip' + (i === st.lg ? ' on' : '') + '" data-lg="' + i + '">' + l[0] + '</button>'; }).join('') + '</div>';
     return h;
   }
+  var MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function longDay(n){ return dayDate(n).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }); }
+  function offsetOf(d){ var t = new Date(); return Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - new Date(t.getFullYear(), t.getMonth(), t.getDate())) / 864e5); }
   function days(){
-    var out = '<div class="sc-row" id="sc-days">', names = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-    for(var n = -2; n <= 11; n++){
+    var out = '', names = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+    var from = Math.min(-14, st.day - 7), to = Math.max(28, st.day + 14);
+    for(var n = from; n <= to; n++){
       var d = dayDate(n);
-      out += '<button class="sc-day' + (n === st.day ? ' on' : '') + '" data-day="' + n + '">' + (n === 0 ? 'Today' : names[d.getDay()]) + '<b>' + d.getDate() + '</b></button>';
+      out += '<button class="sc-day' + (n === st.day ? ' on' : '') + '" data-day="' + n + '">' + (n === 0 ? 'Today' : names[d.getDay()]) + '<b>' + MON[d.getMonth()] + ' ' + d.getDate() + '</b></button>';
     }
-    return out + '</div>';
+    var sel = dayDate(st.day), iso = sel.getFullYear() + '-' + ('0' + (sel.getMonth() + 1)).slice(-2) + '-' + ('0' + sel.getDate()).slice(-2);
+    return '<div class="sc-cal"><button class="sc-arr" data-scroll="-1" aria-label="Earlier dates">\u2039</button><div class="sc-row" id="sc-days">' + out + '</div><button class="sc-arr" data-scroll="1" aria-label="Later dates">\u203a</button>' +
+      '<label class="sc-pick" aria-label="Pick a date"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><input type="date" id="sc-date" value="' + iso + '"></label></div>';
+  }
+  /* keep the date row where the player left it; center it when the chosen day changes */
+  function placeDays(){
+    var row = document.getElementById('sc-days'); if(!row) return;
+    var on = row.querySelector('.sc-day.on');
+    if(on && (st.centered !== st.day || st.rowX == null) && row.clientWidth){ row.scrollLeft = on.offsetLeft - row.offsetLeft - (row.clientWidth - on.offsetWidth) / 2; st.centered = st.day; st.rowX = row.scrollLeft; }
+    else if(st.rowX != null) row.scrollLeft = st.rowX;
+    row.addEventListener('scroll', function(){ st.rowX = row.scrollLeft; }, { passive: true });
+  }
+  /* on an empty day, offer the next day that has games */
+  function findNext(){
+    var lg = st.lg, day = st.day, key = lg + '|' + day;
+    if(st.next && st.next.key === key) return;
+    st.next = { key: key, day: null };
+    get(B + LG[lg][1] + '/scoreboard?limit=300&dates=' + ymd(dayDate(day + 1)) + '-' + ymd(dayDate(day + 21))).then(function(j){
+      var t = (j.events || []).map(function(e){ return offsetOf(new Date(e.date)); }).filter(function(n){ return n > day; }).sort(function(x, y){ return x - y; })[0];
+      if(t != null && st.lg + '|' + st.day === key){ st.next.day = t; paint(true); }
+    }).catch(function(){});
   }
   function filters(){
     return '<div class="sc-row sc-f"><button class="sc-link' + (st.mode === 'stand' ? ' on' : '') + '" data-mode="' + (st.mode === 'stand' ? 'scores' : 'stand') + '" style="margin-left:auto">' + (st.mode === 'stand' ? 'Back to scores' : 'Standings') + '</button></div>';
@@ -228,7 +268,8 @@
   function gameHtml(ev){
     var c = comp(ev), state = ev.status.type.state; c.__state = state;
     var final = state === 'post', live = state === 'in';
-    var top = '<div class="sc-top"><span>' + (live ? '<span class="sc-live"><i></i>' + esc(statusText(ev)) + '</span>' : esc(statusText(ev))) + '</span>' +
+    var net = (c.broadcasts && c.broadcasts[0] && c.broadcasts[0].names && c.broadcasts[0].names[0]) || '';
+    var top = state === 'pre' ? '' : '<div class="sc-top"><span>' + (live ? '<span class="sc-live"><i></i>' + esc(statusText(ev)) + '</span>' : esc(statusText(ev))) + '</span>' +
       '<span>' + (isClose(ev) ? '<span class="sc-close">Close game</span>' : esc((c.broadcasts && c.broadcasts[0] && c.broadcasts[0].names && c.broadcasts[0].names[0]) || '')) + '</span></div>';
     var rows = teamRow(c, 'away', final) + teamRow(c, 'home', final);
     var wp = '';
@@ -237,7 +278,7 @@
       wp = '<div class="sc-wp" title="Win probability"><i style="width:' + (100 - sm.wp) + '%;background:#5a6b8c"></i><i style="width:' + sm.wp + '%;background:#3E9B5F"></i></div>';
     }
     var det = (st.open === ev.id) ? '<div class="sc-det" data-det="' + esc(ev.id) + '">' + detailHtml(ev) + '</div>' : '';
-    return '<div class="sc-game" data-id="' + esc(ev.id) + '">' + top + '<div class="sc-body" role="button" tabindex="0" data-open="' + esc(ev.id) + '">' + rows + '</div>' + (live ? fieldHtml(ev) : '') + wp + det + '</div>';
+    return '<div class="sc-game" data-id="' + esc(ev.id) + '">' + top + '<div class="sc-body" role="button" tabindex="0" data-open="' + esc(ev.id) + '">' + (state === 'pre' ? '<div class="sc-pre"><div class="sc-teams">' + rows + '</div><div class="sc-when"><b>' + esc(statusText(ev)) + '</b><span>' + esc(net) + '</span></div></div>' : rows) + '</div>' + (live ? fieldHtml(ev) : '') + wp + det + '</div>';
   }
 
   function detailHtml(ev){
@@ -338,7 +379,7 @@
 
   function renderScores(){
     var evs = (st.data && st.data.events) || [];
-    var h = days() + filters();
+    var h = days() + filters() + '<h2 class="sc-date">' + (st.day === 0 ? 'Today, ' : '') + esc(longDay(st.day)) + '</h2>';
     var list = evs.filter(function(ev){
       if(st.filter === 'live') return isLive(ev);
       if(st.filter === 'close') return isClose(ev);
@@ -347,7 +388,9 @@
     });
     if(!st.data){ h += '<div class="sc-empty">Loading…</div>'; }
     else if(!list.length){
-      h += '<div class="sc-empty">' + (st.filter === 'all' ? 'No games on this day.' : st.filter === 'mine' ? 'Tap the star next to a team to follow it.' : 'Nothing here right now.') + '</div>';
+      findNext();
+      var nx = st.next && st.next.key === st.lg + '|' + st.day ? st.next.day : null;
+      h += '<div class="sc-empty">No ' + LG[st.lg][0] + ' games this day.' + (nx != null ? '<br><button class="sc-next" data-day="' + nx + '">Next games: ' + esc(longDay(nx)) + '</button>' : '') + '</div>';
     } else {
       var order = { in: 0, pre: 1, post: 2 };
       list.sort(function(a, b){
@@ -359,9 +402,10 @@
       var cur = '';
       list.forEach(function(ev){
         var sec = isMine(ev) ? 'My teams' : ({ in: 'Live now', pre: 'Upcoming', post: 'Final' })[ev.status.type.state];
-        if(sec !== cur){ cur = sec; h += '<div class="sc-sec">' + sec + '</div>'; }
+        if(sec !== cur){ h += (cur ? '</div>' : '') + '<div class="sc-sec">' + sec + '</div><div class="sc-grid">'; cur = sec; }
         h += gameHtml(ev);
       });
+      h += '</div>';
     }
     h += '<div class="sc-note">Scores update by themselves while games are live.</div>';
     return h;
@@ -397,6 +441,7 @@
     ['sched-title','sched-chips','sched-days','sched-list'].forEach(function(id){ var e = document.getElementById(id); if(e) e.style.setProperty('display','none','important'); });
     ['sched-title','sched-chips','sched-days','sched-list'].forEach(function(i){ var e = document.getElementById(i); if(e) e.style.setProperty('display','none','important'); });
     root.innerHTML = head() + (st.mode === 'stand' ? filters() + renderStand() : renderScores());
+    placeDays();
     if(keepScroll) window.scrollTo(0, y);
   }
 
@@ -430,6 +475,7 @@
 
   function onClick(e){
     var t = e.target.closest('button,[data-open]'); if(!t || !root.contains(t)) return;
+    if(t.dataset.scroll){ var row = document.getElementById('sc-days'); if(row) row.scrollBy({ left: +t.dataset.scroll * row.clientWidth * 0.8, behavior: 'smooth' }); return; }
     if(t.dataset.lg != null){ st.lg = +t.dataset.lg; st.open = null; st.sum = {}; load(); return; }
     if(t.dataset.mode){ st.mode = t.dataset.mode; st.open = null; load(); return; }
     if(t.dataset.day != null){ st.day = +t.dataset.day; st.open = null; st.sum = {}; load(); return; }
@@ -452,7 +498,14 @@
   function start(){
     css();
     if(!build()) return;
-    if(!root.__bound){ root.addEventListener('click', onClick); root.__bound = true; }
+    if(!root.__bound){
+      root.addEventListener('click', onClick);
+      root.addEventListener('change', function(e){
+        if(e.target.id !== 'sc-date' || !e.target.value) return;
+        var v = e.target.value.split('-'); st.day = offsetOf(new Date(+v[0], v[1] - 1, +v[2])); st.open = null; st.sum = {}; load();
+      });
+      root.__bound = true;
+    }
     if(!st.data) load(); else paint(true);
     if(!st.timer) st.timer = setInterval(refresh, 20000);
   }
