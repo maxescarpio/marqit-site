@@ -1,5 +1,11 @@
 # Marqit handoff (newest section first)
 
+## DEC 22 evening: owner's play-flow spec (live, v3.js v3af)
+- Guests: third pick sends by itself; crowd split shows; "Share with friends" (spoiler-free, no picks); "Get the iPhone app" card (hidden in app and on Android, App Store id6840437189). Signed-in players still tap Submit.
+- The full-screen sign-up popup (welcome.js) is no longer loaded, because it covered the results. Sign-up buttons stay under the questions.
+- Checked live on web signed out. Not checked: signed in, iPhone app.
+- Still open from the spec: "tighten UI past generic template styling" - wait for the owner's edits.
+
 ## DEC 22 creator talks (keep noted)
 - Owner is talking to creators now. First mockup made and sent in chat (creator name kept out of this public repo): full Play page, Marqit x their logo, "Created by" banner, one question. Photo only, not on the site.
 - Before a real creator day: slate_hosts needs a logo and the live screen needs the logo header + "Created by" (today it is only a text label). Get their original logo file and OK to use it. Agree: date, one or three questions, no betting promo codes.
