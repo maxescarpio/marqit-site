@@ -1,5 +1,11 @@
 # Marqit handoff (newest section first)
 
+## DEC 22 owner edits
+- Live: streak bar removed; results "beat %" is a third tile (live.js); game popup max 400px; Scores shows 14 days (2 rows); profile plain (v3.css v3af).
+- Checked live on web: Scores dates, game popup. Profile and results checked only in local previews with sample data. iPhone app not seen on a device.
+- Seen: old scope row (All / NBA / NHL counts) still shows above the league tabs on Scores; not changed.
+- Next: owner wants the fake Play screen demo (creator) after these edits.
+
 ## DEC 22 creator demo
 - https://playmarqit.com/?demo=creator shows a sample "Marqit x Creator" header (placeholder logo) over today's questions (v3.js v3ae). Only on that link; no data written. Checked on web at 500px wide, not in the iPhone app (the app does not open that link).
 - Real creator days still use the old text label; slate_hosts has no logo column yet.
