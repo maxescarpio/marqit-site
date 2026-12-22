@@ -1,6 +1,11 @@
 # Marqit handoff (newest section first)
 
-## DEC 21 late (newest)
+## DEC 22 (newest)
+- Done: player popup (#mq-us) rebuilt (stats grid, X, Ask to be buddies); buddy-request popup on load (v3.js #mq-reqpop); category + state boards fetch 10 (fold 5 + dropdown via mqAutoFold); Scores tabs flat/underlined, 7-day strip, old scope row hard-hidden inline, logo initials only when no logo; game detail capped 300px; popups fit screen + sticky X; profile color + bottom padding.
+- NOT verified signed in or in the iPhone app: player popup, buddy popup, Approve click (card now z-index 30 + 120px bottom margin), profile look, ticker badge initials (CSS :has hides letters when img present), 10-row boards.
+- Gotchas: auto mode blocks scans of app.js (use Edit/Read). Old scope row needs inline display:none (refresh.css !important).
+
+## DEC 21 late
 - Scores tab (scores.js v=20261221j): neutral pill league + day tabs (white outline = selected, no green), only a "Standings" link, boxed game cards, team-color logo chips, small football next to the team with the ball in live NFL/NCAAF. Old top scope row hidden.
 - Footer: stray line removed; legal text is 34px below the icons and 33px above the floating bar (v3.css v3t/v3u).
 - Achievements: Showdown Winner and Golden Touch removed from ACHIEVEMENTS in app.js; added Hot Week (hot_week, one tier per 7 days with a correct call, added to award_achievement in Supabase) and Quick Draw (speed_demon, already in the function).
