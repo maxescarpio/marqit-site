@@ -567,3 +567,11 @@ html body .evp .gh-status{display:inline-block;margin:10px auto 6px;padding:6px 
 html body .evp .evp-body{overflow-wrap:anywhere}
 html body .evp .kp-head{color:#58C494 !important}
 html body .evp .cmp-v{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* v3z6: no sideways movement anywhere (tickers and pill rows keep their own inner scroll) */
+html,body{overflow-x:clip !important;max-width:100vw}
+html body [role="dialog"],html body .evp-back,html body .evp,html body .mq-us,html body .mq-us-c,html body .mq-pp,html body .mq-pp-c,html body #profile-modal-backdrop,html body #profile-modal,html body #results-sheet,html body .modal,html body .sheet{overflow-x:hidden !important;max-width:100vw;touch-action:pan-y;overscroll-behavior-x:none}
+html body #mq-sc .sc-det{overflow-x:hidden !important}
+html body #mq-sc .sc-det table{width:100%;table-layout:fixed}
+html body #mq-sc .sc-det td,html body #mq-sc .sc-det th{overflow:hidden;text-overflow:ellipsis}
+html body img,html body video,html body svg{max-width:100%}
