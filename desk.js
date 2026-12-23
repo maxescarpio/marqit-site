@@ -16,6 +16,7 @@
     document.documentElement.classList.toggle('mq-desk', tabs.parentNode === wrap);
   }
 
+  var holdUntil = Date.now() + 8000;
   function news(){
     var box = document.getElementById('daily-questions-container'), track = document.getElementById('news-ticker-track');
     var col = document.getElementById('mq-news-col');
@@ -26,7 +27,8 @@
       if(t && !seen[t]){ seen[t] = 1; items.push(a); }
       return items.length >= 8;
     });
-    var on = roomy.matches && items.length > 0;
+    // Hold the column's space from the first paint so the questions never jump when the news arrives.
+    var on = roomy.matches && (items.length > 0 || Date.now() < holdUntil);
     document.documentElement.classList.toggle('mq-newscol', on && !!box.offsetParent);
     host.classList.toggle('mq-has-col', on);
     if(!on){ if(col) col.remove(); return; }
@@ -46,4 +48,6 @@
   function run(){ place(); news(); }
   wide.addEventListener('change', run); roomy.addEventListener('change', run);
   run(); setInterval(news, 2000);
+  var tr = document.getElementById('news-ticker-track');
+  if(tr) new MutationObserver(function(){ setTimeout(news, 0); }).observe(tr, { childList: true });
 })();
