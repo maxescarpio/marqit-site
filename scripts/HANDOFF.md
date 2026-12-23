@@ -336,3 +336,6 @@ Dec 22 late: Scores verified live (dates, day heading, next-games button, NBA ca
 - Top-three rankings box removed (owner does not want it). Leaderboard: the calendar section moves above Rankings (v3ah), not resized.
 - Crown line lives in the Today's prize title, never in or next to the share bar. Computer: prize and share box share one row.
 - Football field is capped at 460px wide, possession tag always shown.
+
+## Dec 23 2:15pm
+- Never restyle the Play .wrap (desk.js puts the News column in it at 1100px+; a grid override made News cover the questions). Prize and share are stacked, not side by side. Always test desktop WITH the News column loaded.
