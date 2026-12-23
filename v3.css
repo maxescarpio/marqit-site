@@ -751,13 +751,31 @@ html body #profile-modal-backdrop #profile-modal.mq-pf > div[style*="border-top"
 html body #profile-modal-backdrop #profile-modal.mq-pf details.pm-settings{padding:12px 0 !important;margin:0 !important}
 html body .evp .evp-body{margin-top:0 !important;padding-top:0 !important;border-top:0 !important}
 html body .evp .gh-name{white-space:normal !important;overflow:visible !important;text-overflow:clip !important}
-/* v3ai scores on phones: every league and tab fully visible, no sideways clipping */
 @media(max-width:560px){
-  html body #mq-sc #sc-lg{display:grid !important;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 !important;overflow:visible !important}
-  html body #mq-sc #sc-lg .sc-chip{padding:9px 0 8px !important;justify-self:center}
   html body #mq-sc .sc-tabs{gap:6px !important;justify-content:space-between;padding:0 !important}
   html body #mq-sc .sc-tab{font-size:13px !important;white-space:nowrap}
 }
 @media(min-width:900px){
   html body > #hamburger-menu > div[style*="text-transform"],html body > #hamburger-menu > div[style*="padding:2px"],html body > #hamburger-menu #notify-push-btn,html body > #hamburger-menu #notify-resolve-msg{display:block !important}
 }
+
+/* ===== v3aj (Dec 22, 10:40pm): Scores and Profile, no fluff, centered, fit the screen ===== */
+html:has(#page-schedule:not([style*="none"])) #news-ticker,html.mq-profile-open #news-ticker{display:none !important}
+html body #page-schedule > *{padding-top:6px !important;margin-top:0 !important}
+html body #profile-modal-backdrop{display:flex;justify-content:center !important;overflow:hidden !important}
+html body #profile-modal-backdrop[style*="none"]{display:none !important}
+html body #profile-modal-backdrop #profile-modal.mq-pf{display:flex !important;flex-direction:column;flex:0 1 auto !important;align-self:flex-start;width:100%;max-width:520px !important;height:100% !important;margin:0 auto !important;overflow:hidden !important;padding:10px 14px calc(env(safe-area-inset-bottom,0px) + 92px) !important}
+@media(min-width:900px){
+  html body #profile-modal-backdrop #profile-modal.mq-pf{align-self:center;height:min(620px,100%) !important;padding:14px 16px 16px !important;border-radius:16px}
+}
+html body #profile-modal-backdrop #profile-modal.mq-pf > *{flex-shrink:0}
+html body #profile-modal-backdrop #profile-modal.mq-pf > .mq-pf-tabs{display:flex;order:5;margin:10px 0 0;border-bottom:1px solid #2C2F37}
+html body #profile-modal-backdrop #profile-modal.mq-pf .mq-pf-tab{flex:1;background:none;border:0;border-bottom:2px solid transparent;border-radius:0;margin:0;padding:10px 0 9px;color:#7b818c;font:700 14px 'Barlow',sans-serif;cursor:pointer}
+html body #profile-modal-backdrop #profile-modal.mq-pf .mq-pf-tab.on{color:#fff;border-bottom-color:#58C494}
+html body #profile-modal-backdrop #profile-modal.mq-pf > .mq-pf-panel{order:6;flex:1 1 0 !important;min-height:0;overflow-y:auto;border:0 !important;margin:0 !important;padding:12px 0 0 !important;-webkit-overflow-scrolling:touch}
+html body #profile-modal-backdrop #profile-modal.mq-pf > .mq-pf-off{display:none !important}
+html body #profile-modal-backdrop #profile-modal.mq-pf > .mq-pf-panel > div:first-child:not([style*="margin-top"]),html body #profile-modal-backdrop #profile-modal.mq-pf > details.mq-pf-panel > summary{display:none !important}
+html body #profile-modal-backdrop #profile-modal.mq-pf #profile-picks-list{max-height:none !important;overflow:visible !important}
+html body #profile-modal-backdrop #profile-picks-list:empty::after{content:"No picks yet.";color:#7b818c;font:500 14px 'Barlow',sans-serif;text-align:center;padding:16px 0}
+@media(min-width:561px){html body #mq-sc #sc-days .sc-day{flex-basis:calc(100% / 7) !important}}
+html body #mq-sc .sc-ch button{padding:0;line-height:1}

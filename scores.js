@@ -169,7 +169,23 @@
       '#mq-sc .sc-when b{font:700 13px/1.25 "Barlow",sans-serif;color:#fff;white-space:normal}',
       '#mq-sc .sc-when b.live{color:#E5533F}',
       '#mq-sc .sc-when span{margin:0;font:500 11px/1.25 "Barlow",sans-serif;color:#8d929d;max-width:100%;overflow-wrap:anywhere}',
-      '#mq-sc .sc-when .sc-close{color:#F6C430;font-weight:700}'
+      '#mq-sc .sc-when .sc-close{color:#F6C430;font-weight:700}',
+      /* one line of leagues, a slim date row, cards centered */
+      '#mq-sc{max-width:980px;padding-top:0}',
+      '#mq-sc #sc-lg,#mq-sc .sc-cal,#mq-sc .sc-f,#mq-sc .sc-empty,#mq-sc > .sc-sec,#mq-sc > .sc-game{max-width:640px;margin-left:auto!important;margin-right:auto!important}',
+      'html body #mq-sc #sc-lg{display:flex!important;justify-content:space-between;gap:0!important;overflow:visible!important}',
+      'html body #mq-sc #sc-lg .sc-chip{padding:8px 0 7px!important}',
+      '#mq-sc #sc-days .sc-day{padding:7px 0 6px!important}',
+      '#mq-sc .sc-cards{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:10px;margin-top:10px}',
+      '#mq-sc .sc-card{margin:0;width:100%;max-width:640px}',
+      '#mq-sc .sc-ch{padding:9px 14px 8px;font-size:17px}',
+      '#mq-sc .sc-body{padding:7px 0 7px 14px}',
+      '#mq-sc .sc-t{padding:2px 0}',
+      '#mq-sc .sc-t .lg,#mq-sc .sc-t .lg img{width:24px;height:24px}',
+      '#mq-sc .sc-t .n{font-size:16px}',
+      '#mq-sc .sc-t .s{font-size:19px}',
+      '@media (min-width:900px){#mq-sc .sc-card{max-width:485px;width:calc(50% - 5px)}}',
+      '@media (max-width:560px){html body #mq-sc #sc-lg .sc-chip{font-size:12px!important}}'
     ].join('');
     document.head.appendChild(s);
   }
@@ -316,7 +332,7 @@
     var name = (c.notes && c.notes[0] && c.notes[0].headline) || '';
     var dd = live && c.situation ? (c.situation.shortDownDistanceText || '') : '';
     var when = '<b' + (live ? ' class="live"' : '') + '>' + esc(statusText(ev)) + '</b>' + (dd ? '<span>' + esc(dd) + '</span>' : '') +
-      (isClose(ev) ? '<span class="sc-close">Close game</span>' : '') + (!final && net ? '<span>' + esc(net) + '</span>' : '');
+      (isClose(ev) ? '<span class="sc-close">Close game</span>' : '') + (!final && net ? '<span>' + esc(net.replace('NBA League Pass', 'League Pass')) + '</span>' : '');
     var rows = teamRow(c, 'away', final) + teamRow(c, 'home', final);
     var open = st.open === ev.id, extra = '';
     if(open){
@@ -426,7 +442,7 @@
 
   function renderScores(){
     var evs = (st.data && st.data.events) || [];
-    var h = days() + filters() + '<div class="sc-date" role="heading" aria-level="2">' + (st.day === 0 ? 'Today, ' : '') + esc(longDay(st.day)) + '</div>';
+    var h = days();
     var list = evs.filter(function(ev){
       if(st.filter === 'live') return isLive(ev);
       if(st.filter === 'close') return isClose(ev);
@@ -437,26 +453,29 @@
     else if(!list.length){
       findNext();
       var nx = st.next && st.next.key === st.lg + '|' + st.day ? st.next.day : null;
-      h += '<div class="sc-empty">No ' + (st.lg < 0 ? '' : LG[st.lg][0] + ' ') + 'games this day.' + (nx != null ? '<br><button class="sc-next" data-day="' + nx + '">Next games: ' + esc(longDay(nx)) + '</button>' : '') + '</div>';
+      h += '<div class="sc-empty">No ' + (st.lg < 0 ? '' : LG[st.lg][0] + ' ') + 'games this day.' + (st.lg >= 0 ? '<br><button class="sc-link" data-mode="stand" style="margin-top:12px">Standings</button>' : '') + (nx != null ? '<br><button class="sc-next" data-day="' + nx + '">Next games: ' + esc(longDay(nx)) + '</button>' : '') + '</div>';
     } else {
       var order = { in: 0, pre: 1, post: 2 };
       list.sort(function(a, b){ var d = order[a.status.type.state] - order[b.status.type.state]; return d || (new Date(a.date) - new Date(b.date)); });
       var card = function(title, games, more, cls){
-        return '<div class="sc-card"><div class="sc-ch' + (cls || '') + '"><span>' + title + '</span>' + (more != null ? '<button data-lg="' + more + '">See all</button>' : '') + '</div>' + games.map(gameHtml).join('') + '</div>';
+        var link = more === 'stand' ? '<button data-mode="stand">Standings</button>' : (more != null ? '<button data-lg="' + more + '">See all</button>' : '');
+        return '<div class="sc-card"><div class="sc-ch' + (cls || '') + '"><span>' + title + '</span>' + link + '</div>' + games.map(gameHtml).join('') + '</div>';
       };
+      h += '<div class="sc-cards">';
       if(st.lg < 0){
         LG.forEach(function(l, i){
           var g = list.filter(function(ev){ return ev.__lg === i; });
           if(g.length) h += card(l[0], g.slice(0, 5), i);
         });
       } else {
+        var first = true;
         [['in', 'Live now', ' live'], ['pre', 'Upcoming'], ['post', 'Final']].forEach(function(sec){
           var g = list.filter(function(ev){ return ev.status.type.state === sec[0]; });
-          if(g.length) h += card(sec[1], g, null, sec[2]);
+          if(g.length){ h += card(sec[1], g, first ? 'stand' : null, sec[2]); first = false; }
         });
       }
+      h += '</div>';
     }
-    h += '<div class="sc-note">Scores update by themselves while games are live.</div>';
     return h;
   }
 

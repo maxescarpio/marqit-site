@@ -817,7 +817,19 @@
   acts.appendChild(edit); acts.appendChild(share); box.insertBefore(acts, head.nextSibling);
   var msg = $('avatar-photo-msg'); if(msg){ msg.classList.add('mq-pf-msg'); box.insertBefore(msg, acts.nextSibling); }
   cam.onclick = av.onclick = function(){ input.click(); };
-  edit.onclick = function(){ var d = box.querySelector('details.pm-settings'); if(d){ d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'start' }); } };
+  /* one panel at a time, so the whole profile stays on one screen */
+  var sec = function(id){ var e = $(id); return e ? e.parentNode : null; };
+  var panels = [['Picks', sec('profile-picks-list')], ['Badges', sec('profile-achievements-grid')], ['Settings', box.querySelector('details.pm-settings')]].filter(function(p){ return p[1]; });
+  var tabs = el('div', 'mq-pf-tabs'); box.appendChild(tabs);
+  function show(name){
+    panels.forEach(function(p, i){
+      var on = p[0] === name; p[1].classList.toggle('mq-pf-off', !on); tabs.children[i].classList.toggle('on', on);
+      if(on && p[1].tagName === 'DETAILS') p[1].open = true;
+    });
+  }
+  panels.forEach(function(p){ p[1].classList.add('mq-pf-panel'); var b = el('button', 'mq-pf-tab', p[0]); b.onclick = function(){ show(p[0]); }; tabs.appendChild(b); });
+  show('Picks');
+  edit.onclick = function(){ show('Settings'); };
   share.onclick = function(){
     var link = ($('profile-record-link') || {}).value || 'https://playmarqit.com';
     if(navigator.share){ navigator.share({ title: 'My Marqit record', url: link }).catch(function(){}); return; }
