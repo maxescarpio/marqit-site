@@ -1,5 +1,12 @@
 # Marqit handoff (newest section first)
 
+## DEC 23 questions + photos (newest)
+- Daily questions exist through Jan 12, 2027. Dec 23 to Jan 12 had photos on every question.
+- Owner: NO more hockey questions. Vary players (not the same stars again and again); player lines for points, rebounds, assists.
+- Recheck health before these go live: Jalen Johnson (ankle), Cade Cunningham (knee), Markkanen (hand), Boozer.
+- Later (owner said "after"): send daily-email + streak-reminder through Brevo first with Resend backup (not approved yet); Gemini API prepaid credit looked used up.
+- Photos for Jan 11-12 checked in a circle preview and as live files, not on a phone.
+
 ## DEC 22 evening: owner's play-flow spec (live, v3.js v3af)
 - Guests: third pick sends by itself; crowd split shows; "Share with friends" (spoiler-free, no picks); "Get the iPhone app" card (hidden in app and on Android, App Store id6840437189). Signed-in players still tap Submit.
 - The full-screen sign-up popup (welcome.js) is no longer loaded, because it covered the results. Sign-up buttons stay under the questions.
