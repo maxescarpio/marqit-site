@@ -55,7 +55,7 @@
       '#mq-sc .sc-live{color:#E5533F;display:inline-flex;align-items:center;gap:6px}',
       '#mq-sc .sc-live i{width:7px;height:7px;border-radius:50%;background:#E5533F;animation:mqScP 1.4s infinite}',
       '@keyframes mqScP{50%{opacity:.25}}',
-      '#mq-sc .sc-close{color:#F6C430}',
+      '#mq-sc .sc-close{color:#58C494}',
       '#mq-sc .sc-body{width:100%;display:block;box-sizing:border-box;text-align:left;color:inherit;padding:8px 14px 12px;margin:0;cursor:pointer}',
       '#mq-sc .sc-t{display:flex;align-items:center;gap:10px;padding:5px 0}',
       '#mq-sc .sc-t img{width:30px;height:30px;object-fit:contain;flex:none}',
@@ -64,7 +64,7 @@
       '#mq-sc .sc-t .s{font:800 28px/1 "Big Shoulders Display",sans-serif;min-width:40px;text-align:right;font-variant-numeric:tabular-nums}',
       '#mq-sc .sc-t.lose .n,#mq-sc .sc-t.lose .s{color:#7b818c}',
       '#mq-sc .sc-star{background:none;border:0;color:#7b818c;font-size:18px;cursor:pointer;padding:0 2px;margin:0;line-height:1}',
-      '#mq-sc .sc-star.on{color:#F6C430}',
+      '#mq-sc .sc-star.on{color:#58C494}',
       '#mq-sc .sc-wp{height:5px;border-radius:3px;background:#2C2F37;margin:8px 14px 0;display:flex;overflow:hidden}',
       '#mq-sc .sc-wp i{display:block;height:100%}',
       '#mq-sc .sc-det{border-top:1px solid #2C2F37;padding:10px 14px 14px;background:#17191D}',
@@ -115,13 +115,13 @@
       '#mq-sc .sc-t .lg.nologo b{display:block!important}',
       '#mq-sc #sc-lg{gap:22px!important;border-bottom:1px solid #2C2F37;padding:0!important;margin-bottom:0}',
       '#mq-sc .sc-chip{flex:none;background:none!important;border:0!important;border-radius:0!important;border-bottom:2px solid transparent!important;margin:0!important;padding:10px 0 9px!important;font:700 15px "Barlow",sans-serif!important;color:#7b818c!important}',
-      '#mq-sc .sc-chip.on{color:#fff!important;border-bottom-color:#F6C430!important}',
+      '#mq-sc .sc-chip.on{color:#fff!important;border-bottom-color:#58C494!important}',
       '#page-schedule .wrap > *:not(#mq-sc){display:none!important}',
       '#mq-sc .sc-cal{display:flex;align-items:stretch;border-bottom:1px solid #2C2F37;margin:0 0 4px}',
       '#mq-sc #sc-days{flex:1;min-width:0;display:flex;gap:0!important;padding:0!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}',
       '#mq-sc #sc-days .sc-day{flex:0 0 calc(100% / 11);min-width:0!important;scroll-snap-align:start;background:none!important;border:0!important;border-radius:0!important;border-bottom:3px solid transparent!important;margin:0!important;padding:10px 0 9px!important;font:700 11px/1.3 "Barlow",sans-serif!important;letter-spacing:.08em;text-transform:uppercase;color:#7b818c!important;text-align:center;cursor:pointer}',
       '#mq-sc #sc-days .sc-day b{display:block;font:700 14px/1.3 "Barlow",sans-serif!important;color:#C9CCD2!important;letter-spacing:.02em;white-space:nowrap}',
-      '#mq-sc #sc-days .sc-day.on{border-bottom-color:#F6C430!important;color:#fff!important}',
+      '#mq-sc #sc-days .sc-day.on{border-bottom-color:#58C494!important;color:#fff!important}',
       '#mq-sc #sc-days .sc-day.on b{color:#fff!important;font-weight:800!important}',
       '#mq-sc .sc-arr{flex:0 0 32px;background:none;border:0;margin:0;padding:0;color:#C9CCD2;font:400 28px/1 "Barlow",sans-serif;cursor:pointer}',
       '#mq-sc .sc-pick{position:relative;flex:0 0 42px;display:flex;align-items:center;justify-content:center;color:#C9CCD2;border-left:1px solid #2C2F37;cursor:pointer;margin:0}',
@@ -142,7 +142,7 @@
       '#mq-sc .sc-game{background:#1D2026!important;border:1px solid #2C2F37!important;border-radius:10px!important;margin-bottom:10px!important}',
       '#mq-sc .sc-tabs{gap:22px!important;border-bottom:1px solid #2C2F37;padding:0 14px}',
       '#mq-sc .sc-tab{flex:none!important;background:none!important;border:0!important;border-radius:0!important;border-bottom:2px solid transparent!important;padding:10px 0 9px!important;color:#7b818c!important;font:700 14px "Barlow",sans-serif!important}',
-      '#mq-sc .sc-tab.on{background:none!important;color:#fff!important;border-bottom-color:#F6C430!important}',
+      '#mq-sc .sc-tab.on{background:none!important;color:#fff!important;border-bottom-color:#58C494!important}',
       '#mq-sc .sc-link{background:none;border:0;border-bottom:2px solid transparent;color:#7b818c;font:700 14px "Barlow",sans-serif;padding:4px 0;margin:0;cursor:pointer;flex:none}',
       '#mq-sc .sc-link.on{color:#fff;border-bottom-color:#3E9B5F}',
       '#mq-sc .sc-row{padding-bottom:8px}',
@@ -173,7 +173,7 @@
       '#mq-sc .sc-when b{font:700 13px/1.25 "Barlow",sans-serif;color:#fff;white-space:normal}',
       '#mq-sc .sc-when b.live{color:#E5533F}',
       '#mq-sc .sc-when span{margin:0;font:500 11px/1.25 "Barlow",sans-serif;color:#8d929d;max-width:100%;overflow-wrap:anywhere}',
-      '#mq-sc .sc-when .sc-close{color:#F6C430;font-weight:700}',
+      '#mq-sc .sc-when .sc-close{color:#58C494;font-weight:700}',
       /* one line of leagues, a slim date row, cards centered */
       '#mq-sc{max-width:980px;padding-top:0}',
       '#mq-sc #sc-lg,#mq-sc .sc-cal,#mq-sc .sc-f,#mq-sc .sc-empty,#mq-sc > .sc-sec,#mq-sc > .sc-game{max-width:640px;margin-left:auto!important;margin-right:auto!important}',
@@ -343,8 +343,8 @@
       var dir = posTeam === home ? -1 : 1, d = posTeam ? (+sit.distance || 0) : 0;
       var bx = X(pos), fx = X(Math.max(0, Math.min(100, pos + dir * d)));
       if(d > 0 && !(sit.shortDownDistanceText || '').match(/goal/i)){
-        svg += '<rect x="' + Math.min(bx, fx) + '" y="40" width="' + Math.abs(fx - bx) + '" height="38" fill="#F6C430" fill-opacity=".16"/>';
-        svg += '<line x1="' + fx + '" y1="0" x2="' + fx + '" y2="' + H + '" stroke="#F6C430" stroke-width="2.5"/>';
+        svg += '<rect x="' + Math.min(bx, fx) + '" y="40" width="' + Math.abs(fx - bx) + '" height="38" fill="#58C494" fill-opacity=".16"/>';
+        svg += '<line x1="' + fx + '" y1="0" x2="' + fx + '" y2="' + H + '" stroke="#58C494" stroke-width="2.5"/>';
       }
       svg += '<line x1="' + bx + '" y1="0" x2="' + bx + '" y2="' + H + '" stroke="#5ea0ff" stroke-width="2.5"/>';
       svg += '<ellipse cx="' + bx + '" cy="59" rx="9" ry="5.5" fill="#8a5a2b" stroke="#fff" stroke-width="1.2"/>';

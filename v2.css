@@ -37,7 +37,7 @@ html body #mq-invite-card .iv-stat{grid-column:1 / -1}
   html body nav > .wrap > div{flex:1;display:flex;align-items:center;justify-content:space-between}
   html body nav #top-clock:not([style*="display: none"]):not([style*="display:none"]){display:flex !important;flex-direction:column;align-items:flex-start;gap:0;line-height:1.1;margin:0}
   html body nav #top-clock .tc-l{display:block !important;font-size:10px;color:var(--ink-soft)}
-  html body nav #top-clock .tc-v{font-size:18px;color:#F6C430}
+  html body nav #top-clock .tc-v{font-size:18px;color:#58C494}
   html body nav #nav-signed-in,html body nav #nav-signup-btn{display:none !important}
   html body nav #hamburger-btn{display:flex !important;align-items:center;justify-content:center;width:36px;min-width:0;height:36px;padding:0 !important;font-size:0 !important;gap:0;border:0;background:none;margin-left:6px}
   html body nav #nav-signed-out{margin-left:auto}

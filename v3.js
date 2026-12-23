@@ -1089,25 +1089,41 @@
   setTimeout(check, 500); setInterval(check, 400);
 })();
 
-/* v3ah (Dec 23): the top three sit above everything on the Leaderboard; one tap jumps to the full rankings. */
+/* v3ah (Dec 23): Leaderboard opens with the calendar and the rankings both in view.
+ * Computer: side by side. Phone: top five, then the calendar. */
 (function(){
-  if(window.__mqPeek) return; window.__mqPeek = true;
-  setInterval(function(){
-    var page = document.getElementById('page-leaderboard'), rows = document.getElementById('big-board-rows');
-    if(!page || !rows || page.offsetParent === null) return;
-    var names = [].slice.call(rows.querySelectorAll('.lb-name-text'), 0, 3).map(function(n){ return n.textContent.trim(); });
-    var el = document.getElementById('mq-peek');
-    if(names.length < 3){ if(el) el.remove(); return; }
-    if(!el){
-      el = document.createElement('button'); el.type = 'button'; el.id = 'mq-peek';
-      el.onclick = function(){ var t = document.getElementById('big-board-rows'); if(t) window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - 170, behavior: 'smooth' }); };
-      page.insertBefore(el, page.firstChild);
+  if(window.__mqLbTop) return; window.__mqLbTop = true;
+  function tick(){
+    var page = document.getElementById('page-leaderboard'); if(!page || page.offsetParent === null) return;
+    var top = document.getElementById('mq-lbtop');
+    if(!top){
+      top = document.createElement('div'); top.id = 'mq-lbtop';
+      top.innerHTML = '<div class="lt-cal"></div><div class="lt-rank" hidden></div>';
+      page.insertBefore(top, page.firstChild);
     }
-    var sig = names.join('|'); if(el.getAttribute('data-sig') === sig) return;
-    el.setAttribute('data-sig', sig); el.textContent = '';
-    names.forEach(function(n, i){ var s = document.createElement('span'), b = document.createElement('b'); b.textContent = i + 1; s.appendChild(b); s.appendChild(document.createTextNode(n)); el.appendChild(s); });
-    var a = document.createElement('em'); a.textContent = 'Rankings \u2193'; el.appendChild(a);
-  }, 800);
+    var card = document.getElementById('record-card'), cal = top.firstChild;
+    if(card && card.parentNode !== cal){ var old = card.closest('section'); cal.appendChild(card); if(old && !old.innerText.trim()) old.style.display = 'none'; }
+    var rows = document.getElementById('big-board-rows'), rank = top.lastChild; if(!rows) return;
+    var list = [].map.call(rows.querySelectorAll('.lb-name-text'), function(n, i){
+      var row = n; while(row.parentNode && row.parentNode !== rows) row = row.parentNode;
+      var m = row.textContent.match(/([\d,]+)\s*pts/);
+      return { i: i + 1, name: n.textContent.trim(), pts: m ? m[1] : '', you: /\bYou\b/.test(row.innerText) && /You/.test(row.textContent.replace(n.textContent, '')) };
+    });
+    if(!list.length){ rank.hidden = true; return; }
+    var show = list.slice(0, 5); list.slice(5).forEach(function(r){ if(r.you) show.push(r); });
+    var sig = JSON.stringify(show); if(rank.getAttribute('data-sig') === sig) return;
+    rank.setAttribute('data-sig', sig); rank.hidden = false; rank.textContent = '';
+    var h = document.createElement('h3'); h.textContent = 'Rankings'; rank.appendChild(h);
+    show.forEach(function(r){
+      var d = document.createElement('div'); if(r.you) d.className = 'me';
+      [['b', r.i], ['span', r.name], ['em', r.pts]].forEach(function(p){ var e = document.createElement(p[0]); e.textContent = p[1]; d.appendChild(e); });
+      rank.appendChild(d);
+    });
+    var a = document.createElement('button'); a.type = 'button'; a.textContent = 'All rankings';
+    a.onclick = function(){ window.scrollTo({ top: rows.getBoundingClientRect().top + window.scrollY - 170, behavior: 'smooth' }); };
+    rank.appendChild(a);
+  }
+  setInterval(tick, 500); tick();
 })();
 
 /* v3ai (Dec 23): the crown is named on Play, and whoever holds it sees their site turn gold. */
