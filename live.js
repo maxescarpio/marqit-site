@@ -2,21 +2,30 @@
 // Shows nothing unless it can match the question, the game and the player.
 (function(){
   if(window.__mqLive) return; window.__mqLive = true;
-  var LEAGUES = ['basketball/nba', 'football/nfl'];
+  var NBA = ['basketball/nba'], FB = ['football/nfl', 'football/college-football'];
   var BASE = 'https://site.api.espn.com/apis/site/v2/sports/';
   var STATS = { 'points': ['', 'PTS'], 'rebounds': ['', 'REB'], 'assists': ['', 'AST'],
     'passing yards': ['passing', 'YDS'], 'rushing yards': ['rushing', 'YDS'], 'receiving yards': ['receiving', 'YDS'],
-    'receptions': ['receiving', 'REC'], 'passing touchdowns': ['passing', 'TD'] };
+    'receptions': ['receiving', 'REC'], 'passing touchdowns': ['passing', 'TD'],
+    'blocks': ['', 'BLK'], 'steals': ['', 'STL'], 'three-pointers': ['', '3PT'] };
 
   function parse(q){
-    var m, stat, line;
-    if((m = q.match(/^Will (.+?) score a touchdown against (?:the )?(.+?)\?$/))) return { player: m[1], stat: 'touchdown', line: 0.5, opp: m[2], league: 'football/nfl' };
-    if((m = q.match(/^Will (.+?) throw more than ([\d.]+) touchdown passes against (?:the )?(.+?)\?$/))) return { player: m[1], stat: 'passing touchdowns', line: +m[2], opp: m[3], league: 'football/nfl' };
-    m = q.match(/^Will (.+?) (?:score|have|record|grab|dish out|throw for|rush for|make|catch) (?:more than |over )([\d.]+) (points|rebounds|assists|passing yards|rushing yards|receiving yards|receptions) against (?:the )?(.+?)\?$/);
+    var m;
+    // The day or bowl name at the end is not part of the opponent's name.
+    var night = (q.match(/(Sunday|Monday|Thursday) Night Football/) || [])[0];
+    q = q.replace(/ (?:on (?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)(?: Night Football)?|in the [^?]*Bowl)\?$/, '?');
+    if(night && /^Will the (?:Sunday|Monday|Thursday) Night Football game have more than [\d.]+ total points\?$/.test(q))
+      return { stat: 'total', day: night.split(' ')[0], line: +q.match(/more than ([\d.]+)/)[1], leagues: ['football/nfl'] };
+    if((m = q.match(/^Will the (.+?) defeat the (.+?)(?: by more than ([\d.]+) points)?\?$/)))
+      return { stat: 'win', team: m[1], opp: m[2], line: m[3] ? +m[3] : 0, leagues: FB.concat(NBA) };
+    if((m = q.match(/^Will (.+?) score a touchdown against (?:the )?(.+?)\?$/))) return { player: m[1], stat: 'touchdown', line: 0.5, opp: m[2], leagues: FB };
+    if((m = q.match(/^Will (.+?) throw more than ([\d.]+) touchdown passes against (?:the )?(.+?)\?$/))) return { player: m[1], stat: 'passing touchdowns', line: +m[2], opp: m[3], leagues: FB };
+    m = q.match(/^Will (.+?) (?:score|have|record|grab|dish out|throw for|rush for|make|catch|block) (?:more than |over )([\d.]+) (points|rebounds|assists|blocks|steals|three-pointers|passing yards|rushing yards|receiving yards|receptions) against (?:the )?(.+?)\?$/);
     if(!m) return null;
-    stat = m[3]; line = +m[2];
-    return { player: m[1], stat: stat, line: line, opp: m[4], league: STATS[stat][0] || stat === 'receptions' ? 'football/nfl' : 'basketball/nba' };
+    return { player: m[1], stat: m[3], line: +m[2], opp: m[4], leagues: STATS[m[3]][0] ? FB : NBA };
   }
+
+  function plain(name){ return (name || '').normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
 
   function value(box, p){
     var total = 0, found = false;
@@ -27,7 +36,7 @@
         if(!want) return;
         var i = (group.labels || []).indexOf(want);
         (group.athletes || []).forEach(function(a){
-          if(i < 0 || !a.athlete || a.athlete.displayName !== p.player) return;
+          if(i < 0 || !a.athlete || plain(a.athlete.displayName) !== plain(p.player)) return;
           var n = parseFloat(a.stats[i]);
           if(!isNaN(n)){ total += n; found = true; }
         });
@@ -46,27 +55,68 @@
     return p;
   }
 
+  function has(ev, name){ return ev.competitions[0].competitors.some(function(c){ return c.team.displayName === name; }); }
+
+  // Looks through the question's leagues in order and returns the first game that fits.
+  function find(p, i){
+    var league = p.leagues[i];
+    if(!league) return Promise.resolve(null);
+    var query = [];
+    if(window.mqLiveDate) query.push('dates=' + window.mqLiveDate);
+    if(league === 'football/college-football') query.push('groups=80', 'limit=300');
+    return once(boards, league, BASE + league + '/scoreboard' + (query.length ? '?' + query.join('&') : '')).then(function(b){
+      var events = b.events || [];
+      var ev = p.stat === 'total'
+        // The board can hold a whole week, so keep that night's games. The night game starts last.
+        ? events.filter(function(e){ return new Date(e.date).toLocaleDateString('en-US', { weekday: 'long', timeZone: 'America/New_York' }) === p.day; })
+            .sort(function(x, y){ return new Date(y.date) - new Date(x.date); })[0]
+        : events.filter(function(e){ return has(e, p.opp) && (!p.team || has(e, p.team)); })[0];
+      return ev ? { ev: ev, league: league } : find(p, i + 1);
+    });
+  }
+
+  function show(el, text, when, fill, hit){
+    var box = el.querySelector('.lv-text');
+    if(box.textContent !== text) box.textContent = text;
+    el.querySelector('.lv-when').textContent = when;
+    el.querySelector('i').style.width = Math.max(0, Math.min(100, Math.round(fill * 100))) + '%';
+    el.classList.toggle('lv-hit', hit);
+    el.hidden = false;
+  }
+
+  // Team questions: the score comes straight from the scoreboard.
+  function teams(el, p, ev){
+    var over = ev.status.type.state === 'post', when = over ? 'Final' : ev.status.type.shortDetail;
+    var list = ev.competitions[0].competitors;
+    if(p.stat === 'total'){
+      var sum = list.reduce(function(t, c){ return t + (+c.score || 0); }, 0), need = Math.floor(p.line) + 1, yes = sum > p.line;
+      show(el, sum + ' total points' + (yes ? '. There it is.' : over ? '. Fell short.' : ', needs ' + need + '.'), when, sum / need, yes);
+      return;
+    }
+    var us = list.filter(function(c){ return c.team.displayName === p.team; })[0];
+    var them = list.filter(function(c){ return c !== us; })[0];
+    var margin = (+us.score || 0) - (+them.score || 0), by = Math.floor(p.line) + 1, good = margin > p.line;
+    var text = us.team.shortDisplayName + ' ' + us.score + ', ' + them.team.shortDisplayName + ' ' + them.score;
+    if(over) text += good ? '. There it is.' : '. Fell short.';
+    else if(p.line) text += good ? '. Covering.' : ', needs to lead by ' + by + '.';
+    else text += good ? '. Leading.' : margin ? '. Trailing.' : '. Tied.';
+    show(el, text, when, good ? 1 : margin > 0 ? margin / by : 0, good);
+  }
+
   function track(el, p){
-    var day = window.mqLiveDate ? '?dates=' + window.mqLiveDate : '';
-    once(boards, p.league, BASE + p.league + '/scoreboard' + day).then(function(b){
-      var ev = (b.events || []).filter(function(e){
-        return e.competitions[0].competitors.some(function(c){ return c.team.displayName === p.opp; });
-      })[0];
-      if(!ev || ev.status.type.state === 'pre') return;
-      return once(games, ev.id, BASE + p.league + '/summary?event=' + ev.id).then(function(s){
+    find(p, 0).then(function(found){
+      if(!found || found.ev.status.type.state === 'pre') return;
+      var ev = found.ev;
+      if(p.stat === 'win' || p.stat === 'total') return teams(el, p, ev);
+      return once(games, ev.id, BASE + found.league + '/summary?event=' + ev.id).then(function(s){
         var n = value(s.boxscore, p);
         // A player with no touches yet is zero for touchdowns only; otherwise say nothing.
         if(n === null){ if(p.stat !== 'touchdown') return; n = 0; }
         var over = ev.status.type.state === 'post', hit = n > p.line;
         var need = Math.floor(p.line) + 1;
         var label = p.stat === 'touchdown' ? (n === 1 ? 'touchdown' : 'touchdowns') : p.stat;
-        var text = n + ' ' + label + (hit ? '. There it is.' : over ? '. Fell short.' : ', needs ' + need + '.');
-        var box = el.querySelector('.lv-text');
-        if(box.textContent !== text) box.textContent = text;
-        el.querySelector('.lv-when').textContent = over ? 'Final' : ev.status.type.shortDetail;
-        el.querySelector('i').style.width = Math.min(100, Math.round(n / need * 100)) + '%';
-        el.classList.toggle('lv-hit', hit);
-        el.hidden = false;
+        show(el, n + ' ' + label + (hit ? '. There it is.' : over ? '. Fell short.' : ', needs ' + need + '.'),
+          over ? 'Final' : ev.status.type.shortDetail, n / need, hit);
       });
     }).catch(function(){});
   }
