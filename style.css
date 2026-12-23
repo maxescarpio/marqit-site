@@ -1845,3 +1845,4 @@ html body .predict-card .mq-qrow .mq-tile{box-sizing:border-box;flex:0 0 54px;wi
 html.mq-has-result:not(.mq-grid-in) #daily-questions-container{--rr:58px}
 body:not(:has(#sched-today)){padding-top:70px}
 #sched-today{min-height:70px;box-sizing:border-box}
+@media (min-width:900px){.wrap:not(:has(#mq-players)) > #daily-questions-container{--rp:81px}}

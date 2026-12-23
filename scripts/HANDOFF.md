@@ -317,3 +317,8 @@ Dec 22 late: Scores verified live (dates, day heading, next-games button, NBA ca
 - Group codes are word+4 digits; old_code still joins.
 - NOT done: harder tiers (owner asked; proposed Analyst 1,000 / Pro 10,000 / Expert 40,000 / Legend 150,000). Thresholds are in the main app file, blocked here by the privacy filter.
 - Odds on schedules: asked, researched, awaiting owner decision. Do not add without his yes.
+
+## Dec 23 (1pm)
+- Gold is now green everywhere except the crown; crown holder sees a gold theme (v3ai). Crown named on Play.
+- Guests get a "Track your score" pop-up after 3 picks. In-site back button (v3ag); never trap the first screen (Google spam rule).
+- style.css is browser-cached up to 4h; put urgent CSS in v3.css.
