@@ -941,8 +941,8 @@ html body .sc-game .sc-det td,html body .sc-game .sc-det th{padding-top:5px !imp
 html body .sc-game .sc-det{max-height:260px;overflow-y:auto}
 html body .sc-game .sc-play{font-size:11px !important}
 /* A box holding only the opened game shrinks around it, so no empty sides. */
-html body .sc-card:is(.sc-card,#_a#_b):has(.sc-body[aria-expanded="true"]):not(:has(.sc-game ~ .sc-game)){width:min(442px,100%) !important;margin-left:auto !important;margin-right:auto !important}
-html body .sc-card:is(.sc-card,#_a#_b):has(.sc-body[aria-expanded="true"]):not(:has(.sc-game ~ .sc-game)) .sc-game{margin:0 auto !important;border:0}
+html body .sc-card:is(.sc-card,#_a#_b):has(.sc-body[aria-expanded="true"]){width:min(442px,100%) !important;margin-left:auto !important;margin-right:auto !important}
+html body .sc-card:is(.sc-card,#_a#_b):has(.sc-body[aria-expanded="true"]) .sc-game{margin:0 auto !important;border:0}
 
 /* Signed in, the rankings section carries order:-1; the calendar must still come first. */
 html body #page-leaderboard > #mq-caltop{order:-10 !important;align-self:center}
@@ -957,3 +957,7 @@ html body #daily-questions-container:not(:has(.mq-chips)) ~ #mq-invite-card{disp
 /* Calendar fits on one screen; the questions' space is held while they load. */
 html body #mq-caltop{width:min(380px,100% - 32px)}
 html body #daily-questions-container:not(:has(.mq-chips)){min-height:520px;align-content:start}
+
+/* With an opened game the whole box is one narrow column: no empty sides inside it. */
+html body .sc-card:is(.sc-card,#_a#_b):has(.sc-body[aria-expanded="true"]){grid-template-columns:minmax(0,1fr) !important}
+html body .sc-card:has(.sc-body[aria-expanded="true"]) > *{grid-column:1/-1}

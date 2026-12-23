@@ -164,7 +164,7 @@ button.sd.on{outline:3px solid var(--accent);outline-offset:2px}
 var W=1080,H=1350;
 var FORMATS={feed:{h:1350,ar:"4/5",label:"1080 x 1350"},square:{h:1080,ar:"1/1",label:"1080 x 1080"},story:{h:1920,ar:"9/16",label:"1080 x 1920"}};
 var TOPICS=[{n:"SPORTS",c:"#3B63F5"},{n:"POP CULTURE",c:"#A855F7"},{n:"FINANCE",c:"#22A559"},{n:"POLITICS",c:"#FF4D4D"}];
-var PAL=[["White","#FFFFFF"],["Yellow","#FFE600"],["Blue","#35D6FF"],["Green","#00E676"],["Red","#FF3B3B"],["Pink","#FF4FD8"],["Orange","#FF9500"],["Black","#000000"]];
+var PAL=[["White","#FFFFFF"],["Yellow","#40BF86"],["Blue","#35D6FF"],["Green","#00E676"],["Red","#FF3B3B"],["Pink","#FF4FD8"],["Orange","#40BF86"],["Black","#000000"]];
 var FONTS={"Helvetica":"Helvetica, Arial, sans-serif","Impact":'Impact, "Arial Narrow", sans-serif',"Futura":'Futura, "Trebuchet MS", sans-serif',"Avenir Next":'"Avenir Next", Avenir, sans-serif',"Georgia":"Georgia, serif","Courier New":'"Courier New", monospace'};
 var st={type:"news",topic:0,img:null,fmt:"feed"};
 var $=function(i){return document.getElementById(i)};
@@ -346,7 +346,7 @@ function draw(withGuide){
     var dx=-(dw-W)*(look.px/100),dy=-(dh-H)*(look.py/100);
     ctx.drawImage(st.img,dx,dy,dw,dh);
   }else{
-    var g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,"#5FA8FF");g.addColorStop(1,"#FFD27A");
+    var g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,"#5FA8FF");g.addColorStop(1,"#9BDEC0");
     ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
     ctx.fillStyle="rgba(255,255,255,.85)";ctx.font="700 40px Helvetica,Arial,sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ls(0);
     ctx.fillText("Your photo goes here",W/2,H*0.32);
