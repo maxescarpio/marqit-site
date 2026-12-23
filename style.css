@@ -543,8 +543,7 @@
   /* ---- question cards: category-tinted, big condensed question ---- */
   .predict-card{--tint:128,136,150;position:relative;overflow:hidden;border-radius:22px;padding:22px 20px;
     background:var(--panel);
-    border-color:rgba(var(--tint),0.867);
-    animation:cardIn .65s var(--ease) backwards;animation-delay:var(--delay,0ms);}
+    border-color:rgba(var(--tint),0.867);}
   .predict-card[data-cat="sports"]{--tint:242,193,78;}
   .predict-card[data-cat="pop_culture"]{--tint:242,193,78;}
   .predict-card[data-cat="news"]{--tint:242,193,78;}

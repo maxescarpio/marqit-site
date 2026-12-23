@@ -224,11 +224,11 @@
     if(document.querySelector('#mq-notif-sheet, .mq-nc-back, #mq-us, #mq-ach-info, [role="dialog"][aria-modal="true"]:not([hidden])')) return false;
     return !!document.querySelector('.mq-qrow, .predict-card');
   }
-  (function waitCalm(){
+  setTimeout(function waitCalm(){
     if(signedIn()) return;
     if(calm() || ++calmTries > 30){ if(calm()) prizePop(); return; }
     setTimeout(waitCalm, 700);
-  })();
+  }, 2500);
 
   // After sign-up: a short "how it works" card, three taps, so nobody wonders what the game is. Same corner as the welcome card.
   function howPop(){
