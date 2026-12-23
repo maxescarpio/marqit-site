@@ -511,8 +511,7 @@
       b.addEventListener('click', function(e){
         e.stopPropagation();
         uid(function(me){
-          if(!me) return;
-          var url = location.origin + '/?ref=' + me + '~invite~card&c=' + encodeURIComponent(card.getAttribute('data-question-id')) + '&pk=' + side;
+          var url = location.origin + '/?ref=' + (me ? me + '~invite~card' : 'guest~card') + '&c=' + encodeURIComponent(card.getAttribute('data-question-id')) + '&pk=' + side;
           var day = new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'America/New_York' });
           track('challenge_share');
           window.mqShare('Marqit \u00b7 ' + day + '\nI said ' + side + ': ' + qText(card) + ' Your call?\n' + url, b);
@@ -773,12 +772,23 @@
       if(!calls().length) return;
       try{ if(window.mqTrack) window.mqTrack('share_calls'); }catch(e){}
       window.mqShare('Marqit \u00b7 ' + day() + '\n\u2B1C\u2B1C\u2B1C My 3 calls are in. Your turn.\n' + url(), b);
+      setTimeout(function(){ s.classList.remove('mq-float'); }, 2500);
     };
+    var x = document.createElement('button'); x.type = 'button'; x.className = 'sh-x'; x.setAttribute('aria-label', 'Close'); x.textContent = '\u00d7';
+    x.onclick = function(){ s.classList.remove('mq-float'); }; s.appendChild(x);
     return s;
+  }
+  var picking = false; /* true once the player taps an answer on this visit, so returning players aren't interrupted */
+  document.addEventListener('click', function(e){ if(e.target.closest && e.target.closest('.predict-card[data-question-id] button:not(.mq-challenge)')) picking = true; }, true);
+  function float(){
+    var dock = document.querySelector('.pick-dock'), r = dock && dock.offsetHeight ? dock.getBoundingClientRect() : null;
+    var up = r && r.top > window.innerHeight / 2 && r.top < window.innerHeight ? window.innerHeight - r.top + 8 : 88;
+    el.style.setProperty('--fl', up + 'px');
+    el.classList.add('mq-float');
   }
   function tick(){
     var n = calls().length, want = n >= 3;
-    if(want && !el){ el = build(); box.parentNode.insertBefore(el, box.nextSibling); }
+    if(want && !el){ el = build(); box.parentNode.insertBefore(el, box.nextSibling); if(picking) float(); }
     else if(!want && el){ el.remove(); el = null; }
     else if(el && el.previousElementSibling !== box && box.nextSibling !== el){ box.parentNode.insertBefore(el, box.nextSibling); }
   }

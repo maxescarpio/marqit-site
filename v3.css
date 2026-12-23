@@ -853,3 +853,7 @@ html body #mq-invite-card h3 em{font-style:normal;color:#58C494}
 html body #mq-invite-card .iv-send{flex:none;width:auto;min-width:92px;height:38px;margin:0;padding:0 18px;border:0;border-radius:19px;background:#3E9B5F;color:#fff;font:700 15px/1 'Barlow',sans-serif}
 html body #share-section{display:none !important}
 html body:has(#mq-sharecalls) #mq-invite-card{display:none !important}
+#mq-sharecalls .sh-x{display:none}
+#mq-sharecalls.mq-float{position:fixed;left:12px;right:12px;bottom:var(--fl,88px);width:auto;margin:0 auto;z-index:900;box-shadow:0 10px 30px rgba(0,0,0,.55);border-color:#3E9B5F}
+#mq-sharecalls.mq-float .sh-l{margin-right:auto}
+#mq-sharecalls.mq-float .sh-x{display:block;flex:none;width:30px;height:38px;padding:0;border:0;background:none;color:#9aa0ab;font:400 24px/1 'Barlow',sans-serif;cursor:pointer}
