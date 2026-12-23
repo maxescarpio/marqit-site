@@ -284,3 +284,8 @@ Dec 22 late: Scores verified live (dates, day heading, next-games button, NBA ca
 ## Dec 22, 11pm
 - Live: laptop profile is a right-side panel; notifications + invite sit inside Profile > Settings; Scores = one column, "Live now" first (Top tab and top strip), field always shows the ball (centre badge when the feed has no yard line); heading font is Barlow (no Big Shoulders); Challenge a friend is a list row.
 - Not checked: signed-in profile on the live site, real iPhone. app.js/shared.js may still name the old font (CSS overrides inline styles).
+
+## Dec 22, 11:15pm (replaces the font/design notes above)
+- Owner: keep the ORIGINAL fonts (Big Shoulders headings). Do not swap them again.
+- Scores is flat (no pills or bubbles) and full width. Challenge a friend is a flat green-tint bar.
+- App promos (get-app card, App Store badge) hidden in the app and for accounts with profiles.has_app.

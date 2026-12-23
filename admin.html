@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="/admin-icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <style>
   /* Marqit admin: same dark look as the app.
@@ -23,7 +23,7 @@
   *{box-sizing:border-box;}
   html{-webkit-text-size-adjust:100%;}
   body{margin:0;background:var(--bg);color:var(--ink);font-family:'Barlow',-apple-system,system-ui,sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;}
-  h1,h2,h3{font-family:'Barlow','Barlow',sans-serif;margin:0;letter-spacing:.01em;}
+  h1,h2,h3{font-family:'Big Shoulders Display','Barlow',sans-serif;margin:0;letter-spacing:.01em;}
 
   /* ---------- Header + tabs ---------- */
   .top{background:var(--head);position:sticky;top:0;z-index:40;border-bottom:1px solid var(--line);}
@@ -47,7 +47,7 @@
   .panel.active{display:block;}
   .msg{padding:16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;font-size:14px;color:var(--ink-soft);}
   .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;}
-  .card>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:14px 18px;font:700 20px/1 'Barlow',sans-serif;letter-spacing:.02em;user-select:none;}
+  .card>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:14px 18px;font:700 20px/1 'Big Shoulders Display',sans-serif;letter-spacing:.02em;user-select:none;}
   .card>summary::-webkit-details-marker{display:none;}
   .card>summary::before{content:"";width:8px;height:8px;border-right:2.5px solid var(--gold-deep);border-bottom:2.5px solid var(--gold-deep);transform:rotate(-45deg);transition:transform .15s;flex:none;margin-right:2px;}
   .card[open]>summary::before{transform:rotate(45deg);}
@@ -140,7 +140,7 @@
 
   /* "Needs you" strip: shows only what is waiting right now; each chip jumps to its card. */
   .needs{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:14px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
-  .needs-h{font:700 20px/1 'Barlow',sans-serif;letter-spacing:.02em;}
+  .needs-h{font:700 20px/1 'Big Shoulders Display',sans-serif;letter-spacing:.02em;}
   .needs-chips{display:flex;gap:8px;flex-wrap:wrap;flex:1;min-width:0;}
   .needs-chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:7px 13px 7px 8px;font:600 13.5px 'Barlow',sans-serif;cursor:pointer;}
   .needs-chip b{min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--gold);color:#fff;font:700 12px/20px 'Barlow',sans-serif;text-align:center;}
