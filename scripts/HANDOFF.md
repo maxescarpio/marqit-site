@@ -322,3 +322,7 @@ Dec 22 late: Scores verified live (dates, day heading, next-games button, NBA ca
 - Gold is now green everywhere except the crown; crown holder sees a gold theme (v3ai). Crown named on Play.
 - Guests get a "Track your score" pop-up after 3 picks. In-site back button (v3ag); never trap the first screen (Google spam rule).
 - style.css is browser-cached up to 4h; put urgent CSS in v3.css.
+
+## Dec 23 (later)
+- Leaderboard: #mq-lbtop (v3ah) moves the calendar to the top with rankings beside it (phone: top 3 above).
+- After CSS edits bump ?v= on the stylesheet links in index.html, or browsers keep the old look for hours.

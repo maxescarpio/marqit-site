@@ -933,3 +933,4 @@ html:root body .has-frame{box-shadow:0 0 0 2.5px #58C494,0 0 0 4.5px var(--paper
 html:root body .scope-tab.active,html:root body .pagenav-tab.active{border-bottom-color:#58C494}
 #mq-lbtop .reveal,#mq-lbtop #record-card{opacity:1 !important;transform:none !important;margin:0 !important;width:100% !important;max-width:none !important;min-width:0}
 html body #mq-lbtop{margin:10px auto !important;width:min(960px,100%) !important;justify-self:center}
+html:root body .mq-vs-ico,html:root body .hw-step-n{color:#58C494 !important}
