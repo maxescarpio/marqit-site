@@ -280,3 +280,7 @@ Dec 22 late: Scores verified live (dates, day heading, next-games button, NBA ca
 - wordmark.js draws every visible "Marqit" as the logo (public pages). Menu, sign-in, game pop-up, Challenge button, profile made so nothing is cut off (v3.css "v3ai").
 - Scores redesigned (scores.js): "Top" tab = every league for the day, one card per league, score column + status column.
 - 10:45pm round 2: Scores has one line of leagues, slim date row, no heading or footnote, no news ticker; Profile has Picks, Badges, Settings tabs and fits one screen. Owner feedback pending.
+
+## Dec 22, 11pm
+- Live: laptop profile is a right-side panel; notifications + invite sit inside Profile > Settings; Scores = one column, "Live now" first (Top tab and top strip), field always shows the ball; heading font is Barlow (no Big Shoulders); Challenge a friend is a list row.
+- Not checked: signed-in profile on the live site, real iPhone. app.js/shared.js may still name the old font (CSS overrides inline styles).

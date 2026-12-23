@@ -23,7 +23,11 @@
   function lgName(i){ return i < 0 ? 'Top' : LG[i][0]; }
   /* "Top" reads every league for the day; a league tab reads just its own */
   function fetchDay(lg, day){
-    var one = function(i){ return get(B + LG[i][1] + '/scoreboard?dates=' + ymd(dayDate(day))).then(function(j){ (j.events || []).forEach(function(e){ e.__lg = i; }); return j.events || []; }); };
+    var at = function(i, d){ return get(B + LG[i][1] + '/scoreboard?dates=' + ymd(dayDate(d))).then(function(j){ (j.events || []).forEach(function(e){ e.__lg = i; }); return j.events || []; }); };
+    var one = function(i){
+      if(day !== 0 || new Date().getHours() >= 6) return at(i, day);
+      return Promise.all([at(i, day), at(i, -1).catch(function(){ return []; })]).then(function(r){ return r[1].filter(isLive).concat(r[0]); });
+    };
     if(lg >= 0) return one(lg).then(function(ev){ return { events: ev }; });
     return Promise.all(LG.map(function(l, i){ return one(i).catch(function(){ return []; }); })).then(function(all){ return { events: [].concat.apply([], all) }; });
   }
@@ -34,7 +38,7 @@
     s.textContent = [
       'html body #page-schedule #sched-title,html body #page-schedule #sched-chips,html body #page-schedule #sched-days,html body #page-schedule #sched-list{display:none!important}',
       '#mq-sc{padding:4px 0 90px;color:#F4F4F1}',
-      '#mq-sc .sc-h{font:800 30px/1 "Big Shoulders Display",sans-serif;text-transform:uppercase;letter-spacing:.02em;margin:6px 0 12px}',
+      '#mq-sc .sc-h{font:800 30px/1 "Barlow",sans-serif;text-transform:uppercase;letter-spacing:.02em;margin:6px 0 12px}',
       '#mq-sc .sc-row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0 10px;-webkit-overflow-scrolling:touch}',
       '#mq-sc .sc-row::-webkit-scrollbar{display:none}',
       '#mq-sc .sc-chip{flex:none;border:1px solid #2C2F37;background:#1D2026;color:#A8ABB3;border-radius:999px;padding:7px 14px;font:700 13px "Barlow",sans-serif;cursor:pointer;margin:0}',
@@ -57,7 +61,7 @@
       '#mq-sc .sc-t img{width:30px;height:30px;object-fit:contain;flex:none}',
       '#mq-sc .sc-t .n{flex:1;min-width:0;font:700 17px "Barlow",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
       '#mq-sc .sc-t .r{font:500 12px "Barlow",sans-serif;color:#7b818c;margin-left:6px}',
-      '#mq-sc .sc-t .s{font:800 28px/1 "Big Shoulders Display",sans-serif;min-width:40px;text-align:right;font-variant-numeric:tabular-nums}',
+      '#mq-sc .sc-t .s{font:800 28px/1 "Barlow",sans-serif;min-width:40px;text-align:right;font-variant-numeric:tabular-nums}',
       '#mq-sc .sc-t.lose .n,#mq-sc .sc-t.lose .s{color:#7b818c}',
       '#mq-sc .sc-star{background:none;border:0;color:#7b818c;font-size:18px;cursor:pointer;padding:0 2px;margin:0;line-height:1}',
       '#mq-sc .sc-star.on{color:#F6C430}',
@@ -125,7 +129,7 @@
       '#mq-sc .sc-pick input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}',
       '@media (max-width:560px){#mq-sc .sc-arr{display:none}#mq-sc #sc-days .sc-day{flex-basis:20%}}',
       '@media (min-width:561px) and (max-width:900px){#mq-sc #sc-days .sc-day{flex-basis:calc(100% / 7)}}',
-      '#mq-sc .sc-date{font:800 24px/1.15 "Big Shoulders Display",sans-serif;color:#fff;margin:14px 2px 0;letter-spacing:.2px}',
+      '#mq-sc .sc-date{font:800 24px/1.15 "Barlow",sans-serif;color:#fff;margin:14px 2px 0;letter-spacing:.2px}',
       '#mq-sc .sc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:0 10px;align-items:start}',
       '#mq-sc .sc-pre{display:flex;align-items:center;gap:12px}',
       '#mq-sc .sc-teams{flex:1;min-width:0}',
@@ -145,7 +149,7 @@
       '#mq-sc{max-width:760px;margin:0 auto}',
       '#mq-sc .sc-grid{display:block}',
       '#mq-sc .sc-card{background:#1D2026;border:1px solid #2C2F37;border-radius:14px;overflow:hidden;margin:12px 0 0}',
-      '#mq-sc .sc-ch{display:flex;align-items:center;justify-content:space-between;padding:12px 14px 10px;border-bottom:1px solid #2C2F37;font:800 20px/1 "Big Shoulders Display",sans-serif;text-transform:uppercase;letter-spacing:.03em;color:#fff}',
+      '#mq-sc .sc-ch{display:flex;align-items:center;justify-content:space-between;padding:12px 14px 10px;border-bottom:1px solid #2C2F37;font:800 20px/1 "Barlow",sans-serif;text-transform:uppercase;letter-spacing:.03em;color:#fff}',
       '#mq-sc .sc-ch button{background:none;border:0;margin:0;padding:4px 0;color:#58C494;font:700 14px "Barlow",sans-serif;cursor:pointer}',
       '#mq-sc .sc-ch.live{color:#E5533F}',
       '#mq-sc .sc-game{background:none!important;border:0!important;border-radius:0!important;margin:0!important;border-bottom:1px solid #2C2F37!important}',
@@ -184,7 +188,26 @@
       '#mq-sc .sc-t .lg,#mq-sc .sc-t .lg img{width:24px;height:24px}',
       '#mq-sc .sc-t .n{font-size:16px}',
       '#mq-sc .sc-t .s{font-size:19px}',
-      '@media (min-width:900px){#mq-sc .sc-card{max-width:485px;width:calc(50% - 5px)}}',
+      /* one column, so there is never a hole between leagues */
+      '#mq-sc .sc-cards{flex-direction:column;align-items:center;flex-wrap:nowrap}',
+      /* league switcher and date tiles */
+      'html body #mq-sc #sc-lg{background:#1D2026;border:1px solid #2C2F37!important;border-radius:999px;padding:3px!important;margin-bottom:8px!important}',
+      'html body #mq-sc #sc-lg .sc-chip{flex:1 1 auto!important;border:0!important;border-radius:999px!important;padding:8px 2px!important;font:700 13px "Barlow",sans-serif!important;color:#9097A3!important}',
+      'html body #mq-sc #sc-lg .sc-chip.on{background:#F4F4F1!important;color:#14161b!important}',
+      'html body #mq-sc .sc-cal{border:0!important;gap:6px;align-items:stretch}',
+      'html body #mq-sc #sc-days{gap:6px!important}',
+      'html body #mq-sc #sc-days .sc-day{flex:0 0 calc((100% - 36px) / 7)!important;background:#1D2026!important;border:1px solid #2C2F37!important;border-radius:14px!important;padding:8px 0!important;font:600 11px/1.3 "Barlow",sans-serif!important;letter-spacing:.04em}',
+      'html body #mq-sc #sc-days .sc-day b{font:800 19px/1.15 "Barlow",sans-serif!important;color:#fff!important}',
+      'html body #mq-sc #sc-days .sc-day.on{background:#3E9B5F!important;border-color:#3E9B5F!important;color:#fff!important}',
+      'html body #mq-sc .sc-pick{flex:0 0 44px;border:1px solid #2C2F37;border-radius:14px;background:#1D2026}',
+      /* inside an opened game */
+      'html body #mq-sc .sc-det{background:none!important;border-top:0!important;padding:0 10px 12px!important}',
+      'html body #mq-sc .sc-tabs{background:#14161b;border:1px solid #2C2F37!important;border-radius:999px;padding:3px!important;gap:0!important;margin-bottom:10px}',
+      'html body #mq-sc .sc-tab{flex:1 1 auto!important;border:0!important;border-radius:999px!important;padding:8px 4px!important;font:700 13px "Barlow",sans-serif!important;white-space:nowrap}',
+      'html body #mq-sc .sc-tab.on{background:#3E9B5F!important;color:#fff!important}',
+      'html body #mq-sc .sc-det table{background:#14161b;border-radius:12px;overflow:hidden}',
+      'html body #mq-sc .sc-det td,html body #mq-sc .sc-det th{padding:9px 8px;border-bottom-color:#22252c}',
+      '@media (max-width:560px){html body #mq-sc #sc-days .sc-day{flex-basis:calc((100% - 24px) / 5)!important}html body #mq-sc #sc-lg .sc-chip{font-size:11px!important}html body #mq-sc .sc-tab{font-size:12px!important}}',
       '@media (max-width:560px){html body #mq-sc #sc-lg .sc-chip{font-size:12px!important}}'
     ].join('');
     document.head.appendChild(s);
@@ -210,7 +233,7 @@
     var from = Math.min(-14, st.day - 7), to = Math.max(28, st.day + 14);
     for(var n = from; n <= to; n++){
       var d = dayDate(n);
-      out += '<button class="sc-day' + (n === st.day ? ' on' : '') + '" data-day="' + n + '">' + (n === 0 ? 'Today' : names[d.getDay()]) + '<b>' + MON[d.getMonth()] + ' ' + d.getDate() + '</b></button>';
+      out += '<button class="sc-day' + (n === st.day ? ' on' : '') + '" data-day="' + n + '" aria-label="' + MON[d.getMonth()] + ' ' + d.getDate() + '">' + (n === 0 ? 'Today' : names[d.getDay()]) + '<b>' + (d.getDate() === 1 ? MON[d.getMonth()] + ' ' : '') + d.getDate() + '</b></button>';
     }
     var sel = dayDate(st.day), iso = sel.getFullYear() + '-' + ('0' + (sel.getMonth() + 1)).slice(-2) + '-' + ('0' + sel.getDate()).slice(-2);
     return '<div class="sc-cal"><button class="sc-arr" data-scroll="-1" aria-label="Earlier dates">\u2039</button><div class="sc-row" id="sc-days">' + out + '</div><button class="sc-arr" data-scroll="1" aria-label="Later dates">\u203a</button>' +
@@ -266,7 +289,15 @@
   }
 
   var BALL = '<svg class="ball" viewBox="0 0 24 14" width="16" height="10" aria-label="Has the ball"><ellipse cx="12" cy="7" rx="11" ry="6" fill="#8a5a2b" stroke="#fff" stroke-width="1.2"/><path d="M8 7h8M10 5v4M12 5v4M14 5v4" stroke="#fff" stroke-width="1"/></svg>';
-  function hasBall(c, tm){ return c.__state === 'in' && c.situation && c.situation.possession && (c.situation.possession + '') === (tm.id + ''); }
+  var lastPoss = {};
+  function possId(c){
+    var s = c.situation || {}, k = c.id || (c.competitors || []).map(function(x){ return x.id; }).join('-');
+    var v = s.possession || (s.lastPlay && s.lastPlay.team && s.lastPlay.team.id) || lastPoss[k] || '';
+    if(v) lastPoss[k] = v;
+    return v + '';
+  }
+  function hasBall(c, tm){ return c.__state === 'in' && lgFootball(c) && possId(c) === (tm.id + ''); }
+  function lgFootball(c){ return !!(c.situation && (c.situation.down != null || c.situation.possession || c.situation.downDistanceText || c.situation.possessionText)); }
   function logoUrl(u){ return u ? u.replace('/500/', '/500-dark/') : ''; }
   function teamRow(c, side, final){
     var t = teamOf(c, side), tm = t.team || {};
@@ -290,9 +321,10 @@
     if(!sit || lgOf(ev).indexOf('football') !== 0) return '';
     var away = teamOf(c, 'away'), home = teamOf(c, 'home');
     var txt = sit.possessionText || sit.shortDownDistanceText || '';
-    var m = String(sit.possessionText || '').match(/^([A-Z]+)\s+(\d+)$/);
+    var m = String(sit.possessionText || '').match(/^([A-Z&]+)\s+(\d+)$/) || String(sit.downDistanceText || '').match(/at ([A-Z&]+)\s+(\d+)$/);
+    if(!m && /(^|at )50$/.test(sit.possessionText || sit.downDistanceText || '')) m = ['', home.team && home.team.abbreviation, '50'];
     var ab = away.team && away.team.abbreviation, hb = home.team && home.team.abbreviation;
-    var poss = (sit.possession || '') + '';
+    var poss = possId(c);
     var posTeam = poss === (away.team && away.team.id) ? away : (poss === (home.team && home.team.id) ? home : null);
     var pos = null;
     if(m){ var n = +m[2]; pos = (m[1] === ab) ? n : (m[1] === hb ? 100 - n : null); }
@@ -305,8 +337,8 @@
       svg += '<line x1="' + X(y) + '" y1="0" x2="' + X(y) + '" y2="' + H + '" stroke="#fff" stroke-opacity="' + (y % 50 === 0 ? '.5' : '.22') + '"/>';
       if(y > 0 && y < 100) svg += '<text x="' + X(y) + '" y="' + (H - 6) + '" fill="#fff" fill-opacity=".45" font-size="9" text-anchor="middle">' + (y <= 50 ? y : 100 - y) + '</text>';
     }
-    if(pos != null && posTeam){
-      var dir = posTeam === away ? 1 : -1, d = +sit.distance || 0;
+    if(pos != null){
+      var dir = posTeam === home ? -1 : 1, d = posTeam ? (+sit.distance || 0) : 0;
       var bx = X(pos), fx = X(Math.max(0, Math.min(100, pos + dir * d)));
       if(d > 0 && !(sit.shortDownDistanceText || '').match(/goal/i)){
         svg += '<rect x="' + Math.min(bx, fx) + '" y="40" width="' + Math.abs(fx - bx) + '" height="38" fill="#F6C430" fill-opacity=".16"/>';
@@ -314,8 +346,13 @@
       }
       svg += '<line x1="' + bx + '" y1="0" x2="' + bx + '" y2="' + H + '" stroke="#5ea0ff" stroke-width="2.5"/>';
       svg += '<ellipse cx="' + bx + '" cy="59" rx="9" ry="5.5" fill="#8a5a2b" stroke="#fff" stroke-width="1.2"/>';
-      var ax = bx + dir * 20;
-      svg += '<path d="M' + (ax + dir * 8) + ' 59 L' + ax + ' 52 L' + ax + ' 66 Z" fill="#fff"/>';
+      if(posTeam){
+        var ax = bx + dir * 20;
+        svg += '<path d="M' + (ax + dir * 8) + ' 59 L' + ax + ' 52 L' + ax + ' 66 Z" fill="#fff"/>';
+        var tag = ((posTeam.team && posTeam.team.abbreviation) || '') + ' BALL';
+        var tx = Math.max(EZ + 30, Math.min(W - EZ - 30, bx));
+        svg += '<rect x="' + (tx - 29) + '" y="8" width="58" height="17" rx="8.5" fill="#fff"/><text x="' + tx + '" y="20" fill="#14161b" font-size="10" font-weight="800" text-anchor="middle">' + esc(tag) + '</text>';
+      }
     }
     svg += '</svg>';
     var dd = sit.downDistanceText || sit.shortDownDistanceText || '';
@@ -330,6 +367,7 @@
     var final = state === 'post', live = state === 'in';
     var net = (c.broadcasts && c.broadcasts[0] && c.broadcasts[0].names && c.broadcasts[0].names[0]) || '';
     var name = (c.notes && c.notes[0] && c.notes[0].headline) || '';
+    if(live && st.lg < 0) name = LG[ev.__lg][0] + (name ? ' \u00b7 ' + name : '');
     var dd = live && c.situation ? (c.situation.shortDownDistanceText || '') : '';
     var when = '<b' + (live ? ' class="live"' : '') + '>' + esc(statusText(ev)) + '</b>' + (dd ? '<span>' + esc(dd) + '</span>' : '') +
       (isClose(ev) ? '<span class="sc-close">Close game</span>' : '') + (!final && net ? '<span>' + esc(net.replace('NBA League Pass', 'League Pass')) + '</span>' : '');
@@ -463,8 +501,10 @@
       };
       h += '<div class="sc-cards">';
       if(st.lg < 0){
+        var on = list.filter(isLive);
+        if(on.length) h += card('Live now', on, null, ' live');
         LG.forEach(function(l, i){
-          var g = list.filter(function(ev){ return ev.__lg === i; });
+          var g = list.filter(function(ev){ return ev.__lg === i && !isLive(ev); });
           if(g.length) h += card(l[0], g.slice(0, 5), i);
         });
       } else {

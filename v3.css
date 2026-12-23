@@ -64,7 +64,7 @@ html body > #hamburger-menu #mq-menu-signout[style*="display: none"],html body >
 
 /* Profile: flat page, same on web and app */
 html body #profile-modal{background:transparent !important;border:0 !important;border-radius:0 !important;box-shadow:none !important}
-html body #profile-modal-username{font-family:'Big Shoulders Display',sans-serif !important;font-weight:800 !important;font-size:30px !important;text-transform:uppercase;line-height:1 !important}
+html body #profile-modal-username{font-family:'Barlow',sans-serif !important;font-weight:800 !important;font-size:30px !important;text-transform:uppercase;line-height:1 !important}
 html body #profile-modal-avatar{border:0 !important;background-color:#262a33}
 html body #profile-modal-stats{display:grid !important;grid-template-columns:repeat(3,1fr);gap:0 !important;border:0 !important;padding:0 !important;margin:20px 0 6px !important}
 html body #profile-modal-stats > div{background:none !important;border-radius:0 !important;padding:12px 14px !important;border-top:1px solid #22252c;border-bottom:1px solid #22252c;border-left:1px solid #22252c !important}
@@ -97,7 +97,7 @@ html body #mq-invite-card button.iv-send{color:#58C494 !important;text-decoratio
 /* Sign up: full screen, stacked buttons (phone and app) */
 @media(max-width:899px){
   html body #auth-panel{position:fixed !important;inset:0 !important;width:auto !important;max-width:none !important;margin:0 !important;border:0 !important;border-radius:0 !important;background:#14161b !important;box-shadow:none !important;padding:calc(env(safe-area-inset-top) + 24px) 22px 28px !important;z-index:200 !important;overflow:auto}
-  html body #auth-panel #auth-panel-title{font-family:'Big Shoulders Display',sans-serif !important;font-weight:800 !important;font-size:34px !important;line-height:1 !important;text-transform:uppercase;color:#fff !important;margin-top:36px}
+  html body #auth-panel #auth-panel-title{font-family:'Barlow',sans-serif !important;font-weight:800 !important;font-size:34px !important;line-height:1 !important;text-transform:uppercase;color:#fff !important;margin-top:36px}
   html body #auth-panel #auth-choice button,html body #auth-panel input{border-radius:8px !important}
   html body #auth-panel #auth-choice{margin-top:12px}
 }
@@ -106,7 +106,7 @@ html body #mq-invite-card button.iv-send{color:#58C494 !important;text-decoratio
 .mq-pp{position:fixed;inset:0;z-index:99998;background:rgba(0,0,0,.62);display:flex;align-items:center;justify-content:center;padding:18px}
 .mq-pp-c{width:100%;max-width:340px;background:#14161b;border:1px solid #2a2e37;border-radius:12px;padding:22px 18px 16px;color:#fff;font-family:'Barlow',sans-serif}
 .mq-pp-k{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#7d828d;font-weight:600}
-.mq-pp-a{font:800 84px/1 'Big Shoulders Display',sans-serif;color:#58C494;margin:6px 0 2px}
+.mq-pp-a{font:800 84px/1 'Barlow',sans-serif;color:#58C494;margin:6px 0 2px}
 .mq-pp-h{font-size:15px;font-weight:600}
 .mq-pp-s{font-size:13px;color:#7d828d;margin:4px 0 16px}
 .mq-pp-b{display:block;width:100%;background:#1F9D55;color:#fff;border:0;border-radius:8px;padding:13px;font:600 15px 'Barlow',sans-serif;cursor:pointer}
@@ -117,8 +117,8 @@ html body #mq-invite-card button.iv-send{color:#58C494 !important;text-decoratio
 .mq-us{position:fixed;inset:0;z-index:99997;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}
 .mq-us-c{width:100%;max-width:520px;background:#14161b;border-top:1px solid #2a2e37;border-radius:16px 16px 0 0;padding:20px 18px calc(24px + env(safe-area-inset-bottom));color:#fff;font-family:'Barlow',sans-serif}
 .mq-us-h{display:flex;align-items:center;gap:14px;margin-bottom:14px}
-.mq-us-av{position:relative;width:56px;height:56px;border-radius:50%;background:#262a33;display:flex;align-items:center;justify-content:center;font:800 26px/1 'Big Shoulders Display',sans-serif;flex:none}
-.mq-us-n{font:800 28px/1 'Big Shoulders Display',sans-serif;text-transform:uppercase}
+.mq-us-av{position:relative;width:56px;height:56px;border-radius:50%;background:#262a33;display:flex;align-items:center;justify-content:center;font:800 26px/1 'Barlow',sans-serif;flex:none}
+.mq-us-n{font:800 28px/1 'Barlow',sans-serif;text-transform:uppercase}
 .mq-us-r{display:flex;justify-content:space-between;padding:13px 0;border-top:1px solid #22252c;font-size:15px;font-weight:500}
 .mq-us-r span:first-child{color:#7d828d}
 @media(max-width:899px){
@@ -153,12 +153,12 @@ html body #auth-panel{overflow:hidden !important;overscroll-behavior:none;touch-
 }
 
 /* Profile page: nothing from Play behind it, centered header */
-html.mq-profile-open body .page,html.mq-profile-open body footer,html.mq-profile-open body .cta-band{display:none !important}
+@media(max-width:899px){html.mq-profile-open body .page,html.mq-profile-open body footer,html.mq-profile-open body .cta-band{display:none !important}}
 html body #profile-modal-backdrop{background:#14161b !important;overscroll-behavior:contain}
 html body #profile-modal > div:first-child{flex-direction:column !important;align-items:center !important}
 html body #profile-modal > div:first-child > div:first-child{flex-direction:column !important;align-items:center !important;text-align:center;gap:12px !important}
 html body #profile-modal-avatar{width:88px !important;height:88px !important;font-size:40px !important;margin-top:12px}
-html body #profile-modal h3,html body #profile-modal h4,html body #profile-modal summary{font-family:'Big Shoulders Display',sans-serif !important;font-weight:800 !important;font-size:16px !important;letter-spacing:.06em;text-transform:uppercase;color:#9aa0ab !important}
+html body #profile-modal h3,html body #profile-modal h4,html body #profile-modal summary{font-family:'Barlow',sans-serif !important;font-weight:800 !important;font-size:16px !important;letter-spacing:.06em;text-transform:uppercase;color:#9aa0ab !important}
 html body #profile-modal [class*="acc"],html body #profile-modal [class*="tile"]{border-radius:0 !important}
 
 /* Question card: points and lock time side by side, smaller */
@@ -242,7 +242,7 @@ html body .mq-sheet-counts,html body .mq-soc-counts,html body .mq-follow-btn,htm
 @media(max-width:899px){
   html body > #hamburger-menu:not([style*="display: none"]):not([style*="display:none"]){display:flex !important;flex-direction:column}
   html body > #hamburger-menu{padding:calc(env(safe-area-inset-top,0px) + 8px) 0 calc(env(safe-area-inset-bottom,0px) + 18px) !important}
-  html body > #hamburger-menu::before{content:"Menu";display:block;order:-1;padding:18px 24px 16px;font:800 28px/1 'Big Shoulders Display',sans-serif;text-transform:uppercase;color:#fff;border-bottom:1px solid #22252c}
+  html body > #hamburger-menu::before{content:"Menu";display:block;order:-1;padding:18px 24px 16px;font:800 28px/1 'Barlow',sans-serif;text-transform:uppercase;color:#fff;border-bottom:1px solid #22252c}
   html body > #hamburger-menu button#hamburger-rankings-btn,html body > #hamburger-menu button#hamburger-how-btn,html body > #hamburger-menu button#hamburger-about-btn,html body > #hamburger-menu button#photo-credits-btn{justify-content:space-between !important;align-items:center;padding:19px 24px !important;border-bottom:1px solid #1e2128 !important;font-size:17px !important;font-weight:600 !important}
   html body > #hamburger-menu button#hamburger-rankings-btn::after,html body > #hamburger-menu button#hamburger-how-btn::after,html body > #hamburger-menu button#hamburger-about-btn::after,html body > #hamburger-menu button#photo-credits-btn::after{content:"";width:18px;height:18px;flex:none;background:#5a606c;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 5l7 7-7 7' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 5l7 7-7 7' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
   html body > #hamburger-menu button#photo-credits-btn{order:1}
@@ -257,7 +257,7 @@ html body #mq-invite-card{display:flex !important;align-items:center;gap:14px;ba
 html body #mq-invite-card .iv-ic{flex:none;width:44px;height:44px;border-radius:10px;background:rgba(88,196,148,.14);display:flex;align-items:center;justify-content:center}
 html body #mq-invite-card .iv-ic::before{content:"";width:24px;height:24px;background:#58C494;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
 html body #mq-invite-card .iv-top{flex:1;min-width:0}
-html body #mq-invite-card h3{font:800 20px/1.1 'Big Shoulders Display',sans-serif !important;text-transform:uppercase;letter-spacing:.02em;color:#fff !important;margin:0 0 4px !important}
+html body #mq-invite-card h3{font:800 20px/1.1 'Barlow',sans-serif !important;text-transform:uppercase;letter-spacing:.02em;color:#fff !important;margin:0 0 4px !important}
 html body #mq-invite-card h3 em{font-style:normal;color:#58C494}
 html body #mq-invite-card .iv-top p{margin:0 !important;font-size:13px !important;line-height:1.35;color:#8d929d !important}
 html body #mq-invite-card button.iv-send{flex:none;background:#1F9D55 !important;color:#fff !important;border:0 !important;border-radius:10px !important;padding:12px 20px !important;font:700 15px 'Barlow',sans-serif !important}
@@ -281,7 +281,7 @@ html body #profile-modal-since{font-size:12px !important;letter-spacing:.1em;tex
 html body #profile-modal-stats{display:grid !important;grid-template-columns:repeat(2,1fr) !important;gap:10px !important;border:0 !important;padding:0 !important;margin:24px 0 14px !important}
 html body #profile-modal-stats > div{background:#171a1f !important;border:1px solid #2a2e37 !important;border-radius:12px !important;padding:16px !important;display:flex;flex-direction:column;gap:4px}
 html body #profile-modal-stats > div:first-child,html body #profile-modal-stats > div:nth-child(even){border-left:1px solid #2a2e37 !important;padding-left:16px !important}
-html body #profile-modal-stats > div > div:first-child{font:800 34px/1 'Big Shoulders Display',sans-serif !important;color:#fff}
+html body #profile-modal-stats > div > div:first-child{font:800 34px/1 'Barlow',sans-serif !important;color:#fff}
 html body #profile-modal-stats > div > div:last-child{font-size:12px !important;letter-spacing:.1em;text-transform:uppercase;color:#7d828d !important}
 html body #profile-tier-progress-wrap{margin:0 0 14px !important;background:#171a1f;border:1px solid #2a2e37;border-radius:12px;padding:14px 16px}
 html body #profile-tier-progress-wrap > div:last-child{height:8px !important;border-radius:4px !important;background:#262a33 !important}
@@ -307,7 +307,7 @@ html body #mq-notif-card .mq-nc-t span{font-size:13px;color:#8d929d}
 .mq-sw:focus-visible{outline:2px solid #58C494;outline-offset:2px}
 .mq-nc-back{position:fixed;inset:0;z-index:100001;background:rgba(0,0,0,.66);display:flex;align-items:center;justify-content:center;padding:20px}
 .mq-nc-box{width:100%;max-width:340px;background:#171a1f;border:1px solid #2a2e37;border-radius:14px;padding:22px 20px 14px;color:#fff;font-family:'Barlow',sans-serif}
-.mq-nc-box h4{font:800 24px/1.05 'Big Shoulders Display',sans-serif;text-transform:uppercase;margin:0 0 8px}
+.mq-nc-box h4{font:800 24px/1.05 'Barlow',sans-serif;text-transform:uppercase;margin:0 0 8px}
 .mq-nc-box p{font-size:14px;line-height:1.45;color:#a3a8b2;margin:0 0 18px}
 .mq-nc-keep{display:block;width:100%;background:#1F9D55;color:#fff;border:0;border-radius:10px;padding:14px;font:700 16px 'Barlow',sans-serif;cursor:pointer}
 .mq-nc-off{display:block;width:100%;background:none;border:0;color:#8d929d;padding:14px;font:600 14px 'Barlow',sans-serif;cursor:pointer}
@@ -365,7 +365,7 @@ html body .pagenav{background:#1c1f26 !important;-webkit-backdrop-filter:none !i
 }
 
 /* Intro popup (one line, plain) */
-.mq-pp-t{font:800 36px/1.05 'Big Shoulders Display',sans-serif;text-transform:uppercase;color:#fff;margin:10px 0 8px}
+.mq-pp-t{font:800 36px/1.05 'Barlow',sans-serif;text-transform:uppercase;color:#fff;margin:10px 0 8px}
 .mq-pp-w{font:700 20px/1.2 'Barlow',sans-serif;color:#58C494;margin:0 0 18px}
 
 /* ===== v3j: strip pinned at its measured rest position; cover above it travels with it ===== */
@@ -413,7 +413,7 @@ html body .site-foot .sf2-row,html body .site-foot .sf2-cols{border-bottom:0 !im
 .mq-ai-c{width:100%;max-width:330px;text-align:center;padding:26px 22px 20px;border-radius:20px;background:#1B1E24;border:1px solid rgba(255,255,255,.14);box-shadow:0 20px 60px rgba(0,0,0,.5);color:#fff}
 .mq-ai-i{margin:0 auto 12px;width:76px;height:76px;border-radius:50%;background:rgba(245,195,54,.14);border:2px solid #F5C336;display:flex;align-items:center;justify-content:center;font-size:36px;color:#F5C336}
 .mq-ai-i.off{background:rgba(255,255,255,.06);border-color:#3a3f49;color:#6e7480}
-.mq-ai-n{font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:28px;line-height:1.05}
+.mq-ai-n{font-family:'Barlow',sans-serif;font-weight:800;font-size:28px;line-height:1.05}
 .mq-ai-s{display:inline-block;margin:8px 0 2px;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700}
 .mq-ai-s.on{background:rgba(31,157,85,.18);color:#4cc98a}.mq-ai-s.off{background:rgba(255,255,255,.07);color:#9aa1ad}
 .mq-ai-d{font-size:14.5px;line-height:1.45;opacity:.8;margin:8px 0 18px}
@@ -476,7 +476,7 @@ html body #profile-modal-backdrop #profile-modal-stats > div:first-child{border-
   html body #profile-modal-backdrop #profile-modal-stats > div:nth-child(even){border-left:1px solid #2C2F37 !important;padding-left:14px !important}
   html body #profile-modal-backdrop #profile-modal-stats > div:nth-child(odd){padding-left:0 !important}
 }
-html body #profile-modal-backdrop #profile-modal-stats > div > :first-child{font-family:'Big Shoulders Display',sans-serif !important;font-weight:800 !important;font-size:30px !important;line-height:1 !important;color:#fff}
+html body #profile-modal-backdrop #profile-modal-stats > div > :first-child{font-family:'Barlow',sans-serif !important;font-weight:800 !important;font-size:30px !important;line-height:1 !important;color:#fff}
 html body #profile-modal-backdrop #profile-modal > div[style*="border-top"],html body #profile-modal-backdrop #profile-modal details{border-top:1px solid #2C2F37 !important;margin-top:20px !important;padding-top:16px !important}
 html body #profile-modal-backdrop #profile-modal > div[style*="border-top"] > div:first-child,html body #profile-modal-backdrop #profile-modal summary{font-size:12px !important;letter-spacing:.12em !important;text-transform:uppercase;color:#9097A3 !important;font-weight:700 !important}
 html body #profile-modal-backdrop #profile-modal button[style*="background:var(--ink)"]{background:#fff !important;color:#17191D !important;border-radius:8px !important}
@@ -500,7 +500,7 @@ html body .mq-us-c{position:relative;max-height:calc(100dvh - 32px);overflow-y:a
 .mq-us-sub{margin-top:4px;font-size:13px;color:#7d828d;font-weight:600}
 .mq-us-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:2px 0 10px}
 .mq-us-grid>div{background:#1D2026;border:1px solid #2C2F37;border-radius:10px;padding:10px 4px;text-align:center}
-.mq-us-grid b{display:block;font:800 24px/1 'Big Shoulders Display',sans-serif;color:#fff}
+.mq-us-grid b{display:block;font:800 24px/1 'Barlow',sans-serif;color:#fff}
 .mq-us-grid span{display:block;margin-top:4px;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7d828d}
 .mq-us-b{margin-top:10px}
 
@@ -559,7 +559,7 @@ html body .evp-kicker{margin-top:16px !important;padding-right:56px !important;f
 html body .evp .gh{display:grid !important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) !important;align-items:center;gap:8px;margin:14px 0 4px;padding:16px 12px;border-radius:14px;background:#1D2026;border:1px solid #2C2F37}
 html body .evp .gh-team{display:flex;flex-direction:column;gap:4px;align-items:flex-start}
 html body .evp .gh-team.h{align-items:flex-end;text-align:right}
-html body .evp .gh-abbr{font:800 40px/1 'Big Shoulders Display',sans-serif !important;color:#fff;padding-bottom:6px;border-bottom:3px solid var(--tc,#3E9B5F)}
+html body .evp .gh-abbr{font:800 40px/1 'Barlow',sans-serif !important;color:#fff;padding-bottom:6px;border-bottom:3px solid var(--tc,#3E9B5F)}
 html body .evp .gh-name{font:700 14px 'Barlow',sans-serif;color:#E6E8EC}
 html body .evp .gh-rec{font:600 13px 'Barlow',sans-serif;color:#7b818c}
 html body .evp .gh-at{font:800 13px 'Barlow',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#F6C430}
@@ -608,7 +608,7 @@ html body .evp .cmp-v.win{color:#58C494 !important}
 /* v3aa: Share my calls card (flat, site look) */
 #mq-sharecalls{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:14px 0 0;padding:16px;background:#1D2026;border:1px solid #2C2F37;border-radius:14px;box-sizing:border-box;max-width:100%}
 #mq-sharecalls .sc-t{min-width:0;flex:1 1 auto}
-#mq-sharecalls h3{margin:0 0 4px;font:700 22px/1.1 'Big Shoulders Display',sans-serif;color:#fff;letter-spacing:.2px}
+#mq-sharecalls h3{margin:0 0 4px;font:700 22px/1.1 'Barlow',sans-serif;color:#fff;letter-spacing:.2px}
 #mq-sharecalls p{margin:0;font:500 14px/1.35 'Barlow',sans-serif;color:#7b818c}
 #mq-sharecalls .sc-b{flex:0 0 auto;min-height:44px;padding:0 18px;border:0;border-radius:10px;background:#3E9B5F;color:#fff;font:700 16px/1 'Barlow',sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
 @media (max-width:380px){#mq-sharecalls{flex-direction:column;align-items:stretch}#mq-sharecalls .sc-b{width:100%}}
@@ -620,16 +620,16 @@ html body .evp .cmp-v.win{color:#58C494 !important}
 /* v3ad: slate host label */
 #mq-slatehost{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0 0 12px;padding:12px 16px;background:#1D2026;border:1px solid #2C2F37;border-radius:14px;box-sizing:border-box;max-width:100%}
 #mq-slatehost span{font:500 14px/1.2 'Barlow',sans-serif;color:#7b818c}
-#mq-slatehost b,#mq-slatehost a{font:700 22px/1.1 'Big Shoulders Display',sans-serif;color:#fff;text-decoration:none;letter-spacing:.2px;min-width:0;overflow-wrap:anywhere}
+#mq-slatehost b,#mq-slatehost a{font:700 22px/1.1 'Barlow',sans-serif;color:#fff;text-decoration:none;letter-spacing:.2px;min-width:0;overflow-wrap:anywhere}
 #mq-slatehost a{color:#58C494}
 
 /* v3ae: creator collab header + "Created by" lines (demo link only for now) */
 #mq-collab{display:flex;flex-direction:column;align-items:center;gap:10px;margin:0 0 12px;padding:16px;background:#1D2026;border:1px solid #58C494;border-radius:14px;box-sizing:border-box;max-width:100%;text-align:center}
 #mq-collab .mq-co-mark{display:flex;align-items:center;justify-content:center;gap:12px;max-width:100%}
 #mq-collab .mq-co-mark img{height:28px;width:auto;flex:none}
-#mq-collab .mq-co-mark i{font:800 28px/1 'Big Shoulders Display',sans-serif;font-style:normal;color:#58C494}
-#mq-collab .mq-co-logo{flex:0 0 48px;height:48px;border-radius:50%;border:2px dashed #7b818c;display:flex;align-items:center;justify-content:center;font:700 10px/1.05 'Big Shoulders Display',sans-serif;color:#7b818c;letter-spacing:.6px}
-#mq-collab b{font:800 30px/1 'Big Shoulders Display',sans-serif;color:#fff;letter-spacing:.3px;text-transform:uppercase;min-width:0;overflow-wrap:anywhere}
+#mq-collab .mq-co-mark i{font:800 28px/1 'Barlow',sans-serif;font-style:normal;color:#58C494}
+#mq-collab .mq-co-logo{flex:0 0 48px;height:48px;border-radius:50%;border:2px dashed #7b818c;display:flex;align-items:center;justify-content:center;font:700 10px/1.05 'Barlow',sans-serif;color:#7b818c;letter-spacing:.6px}
+#mq-collab b{font:800 30px/1 'Barlow',sans-serif;color:#fff;letter-spacing:.3px;text-transform:uppercase;min-width:0;overflow-wrap:anywhere}
 #mq-collab .mq-co-sub{font:500 14px/1.25 'Barlow',sans-serif;color:#9aa0ab}
 .predict-card .mq-by{margin:4px 0 8px;font:700 13px/1.2 'Barlow',sans-serif;color:#58C494}
 
@@ -674,7 +674,7 @@ html body #results-sheet .rs-tiles > #mq-beat.rs-tile{margin:0 !important;align-
 /* v3af: iPhone app card; the guest "Share my picks" link gave the picks away */
 #mq-getapp{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:10px 0 0;padding:16px;background:#1D2026;border:1px solid #2C2F37;border-radius:14px;box-sizing:border-box;max-width:100%;text-decoration:none}
 #mq-getapp .ga-t{min-width:0;flex:1 1 auto}
-#mq-getapp b{display:block;margin:0 0 4px;font:700 22px/1.1 'Big Shoulders Display',sans-serif;color:#fff;letter-spacing:.2px}
+#mq-getapp b{display:block;margin:0 0 4px;font:700 22px/1.1 'Barlow',sans-serif;color:#fff;letter-spacing:.2px}
 #mq-getapp i{display:block;font:500 14px/1.35 'Barlow',sans-serif;font-style:normal;color:#7b818c}
 #mq-getapp .ga-b{flex:0 0 auto;min-height:44px;padding:0 18px;border:1px solid #3E9B5F;border-radius:10px;color:#58C494;font:700 16px/1 'Barlow',sans-serif;display:inline-flex;align-items:center}
 @media (max-width:380px){#mq-getapp{flex-direction:column;align-items:stretch}#mq-getapp .ga-b{justify-content:center}}
@@ -779,3 +779,21 @@ html body #profile-modal-backdrop #profile-modal.mq-pf #profile-picks-list{max-h
 html body #profile-modal-backdrop #profile-picks-list:empty::after{content:"No picks yet.";color:#7b818c;font:500 14px 'Barlow',sans-serif;text-align:center;padding:16px 0}
 @media(min-width:561px){html body #mq-sc #sc-days .sc-day{flex-basis:calc(100% / 7) !important}}
 html body #mq-sc .sc-ch button{padding:0;line-height:1}
+
+/* ===== v3ak (Dec 22, 11pm) ===== */
+/* website on a laptop: the profile is a half-screen panel on the right, built like the app */
+@media(min-width:900px){
+  html body #profile-modal-backdrop{background:rgba(0,0,0,.6) !important;justify-content:flex-end !important;z-index:1150 !important;top:var(--mq-auth-top,0px) !important}
+  html body #profile-modal-backdrop #profile-modal.mq-pf{width:50vw !important;min-width:420px;max-width:480px !important;height:100% !important;margin:0 !important;align-self:stretch;border-radius:0 !important;border-left:1px solid #2C2F37 !important}
+  html body #profile-modal-backdrop #profile-modal.mq-pf #profile-modal-close{display:flex !important;visibility:visible !important;align-items:center;justify-content:center;top:-22px}
+}
+html body #profile-modal-backdrop #profile-modal.mq-pf #profile-tier-progress-wrap{margin-top:8px !important}
+/* challenge a friend: a clean row under the pick */
+html body .mq-challenge{display:flex;width:100%;max-width:100%;min-height:48px;margin:12px 0 0;padding:0 2px;gap:10px;justify-content:flex-start;border:0;border-top:1px solid #2C2F37;border-radius:0;background:none;color:#fff;font:600 15px 'Barlow',sans-serif;text-align:left}
+html body .mq-challenge:active{background:none;opacity:.7}
+html body .mq-challenge::before{width:30px;height:30px;flex:none;border-radius:50%;background:#3E9B5F;-webkit-mask:none;mask:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 15V4M7.5 8.5 12 4l4.5 4.5M5 13v6h14v-6'/%3E%3C/svg%3E");background-size:17px;background-position:center;background-repeat:no-repeat}
+html body .mq-challenge::after{content:"\203A";margin-left:auto;color:#7b818c;font:400 24px/1 'Barlow',sans-serif}
+/* one heading font everywhere: no more tall condensed lettering */
+html body [style*="Big Shoulders"]{font-family:'Barlow',sans-serif !important}
+html body #mq-sc .sc-t .lg.nologo b{font-size:8.5px !important;letter-spacing:0}
+html body #profile-modal.mq-pf #mq-invite-card h3{font-size:16px !important;line-height:1.25 !important;text-transform:none !important;letter-spacing:0 !important;margin:0 0 4px !important}

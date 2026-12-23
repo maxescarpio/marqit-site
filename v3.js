@@ -827,6 +827,18 @@
       if(on && p[1].tagName === 'DETAILS') p[1].open = true;
     });
   }
+  /* sections added after sign-in (notifications, invite) live in Settings, so the tabs are never pushed off screen */
+  var settings = box.querySelector('details.pm-settings');
+  function tuck(){
+    if(!settings) return;
+    ['mq-invite-card', 'mq-social', 'mq-notif-card'].forEach(function(id){
+      var n = document.getElementById(id);
+      if(n && n.parentNode === box) settings.insertBefore(n, settings.querySelector('summary').nextSibling);
+    });
+  }
+  tuck(); new MutationObserver(tuck).observe(box, { childList: true });
+  var bd = $('profile-modal-backdrop');
+  bd.addEventListener('click', function(e){ if(e.target === bd){ var x = $('profile-modal-close'); if(x) x.click(); } });
   panels.forEach(function(p){ p[1].classList.add('mq-pf-panel'); var b = el('button', 'mq-pf-tab', p[0]); b.onclick = function(){ show(p[0]); }; tabs.appendChild(b); });
   show('Picks');
   edit.onclick = function(){ show('Settings'); };
@@ -861,4 +873,42 @@
   });
   window.addEventListener('resize', place); window.addEventListener('scroll', place, { passive: true });
   place();
+})();
+
+/* v3ak: the strip on top always leads with the games being played right now */
+(function(){
+  if(window.__mqLiveFirst) return; window.__mqLiveFirst = true;
+  var obs, busy;
+  function order(){
+    var first = document.querySelector('#sched-today .sstrip-league'); if(!first) return;
+    var row = first.parentNode, groups = [], cur = null, extra = [];
+    [].forEach.call(row.children, function(n){
+      if(n.classList.contains('sstrip-league')){
+        var key = n.textContent.trim();
+        cur = groups.filter(function(g){ return g.key === key; })[0];
+        if(!cur){ cur = { key: key, label: n, cells: [] }; groups.push(cur); } else if(n.hasAttribute('data-mq-copy')) extra.push(n); else { extra.push(cur.label); cur.label = n; }
+      } else if(cur && n.classList.contains('sstrip-cell')) cur.cells.push(n);
+    });
+    var rank = function(n){ return n.classList.contains('is-live') ? 0 : (/^\s*final/i.test((n.querySelector('.sstrip-time') || n).textContent) ? 2 : 1); };
+    var want = [], rest = [];
+    groups.forEach(function(g){
+      var live = g.cells.filter(function(n){ return rank(n) === 0; });
+      var other = g.cells.filter(function(n){ return rank(n) !== 0; }).sort(function(a, b){ return rank(a) - rank(b); });
+      var spare = g.label;
+      if(live.length){ want.push(g.label); want = want.concat(live); spare = null; }
+      if(other.length){
+        if(!spare){ spare = extra.filter(function(x){ return x.textContent.trim() === g.key; })[0]; if(!spare){ spare = g.label.cloneNode(true); spare.setAttribute('data-mq-copy', '1'); } }
+        rest.push(spare); rest = rest.concat(other);
+      }
+    });
+    want = want.concat(rest);
+    var have = [].filter.call(row.children, function(n){ return n.classList.contains('sstrip-league') || n.classList.contains('sstrip-cell'); });
+    if(have.length === want.length && have.every(function(n, i){ return n === want[i]; })) return;
+    have.forEach(function(n){ if(want.indexOf(n) < 0) n.remove(); });
+    want.forEach(function(n){ row.appendChild(n); });
+  }
+  function run(){ if(busy) return; busy = true; setTimeout(function(){ busy = false; order(); }, 60); }
+  var st = document.getElementById('sched-today');
+  if(st) new MutationObserver(run).observe(st, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+  run();
 })();
