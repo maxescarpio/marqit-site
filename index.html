@@ -57,8 +57,8 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap"></noscript>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap"></noscript>
 <style>html:not(.mq-ready) .cta-band,html:not(.mq-ready) .site-foot{visibility:hidden}</style>
 <noscript><style>.cta-band,.site-foot{visibility:visible!important}</style></noscript>
 <link rel="stylesheet" href="style.css?v=20261206b">
@@ -256,7 +256,7 @@
 
 <div id="username-prompt-backdrop" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.45); z-index:110; align-items:center; justify-content:center; padding:16px;">
   <div style="background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:24px; max-width:360px; width:100%;">
-    <div style="font-family:'Big Shoulders Display',sans-serif; font-weight:700; font-size:18px; margin-bottom:6px;">Welcome to Marqit!</div>
+    <div style="font-family:'Barlow',sans-serif; font-weight:700; font-size:18px; margin-bottom:6px;">Welcome to Marqit!</div>
     <p style="font-size:13px; color:var(--ink-soft); margin-bottom:14px;">Pick a username — this is what shows on leaderboards and your buddy's feed.</p>
     <input type="text" id="username-prompt-input" maxlength="24" placeholder="username" style="width:100%; padding:10px 12px; border:1.5px solid var(--line); border-radius:10px; font-family:inherit; font-size:14px; background:var(--panel); color:var(--ink); margin-bottom:10px;">
     <input type="text" id="username-prompt-ref-input" maxlength="20" placeholder="Referral code (optional)" autocomplete="off" autocapitalize="none" autocorrect="off" style="width:100%; padding:10px 12px; border:1.5px solid var(--line); border-radius:10px; font-family:inherit; font-size:14px; background:var(--panel); color:var(--ink); margin-bottom:10px;">
@@ -267,7 +267,7 @@
 
 <div id="google-password-backdrop" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.45); z-index:110; align-items:center; justify-content:center; padding:16px;">
   <div style="background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:24px; max-width:360px; width:100%;">
-    <div style="font-family:'Big Shoulders Display',sans-serif; font-weight:700; font-size:18px; margin-bottom:6px;">Add a password</div>
+    <div style="font-family:'Barlow',sans-serif; font-weight:700; font-size:18px; margin-bottom:6px;">Add a password</div>
     <p style="font-size:13px; color:var(--ink-soft); margin-bottom:14px;">Pick a password so you can log in with your username next time. Email codes and Google still work too.</p>
     <input type="password" id="google-password-input" maxlength="72" minlength="8" autocomplete="new-password" placeholder="password (8+ characters)" style="width:100%; padding:10px 12px; border:1.5px solid var(--line); border-radius:10px; font-family:inherit; font-size:14px; background:var(--panel); color:var(--ink); margin-bottom:10px;">
     <button type="button" id="google-password-save-btn" style="width:100%; padding:11px 22px; border:none; border-radius:10px; background:var(--ink); color:var(--paper); font-family:inherit; font-weight:600; font-size:15px; cursor:pointer;">Save password</button>
@@ -278,7 +278,7 @@
 
 <div id="new-password-backdrop" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.45); z-index:110; align-items:center; justify-content:center; padding:16px;">
   <div style="background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:24px; max-width:360px; width:100%;">
-    <div style="font-family:'Big Shoulders Display',sans-serif; font-weight:700; font-size:18px; margin-bottom:6px;">Set a new password</div>
+    <div style="font-family:'Barlow',sans-serif; font-weight:700; font-size:18px; margin-bottom:6px;">Set a new password</div>
     <p style="font-size:13px; color:var(--ink-soft); margin-bottom:14px;">Choose a new password for your account.</p>
     <input type="password" id="new-password-input" maxlength="72" minlength="8" placeholder="new password" style="width:100%; padding:10px 12px; border:1.5px solid var(--line); border-radius:10px; font-family:inherit; font-size:14px; background:var(--panel); color:var(--ink); margin-bottom:10px;">
     <button type="button" id="new-password-save-btn" style="width:100%; padding:11px 22px; border:none; border-radius:10px; background:var(--ink); color:var(--paper); font-family:inherit; font-weight:600; font-size:15px; cursor:pointer;">Save new password</button>
@@ -292,7 +292,7 @@
       <div style="display:flex; align-items:center; gap:14px;">
         <div id="profile-modal-avatar" style="width:56px; height:56px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:26px; flex-shrink:0; border:1px solid var(--line);"></div>
         <div>
-          <div id="profile-modal-username" style="font-family:'Big Shoulders Display',sans-serif; font-weight:700; font-size:22px; line-height:1;"></div>
+          <div id="profile-modal-username" style="font-family:'Barlow',sans-serif; font-weight:700; font-size:22px; line-height:1;"></div>
           <div id="profile-modal-since" style="font-size:12.5px; color:var(--ink-soft); margin-top:4px;"></div>
         </div>
       </div>
@@ -318,9 +318,9 @@
     </div>
 
     <details class="pm-settings" style="margin-top:22px; padding-top:18px; border-top:1px solid var(--line);">
-      <summary style="cursor:pointer; font-family:'Big Shoulders Display',sans-serif; font-weight:700; font-size:15px;">Profile settings</summary>
+      <summary style="cursor:pointer; font-family:'Barlow',sans-serif; font-weight:700; font-size:15px;">Profile settings</summary>
     <div style="margin-top:22px; padding-top:18px; border-top:1px solid var(--line);">
-      <div style="font-family:'Big Shoulders Display',sans-serif; font-weight:700; font-size:15px; margin-bottom:10px;">Customize your profile</div>
+      <div style="font-family:'Barlow',sans-serif; font-weight:700; font-size:15px; margin-bottom:10px;">Customize your profile</div>
       <div class="pc-label">Photo</div>
       <div class="av-photo-row">
         <button type="button" id="avatar-photo-btn" class="av-photo-btn"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.4h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.4"/></svg>Upload a photo</button>
@@ -335,7 +335,7 @@
     </div>
 
     <div style="margin-top:22px; padding-top:18px; border-top:1px solid var(--line);">
-      <div style="font-family:'Big Shoulders Display',sans-serif; font-weight:700; font-size:15px; margin-bottom:10px;">Your verified record</div>
+      <div style="font-family:'Barlow',sans-serif; font-weight:700; font-size:15px; margin-bottom:10px;">Your verified record</div>
       <p style="font-size:12px; color:var(--ink-soft); margin-bottom:8px;">Your public page: accuracy, streaks and last 10 calls.</p>
       <div style="display:flex; gap:8px; max-width:340px;">
         <input type="text" id="profile-record-link" readonly style="flex:1; min-width:0; padding:10px 12px; border:1.5px solid var(--line); border-radius:10px; font-family:inherit; font-size:13px; background:var(--panel); color:var(--ink);">
@@ -345,7 +345,7 @@
     </div>
 
     <div style="margin-top:22px; padding-top:18px; border-top:1px solid var(--line);">
-      <div style="font-family:'Big Shoulders Display',sans-serif; font-weight:700; font-size:15px; margin-bottom:10px;">Your state</div>
+      <div style="font-family:'Barlow',sans-serif; font-weight:700; font-size:15px; margin-bottom:10px;">Your state</div>
       <p style="font-size:12px; color:var(--ink-soft); margin-bottom:8px;">Used for the state leaderboard.</p>
       <div style="display:flex; gap:8px; max-width:340px;">
         <input type="text" id="profile-state-input" list="us-states" placeholder="state" autocomplete="address-level1" maxlength="40" style="flex:1; padding:10px 12px; border:1.5px solid var(--line); border-radius:10px; font-family:inherit; font-size:14px; background:var(--panel); color:var(--ink);">
@@ -355,7 +355,7 @@
     </div>
 
     <div id="sms-card" style="display:none; margin-top:22px; padding-top:18px; border-top:1px solid var(--line);">
-      <div style="font-family:'Big Shoulders Display',sans-serif; font-weight:700; font-size:15px; margin-bottom:10px;">Text reminders</div>
+      <div style="font-family:'Barlow',sans-serif; font-weight:700; font-size:15px; margin-bottom:10px;">Text reminders</div>
       <div id="sms-on" style="display:none;">
         <p style="font-size:12.5px; color:var(--ink-soft); margin-bottom:8px;">You'll get a text about an hour before calls lock (one a day at most) at the number ending <span id="sms-last4"></span>.</p>
         <button type="button" id="sms-stop-btn" style="padding:10px 16px; border:none; border-radius:10px; background:var(--panel); color:var(--ink); font-family:inherit; font-weight:600; font-size:13.5px; cursor:pointer;">Turn off texts</button>
@@ -375,7 +375,7 @@
     </div>
 
     <div style="margin-top:22px; padding-top:18px; border-top:1px solid var(--line);">
-      <div style="font-family:'Big Shoulders Display',sans-serif; font-weight:700; font-size:15px; margin-bottom:10px;">Leaderboard privacy</div>
+      <div style="font-family:'Barlow',sans-serif; font-weight:700; font-size:15px; margin-bottom:10px;">Leaderboard privacy</div>
       <label style="display:flex; align-items:center; gap:8px; font-size:13px; color:var(--ink-soft); cursor:pointer;">
         <input type="checkbox" id="profile-hide-leaderboard-checkbox" style="width:16px; height:16px;">
         <span>Hide me from Worldwide, Category, and State leaderboards</span>
@@ -387,12 +387,12 @@
     </details>
 
     <div style="margin-top:22px; padding-top:18px; border-top:1px solid var(--line);">
-      <div style="font-family:'Big Shoulders Display',sans-serif; font-weight:700; font-size:15px; margin-bottom:10px;">Achievements</div>
+      <div style="font-family:'Barlow',sans-serif; font-weight:700; font-size:15px; margin-bottom:10px;">Achievements</div>
       <div id="profile-achievements-grid" class="mq-achievements-grid"></div>
     </div>
 
     <div style="margin-top:22px; padding-top:18px; border-top:1px solid var(--line);">
-      <div style="font-family:'Big Shoulders Display',sans-serif; font-weight:700; font-size:15px; margin-bottom:10px;">Your picks</div>
+      <div style="font-family:'Barlow',sans-serif; font-weight:700; font-size:15px; margin-bottom:10px;">Your picks</div>
       <div id="profile-picks-list" style="display:flex; flex-direction:column; gap:8px; max-height:320px; overflow-y:auto;"></div>
     </div>
   </div>
@@ -440,9 +440,9 @@
     <!-- Prize banner sits under the three calls on purpose: the game must be on the first phone screen. -->
     <div id="goal-banner" style="display:none; margin-top:20px; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:14px 16px;">
       <div style="display:flex; align-items:center; gap:14px;">
-        <div style="font-family:'Big Shoulders Display',sans-serif; font-weight:800; font-size:60px; line-height:0.9; color:#F6C430; text-shadow:0 1px 0 rgba(0,0,0,0.35);">$10</div>
+        <div style="font-family:'Barlow',sans-serif; font-weight:800; font-size:60px; line-height:0.9; color:#F6C430; text-shadow:0 1px 0 rgba(0,0,0,0.35);">$10</div>
         <div style="min-width:0;">
-          <div style="font-family:'Big Shoulders Display',sans-serif; font-weight:700; font-size:19px; letter-spacing:.4px; text-transform:uppercase; color:var(--ink);">Daily prize</div>
+          <div style="font-family:'Barlow',sans-serif; font-weight:700; font-size:19px; letter-spacing:.4px; text-transform:uppercase; color:var(--ink);">Daily prize</div>
           <div class="gb-desc" style="font-size:13px; color:var(--ink-soft); margin-top:2px;">Finish all 3 calls. The best score each day wins a gift card.</div>
           <div class="gb-lock" id="gb-lock" hidden>Questions lock in <b id="gb-lock-v">00:00:00</b></div>
         </div>

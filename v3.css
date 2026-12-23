@@ -797,3 +797,6 @@ html body .mq-challenge::after{content:"\203A";margin-left:auto;color:#7b818c;fo
 html body [style*="Big Shoulders"]{font-family:'Barlow',sans-serif !important}
 html body #mq-sc .sc-t .lg.nologo b{font-size:8.5px !important;letter-spacing:0}
 html body #profile-modal.mq-pf #mq-invite-card h3{font-size:16px !important;line-height:1.25 !important;text-transform:none !important;letter-spacing:0 !important;margin:0 0 4px !important}
+/* anything still asking for the old condensed heading font gets Barlow instead */
+@font-face{font-family:'Big Shoulders Display';font-weight:100 799;font-display:swap;src:url('/fonts/barlow-latin-700-normal.woff2') format('woff2')}
+@font-face{font-family:'Big Shoulders Display';font-weight:800 900;font-display:swap;src:url('/fonts/barlow-latin-800-normal.woff2') format('woff2')}
