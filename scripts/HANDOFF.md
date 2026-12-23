@@ -326,3 +326,8 @@ Dec 22 late: Scores verified live (dates, day heading, next-games button, NBA ca
 ## Dec 23 (later)
 - Leaderboard: #mq-lbtop (v3ah) moves the calendar to the top with rankings beside it (phone: top 3 above).
 - After CSS edits bump ?v= on the stylesheet links in index.html, or browsers keep the old look for hours.
+
+## Dec 23, ~2pm
+- Owner: do NOT change things he did not ask for. Calendar (#record-card) must never be moved, resized or recoloured (perfect day stays gold).
+- Lock time + points chips: always side by side. No dead space in question boxes or around prize/share bar.
+- Share bar is #mq-grid.mq-sh (full width; crown sits inside it when wide). Top-three box #mq-lbtop sits above the calendar.
