@@ -513,10 +513,9 @@
         uid(function(me){
           if(!me) return;
           var url = location.origin + '/?ref=' + me + '~invite~card&c=' + encodeURIComponent(card.getAttribute('data-question-id')) + '&pk=' + side;
-          var text = 'I\u2019m taking ' + side + ': ' + qText(card) + ' Make your call.';
+          var day = new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'America/New_York' });
           track('challenge_share');
-          if(navigator.share){ navigator.share({ title: 'Marqit', text: text, url: url }).catch(function(err){ if(!err || err.name !== 'AbortError') cp(url, b); }); }
-          else cp(url, b);
+          window.mqShare('Marqit \u00b7 ' + day + '\nI said ' + side + ': ' + qText(card) + ' Your call?\n' + url, b);
         });
       });
       var foot = card.querySelector('.ticket-foot') || card;
@@ -623,6 +622,40 @@
   setInterval(tick, 1500); tick();
 })();
 
+/* v3ad (Dec 23): ONE share design and ONE share action for results, today's calls, challenges and invites.
+ * Phone: the phone's own share sheet with a single block of text (the Wordle way). Computer: copy, then paste. */
+(function(){
+  if(window.mqShare) return;
+  var touch = !!(window.matchMedia && window.matchMedia('(pointer:coarse)').matches);
+  window.mqShareHow = touch ? 'Tap Share, then pick your group chat.' : 'Click Share to copy it, then paste it in your group chat.';
+  window.mqShare = function(msg, btn){
+    var old = btn.getAttribute('data-label') || btn.textContent; btn.setAttribute('data-label', old);
+    function said(t){ btn.textContent = t; setTimeout(function(){ btn.textContent = old; }, 2500); }
+    function copy(){
+      if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(msg).then(function(){ said('Copied. Now paste it'); }, function(){ window.prompt('Copy this', msg); });
+      else window.prompt('Copy this', msg);
+    }
+    var app = document.documentElement.classList.contains('mq-in-app');
+    if(navigator.share && (touch || app)) navigator.share({ text: msg }).catch(function(e){ if(!e || e.name !== 'AbortError') copy(); });
+    else copy();
+  };
+  window.mqShareCard = function(el, title, squares, note){
+    el.classList.add('mq-sh');
+    el.innerHTML = '<span class="sh-k">' + title + '</span><div class="sh-r">' + squares + '</div><button type="button" class="sh-b" data-label="Share">Share</button><p class="sh-h">' + window.mqShareHow + (note ? ' ' + note : '') + '</p>';
+    return el.querySelector('.sh-b');
+  };
+})();
+
+/* Points, spelled out under the questions */
+(function(){
+  if(window.__mqPoints) return; window.__mqPoints = true;
+  var box = document.getElementById('daily-questions-container'); if(!box) return;
+  var s = document.createElement('section'); s.id = 'mq-points'; s.setAttribute('aria-label', 'How points work');
+  s.innerHTML = '<h3>How points work</h3>' + [['Each right call', '+100'], ['All 3 right', '+100 bonus'], ['Each buddy who also makes all 3 (up to 5)', '+25'], ['A friend you invite makes all 3 on 2 days', '+200 each']]
+    .map(function(r){ return '<div><span>' + r[0] + '</span><b>' + r[1] + '</b></div>'; }).join('') + '<p>Points are added when the day is scored. Sign in to keep them.</p>';
+  box.parentNode.insertBefore(s, box.nextSibling);
+})();
+
 /* v3ac (Dec 23): the result grid. One green or red square per call from the player's latest settled day, with one
  * share button. Shown above today's questions and on the results sheet. Works for guests (their device's picks) and
  * accounts. The shared text never names the questions or the picks. */
@@ -665,68 +698,41 @@
     }, function(){ busy = false; });
   }
 
-  function share(btn, label){
+  function share(btn){
     if(!data) return;
     try{ if(window.mqTrack) window.mqTrack('share_score'); }catch(e){}
-    var t = 'Marqit \u00b7 ' + dayLabel(data.date) + ' \u00b7 ' + right(data) + '/' + data.ok.length + '\n' +
-      data.ok.map(function(k){ return k ? '\uD83D\uDFE9' : '\uD83D\uDFE5'; }).join('') + '\nCan you beat me?';
+    if(data.who !== 'guest'){ try{ window.mqSb.from('card_shares').insert({ user_id: data.who, card_type: 'daily_results' }).then(function(){}, function(){}); }catch(x){} }
     var u = location.origin + '/?ref=' + (data.who === 'guest' ? 'guest~score' : data.who + '~invite~score');
-    function copy(){
-      var s = t + '\n' + u;
-      if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(s).then(function(){ btn.textContent = 'Copied'; setTimeout(function(){ btn.textContent = label || 'Share result'; }, 2000); }, function(){ window.prompt('Copy your result', s); });
-      else window.prompt('Copy your result', s);
-    }
-    if(navigator.share) navigator.share({ title: 'My Marqit result', text: t, url: u }).catch(function(e){ if(!e || e.name !== 'AbortError') copy(); });
-    else copy();
+    window.mqShare('Marqit \u00b7 ' + dayLabel(data.date) + ' \u00b7 ' + right(data) + '/' + data.ok.length + '\n' +
+      data.ok.map(function(k){ return k ? '\uD83D\uDFE9' : '\uD83D\uDFE5'; }).join('') + '\n' + u, btn);
   }
-
-  function squares(){ return data.ok.map(function(k){ return '<i class="' + (k ? 'y' : 'n') + '" role="img" aria-label="' + (k ? 'right' : 'wrong') + '"></i>'; }).join(''); }
 
   function fill(el){
     var sig = data.date + data.who + data.ok.join();
     if(el.getAttribute('data-sig') === sig) return;
     el.setAttribute('data-sig', sig);
-    el.innerHTML = '<div class="gr-t"><span>Your result \u00b7 ' + dayLabel(data.date) + '</span><div class="gr-r">' + squares() + '<b>' + right(data) + '/' + data.ok.length + '</b></div></div><button type="button">Share result</button>';
-    var b = el.querySelector('button'); b.onclick = function(){ share(b); };
+    var sq = data.ok.map(function(k){ return '<i class="' + (k ? 'y' : 'n') + '" role="img" aria-label="' + (k ? 'right' : 'wrong') + '"></i>'; }).join('');
+    var b = window.mqShareCard(el, 'Your result \u00b7 ' + dayLabel(data.date), sq + '<b>' + right(data) + '/' + data.ok.length + '</b>', '');
+    b.onclick = function(){ share(b); };
   }
 
   function draw(){
     var card = document.getElementById('mq-grid');
     var sheet = document.getElementById('results-sheet'), inSheet = document.getElementById('mq-grid-sheet');
-    var own = document.getElementById('share-card'), row = document.getElementById('mq-grid-row');
-    if(!data || data.who !== (uidNow() || 'guest')){ if(card) card.remove(); if(inSheet) inSheet.remove(); if(row) row.remove(); if(own) own.classList.remove('mq-has-grid'); return; }
-    var sec = document.getElementById('share-section');
-    var hasOwn = !!(own && sec && data.who !== 'guest' && sec.style.display !== 'none');
-    if(hasOwn){
-      if(card) card.remove();
-      if(!row){ row = document.createElement('div'); row.id = 'mq-grid-row'; row.className = 'mq-grid-row'; var at = document.getElementById('share-card-row'); if(at) at.parentNode.insertBefore(row, at); else own.appendChild(row); }
-      var sig = data.date + data.ok.join();
-      if(row.getAttribute('data-sig') !== sig){ row.setAttribute('data-sig', sig); row.innerHTML = '<span>Results for ' + dayLabel(data.date) + '</span><div class="gr-r">' + squares() + '<b>' + right(data) + '/' + data.ok.length + '</b></div>'; }
-      own.classList.add('mq-has-grid');
-    } else {
-      if(row) row.remove(); if(own) own.classList.remove('mq-has-grid');
-      if(box){
-        if(!card){ card = document.createElement('section'); card.id = 'mq-grid'; card.className = 'mq-grid'; card.setAttribute('aria-label', 'Your last result'); box.parentNode.insertBefore(card, box); }
-        fill(card);
-      }
+    if(!data || data.who !== (uidNow() || 'guest')){ if(card) card.remove(); if(inSheet) inSheet.remove(); return; }
+    if(box){
+      if(!card){ card = document.createElement('section'); card.id = 'mq-grid'; card.setAttribute('aria-label', 'Your last result'); box.parentNode.insertBefore(card, box); }
+      fill(card);
+      document.documentElement.classList.add('mq-grid-in');
     }
     if(sheet && !sheet.hidden){
       var go = sheet.querySelector('#results-go');
       if(go){
-        if(!inSheet){ inSheet = document.createElement('div'); inSheet.id = 'mq-grid-sheet'; inSheet.className = 'mq-grid'; go.parentNode.insertBefore(inSheet, go); }
+        if(!inSheet){ inSheet = document.createElement('div'); inSheet.id = 'mq-grid-sheet'; go.parentNode.insertBefore(inSheet, go); }
         fill(inSheet);
       }
     }
   }
-
-  // The "Share your results" button players already know now shares the grid.
-  document.addEventListener('click', function(e){
-    var b = e.target.closest && e.target.closest('#share-results-btn');
-    if(!b || !data || data.who === 'guest' || data.who !== uidNow()) return;
-    e.preventDefault(); e.stopPropagation();
-    try{ window.mqSb.from('card_shares').insert({ user_id: data.who, card_type: 'daily_results' }).then(function(){}, function(){}); }catch(x){}
-    share(b, 'Share your results');
-  }, true);
 
   try{ data = JSON.parse(get(KEY) || 'null'); }catch(e){ data = null; }
   draw();
@@ -758,29 +764,15 @@
     try{ return new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'America/New_York' }); }catch(e){ return ''; }
   }
   function url(){ return location.origin + '/?ref=' + (uid ? uid + '~invite~calls' : 'guest~calls'); }
-  /* Spoiler-free: never says which way the player went. */
-  function text(list){
-    var sq = list.map(function(){ return '\u2B1C'; }).join('');
-    return 'Marqit, ' + day() + ' ' + sq + '\nMy 3 calls are in. Make yours before I tell you mine:';
-  }
-  function copy(s, btn){
-    var done = function(){ btn.textContent = 'Copied'; setTimeout(function(){ btn.textContent = 'Share with friends'; }, 2000); };
-    if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(s).then(done, function(){ window.prompt('Copy your calls', s); });
-    else window.prompt('Copy your calls', s);
-  }
   function build(){
     var s = document.createElement('section');
     s.id = 'mq-sharecalls';
     s.setAttribute('aria-label', 'Share my calls');
-    s.innerHTML = '<div class="sc-t"><h3>Share your calls</h3><p>No spoilers. Friends see your picks only if you tell them.</p></div><button type="button" class="sc-b">Share with friends</button>';
-    var b = s.querySelector('.sc-b');
+    var b = window.mqShareCard(s, 'Your calls are in \u00b7 ' + day(), '<i class="w"></i><i class="w"></i><i class="w"></i>', 'Your picks stay hidden.');
     b.onclick = function(){
-      var list = calls(); if(!list.length) return;
+      if(!calls().length) return;
       try{ if(window.mqTrack) window.mqTrack('share_calls'); }catch(e){}
-      var tx = text(list), u = url();
-      if(navigator.share){
-        navigator.share({ title: 'My Marqit calls', text: tx, url: u }).catch(function(err){ if(!err || err.name !== 'AbortError') copy(tx + '\n' + u, b); });
-      }else copy(tx + '\n' + u, b);
+      window.mqShare('Marqit \u00b7 ' + day() + '\n\u2B1C\u2B1C\u2B1C My 3 calls are in. Your turn.\n' + url(), b);
     };
     return s;
   }

@@ -606,22 +606,8 @@ html body .evp .cmp-v{color:#fff}
 html body .evp .cmp-v.win{color:#58C494 !important}
 
 /* v3aa: Share my calls card (flat, site look) */
-#mq-sharecalls{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:14px 0 0;padding:16px;background:#1D2026;border:1px solid #2C2F37;border-radius:14px;box-sizing:border-box;max-width:100%}
-#mq-sharecalls .sc-t{min-width:0;flex:1 1 auto}
-#mq-sharecalls h3{margin:0 0 4px;font:700 22px/1.1 'Big Shoulders Display',sans-serif;color:#fff;letter-spacing:.2px}
-#mq-sharecalls p{margin:0;font:500 14px/1.35 'Barlow',sans-serif;color:#7b818c}
-#mq-sharecalls .sc-b{flex:0 0 auto;min-height:44px;padding:0 18px;border:0;border-radius:10px;background:#3E9B5F;color:#fff;font:700 16px/1 'Barlow',sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
-@media (max-width:380px){#mq-sharecalls{flex-direction:column;align-items:stretch}#mq-sharecalls .sc-b{width:100%}}
 
 /* v3ab: Share my score button on the results sheet */
-.mq-grid{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;padding:14px 16px;background:#1D2026;border:1px solid #2C2F37;border-radius:14px;box-sizing:border-box;width:100%;text-align:left}
-.mq-grid .gr-t{min-width:0}
-.mq-grid .gr-t>span{display:block;font:600 13px/1.2 'Barlow',sans-serif;color:#9aa0ab;margin-bottom:8px}
-.mq-grid .gr-r{display:flex;align-items:center;gap:6px}
-.mq-grid i{width:26px;height:26px;border-radius:6px;background:#3E9B5F}
-.mq-grid i.n{background:#C0453B}
-.mq-grid b{margin-left:6px;font:800 24px/1 'Big Shoulders Display',sans-serif;color:#fff}
-.mq-grid button{flex:0 0 auto;min-height:44px;padding:0 18px;border:0;border-radius:10px;background:#3E9B5F;color:#fff;font:700 16px/1 'Barlow',sans-serif;cursor:pointer}
 
 /* v3ad: slate host label */
 #mq-slatehost{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0 0 12px;padding:12px 16px;background:#1D2026;border:1px solid #2C2F37;border-radius:14px;box-sizing:border-box;max-width:100%}
@@ -842,11 +828,23 @@ html body #mq-lk-top{order:-20 !important;grid-column:1/-1;align-self:stretch;wi
 html body #mq-lk-top b{color:#fff;font-size:16px}
 html body #mq-lk-top span{color:#9097A3;font-size:14px}
 
-/* One result card: the grid lives inside the card players already had (no second card, no streak count) */
-html body #share-card .share-streak{display:none !important}
-html body #share-card.mq-has-grid #share-card-row,html body #share-card.mq-has-grid #share-card-date{display:none !important}
-.mq-grid-row>span{display:block;font:600 13px/1.2 'Barlow',sans-serif;color:#9aa0ab;margin:8px 0}
-.mq-grid-row .gr-r{display:flex;align-items:center;gap:8px;margin-bottom:12px}
-.mq-grid-row i{width:44px;height:44px;border-radius:10px;background:#3E9B5F}
-.mq-grid-row i.n{background:#C0453B}
-.mq-grid-row b{margin-left:6px;font:800 28px/1 'Big Shoulders Display',sans-serif;color:#fff}
+
+/* One share design */
+.mq-sh{display:block;margin:0 0 14px;padding:14px 16px;background:#1D2026;border:1px solid #2C2F37;border-radius:14px;box-sizing:border-box;width:100%;max-width:520px;text-align:left}
+#mq-sharecalls.mq-sh{margin:14px 0 0}
+.mq-sh .sh-k{display:block;font:600 13px/18px 'Barlow',sans-serif;color:#9aa0ab;margin-bottom:8px}
+.mq-sh .sh-r{display:flex;align-items:center;gap:8px;height:36px;margin-bottom:12px}
+.mq-sh i{width:36px;height:36px;border-radius:8px;background:#3E9B5F}
+.mq-sh i.n{background:#C0453B}
+.mq-sh i.w{background:#E8E8E4}
+.mq-sh .sh-r b{margin-left:6px;font:800 28px/1 'Big Shoulders Display',sans-serif;color:#fff}
+.mq-sh .sh-b{display:block;width:100%;height:46px;border:0;border-radius:10px;background:#3E9B5F;color:#fff;font:700 17px/1 'Barlow',sans-serif;cursor:pointer}
+.mq-sh .sh-h{margin:8px 0 0;font:500 13px/1.35 'Barlow',sans-serif;color:#9aa0ab}
+#mq-points{margin:14px 0 0;padding:14px 16px;background:#1D2026;border:1px solid #2C2F37;border-radius:14px;box-sizing:border-box;max-width:520px;font:500 14px/1.35 'Barlow',sans-serif;color:#C3C7D0}
+#mq-points h3{margin:0 0 6px;font:700 22px/1.1 'Big Shoulders Display',sans-serif;color:#fff}
+#mq-points div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid #2C2F37}
+#mq-points b{color:#58C494;white-space:nowrap}
+#mq-points p{margin:6px 0 0;font-size:12px;color:#9aa0ab}
+/* the old results card and the separate invite box step aside for the one design */
+html body #share-section{display:none !important}
+html body:has(#mq-sharecalls) #mq-invite-card{display:none !important}

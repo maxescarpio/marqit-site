@@ -35,6 +35,7 @@
     var send = el.querySelector('.iv-send');
     send.onclick = function(){
       track('invite_card_send');
+      if(window.mqShare){ window.mqShare('Marqit\nThree calls a day. Make all 3 on 2 days and we both get +200.\n' + url, send); return; }
       if(navigator.share){
         navigator.share({ title: 'Play Marqit with me', text: 'Three yes/no calls a day. Play with me and we both get 200 points.', url: url })
           .catch(function(err){ if(!err || err.name !== 'AbortError') copy(url, send); });

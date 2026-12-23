@@ -1,6 +1,7 @@
 // Runs before everything else. 1) Marqit logo flash while the app opens.
 // 2) Identical reads that are already in flight share one request.
 (function(){
+  try{ if(localStorage.getItem('mq_grid')) document.documentElement.classList.add('mq-has-result'); }catch(e){}
   try{
     var C = window.Capacitor;
     var app = !!(C && C.isNativePlatform && C.isNativePlatform()) || navigator.standalone === true ||
