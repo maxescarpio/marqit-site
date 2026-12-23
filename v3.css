@@ -841,3 +841,12 @@ html body .mq-lk-src{display:none !important}
 html body #mq-lk-top{order:-20 !important;grid-column:1/-1;align-self:stretch;width:100%;box-sizing:border-box;margin:0 0 12px !important;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:16px;background:#1D2026;border:1px solid #2C2F37;border-radius:14px;font-family:'Barlow',sans-serif}
 html body #mq-lk-top b{color:#fff;font-size:16px}
 html body #mq-lk-top span{color:#9097A3;font-size:14px}
+
+/* One result card: the grid lives inside the card players already had (no second card, no streak count) */
+html body #share-card .share-streak{display:none !important}
+html body #share-card.mq-has-grid #share-card-row,html body #share-card.mq-has-grid #share-card-date{display:none !important}
+.mq-grid-row>span{display:block;font:600 13px/1.2 'Barlow',sans-serif;color:#9aa0ab;margin:8px 0}
+.mq-grid-row .gr-r{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.mq-grid-row i{width:44px;height:44px;border-radius:10px;background:#3E9B5F}
+.mq-grid-row i.n{background:#C0453B}
+.mq-grid-row b{margin-left:6px;font:800 28px/1 'Big Shoulders Display',sans-serif;color:#fff}

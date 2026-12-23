@@ -665,7 +665,7 @@
     }, function(){ busy = false; });
   }
 
-  function share(btn){
+  function share(btn, label){
     if(!data) return;
     try{ if(window.mqTrack) window.mqTrack('share_score'); }catch(e){}
     var t = 'Marqit \u00b7 ' + dayLabel(data.date) + ' \u00b7 ' + right(data) + '/' + data.ok.length + '\n' +
@@ -673,7 +673,7 @@
     var u = location.origin + '/?ref=' + (data.who === 'guest' ? 'guest~score' : data.who + '~invite~score');
     function copy(){
       var s = t + '\n' + u;
-      if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(s).then(function(){ btn.textContent = 'Copied'; setTimeout(function(){ btn.textContent = 'Share result'; }, 2000); }, function(){ window.prompt('Copy your result', s); });
+      if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(s).then(function(){ btn.textContent = 'Copied'; setTimeout(function(){ btn.textContent = label || 'Share result'; }, 2000); }, function(){ window.prompt('Copy your result', s); });
       else window.prompt('Copy your result', s);
     }
     if(navigator.share) navigator.share({ title: 'My Marqit result', text: t, url: u }).catch(function(e){ if(!e || e.name !== 'AbortError') copy(); });
@@ -693,10 +693,22 @@
   function draw(){
     var card = document.getElementById('mq-grid');
     var sheet = document.getElementById('results-sheet'), inSheet = document.getElementById('mq-grid-sheet');
-    if(!data || data.who !== (uidNow() || 'guest')){ if(card) card.remove(); if(inSheet) inSheet.remove(); return; }
-    if(box){
-      if(!card){ card = document.createElement('section'); card.id = 'mq-grid'; card.className = 'mq-grid'; card.setAttribute('aria-label', 'Your last result'); box.parentNode.insertBefore(card, box); }
-      fill(card);
+    var own = document.getElementById('share-card'), row = document.getElementById('mq-grid-row');
+    if(!data || data.who !== (uidNow() || 'guest')){ if(card) card.remove(); if(inSheet) inSheet.remove(); if(row) row.remove(); if(own) own.classList.remove('mq-has-grid'); return; }
+    var sec = document.getElementById('share-section');
+    var hasOwn = !!(own && sec && data.who !== 'guest' && sec.style.display !== 'none');
+    if(hasOwn){
+      if(card) card.remove();
+      if(!row){ row = document.createElement('div'); row.id = 'mq-grid-row'; row.className = 'mq-grid-row'; var at = document.getElementById('share-card-row'); if(at) at.parentNode.insertBefore(row, at); else own.appendChild(row); }
+      var sig = data.date + data.ok.join();
+      if(row.getAttribute('data-sig') !== sig){ row.setAttribute('data-sig', sig); row.innerHTML = '<span>Results for ' + dayLabel(data.date) + '</span><div class="gr-r">' + squares() + '<b>' + right(data) + '/' + data.ok.length + '</b></div>'; }
+      own.classList.add('mq-has-grid');
+    } else {
+      if(row) row.remove(); if(own) own.classList.remove('mq-has-grid');
+      if(box){
+        if(!card){ card = document.createElement('section'); card.id = 'mq-grid'; card.className = 'mq-grid'; card.setAttribute('aria-label', 'Your last result'); box.parentNode.insertBefore(card, box); }
+        fill(card);
+      }
     }
     if(sheet && !sheet.hidden){
       var go = sheet.querySelector('#results-go');
@@ -706,6 +718,15 @@
       }
     }
   }
+
+  // The "Share your results" button players already know now shares the grid.
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('#share-results-btn');
+    if(!b || !data || data.who === 'guest' || data.who !== uidNow()) return;
+    e.preventDefault(); e.stopPropagation();
+    try{ window.mqSb.from('card_shares').insert({ user_id: data.who, card_type: 'daily_results' }).then(function(){}, function(){}); }catch(x){}
+    share(b, 'Share your results');
+  }, true);
 
   try{ data = JSON.parse(get(KEY) || 'null'); }catch(e){ data = null; }
   draw();
