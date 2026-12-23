@@ -927,5 +927,16 @@ html body #mq-players{margin-bottom:8px !important}
 html body #mq-grid.mq-sh{max-width:none !important;width:100% !important;margin:0 0 8px !important;border-radius:12px}
 html body #mq-players .pz-title #mq-king{display:inline-flex;width:auto;margin:0 0 0 10px;gap:5px;vertical-align:middle;white-space:nowrap}
 .wrap > #daily-questions-container{--rk:0px !important}
-/* The share button fills the bar, so there is no empty middle. No page layout is changed. */
-html body #mq-grid.mq-sh .sh-b,html body #mq-grid-sheet.mq-sh .sh-b{flex:1;margin-left:4px}
+/* Result and a normal-size white Share button, together in the middle of the bar. */
+html body #mq-grid.mq-sh{justify-content:center;gap:24px}
+
+/* Calendar: first on the Leaderboard, never wider than a compact card (owner, Dec 23). */
+html body #mq-caltop{width:min(460px,100% - 32px);margin:12px auto;min-width:0}
+html body #mq-caltop #record-card{opacity:1 !important;transform:none !important;margin:0 !important;width:100% !important;max-width:none !important}
+/* An opened game stays a small box; it never takes over the screen (owner, Dec 23). */
+html body .sc-game:has(> .sc-body[aria-expanded="true"]){width:min(440px,100%) !important;height:auto !important;margin:8px auto !important;justify-self:center;grid-column:1/-1;border:1px solid #2C2F37;border-radius:14px;overflow:hidden}
+html body .sc-game > .sc-det,html body .sc-game .sc-det{font-size:12px}
+html body .sc-game .sc-tab{font-size:12px !important;padding:8px 2px !important}
+html body .sc-game .sc-det td,html body .sc-game .sc-det th{padding-top:5px !important;padding-bottom:5px !important}
+html body .sc-game .sc-det{max-height:260px;overflow-y:auto}
+html body .sc-game .sc-play{font-size:11px !important}

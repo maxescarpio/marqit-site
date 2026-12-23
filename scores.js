@@ -364,7 +364,7 @@
     var who = posTeam ? ((posTeam.team && posTeam.team.shortDisplayName) || '') + ' ball' : '';
     var line = [dd, who && (dd ? '' : '') + who].filter(Boolean).join(' \u00b7 ');
     var lp = sit.lastPlay && sit.lastPlay.text ? '<div class="sc-play" style="border:0;padding:6px 0 0">' + esc(sit.lastPlay.text) + '</div>' : '';
-    return '<div style="max-width:460px;margin:0 auto;padding:0 14px 12px">' + svg + '<div style="display:flex;justify-content:space-between;margin-top:6px;font:700 13px Barlow,sans-serif"><span>' + esc(line) + '</span>' + (sit.isRedZone ? '<span style="color:#E5533F">Red zone</span>' : '') + '</div>' + lp + '</div>';
+    return '<div style="max-width:340px;margin:0 auto;padding:0 12px 10px">' + svg + '<div style="display:flex;justify-content:space-between;margin-top:6px;font:700 13px Barlow,sans-serif"><span>' + esc(line) + '</span>' + (sit.isRedZone ? '<span style="color:#E5533F">Red zone</span>' : '') + '</div>' + lp + '</div>';
   }
 
   function gameHtml(ev){

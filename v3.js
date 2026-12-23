@@ -1089,18 +1089,19 @@
   setTimeout(check, 500); setInterval(check, 400);
 })();
 
-/* v3ah (Dec 23): the Leaderboard opens with the calendar. The whole section moves up as it is; nothing inside it
- * is resized or restyled. */
+/* v3ah (Dec 23): the Leaderboard opens with the calendar, wherever the page first builds it (signed in or not).
+ * It sits in its own compact box as the first thing on the page. */
 (function(){
   if(window.__mqCalTop) return; window.__mqCalTop = true;
   function tick(){
     var page = document.getElementById('page-leaderboard'), card = document.getElementById('record-card');
     if(!page || !card) return;
-    var sec = card; while(sec && sec.parentNode !== page) sec = sec.parentNode;
-    var rank = document.getElementById('lb-rank-wrap'); while(rank && rank.parentNode !== page) rank = rank.parentNode;
-    if(sec && rank && sec !== rank && (rank.compareDocumentPosition(sec) & 4)) page.insertBefore(sec, rank);
+    var top = document.getElementById('mq-caltop');
+    if(!top){ top = document.createElement('div'); top.id = 'mq-caltop'; }
+    if(page.firstElementChild !== top) page.insertBefore(top, page.firstElementChild);
+    if(card.parentNode !== top) top.appendChild(card);
   }
-  setInterval(tick, 500); tick();
+  setInterval(tick, 400); tick();
 })();
 
 /* v3ai (Dec 23): the crown is named on Play, and whoever holds it sees their site turn gold. */
