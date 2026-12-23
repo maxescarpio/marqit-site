@@ -1089,36 +1089,16 @@
   setTimeout(check, 500); setInterval(check, 400);
 })();
 
-/* v3ah (Dec 23): a top-three box sits above the calendar. The calendar itself is never moved or restyled. */
+/* v3ah (Dec 23): the Leaderboard opens with the calendar. The whole section moves up as it is; nothing inside it
+ * is resized or restyled. */
 (function(){
-  if(window.__mqLbTop) return; window.__mqLbTop = true;
+  if(window.__mqCalTop) return; window.__mqCalTop = true;
   function tick(){
-    var page = document.getElementById('page-leaderboard'); if(!page || page.offsetParent === null) return;
-    var top = document.getElementById('mq-lbtop');
-    if(!top){
-      top = document.createElement('div'); top.id = 'mq-lbtop';
-      top.innerHTML = '<div class="lt-rank" hidden></div>';
-      page.insertBefore(top, page.firstChild);
-    }
-    var rows = document.getElementById('big-board-rows'), rank = top.lastChild; if(!rows) return;
-    var list = [].map.call(rows.querySelectorAll('.lb-name-text'), function(n, i){
-      var row = n; while(row.parentNode && row.parentNode !== rows) row = row.parentNode;
-      var m = [].filter.call(row.querySelectorAll('*'), function(e){ return /^\s*[\d,]+\s*pts\s*$/.test(e.textContent); })[0];
-      return { i: i + 1, name: n.textContent.trim(), pts: m ? m.textContent.replace(/[^\d,]/g, '') : '', you: /\bYou\b/.test(row.innerText) && /You/.test(row.textContent.replace(n.textContent, '')) };
-    });
-    if(!list.length){ rank.hidden = true; return; }
-    var show = list.slice(0, 3); list.slice(3).forEach(function(r){ if(r.you) show.push(r); });
-    var sig = JSON.stringify(show); if(rank.getAttribute('data-sig') === sig) return;
-    rank.setAttribute('data-sig', sig); rank.hidden = false; rank.textContent = '';
-    var h = document.createElement('h3'); h.textContent = 'Rankings'; rank.appendChild(h);
-    show.forEach(function(r){
-      var d = document.createElement('div'); if(r.you) d.className = 'me';
-      [['b', r.i], ['span', r.name], ['em', r.pts]].forEach(function(p){ var e = document.createElement(p[0]); e.textContent = p[1]; d.appendChild(e); });
-      rank.appendChild(d);
-    });
-    var a = document.createElement('button'); a.type = 'button'; a.textContent = 'All rankings';
-    a.onclick = function(){ window.scrollTo({ top: rows.getBoundingClientRect().top + window.scrollY - 170, behavior: 'smooth' }); };
-    rank.appendChild(a);
+    var page = document.getElementById('page-leaderboard'), card = document.getElementById('record-card');
+    if(!page || !card) return;
+    var sec = card; while(sec && sec.parentNode !== page) sec = sec.parentNode;
+    var rank = document.getElementById('lb-rank-wrap'); while(rank && rank.parentNode !== page) rank = rank.parentNode;
+    if(sec && rank && sec !== rank && (rank.compareDocumentPosition(sec) & 4)) page.insertBefore(sec, rank);
   }
   setInterval(tick, 500); tick();
 })();
@@ -1132,12 +1112,12 @@
     var box = document.getElementById('daily-questions-container'); if(!box) return;
     var el = document.getElementById('mq-king');
     if(!holder){ if(el) el.remove(); return; }
-    var bar = document.querySelector('#mq-grid.mq-sh'), inBar = !!bar && bar.clientWidth >= 600;
-    if(el && (inBar ? el.parentNode !== bar : el.parentNode !== box.parentNode)){ el.remove(); el = null; }
+    var title = document.querySelector('#mq-players .pz-title');
+    if(el && el.parentNode !== (title || box.parentNode)){ el.remove(); el = null; }
     if(!el){
-      el = document.createElement('div'); el.id = 'mq-king';
-      el.innerHTML = '<svg viewBox="0 0 26 16" width="20" height="13" aria-hidden="true"><path d="M1 15L0 3l7 5 6-7 6 7 7-5-1 12z" fill="#F2B705"/></svg><b></b><span>holds the crown</span>';
-      if(inBar) bar.insertBefore(el, bar.lastElementChild); else box.parentNode.insertBefore(el, box);
+      el = document.createElement('span'); el.id = 'mq-king';
+      el.innerHTML = '<svg viewBox="0 0 26 16" width="18" height="12" aria-hidden="true"><path d="M1 15L0 3l7 5 6-7 6 7 7-5-1 12z" fill="#F2B705"/></svg><b></b><span>holds the crown</span>';
+      if(title) title.appendChild(el); else box.parentNode.insertBefore(el, box);
     }
     var b = el.querySelector('b'); if(b.textContent !== holder) b.textContent = holder;
   }
@@ -1152,5 +1132,6 @@
     }, function(){});
   }
   setTimeout(refresh, 1200); setInterval(refresh, 60000); setInterval(draw, 700);
+  var wrap = document.getElementById('daily-questions-container'); if(wrap && window.MutationObserver) new MutationObserver(function(){ if(holder && !document.getElementById('mq-king')) draw(); }).observe(wrap.parentNode, { childList: true, subtree: true });
   document.addEventListener('visibilitychange', function(){ if(!document.hidden) refresh(); });
 })();

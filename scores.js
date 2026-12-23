@@ -330,42 +330,41 @@
     var posTeam = poss === (away.team && away.team.id) ? away : (poss === (home.team && home.team.id) ? home : null);
     var pos = null;
     if(m){ var n = +m[2]; pos = (m[1] === ab) ? n : (m[1] === hb ? 100 - n : null); }
-    var W = 340, H = 118, EZ = 26, FW = W - 2 * EZ, X = function(y){ return EZ + FW * y / 100; };
-    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="Field position" style="display:block;margin-top:8px;border-radius:8px;background:#1c3a2a">';
-    svg += '<rect x="0" y="0" width="' + EZ + '" height="' + H + '" fill="' + tcol(away) + '"/><rect x="' + (W - EZ) + '" y="0" width="' + EZ + '" height="' + H + '" fill="' + tcol(home) + '"/>';
-    svg += '<text x="' + (EZ / 2) + '" y="' + (H / 2) + '" fill="#fff" font-size="11" font-weight="700" text-anchor="middle" transform="rotate(-90 ' + (EZ / 2) + ' ' + (H / 2) + ')">' + esc(ab) + '</text>';
-    svg += '<text x="' + (W - EZ / 2) + '" y="' + (H / 2) + '" fill="#fff" font-size="11" font-weight="700" text-anchor="middle" transform="rotate(90 ' + (W - EZ / 2) + ' ' + (H / 2) + ')">' + esc(hb) + '</text>';
-    for(var y = 0; y <= 100; y += 10){
-      svg += '<line x1="' + X(y) + '" y1="0" x2="' + X(y) + '" y2="' + H + '" stroke="#fff" stroke-opacity="' + (y % 50 === 0 ? '.5' : '.22') + '"/>';
-      if(y > 0 && y < 100) svg += '<text x="' + X(y) + '" y="' + (H - 6) + '" fill="#fff" fill-opacity=".45" font-size="9" text-anchor="middle">' + (y <= 50 ? y : 100 - y) + '</text>';
+    var W = 340, H = 96, EZ = 26, FW = W - 2 * EZ, X = function(y){ return EZ + FW * y / 100; }, MID = 58;
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="Field position" style="display:block;margin-top:8px;border-radius:10px;background:#1b2b24">';
+    var endZone = function(x, team, name, turn){
+      return '<rect x="' + x + '" y="0" width="' + EZ + '" height="' + H + '" fill="' + tcol(team) + '" fill-opacity=".8"/><text x="' + (x + EZ / 2) + '" y="' + (H / 2) + '" fill="#fff" font-size="9" font-weight="700" text-anchor="middle" dominant-baseline="middle" transform="rotate(' + turn + ' ' + (x + EZ / 2) + ' ' + (H / 2) + ')">' + esc(name) + '</text>';
+    };
+    svg += endZone(0, away, ab, -90) + endZone(W - EZ, home, hb, 90);
+    for(var y = 10; y <= 90; y += 10){
+      svg += '<line x1="' + X(y) + '" y1="0" x2="' + X(y) + '" y2="' + H + '" stroke="#fff" stroke-width=".6" stroke-opacity="' + (y === 50 ? '.3' : '.1') + '"/>';
+      svg += '<text x="' + X(y) + '" y="' + (H - 5) + '" fill="#fff" fill-opacity=".35" font-size="7" text-anchor="middle">' + (y <= 50 ? y : 100 - y) + '</text>';
     }
+    var pill = function(cx, label){
+      var w = Math.max(48, label.length * 6 + 12), x = Math.max(EZ + 4, Math.min(W - EZ - 4 - w, cx - w / 2));
+      return '<rect x="' + x + '" y="10" width="' + w + '" height="15" rx="7.5" fill="#fff"/><text x="' + (x + w / 2) + '" y="20.5" fill="#14161b" font-size="8.5" font-weight="800" text-anchor="middle">' + esc(label) + '</text>';
+    };
+    var tag = posTeam ? ((posTeam.team && posTeam.team.abbreviation) || '') + ' BALL' : '';
     if(pos != null){
       var dir = posTeam === home ? -1 : 1, d = posTeam ? (+sit.distance || 0) : 0;
       var bx = X(pos), fx = X(Math.max(0, Math.min(100, pos + dir * d)));
-      if(d > 0 && !(sit.shortDownDistanceText || '').match(/goal/i)){
-        svg += '<rect x="' + Math.min(bx, fx) + '" y="40" width="' + Math.abs(fx - bx) + '" height="38" fill="#58C494" fill-opacity=".16"/>';
-        svg += '<line x1="' + fx + '" y1="0" x2="' + fx + '" y2="' + H + '" stroke="#58C494" stroke-width="2.5"/>';
-      }
-      svg += '<line x1="' + bx + '" y1="0" x2="' + bx + '" y2="' + H + '" stroke="#5ea0ff" stroke-width="2.5"/>';
-      svg += '<ellipse cx="' + bx + '" cy="59" rx="9" ry="5.5" fill="#8a5a2b" stroke="#fff" stroke-width="1.2"/>';
+      if(d > 0 && !(sit.shortDownDistanceText || '').match(/goal/i)) svg += '<line x1="' + fx + '" y1="0" x2="' + fx + '" y2="' + H + '" stroke="#58C494" stroke-width="1.5"/>';
+      svg += '<line x1="' + bx + '" y1="0" x2="' + bx + '" y2="' + H + '" stroke="#5ea0ff" stroke-width="1.5"/>';
+      svg += '<ellipse cx="' + bx + '" cy="' + MID + '" rx="7" ry="4.3" fill="#8a5a2b" stroke="#fff" stroke-width="1"/>';
       if(posTeam){
-        var ax = bx + dir * 20;
-        svg += '<path d="M' + (ax + dir * 8) + ' 59 L' + ax + ' 52 L' + ax + ' 66 Z" fill="#fff"/>';
-        var tag = ((posTeam.team && posTeam.team.abbreviation) || '') + ' BALL';
-        var tx = Math.max(EZ + 30, Math.min(W - EZ - 30, bx));
-        svg += '<rect x="' + (tx - 29) + '" y="8" width="58" height="17" rx="8.5" fill="#fff"/><text x="' + tx + '" y="20" fill="#14161b" font-size="10" font-weight="800" text-anchor="middle">' + esc(tag) + '</text>';
+        var ax = bx + dir * 11;
+        svg += '<path d="M' + (ax + dir * 6) + ' ' + MID + ' L' + ax + ' ' + (MID - 4) + ' L' + ax + ' ' + (MID + 4) + ' Z" fill="#fff" fill-opacity=".85"/>' + pill(bx, tag);
       }
     } else if(posTeam){
       /* between plays there is no yard line: still show who has it */
-      var label = ((posTeam.team && posTeam.team.abbreviation) || '') + ' BALL';
-      svg += '<rect x="' + (W / 2 - 54) + '" y="44" width="108" height="30" rx="15" fill="#fff"/><ellipse cx="' + (W / 2 - 38) + '" cy="59" rx="9" ry="5.5" fill="#8a5a2b"/><text x="' + (W / 2 + 12) + '" y="63" fill="#14161b" font-size="12" font-weight="800" text-anchor="middle">' + esc(label) + '</text>';
+      svg += '<ellipse cx="' + (W / 2) + '" cy="' + MID + '" rx="7" ry="4.3" fill="#8a5a2b" stroke="#fff" stroke-width="1"/>' + pill(W / 2, tag);
     }
     svg += '</svg>';
     var dd = sit.downDistanceText || sit.shortDownDistanceText || '';
     var who = posTeam ? ((posTeam.team && posTeam.team.shortDisplayName) || '') + ' ball' : '';
     var line = [dd, who && (dd ? '' : '') + who].filter(Boolean).join(' \u00b7 ');
     var lp = sit.lastPlay && sit.lastPlay.text ? '<div class="sc-play" style="border:0;padding:6px 0 0">' + esc(sit.lastPlay.text) + '</div>' : '';
-    return '<div style="padding:0 14px 12px">' + svg + '<div style="display:flex;justify-content:space-between;margin-top:6px;font:700 13px Barlow,sans-serif"><span>' + esc(line) + '</span>' + (sit.isRedZone ? '<span style="color:#E5533F">Red zone</span>' : '') + '</div>' + lp + '</div>';
+    return '<div style="max-width:460px;margin:0 auto;padding:0 14px 12px">' + svg + '<div style="display:flex;justify-content:space-between;margin-top:6px;font:700 13px Barlow,sans-serif"><span>' + esc(line) + '</span>' + (sit.isRedZone ? '<span style="color:#E5533F">Red zone</span>' : '') + '</div>' + lp + '</div>';
   }
 
   function gameHtml(ev){
