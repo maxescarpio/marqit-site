@@ -305,9 +305,11 @@
     var lose = final && t.winner === false;
     var rank = t.curatedRank && t.curatedRank.current > 0 && t.curatedRank.current <= 25 ? t.curatedRank.current : 0;
     var col = tcol(t), initials = esc(tm.abbreviation || '');
-    var img = tm.logo ? '<img src="' + esc(logoUrl(tm.logo)) + '" alt="" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=\'' + esc(tm.logo) + '\'}else{this.parentNode.classList.add(\'nologo\');this.remove()}">' : '';
+    /* the app never loads real team logos (store rules): it shows the team's initials in the team color */
+    var app = window.__mqInApp || document.documentElement.classList.contains('mq-in-app');
+    var img = tm.logo && !app ? '<img src="' + esc(logoUrl(tm.logo)) + '" alt="" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=\'' + esc(tm.logo) + '\'}else{this.parentNode.classList.add(\'nologo\');this.remove()}">' : '';
     return '<div class="sc-t' + (lose ? ' lose' : '') + '" style="--tc:' + col + '">' +
-      '<span class="lg' + (tm.logo ? '' : ' nologo') + '"><b>' + initials + '</b>' + img + '</span>' +
+      '<span class="lg' + (img ? '' : ' nologo') + '"><b>' + initials + '</b>' + img + '</span>' +
       '<span class="n">' + (rank ? '<span class="rk">' + rank + '</span>' : '') + '<span class="nm">' + esc(tm.shortDisplayName || tm.displayName || '') + '</span>' + (rec ? '<span class="r">' + esc(rec) + '</span>' : '') + (hasBall(c, tm) ? BALL : '') + '</span>' +
       '<span class="s">' + esc(t.score != null && (ev_state(c) !== 'pre') ? t.score : '') + '</span>' +
       '<span class="w" aria-label="' + (final && t.winner ? 'Winner' : '') + '">' + (final && t.winner ? '\u25c0' : '') + '</span></div>';

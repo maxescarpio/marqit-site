@@ -792,16 +792,14 @@ html body #mq-sc .sc-t .lg.nologo b{font-size:8.5px !important;letter-spacing:0}
 html body #profile-modal.mq-pf #mq-invite-card h3{font-size:16px !important;line-height:1.25 !important;text-transform:none !important;letter-spacing:0 !important;margin:0 0 4px !important}
 
 /* ===== v3al (Dec 22) ===== */
-/* challenge a friend: one flat bar */
-html body .mq-challenge{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:100%;min-height:46px;margin:12px 0 0;padding:0 14px;gap:10px;border:0;border-radius:0;background:rgba(62,155,95,.16);color:#58C494;font:700 15px 'Barlow',sans-serif;text-align:left}
-html body .mq-challenge:active{background:rgba(62,155,95,.3)}
-html body .mq-challenge::before{content:none}
-html body .mq-challenge::after{content:"\2192";font:700 18px/1 'Barlow',sans-serif}
+/* challenge a friend: the original button, smaller */
+html body .mq-challenge{display:flex;align-items:center;justify-content:center;width:max-content;max-width:100%;min-height:34px;margin:10px auto 0;padding:0 18px;background:none;border:1px solid #3E9B5F;color:#58C494;border-radius:10px;font:700 13px 'Barlow',sans-serif;line-height:1}
+html body .mq-challenge:active{background:rgba(62,155,95,.14)}
+html body .mq-challenge::before,html body .mq-challenge::after{content:none}
 /* people who already have the app are not asked to get it */
 html.mq-has-app #mq-getapp,html.mq-in-app #mq-getapp,html.mq-has-app .sf2-store,html.mq-in-app .sf2-store,html.mq-has-app .sf2-app{display:none !important}
-/* Scores: flat, and the full width of the screen */
-html:root body #mq-sc{max-width:none !important;width:100vw !important;margin-left:calc(50% - 50vw) !important;margin-right:0 !important;box-sizing:border-box;padding-left:clamp(0px,1vw,16px);padding-right:clamp(0px,1vw,16px)}
-body:has(#mq-sc){overflow-x:clip}
+/* Scores: flat tabs and dates, games in rounded boxes */
+html:root body #mq-sc{max-width:1000px !important;margin:0 auto !important;box-sizing:border-box}
 html:root body #mq-sc #sc-lg,html:root body #mq-sc .sc-cal,html:root body #mq-sc .sc-f,html:root body #mq-sc .sc-empty,html:root body #mq-sc > .sc-sec,html:root body #mq-sc > .sc-game,html:root body #mq-sc .sc-card{max-width:none !important;width:100% !important;box-sizing:border-box}
 html:root body #mq-sc *{box-shadow:none !important}
 html:root body #mq-sc #sc-lg{background:none !important;border:0 !important;border-bottom:1px solid #2C2F37 !important;border-radius:0 !important;padding:0 !important}
@@ -814,10 +812,10 @@ html:root body #mq-sc #sc-days .sc-day.on{background:none !important;color:#58C4
 html:root body #mq-sc #sc-days .sc-day.on b{color:#58C494 !important}
 html:root body #mq-sc .sc-pick{background:none !important;border:0 !important;border-radius:0 !important}
 html:root body #mq-sc .sc-cards{align-items:stretch;gap:14px}
-html:root body #mq-sc .sc-card{display:flex;flex-wrap:wrap;gap:1px;background:none !important;border:0 !important;border-radius:0 !important}
+html:root body #mq-sc .sc-card{display:flex;flex-wrap:wrap;background:#1D2026 !important;border:1px solid #2C2F37 !important;border-radius:14px !important;overflow:hidden}
 html:root body #mq-sc .sc-card > *{flex:1 1 100%;min-width:0}
-html:root body #mq-sc .sc-ch{border-bottom:2px solid #2C2F37 !important}
-html:root body #mq-sc .sc-card > .sc-game{flex:1 1 440px;background:#1D2026 !important;border:0 !important}
+html:root body #mq-sc .sc-ch{border-bottom:1px solid #2C2F37 !important}
+html:root body #mq-sc .sc-card > .sc-game{flex:1 1 400px;background:none !important;border:0 !important;border-bottom:1px solid #2C2F37 !important;box-shadow:1px 0 0 #2C2F37 !important;margin-bottom:-1px !important}
 html:root body #mq-sc .sc-card > .sc-game:has([aria-expanded="true"]){flex-basis:100%}
 html:root body #mq-sc .sc-game svg[aria-label="Field position"]{display:block;max-width:760px;margin-left:auto !important;margin-right:auto !important;border-radius:0 !important}
 html:root body #mq-sc .sc-tabs{background:none !important;border:0 !important;border-bottom:1px solid #2C2F37 !important;border-radius:0 !important;padding:0 !important}
@@ -826,3 +824,12 @@ html:root body #mq-sc .sc-tab.on{background:none !important;color:#fff !importan
 html:root body #mq-sc .sc-det table{background:none !important;border-radius:0 !important}
 html:root body #mq-sc .sc-ev{border-radius:0 !important}
 @media (max-width:560px){html:root body #mq-sc #sc-days .sc-day{flex-basis:20% !important}}
+
+/* ===== v3am (Dec 22) ===== */
+html.mq-in-app:root body #mq-sc .sc-t .lg.nologo{background:var(--tc,#2C2F37) !important;border-radius:50% !important}
+/* profile banner: flat, with the Marqit logo */
+html body #profile-modal-backdrop #profile-modal.mq-pf > .mq-pf-cover{background:#101215 url('/marqit-logo-white.svg') center/auto 24px no-repeat !important;border:1px solid #2C2F37 !important;border-bottom:3px solid #3E9B5F !important}
+html body #profile-modal-avatar,html body #profile-modal-avatar .av-initial{font-family:'Barlow',sans-serif !important;font-weight:800 !important}
+/* "Calls locked" sits at the very top of Play */
+html body .mq-lk-src{display:none !important}
+html body #mq-lk-top{order:-20 !important;grid-column:1/-1;margin:0 0 12px !important}

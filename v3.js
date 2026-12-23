@@ -912,3 +912,36 @@
   if(st) new MutationObserver(run).observe(st, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
   run();
 })();
+
+/* v3am: a copy of the "Calls locked" box is kept at the very top of Play */
+(function(){
+  if(window.__mqLockTop) return; window.__mqLockTop = true;
+  var squash = function(n){ return (n.textContent || '').replace(/\s+/g, ''); };
+  var src = null;
+  function find(){
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), t;
+    while((t = w.nextNode())){
+      if(t.nodeValue.trim() !== 'Calls locked') continue;
+      var n = t.parentNode; if(n.closest('#mq-lk-top')) continue;
+      while(n.parentNode && n.parentNode !== document.body && squash(n.parentNode).indexOf('Callslocked') === 0 && squash(n.parentNode).length < 70) n = n.parentNode;
+      return n;
+    }
+    return null;
+  }
+  function tick(){
+    var top = document.getElementById('mq-lk-top'), banner = document.getElementById('goal-banner');
+    if(!src || !src.isConnected || squash(src).indexOf('Callslocked') !== 0) src = find();
+    var show = false;
+    if(src && banner && src.parentNode && src.parentNode.offsetParent !== null){
+      src.classList.remove('mq-lk-src');
+      show = getComputedStyle(src).display !== 'none';
+    }
+    if(!show){ if(top) top.remove(); return; }
+    src.classList.add('mq-lk-src');
+    if(!top){
+      top = src.cloneNode(true); top.classList.remove('mq-lk-src'); top.removeAttribute('id'); top.id = 'mq-lk-top';
+      banner.parentNode.insertBefore(top, banner);
+    }
+  }
+  setInterval(tick, 1000); setTimeout(tick, 600);
+})();

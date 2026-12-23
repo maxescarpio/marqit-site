@@ -289,3 +289,8 @@ Dec 22 late: Scores verified live (dates, day heading, next-games button, NBA ca
 - Owner: keep the ORIGINAL fonts (Big Shoulders headings). Do not swap them again.
 - Scores is flat (no pills or bubbles) and full width. Challenge a friend is a flat green-tint bar.
 - App promos (get-app card, App Store badge) hidden in the app and for accounts with profiles.has_app.
+
+## Dec 22, 11:30pm (latest)
+- Scores: tabs and dates flat; games in rounded boxes; max width 1000px; live first.
+- App never loads real team logos (native.js, store rules): scores.js shows team initials in team color.
+- Challenge a friend: the original outline button, small. Profile banner: flat dark with Marqit logo. "Calls locked" copy sits at the top of Play (v3.js).
