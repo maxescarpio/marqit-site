@@ -884,8 +884,9 @@ html body #mq-track .t-g,html body #mq-track .t-a{background:#fff;color:#14161b}
 #mq-track .t-x{display:block;width:100%;margin-top:8px;padding:8px;border:0;background:none;color:#9aa0ab;font:500 13px 'Barlow',sans-serif;cursor:pointer}
 html body .mq-done > h2,html body .mq-done > h3,html body .mq-done > p{display:none !important}
 /* words always inside their box */
-html body .mq-chips{flex-wrap:wrap !important}
-html body .mq-chips > *{flex:0 0 auto !important;min-width:max-content !important;overflow:visible !important}
+/* Lock time and points: always side by side, filling the row (owner, Dec 23). */
+html body .mq-chips{flex-wrap:nowrap !important;gap:5px !important}
+html body .mq-chips > *{flex:1 1 auto !important;justify-content:center;min-width:max-content !important;overflow:visible !important;font-size:11.5px !important;gap:4px !important;padding:5px 6px !important}
 /* one small share pill */
 html body .mq-sh{max-width:340px !important;height:48px !important;margin-bottom:10px;padding:0 8px 0 12px;border-radius:24px}
 html body .mq-sh .sh-l{display:flex;align-items:center;gap:10px}
@@ -911,7 +912,6 @@ html body .play-extras #play-suggest{flex:1 1 100% !important;width:100% !import
 #mq-lbtop .lt-rank em{margin-left:auto;font-style:normal}
 #mq-lbtop .lt-rank div.me span{color:#58C494}
 #mq-lbtop .lt-rank button{display:block;width:100%;margin-top:4px;padding:6px;border:0;background:none;color:#58C494;font:600 13px 'Barlow',sans-serif;cursor:pointer}
-@media (min-width:900px){#mq-lbtop{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}#mq-lbtop .lt-rank{order:0}#mq-lbtop .lt-rank div:nth-of-type(n+4):not(.me){display:flex}}
 /* the crown */
 #mq-king{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;grid-column:1/-1;margin:0 0 10px;font:500 13px/18px 'Barlow',sans-serif;color:#9aa0ab}
 #mq-king b{color:#F2C14E}
@@ -934,3 +934,9 @@ html:root body .scope-tab.active,html:root body .pagenav-tab.active{border-botto
 #mq-lbtop .reveal,#mq-lbtop #record-card{opacity:1 !important;transform:none !important;margin:0 !important;width:100% !important;max-width:none !important;min-width:0}
 html body #mq-lbtop{margin:10px auto !important;width:min(960px,100%) !important;justify-self:center}
 html:root body .mq-vs-ico,html:root body .hw-step-n{color:#58C494 !important}
+
+/* Prize, result and crown: one tight full-width stack (owner, Dec 23: no dead space). */
+html body #mq-players{margin-bottom:8px !important}
+html body #mq-grid .mq-sh{max-width:none !important;width:100% !important;margin:0 0 8px !important;border-radius:12px}
+html body #mq-grid .mq-sh #mq-king{width:auto;margin:0;color:#e4f7ec;white-space:nowrap}
+html body #mq-king{margin:0 0 8px}

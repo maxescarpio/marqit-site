@@ -1247,7 +1247,7 @@ html:not([data-mode]) #page-leaderboard .boards.lb-cats{display:flex !important;
 #page-leaderboard #record-card .rc.l0{background:rgba(245,100,79,.13);box-shadow:inset 0 0 0 1px rgba(245,100,79,.5);color:#f4a193}
 #page-leaderboard #record-card .rc.l1{background:rgba(51,209,139,.2);box-shadow:inset 0 0 0 1px rgba(51,209,139,.4);color:#8ae8c0}
 #page-leaderboard #record-card .rc.l2{background:linear-gradient(160deg,#3bdc98,#1fa56d);box-shadow:0 3px 12px rgba(51,209,139,.28);color:#04261a}
-#page-leaderboard #record-card .rc.perfect{background:linear-gradient(160deg,#9CDEC0,#4AC28C);box-shadow:0 4px 16px rgba(88,196,148,.4);color:#3b2a00;font-weight:800}
+#page-leaderboard #record-card .rc.perfect{background:linear-gradient(160deg,#fbe07f,#e2a82a);box-shadow:0 4px 16px rgba(245,195,54,.4);color:#3b2a00;font-weight:800}
 #page-leaderboard #record-card .rc.perfect::after{content:"";position:absolute;top:6px;right:6px;width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.9)}
 #page-leaderboard #record-card .rc:not(.blank):not(.future):hover{transform:translateY(-2px) scale(1.05)}
 #page-leaderboard #record-card .rc.sel{box-shadow:0 0 0 2px var(--ink)}
@@ -1256,7 +1256,7 @@ html:not([data-mode]) #page-leaderboard .boards.lb-cats{display:flex !important;
 @keyframes mqTodayPulse{0%{transform:scale(1);opacity:.85}100%{transform:scale(1.22);opacity:0}}
 @media(prefers-reduced-motion:reduce){#page-leaderboard #record-card .rc.today::before{animation:none;opacity:.8}}
 #page-leaderboard #record-card .rec-legend i{width:11px;height:11px;border-radius:4px}
-.rec-legend .lg-perfect{background:linear-gradient(160deg,#9CDEC0,#4AC28C)}
+.rec-legend .lg-perfect{background:linear-gradient(160deg,#fbe07f,#e2a82a)}
 .rec-legend .lg-l2{background:linear-gradient(160deg,#3bdc98,#1fa56d)}
 .rec-legend .lg-l1{background:rgba(51,209,139,.3);box-shadow:inset 0 0 0 1px rgba(51,209,139,.5)}
 .rec-legend .lg-l0{background:rgba(245,100,79,.18);box-shadow:inset 0 0 0 1px rgba(245,100,79,.55)}
@@ -1359,12 +1359,12 @@ html[data-mode] #page-leaderboard .lb-col:has(#rings-card){display:none}
 #page-leaderboard #record-card .rc.l0{background:rgba(228,95,78,.22);box-shadow:none;color:var(--ink)}
 #page-leaderboard #record-card .rc.l1{background:rgba(47,191,130,.30);box-shadow:none;color:var(--ink)}
 #page-leaderboard #record-card .rc.l2{background:#2fbf82;box-shadow:none;color:#06241a}
-#page-leaderboard #record-card .rc.perfect{background:#5BC897;box-shadow:none;color:#2f2200;font-weight:700}
+#page-leaderboard #record-card .rc.perfect{background:#e9b93a;box-shadow:none;color:#2f2200;font-weight:700}
 #page-leaderboard #record-card .rc.perfect::after{display:none}
 #page-leaderboard #record-card .rc:not(.blank):not(.future):hover{transform:none;box-shadow:inset 0 0 0 2px var(--ink)}
 #page-leaderboard #record-card .rc.today{outline:2px solid var(--ink);outline-offset:2px;color:var(--ink)}
 #page-leaderboard #record-card .rc.today::before{display:none}
-.rec-legend .lg-perfect{background:#5BC897}
+.rec-legend .lg-perfect{background:#e9b93a}
 .rec-legend .lg-l2{background:#2fbf82}
 .rec-legend .lg-l1{background:rgba(47,191,130,.30);box-shadow:none}
 .rec-legend .lg-l0{background:rgba(228,95,78,.22);box-shadow:none}

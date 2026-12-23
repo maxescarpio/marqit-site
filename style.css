@@ -351,7 +351,7 @@
   .rc.l0{background:rgba(245,100,79,.6);box-shadow:none;}
   .rc.l1{background:rgba(51,209,139,.42);box-shadow:none;}
   .rc.l2{background:rgba(51,209,139,.88);box-shadow:none;}
-  .rc.perfect{background:#58C494;}
+  .rc.perfect{background:#F5C336;}
   .rc.today{outline:2px solid var(--ink);outline-offset:1px;}
   .rec-legend{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin-top:12px;font-size:11px;color:var(--ink-soft);}
   .rec-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px;}

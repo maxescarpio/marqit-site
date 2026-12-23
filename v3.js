@@ -1089,8 +1089,7 @@
   setTimeout(check, 500); setInterval(check, 400);
 })();
 
-/* v3ah (Dec 23): Leaderboard opens with the calendar and the rankings both in view.
- * Computer: side by side. Phone: top five, then the calendar. */
+/* v3ah (Dec 23): a top-three box sits above the calendar. The calendar itself is never moved or restyled. */
 (function(){
   if(window.__mqLbTop) return; window.__mqLbTop = true;
   function tick(){
@@ -1098,11 +1097,9 @@
     var top = document.getElementById('mq-lbtop');
     if(!top){
       top = document.createElement('div'); top.id = 'mq-lbtop';
-      top.innerHTML = '<div class="lt-cal"></div><div class="lt-rank" hidden></div>';
+      top.innerHTML = '<div class="lt-rank" hidden></div>';
       page.insertBefore(top, page.firstChild);
     }
-    var card = document.getElementById('record-card'), cal = top.firstChild;
-    if(card && card.parentNode !== cal){ var old = card.closest('section'); cal.appendChild(card); if(old && !old.innerText.trim()) old.style.display = 'none'; }
     var rows = document.getElementById('big-board-rows'), rank = top.lastChild; if(!rows) return;
     var list = [].map.call(rows.querySelectorAll('.lb-name-text'), function(n, i){
       var row = n; while(row.parentNode && row.parentNode !== rows) row = row.parentNode;
@@ -1110,7 +1107,7 @@
       return { i: i + 1, name: n.textContent.trim(), pts: m ? m.textContent.replace(/[^\d,]/g, '') : '', you: /\bYou\b/.test(row.innerText) && /You/.test(row.textContent.replace(n.textContent, '')) };
     });
     if(!list.length){ rank.hidden = true; return; }
-    var show = list.slice(0, 5); list.slice(5).forEach(function(r){ if(r.you) show.push(r); });
+    var show = list.slice(0, 3); list.slice(3).forEach(function(r){ if(r.you) show.push(r); });
     var sig = JSON.stringify(show); if(rank.getAttribute('data-sig') === sig) return;
     rank.setAttribute('data-sig', sig); rank.hidden = false; rank.textContent = '';
     var h = document.createElement('h3'); h.textContent = 'Rankings'; rank.appendChild(h);
@@ -1135,10 +1132,12 @@
     var box = document.getElementById('daily-questions-container'); if(!box) return;
     var el = document.getElementById('mq-king');
     if(!holder){ if(el) el.remove(); return; }
+    var bar = document.querySelector('#mq-grid .mq-sh'), inBar = !!bar && bar.clientWidth >= 600;
+    if(el && (inBar ? el.parentNode !== bar : el.parentNode !== box.parentNode)){ el.remove(); el = null; }
     if(!el){
       el = document.createElement('div'); el.id = 'mq-king';
       el.innerHTML = '<svg viewBox="0 0 26 16" width="20" height="13" aria-hidden="true"><path d="M1 15L0 3l7 5 6-7 6 7 7-5-1 12z" fill="#F2B705"/></svg><b></b><span>holds the crown</span>';
-      box.parentNode.insertBefore(el, box);
+      if(inBar) bar.insertBefore(el, bar.lastElementChild); else box.parentNode.insertBefore(el, box);
     }
     var b = el.querySelector('b'); if(b.textContent !== holder) b.textContent = holder;
   }
@@ -1152,6 +1151,6 @@
       sb.from('profiles').select('username').eq('id', id).maybeSingle().then(function(p){ meId = id; me = (p && p.data && p.data.username) || ''; draw(); }, function(){});
     }, function(){});
   }
-  setTimeout(refresh, 1200); setInterval(refresh, 60000);
+  setTimeout(refresh, 1200); setInterval(refresh, 60000); setInterval(draw, 700);
   document.addEventListener('visibilitychange', function(){ if(!document.hidden) refresh(); });
 })();
