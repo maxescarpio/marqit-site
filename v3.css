@@ -914,3 +914,9 @@ html.mq-royal img[src*="marqit-logo"],html.mq-royal .mq-wm{filter:sepia(1) satur
 html.mq-royal body .mq-sh{background:linear-gradient(115deg,#7a5a00,#c99a10) !important;border-color:#F2C14E !important}
 html.mq-royal body .mq-sh .sh-b{color:#5a4200}
 html.mq-royal #goal-banner,html.mq-royal .predict-card{border-color:rgba(242,183,5,.7) !important}
+/* gold set by scripts: turned green (crown stays gold) */
+html:root body #top-clock #top-clock-v,html:root body #daily-questions-container .pt,html:root body #page-home b.pt{color:#58C494 !important}
+html:root body .pts-chip{color:#58C494 !important;background:rgba(88,196,148,.16) !important}
+html:root body .cat-tile{color:#58C494 !important;background:rgba(88,196,148,.18) !important}
+html:root body .mqp-details{border-color:rgba(88,196,148,.35) !important;background:rgba(88,196,148,.06) !important}
+html:root body .mqp-details summary,html:root body .mqp-details summary *{color:#e8e8e4}
