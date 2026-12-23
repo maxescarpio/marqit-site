@@ -4,7 +4,7 @@
 - Daily questions exist through Jan 12, 2027. Dec 23 to Jan 12 had photos on every question.
 - Owner: NO more hockey questions. Vary players (not the same stars again and again); player lines for points, rebounds, assists.
 - Recheck health before these go live: Jalen Johnson (ankle), Cade Cunningham (knee), Markkanen (hand), Boozer.
-- Later (owner said "after"): send daily-email + streak-reminder through Brevo first with Resend backup (not approved yet); Gemini API prepaid credit looked used up.
+- DONE Dec 23: daily-email (v4) and streak-reminder (v37) send via Brevo first, Resend overflow max 25 per run (no cap if Brevo rejects the key). Results emails already Brevo first. Not yet seen sending. Still later: Gemini API prepaid credit looked used up.
 - Photos for Jan 11-12 checked in a circle preview and as live files, not on a phone.
 
 ## DEC 22 evening: owner's play-flow spec (live, v3.js v3af)
