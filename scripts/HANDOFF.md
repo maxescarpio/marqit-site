@@ -301,3 +301,9 @@ Dec 22 late: Scores verified live (dates, day heading, next-games button, NBA ca
 - Scores: tabs and dates flat; games in rounded boxes; max width 1000px; live first.
 - App never loads real team logos (native.js, store rules): scores.js shows team initials in team color.
 - Challenge a friend: the original outline button, small. Profile banner: flat dark with Marqit logo. "Calls locked" copy sits at the top of Play (v3.js).
+
+## Dec 23 (morning)
+- Owner focus: result grid + sharing, and ONE fan base (Knicks). Two-week test from Wed Dec 30: all three questions about the Knicks on game days, only strangers (no friends/family). Pass: 20 strangers play, 5 come back 3 days.
+- Live: result grid (green/red squares, "Share result") above the questions and on the results sheet (v3.js v3ac). Shared text never names questions or picks. Not yet seen with a real signed-in account or on the results sheet.
+- Next: a tracked Knicks link that also counts guests (needs a small database change), find 10 Knicks fan pages and draft the note (owner approves before anything is sent).
+- Load glitches fixed (card fade, photo re-wrap, news column/bar jump).
