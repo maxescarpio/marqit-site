@@ -331,3 +331,8 @@ Dec 22 late: Scores verified live (dates, day heading, next-games button, NBA ca
 - Owner: do NOT change things he did not ask for. Calendar (#record-card) must never be moved, resized or recoloured (perfect day stays gold).
 - Lock time + points chips: always side by side. No dead space in question boxes or around prize/share bar.
 - Share bar is #mq-grid.mq-sh (full width; crown sits inside it when wide). Top-three box #mq-lbtop sits above the calendar.
+
+## Dec 23, ~2:30pm (replaces the ~2pm notes on rankings/crown/share)
+- Top-three rankings box removed (owner does not want it). Leaderboard: the calendar section moves above Rankings (v3ah), not resized.
+- Crown line lives in the Today's prize title, never in or next to the share bar. Computer: prize and share box share one row.
+- Football field is capped at 460px wide, possession tag always shown.
