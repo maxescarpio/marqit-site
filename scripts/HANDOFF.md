@@ -1,5 +1,9 @@
 # Marqit handoff (newest section first)
 
+## DEC 23 evening: live tracker
+- live.js v=20261223a: tracks questions ending "on <day>" or "in the X Bowl" (they did not before), blocks, steals, three-pointers, team win/spread, Sunday night total points, college football. Tested with mocks only; live-game check scheduled 8:20 PM ET Dec 23. Hockey goal/point questions are not tracked.
+- Owner's direction: better live scoring to bring people back during games. Idea offered, not yet built: "My picks live" section, rank moving live, tense-moment alerts.
+
 ## DEC 23 questions + photos (newest)
 - Daily questions exist through Jan 12, 2027. Dec 23 to Jan 12 had photos on every question.
 - Owner: NO more hockey questions. Vary players (not the same stars again and again); player lines for points, rebounds, assists.
