@@ -804,7 +804,7 @@
     el.classList.add('mq-float');
   }
   /* hold the bar's place on reload so the questions do not jump */
-  try{ if(localStorage.getItem('mq_calls') === day()) box.style.setProperty('--rr', '56px', 'important'); }catch(e){}
+  try{ if(localStorage.getItem('mq_calls') === day()) box.style.setProperty('--rr', '56px', 'important'); setTimeout(function(){ box.style.removeProperty('--rr'); }, 6000); }catch(e){}
   function tick(){
     var list = calls(), want = list.length >= 3;
     if(want){

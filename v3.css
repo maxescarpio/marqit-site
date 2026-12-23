@@ -967,3 +967,11 @@ html body #mq-sharecalls .sh-r b{font-size:15px;white-space:nowrap}
 .wrap:not(:has(> #mq-players)):has(> #mq-sharecalls) > #daily-questions-container{--rp:0px !important}
 @media (min-width:900px){.wrap:not(:has(> #mq-players)) > #mq-sharecalls:not(.mq-float){margin-top:77px !important}}
 @media (max-width:480px){html body #mq-sharecalls.mq-sh:not(.mq-float){gap:10px}html body #mq-sharecalls .sh-l{gap:7px}html body #mq-sharecalls .sh-r b{font-size:13px}}
+/* pop-up version: keep the close button inside the bar */
+html body #mq-sharecalls.mq-float{box-sizing:border-box;width:auto !important;max-width:440px !important;gap:8px !important;padding-left:12px !important;padding-right:6px !important}
+html body #mq-sharecalls.mq-float .sh-l{min-width:0;flex:1 1 auto;gap:7px}
+html body #mq-sharecalls.mq-float .sh-r b{font-size:13px}
+html body #mq-sharecalls.mq-float .sh-b{flex:none;padding-left:16px !important;padding-right:16px !important}
+html body #mq-sharecalls.mq-float .sh-x{width:26px}
+/* yesterday's box is gone from Play, so hold no space for it */
+html.mq-has-result #daily-questions-container{--rr:0px}
