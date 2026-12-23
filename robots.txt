@@ -5,4 +5,8 @@ Disallow: /video
 Disallow: /howto
 Disallow: /photo-picks
 
+# Owner, Dec 23: no picture card when someone posts the site on X
+User-agent: Twitterbot
+Disallow: /
+
 Sitemap: https://playmarqit.com/sitemap.xml

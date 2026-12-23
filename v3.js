@@ -702,8 +702,8 @@
     if(!data) return;
     try{ if(window.mqTrack) window.mqTrack('share_score'); }catch(e){}
     if(data.who !== 'guest'){ try{ window.mqSb.from('card_shares').insert({ user_id: data.who, card_type: 'daily_results' }).then(function(){}, function(){}); }catch(x){} }
-    var u = location.origin + '/?ref=' + (data.who === 'guest' ? 'guest~score' : data.who + '~invite~score');
-    window.mqShare('Marqit \u00b7 ' + dayLabel(data.date) + ' \u00b7 ' + right(data) + '/' + data.ok.length + '\n' +
+    var u = 'playmarqit.com';
+    window.mqShare('Marqit \u00b7 ' + dayLabel(data.date) + ' \u00b7 ' + right(data) + '/' + data.ok.length + '\n\n' +
       data.ok.map(function(k){ return k ? '\uD83D\uDFE9' : '\uD83D\uDFE5'; }).join('') + '\n' + u, btn);
   }
 
@@ -773,7 +773,8 @@
   function day(){
     try{ return new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'America/New_York' }); }catch(e){ return ''; }
   }
-  function url(){ return location.origin + '/?ref=' + (uid ? uid + '~invite~calls' : 'guest~calls'); }
+  /* owner, Dec 23: the plain address only, no tracking tail */
+  function url(){ return 'playmarqit.com'; }
   function build(){
     var s = document.createElement('section');
     s.id = 'mq-sharecalls';
