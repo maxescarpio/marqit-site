@@ -307,3 +307,7 @@ Dec 22 late: Scores verified live (dates, day heading, next-games button, NBA ca
 - Live: ONE result card. Signed-in: the grid sits inside the existing results card and its "Share your results" button shares it (v3.js v3ac). Guests: grid card above the questions. Owner: improve what exists, don't add duplicates. Proposed, not approved: merge "Share your calls" with the invite card. Shared text never names questions or picks. Not yet seen with a real signed-in account or on the results sheet.
 - Next: a tracked Knicks link that also counts guests (needs a small database change), find 10 Knicks fan pages and draft the note (owner approves before anything is sent).
 - Load glitches fixed (card fade, photo re-wrap, news column/bar jump).
+
+## Dec 23 (later) share redesign
+- Owner: share UI must be small; NO instructions or explanations in players faces.
+- Live: one slim 64px bar (mqShareCard / mqShare in v3.js v3ad) for result, calls and invite; points only behind the "How points work" link. Old results card (#share-section) is hidden.
