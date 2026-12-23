@@ -279,7 +279,7 @@
     if(!items.length){ var none = document.createElement('p'); none.textContent = 'No photos on this screen right now.'; none.style.color = '#9AA1AD'; box.appendChild(none); }
     items.forEach(function(f){
       var a = document.createElement('a'); a.href = f.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = f.name;
-      a.style.cssText = 'display:block;padding:8px 0;color:#F6C430;text-decoration:none;border-top:1px solid #2B3140;word-break:break-word;';
+      a.style.cssText = 'display:block;padding:8px 0;color:#5DC998;text-decoration:none;border-top:1px solid #2B3140;word-break:break-word;';
       box.appendChild(a);
     });
     var close = document.createElement('button'); close.type = 'button'; close.textContent = 'Close';

@@ -588,10 +588,10 @@ body:has(.sched-today:not([style*="none"])) nav{padding-top:28px;}
 #evp-fund .fd-sec{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
 #evp-fund .fd-h{display:flex;align-items:center;gap:10px;font:600 11px 'Barlow',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8B909A;margin-bottom:12px}
 #evp-fund .fd-badge{letter-spacing:.06em;font-size:11px;padding:3px 9px;border-radius:100px;border:1px solid currentColor}
-#evp-fund .fd-badge.buy{color:#3DDC97}#evp-fund .fd-badge.sell{color:#FF6B5B}#evp-fund .fd-badge.hold{color:#D9B24A}
+#evp-fund .fd-badge.buy{color:#3DDC97}#evp-fund .fd-badge.sell{color:#FF6B5B}#evp-fund .fd-badge.hold{color:#5BC897}
 #evp-fund .fd-bar{display:flex;height:8px;border-radius:4px;overflow:hidden;gap:2px;background:#23262C}
 #evp-fund .fd-bar i{display:block;height:100%}
-#evp-fund .fd-bar .b{background:#3DDC97}#evp-fund .fd-bar .h{background:#D9B24A}#evp-fund .fd-bar .s{background:#FF6B5B}
+#evp-fund .fd-bar .b{background:#3DDC97}#evp-fund .fd-bar .h{background:#5BC897}#evp-fund .fd-bar .s{background:#FF6B5B}
 #evp-fund .fd-leg{display:flex;gap:16px;margin-top:8px;font-size:13px;color:#A8ADB6}
 #evp-fund .fd-leg b{color:#F2F3F5;margin-right:3px}#evp-fund .fd-leg em{margin-left:auto;font-style:normal;color:#7B808A}
 #evp-fund .fd-tg{margin-top:16px}
@@ -616,7 +616,7 @@ body:has(.sched-today:not([style*="none"])) nav{padding-top:28px;}
 .rk-tabs button{flex:none;background:none;border:1px solid var(--line);color:#A8ADB6;font:600 12px 'Barlow',sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:7px 12px;border-radius:100px;cursor:pointer}
 .rk-tabs button.on{background:#F2F3F5;color:#15171B;border-color:#F2F3F5}
 .rk-body{min-height:120px}
-.rk-note{font-size:13px;color:#D9B24A;margin:8px 0 0}
+.rk-note{font-size:13px;color:#5BC897;margin:8px 0 0}
 .rk-conf{font:600 11px 'Barlow',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#8B909A;margin:22px 0 2px;padding-bottom:6px;border-bottom:1px solid var(--line)}
 .rk-div{font:600 13px 'Barlow',sans-serif;color:#F2F3F5;margin:14px 0 4px}
 .rk-t{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
@@ -1510,12 +1510,12 @@ details.co-cr a:hover{text-decoration:underline}
 
 
 /* ---- Play page: gold turned down (softer, less bright) ---- */
-#share-picks-btn,#play-add-buddy-btn,#submit-all-btn{background:#A88B3D !important;border-color:#A88B3D !important;color:#14161A !important}
-#play-add-rival-btn{color:#BFA24F !important;border-color:#7D672C !important}
-#play-add-rival-btn:hover{background:rgba(168,139,61,.12) !important}
-.sec-ico{color:#BFA24F !important;background:#23262C !important}
-.mq-fold[open]>summary .sec-ico{background:#A88B3D !important;border-color:#A88B3D;color:#14161A !important}
-#play-social-prompt>div:first-child{color:#BFA24F !important}
+#share-picks-btn,#play-add-buddy-btn,#submit-all-btn{background:#3DA878 !important;border-color:#3DA878 !important;color:#14161A !important}
+#play-add-rival-btn{color:#4FBF8D !important;border-color:#2C7D59 !important}
+#play-add-rival-btn:hover{background:rgba(61,168,120,.12) !important}
+.sec-ico{color:#4FBF8D !important;background:#23262C !important}
+.mq-fold[open]>summary .sec-ico{background:#3DA878 !important;border-color:#3DA878;color:#14161A !important}
+#play-social-prompt>div:first-child{color:#4FBF8D !important}
 
 /* ---- Record calendar: month header, clickable days, day details ---- */
 .rec-month{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px}
