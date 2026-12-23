@@ -874,7 +874,7 @@
   });
 })();
 
-/* v3af: iPhone app card under the share card. Not shown inside the app or on Android. */
+/* v3af: iPhone app card under the questions. Not shown inside the app or on Android. */
 (function(){
   if(window.__mqGetApp) return; window.__mqGetApp = true;
   if(/Android/i.test(navigator.userAgent)) return;
@@ -882,12 +882,14 @@
     var share = document.getElementById('mq-sharecalls'), el = document.getElementById('mq-getapp');
     var inApp = document.documentElement.classList.contains('mq-in-app') || (document.body && document.body.classList.contains('mq-in-app')) || !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
     if(!share || inApp){ if(el) el.remove(); return; }
-    if(el){ if(share.nextSibling !== el) share.parentNode.insertBefore(el, share.nextSibling); return; }
+    if(el) return;
     el = document.createElement('a');
     el.id = 'mq-getapp'; el.href = 'https://apps.apple.com/us/app/marqit-daily-predictions/id6840437189'; el.target = '_blank'; el.rel = 'noopener';
     el.innerHTML = '<span class="ga-t"><b>Get the iPhone app</b><i>Sign in there for alerts when your calls settle and before your streak ends.</i></span><span class="ga-b">Download</span>';
     el.addEventListener('click', function(){ try{ if(window.mqTrack) window.mqTrack('get_ios_app'); }catch(e){} });
-    share.parentNode.insertBefore(el, share.nextSibling);
+    /* under the questions: the share bar now sits above them */
+    var qs = document.getElementById('daily-questions-container');
+    qs.parentNode.insertBefore(el, qs.nextSibling);
   }, 1000);
 })();
 
