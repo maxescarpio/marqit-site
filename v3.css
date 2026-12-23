@@ -975,3 +975,13 @@ html body #mq-sharecalls.mq-float .sh-b{flex:none;padding-left:16px !important;p
 html body #mq-sharecalls.mq-float .sh-x{width:26px}
 /* yesterday's box is gone from Play, so hold no space for it */
 html.mq-has-result #daily-questions-container{--rr:0px}
+
+/* v3lv: 10 levels. Hide the app's five-level boxes only once ours are drawn. */
+.hw-tiers:has(> .mq-lv-list){display:block !important}
+.hw-tiers:has(> .mq-lv-list) > :not(.mq-lv-list),.tier-chip-row:has(> .mq-lv-chips) > :not(.mq-lv-chips),
+#profile-tier-progress-wrap:has(> .mq-lv) > :not(.mq-lv),.slate-tier:has(> .mq-lv) > :not(.mq-lv){display:none !important}
+.hw-tiers > .mq-lv-list{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:column;grid-template-rows:repeat(5,auto);padding:0;border:0 !important}
+.hw-tiers > .mq-lv-list > div{display:flex;flex-direction:row;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;border:0 !important;text-align:left}
+.tier-chip-row > .mq-lv-chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;width:100%}
+.tier-chip-row > .mq-lv-chips > .tier-chip{min-width:0;padding:10px 4px;font-size:12px}
+html body #profile-tier-progress-wrap > .mq-lv:last-child,html body #profile-modal-backdrop #profile-tier-progress-wrap > .mq-lv:last-child{height:auto !important;background:none !important;border-radius:0 !important}

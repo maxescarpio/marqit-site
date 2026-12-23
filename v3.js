@@ -1165,3 +1165,49 @@
   var wrap = document.getElementById('daily-questions-container'); if(wrap && window.MutationObserver) new MutationObserver(function(){ if(holder && !document.getElementById('mq-king')) draw(); }).observe(wrap.parentNode, { childList: true, subtree: true });
   document.addEventListener('visibilitychange', function(){ if(!document.hidden) refresh(); });
 })();
+
+/* v3lv (Dec 23, owner approved): 10 levels. Drawn over the app's level boxes; the app's own elements stay in place, hidden. */
+(function(){
+  if(window.__mqLevels) return; window.__mqLevels = true;
+  var L = [['Rookie',0],['Starter',750],['Analyst',2000],['Scout',4500],['Pro',9000],['All-Star',17000],['Expert',30000],['Master',55000],['Hall of Famer',95000],['Legend',170000]];
+  var pts = null, who = null, at = 0, queued = false;
+  function n(x){ return x.toLocaleString('en-US'); }
+  function uid(){ try{ var s = JSON.parse(localStorage.getItem('sb-ivapcztkasjfetntkzxy-auth-token') || 'null'); return (s && s.user && s.user.id) || null; }catch(e){ return null; } }
+  function load(){
+    var u = uid();
+    if(u !== who){ who = u; pts = null; at = 0; }
+    if(!u || !window.mqSb || Date.now() - at < 60000) return;
+    at = Date.now();
+    window.mqSb.from('streaks').select('total_points').eq('user_id', u).maybeSingle().then(function(r){
+      if(who === u && !r.error){ pts = (r.data && r.data.total_points) || 0; draw(); }
+    }, function(){});
+  }
+  function level(){ var i = 0; while(i + 1 < L.length && pts >= L[i + 1][1]) i++; return i; }
+  function progress(){
+    var i = level(), next = L[i + 1];
+    var w = next ? Math.max(0, Math.min(100, (pts - L[i][1]) / (next[1] - L[i][1]) * 100)) : 100;
+    return '<div class="tier-row"><span class="tier-name">' + L[i][0] + '</span><span class="tier-next">' +
+      (next ? n(next[1] - pts) + ' points to ' + next[0] : 'Top level') + '</span></div><div class="tier-bar"><i style="width:' + w.toFixed(1) + '%"></i></div>';
+  }
+  function put(box, sig, cls, html){
+    var own = box.querySelector(':scope > .' + cls);
+    if(own && own.getAttribute('data-sig') === sig) return;
+    if(!own){ own = document.createElement('div'); own.className = cls; box.appendChild(own); }
+    own.setAttribute('data-sig', sig); own.innerHTML = html;
+  }
+  function draw(){
+    var cur = pts === null ? -1 : level(), sig = 's' + pts;
+    [].forEach.call(document.querySelectorAll('.hw-tiers'), function(b){
+      put(b, sig, 'mq-lv-list', L.map(function(l, i){ return '<div' + (i === cur ? ' class="active"' : '') + '><span>' + l[0] + '</span><b>' + n(l[1]) + '</b></div>'; }).join(''));
+    });
+    if(pts === null) return;
+    [].forEach.call(document.querySelectorAll('.tier-chip-row'), function(b){
+      put(b, sig, 'mq-lv-chips', L.map(function(l, i){ return '<div class="tier-chip' + (i === cur ? ' active' : '') + '" data-tier="' + l[0] + '">' + l[0] + '<span>' + n(l[1]) + '</span></div>'; }).join(''));
+    });
+    [].forEach.call(document.querySelectorAll('#profile-tier-progress-wrap, .slate-tier'), function(b){ put(b, sig, 'mq-lv', progress()); });
+  }
+  function queue(){ if(queued) return; queued = true; requestAnimationFrame(function(){ queued = false; draw(); }); }
+  new MutationObserver(queue).observe(document.body, { childList: true, subtree: true });
+  setInterval(function(){ load(); draw(); }, 1000);
+  load(); draw();
+})();
