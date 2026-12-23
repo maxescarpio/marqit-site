@@ -129,3 +129,6 @@
 
 /scores.js
   Cache-Control: no-cache
+
+/wordmark.js
+  Cache-Control: no-cache

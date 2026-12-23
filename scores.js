@@ -9,7 +9,7 @@
     ['NCAAF','football/college-football'],['NCAAM','basketball/mens-college-basketball'],
     ['EPL','soccer/eng.1'],['MLS','soccer/usa.1'],['MLB','baseball/mlb']
   ];
-  var st = { lg: 0, day: 0, mode: 'scores', filter: 'all', open: null, tab: 'sum', data: null, timer: null, sum: {} };
+  var st = { lg: -1, day: 0, mode: 'scores', filter: 'all', open: null, tab: 'sum', data: null, timer: null, sum: {} };
   var root, favs;
   favs = [];
   function saveFavs(){ try{ localStorage.setItem('mq_fav_teams', JSON.stringify(favs)); }catch(e){} }
@@ -18,6 +18,15 @@
   function ymd(d){ return d.getFullYear() + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2); }
   function dayDate(n){ var d = new Date(); d.setDate(d.getDate() + n); return d; }
   function get(url){ return fetch(url).then(function(r){ if(!r.ok) throw 0; return r.json(); }); }
+
+  function lgOf(ev){ return LG[ev && ev.__lg != null ? ev.__lg : Math.max(0, st.lg)][1]; }
+  function lgName(i){ return i < 0 ? 'Top' : LG[i][0]; }
+  /* "Top" reads every league for the day; a league tab reads just its own */
+  function fetchDay(lg, day){
+    var one = function(i){ return get(B + LG[i][1] + '/scoreboard?dates=' + ymd(dayDate(day))).then(function(j){ (j.events || []).forEach(function(e){ e.__lg = i; }); return j.events || []; }); };
+    if(lg >= 0) return one(lg).then(function(ev){ return { events: ev }; });
+    return Promise.all(LG.map(function(l, i){ return one(i).catch(function(){ return []; }); })).then(function(all){ return { events: [].concat.apply([], all) }; });
+  }
 
   function css(){
     if(document.getElementById('mq-sc-css')) return;
@@ -132,7 +141,35 @@
       '#mq-sc .sc-tab.on{background:none!important;color:#fff!important;border-bottom-color:#F6C430!important}',
       '#mq-sc .sc-link{background:none;border:0;border-bottom:2px solid transparent;color:#7b818c;font:700 14px "Barlow",sans-serif;padding:4px 0;margin:0;cursor:pointer;flex:none}',
       '#mq-sc .sc-link.on{color:#fff;border-bottom-color:#3E9B5F}',
-      '#mq-sc .sc-row{padding-bottom:8px}'
+      '#mq-sc .sc-row{padding-bottom:8px}',
+      '#mq-sc{max-width:760px;margin:0 auto}',
+      '#mq-sc .sc-grid{display:block}',
+      '#mq-sc .sc-card{background:#1D2026;border:1px solid #2C2F37;border-radius:14px;overflow:hidden;margin:12px 0 0}',
+      '#mq-sc .sc-ch{display:flex;align-items:center;justify-content:space-between;padding:12px 14px 10px;border-bottom:1px solid #2C2F37;font:800 20px/1 "Big Shoulders Display",sans-serif;text-transform:uppercase;letter-spacing:.03em;color:#fff}',
+      '#mq-sc .sc-ch button{background:none;border:0;margin:0;padding:4px 0;color:#58C494;font:700 14px "Barlow",sans-serif;cursor:pointer}',
+      '#mq-sc .sc-ch.live{color:#E5533F}',
+      '#mq-sc .sc-game{background:none!important;border:0!important;border-radius:0!important;margin:0!important;border-bottom:1px solid #2C2F37!important}',
+      '#mq-sc .sc-card > .sc-game:last-child{border-bottom:0!important}',
+      '#mq-sc .sc-body{padding:10px 0 10px 14px;display:block}',
+      '#mq-sc .sc-ev{font:600 12px "Barlow",sans-serif;color:#8d929d;margin:0 14px 4px 0}',
+      '#mq-sc .sc-line{display:flex;align-items:stretch}',
+      '#mq-sc .sc-teams{flex:1;min-width:0}',
+      '#mq-sc .sc-t{display:flex;align-items:center;gap:10px;padding:4px 0}',
+      '#mq-sc .sc-t .lg{width:28px;height:28px;background:none!important;border-radius:4px}',
+      '#mq-sc .sc-t .lg img{inset:0;width:28px;height:28px}',
+      '#mq-sc .sc-t .lg.nologo{background:#2C2F37!important;border-radius:50%}',
+      '#mq-sc .sc-t .n{flex:1;min-width:0;display:block;font:700 17px/1.2 "Barlow",sans-serif;color:#fff;white-space:normal;overflow:visible}',
+      '#mq-sc .sc-t .n .r{font:500 11px "Barlow",sans-serif;color:#7b818c;margin-left:5px;vertical-align:top;white-space:nowrap}',
+      '#mq-sc .sc-t .n .rk{font:700 11px "Barlow",sans-serif;color:#8d929d;margin-right:4px}',
+      '#mq-sc .sc-t .n .ball{display:inline-block;margin:0 0 0 6px;vertical-align:-1px}',
+      '#mq-sc .sc-t .s{font:700 22px/1 "Barlow",sans-serif;min-width:34px;text-align:right;color:#fff;font-variant-numeric:tabular-nums}',
+      '#mq-sc .sc-t .w{width:8px;flex:none;color:#fff;font-size:9px;margin-left:-6px}',
+      '#mq-sc .sc-t.lose .n,#mq-sc .sc-t.lose .s{color:#7b818c}',
+      '#mq-sc .sc-when{flex:0 0 94px;min-width:0;margin-left:8px;border-left:1px solid #2C2F37;padding:0 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:3px}',
+      '#mq-sc .sc-when b{font:700 13px/1.25 "Barlow",sans-serif;color:#fff;white-space:normal}',
+      '#mq-sc .sc-when b.live{color:#E5533F}',
+      '#mq-sc .sc-when span{margin:0;font:500 11px/1.25 "Barlow",sans-serif;color:#8d929d;max-width:100%;overflow-wrap:anywhere}',
+      '#mq-sc .sc-when .sc-close{color:#F6C430;font-weight:700}'
     ].join('');
     document.head.appendChild(s);
   }
@@ -146,7 +183,7 @@
   }
 
   function head(){
-    var h = '<div class="sc-row" id="sc-lg">' + LG.map(function(l, i){ return '<button class="sc-chip' + (i === st.lg ? ' on' : '') + '" data-lg="' + i + '">' + l[0] + '</button>'; }).join('') + '</div>';
+    var h = '<div class="sc-row" id="sc-lg"><button class="sc-chip' + (st.lg < 0 ? ' on' : '') + '" data-lg="-1">Top</button>' + LG.map(function(l, i){ return '<button class="sc-chip' + (i === st.lg ? ' on' : '') + '" data-lg="' + i + '">' + l[0] + '</button>'; }).join('') + '</div>';
     return h;
   }
   var MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -174,7 +211,7 @@
   /* on an empty day, offer the next day that has games */
   function findNext(){
     var lg = st.lg, day = st.day, key = lg + '|' + day;
-    if(st.next && st.next.key === key) return;
+    if(lg < 0 || (st.next && st.next.key === key)) return;
     st.next = { key: key, day: null };
     /* one day at a time: the same request the page already uses */
     (function step(i){
@@ -186,6 +223,7 @@
     })(1);
   }
   function filters(){
+    if(st.lg < 0) return '';
     return '<div class="sc-row sc-f"><button class="sc-link' + (st.mode === 'stand' ? ' on' : '') + '" data-mode="' + (st.mode === 'stand' ? 'scores' : 'stand') + '" style="margin-left:auto">' + (st.mode === 'stand' ? 'Back to scores' : 'Standings') + '</button></div>';
   }
 
@@ -195,7 +233,7 @@
   function isClose(ev){
     if(!isLive(ev)) return false;
     var c = comp(ev), a = +teamOf(c, 'home').score, b = +teamOf(c, 'away').score, p = ev.status.period || 1;
-    var diff = Math.abs(a - b), lg = LG[st.lg][1];
+    var diff = Math.abs(a - b), lg = lgOf(ev);
     if(lg.indexOf('basketball') === 0) return p >= 4 && diff <= 6;
     if(lg.indexOf('football') === 0) return p >= 4 && diff <= 8;
     if(lg.indexOf('hockey') === 0) return p >= 3 && diff <= 1;
@@ -218,14 +256,14 @@
     var t = teamOf(c, side), tm = t.team || {};
     var rec = (t.records && t.records[0] && t.records[0].summary) || '';
     var lose = final && t.winner === false;
-    var starOn = favs.indexOf(tm.id) > -1;
+    var rank = t.curatedRank && t.curatedRank.current > 0 && t.curatedRank.current <= 25 ? t.curatedRank.current : 0;
     var col = tcol(t), initials = esc(tm.abbreviation || '');
     var img = tm.logo ? '<img src="' + esc(logoUrl(tm.logo)) + '" alt="" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=\'' + esc(tm.logo) + '\'}else{this.parentNode.classList.add(\'nologo\');this.remove()}">' : '';
     return '<div class="sc-t' + (lose ? ' lose' : '') + '" style="--tc:' + col + '">' +
-      '<span class="lg' + (tm.logo ? '' : ' nologo') + '" style="background:' + col + '33"><b>' + initials + '</b>' + img + '</span>' +
-      '<span class="n"><span class="nm">' + esc(tm.displayName || tm.shortDisplayName || '') + '</span>' + (hasBall(c, tm) ? BALL : '') + '<span class="r"><strong class="ab">' + initials + '</strong>' + (rec ? ' \u00b7 ' + esc(rec) : '') + '</span></span>' +
-      '<button class="sc-star' + (starOn ? ' on' : '') + '" data-fav="' + esc(tm.id) + '" aria-label="Follow team">' + (starOn ? '\u2605' : '\u2606') + '</button>' +
-      '<span class="s">' + esc(t.score != null && (ev_state(c) !== 'pre') ? t.score : '') + '</span></div>';
+      '<span class="lg' + (tm.logo ? '' : ' nologo') + '"><b>' + initials + '</b>' + img + '</span>' +
+      '<span class="n">' + (rank ? '<span class="rk">' + rank + '</span>' : '') + '<span class="nm">' + esc(tm.shortDisplayName || tm.displayName || '') + '</span>' + (rec ? '<span class="r">' + esc(rec) + '</span>' : '') + (hasBall(c, tm) ? BALL : '') + '</span>' +
+      '<span class="s">' + esc(t.score != null && (ev_state(c) !== 'pre') ? t.score : '') + '</span>' +
+      '<span class="w" aria-label="' + (final && t.winner ? 'Winner' : '') + '">' + (final && t.winner ? '\u25c0' : '') + '</span></div>';
   }
   function ev_state(c){ return c.__state; }
 
@@ -233,7 +271,7 @@
   function tcol(t){ var c = t && t.team && t.team.color; return c && /^[0-9a-f]{6}$/i.test(c) ? '#' + c : '#2C2F37'; }
   function fieldHtml(ev){
     var c = comp(ev), sit = c.situation;
-    if(!sit || LG[st.lg][1].indexOf('football') !== 0) return '';
+    if(!sit || lgOf(ev).indexOf('football') !== 0) return '';
     var away = teamOf(c, 'away'), home = teamOf(c, 'home');
     var txt = sit.possessionText || sit.shortDownDistanceText || '';
     var m = String(sit.possessionText || '').match(/^([A-Z]+)\s+(\d+)$/);
@@ -275,22 +313,25 @@
     var c = comp(ev), state = ev.status.type.state; c.__state = state;
     var final = state === 'post', live = state === 'in';
     var net = (c.broadcasts && c.broadcasts[0] && c.broadcasts[0].names && c.broadcasts[0].names[0]) || '';
-    var top = state === 'pre' ? '' : '<div class="sc-top"><span>' + (live ? '<span class="sc-live"><i></i>' + esc(statusText(ev)) + '</span>' : esc(statusText(ev))) + '</span>' +
-      '<span>' + (isClose(ev) ? '<span class="sc-close">Close game</span>' : esc((c.broadcasts && c.broadcasts[0] && c.broadcasts[0].names && c.broadcasts[0].names[0]) || '')) + '</span></div>';
+    var name = (c.notes && c.notes[0] && c.notes[0].headline) || '';
+    var dd = live && c.situation ? (c.situation.shortDownDistanceText || '') : '';
+    var when = '<b' + (live ? ' class="live"' : '') + '>' + esc(statusText(ev)) + '</b>' + (dd ? '<span>' + esc(dd) + '</span>' : '') +
+      (isClose(ev) ? '<span class="sc-close">Close game</span>' : '') + (!final && net ? '<span>' + esc(net) + '</span>' : '');
     var rows = teamRow(c, 'away', final) + teamRow(c, 'home', final);
-    var wp = '';
-    var sm = st.sum[ev.id];
-    if(live && sm && sm.wp != null){
-      wp = '<div class="sc-wp" title="Win probability"><i style="width:' + (100 - sm.wp) + '%;background:#5a6b8c"></i><i style="width:' + sm.wp + '%;background:#3E9B5F"></i></div>';
+    var open = st.open === ev.id, extra = '';
+    if(open){
+      var sm = st.sum[ev.id];
+      if(live) extra += fieldHtml(ev);
+      if(live && sm && sm.wp != null) extra += '<div class="sc-wp" title="Win probability" style="margin-bottom:12px"><i style="width:' + (100 - sm.wp) + '%;background:#5a6b8c"></i><i style="width:' + sm.wp + '%;background:#3E9B5F"></i></div>';
+      extra += '<div class="sc-det" data-det="' + esc(ev.id) + '">' + detailHtml(ev) + '</div>';
     }
-    var det = (st.open === ev.id) ? '<div class="sc-det" data-det="' + esc(ev.id) + '">' + detailHtml(ev) + '</div>' : '';
-    return '<div class="sc-game" data-id="' + esc(ev.id) + '">' + top + '<div class="sc-body" role="button" tabindex="0" data-open="' + esc(ev.id) + '">' + (state === 'pre' ? '<div class="sc-pre"><div class="sc-teams">' + rows + '</div><div class="sc-when"><b>' + esc(statusText(ev)) + '</b><span>' + esc(net) + '</span></div></div>' : rows) + '</div>' + (live ? fieldHtml(ev) : '') + wp + det + '</div>';
+    return '<div class="sc-game" data-id="' + esc(ev.id) + '"><div class="sc-body" role="button" tabindex="0" aria-expanded="' + open + '" data-open="' + esc(ev.id) + '">' + (name ? '<div class="sc-ev">' + esc(name) + '</div>' : '') + '<div class="sc-line"><div class="sc-teams">' + rows + '</div><div class="sc-when">' + when + '</div></div></div>' + extra + '</div>';
   }
 
   function detailHtml(ev){
     var sm = st.sum[ev.id];
     var tabs = [['sum','Game'],['leaders','Leaders'],['stats','Team stats'],['plays','Plays']];
-    if(LG[st.lg][1].indexOf('basketball') === 0) tabs.splice(3, 0, ['shots','Shots']);
+    if(lgOf(ev).indexOf('basketball') === 0) tabs.splice(3, 0, ['shots','Shots']);
     var h = '<div class="sc-tabs">' + tabs.map(function(t){ return '<button class="sc-tab' + (st.tab === t[0] ? ' on' : '') + '" data-tab="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div>';
     if(!sm){ return h + '<div class="sc-empty">Loading…</div>'; }
     if(sm.err){ return h + '<div class="sc-empty">Details are not available for this game yet.</div>'; }
@@ -301,7 +342,7 @@
       var n = Math.max(la.length, lh.length);
       if(!n) return h + '<div class="sc-empty">The line score shows once the game starts.</div>';
       var t = '<table><tr><th></th>';
-      var reg = (LG[st.lg][1].indexOf('hockey') === 0) ? 3 : (LG[st.lg][1].indexOf('mens-college') > -1 ? 2 : (LG[st.lg][1].indexOf('basketball') === 0 || LG[st.lg][1].indexOf('football') === 0 ? 4 : 99));
+      var lp = lgOf(ev), reg = lp.indexOf('hockey') === 0 ? 3 : (lp.indexOf('mens-college') > -1 ? 2 : (lp.indexOf('basketball') === 0 || lp.indexOf('football') === 0 ? 4 : 99));
       for(var i = 0; i < n; i++) t += '<th>' + (i < reg ? i + 1 : 'OT') + '</th>';
       t += '<th>T</th></tr>';
       [['away', a, la], ['home', hm, lh]].forEach(function(r){
@@ -345,7 +386,7 @@
   }
 
   function loadSummary(ev){
-    var lgp = LG[st.lg][1];
+    var lgp = lgOf(ev);
     return get(B + lgp + '/summary?event=' + encodeURIComponent(ev.id)).then(function(j){
       var o = { };
       var hd = (j.header && j.header.competitions && j.header.competitions[0]) || {};
@@ -396,22 +437,24 @@
     else if(!list.length){
       findNext();
       var nx = st.next && st.next.key === st.lg + '|' + st.day ? st.next.day : null;
-      h += '<div class="sc-empty">No ' + LG[st.lg][0] + ' games this day.' + (nx != null ? '<br><button class="sc-next" data-day="' + nx + '">Next games: ' + esc(longDay(nx)) + '</button>' : '') + '</div>';
+      h += '<div class="sc-empty">No ' + (st.lg < 0 ? '' : LG[st.lg][0] + ' ') + 'games this day.' + (nx != null ? '<br><button class="sc-next" data-day="' + nx + '">Next games: ' + esc(longDay(nx)) + '</button>' : '') + '</div>';
     } else {
       var order = { in: 0, pre: 1, post: 2 };
-      list.sort(function(a, b){
-        var ma = isMine(a) ? 0 : 1, mb = isMine(b) ? 0 : 1;
-        if(ma !== mb) return ma - mb;
-        var d = order[a.status.type.state] - order[b.status.type.state];
-        return d || (new Date(a.date) - new Date(b.date));
-      });
-      var cur = '';
-      list.forEach(function(ev){
-        var sec = isMine(ev) ? 'My teams' : ({ in: 'Live now', pre: 'Upcoming', post: 'Final' })[ev.status.type.state];
-        if(sec !== cur){ h += (cur ? '</div>' : '') + '<div class="sc-sec">' + sec + '</div><div class="sc-grid">'; cur = sec; }
-        h += gameHtml(ev);
-      });
-      h += '</div>';
+      list.sort(function(a, b){ var d = order[a.status.type.state] - order[b.status.type.state]; return d || (new Date(a.date) - new Date(b.date)); });
+      var card = function(title, games, more, cls){
+        return '<div class="sc-card"><div class="sc-ch' + (cls || '') + '"><span>' + title + '</span>' + (more != null ? '<button data-lg="' + more + '">See all</button>' : '') + '</div>' + games.map(gameHtml).join('') + '</div>';
+      };
+      if(st.lg < 0){
+        LG.forEach(function(l, i){
+          var g = list.filter(function(ev){ return ev.__lg === i; });
+          if(g.length) h += card(l[0], g.slice(0, 5), i);
+        });
+      } else {
+        [['in', 'Live now', ' live'], ['pre', 'Upcoming'], ['post', 'Final']].forEach(function(sec){
+          var g = list.filter(function(ev){ return ev.status.type.state === sec[0]; });
+          if(g.length) h += card(sec[1], g, null, sec[2]);
+        });
+      }
     }
     h += '<div class="sc-note">Scores update by themselves while games are live.</div>';
     return h;
@@ -452,10 +495,9 @@
   }
 
   function load(){
-    var lgp = LG[st.lg][1], my = st.lg + '|' + st.day + '|' + st.mode;
+    var lgp = st.lg < 0 ? '' : LG[st.lg][1], my = st.lg + '|' + st.day + '|' + st.mode;
     st.data = null; paint();
-    var url = st.mode === 'stand' ? BV2 + lgp + '/standings' : B + lgp + '/scoreboard?dates=' + ymd(dayDate(st.day));
-    get(url).then(function(j){
+    (st.mode === 'stand' ? get(BV2 + lgp + '/standings') : fetchDay(st.lg, st.day)).then(function(j){
       if(my !== st.lg + '|' + st.day + '|' + st.mode) return;
       st.data = j; paint(true);
       if(st.open){ var ev = (j.events || []).filter(function(e){ return e.id === st.open; })[0]; if(ev) loadSummary(ev).then(function(){ paint(true); }); }
@@ -469,7 +511,7 @@
     var evs = st.data.events || [];
     if(!evs.some(isLive)) return;
     var my = st.lg + '|' + st.day;
-    get(B + LG[st.lg][1] + '/scoreboard?dates=' + ymd(dayDate(st.day))).then(function(j){
+    fetchDay(st.lg, st.day).then(function(j){
       if(my !== st.lg + '|' + st.day) return;
       st.data = j;
       var ev = st.open && (j.events || []).filter(function(e){ return e.id === st.open; })[0];
@@ -482,7 +524,7 @@
   function onClick(e){
     var t = e.target.closest('button,[data-open]'); if(!t || !root.contains(t)) return;
     if(t.dataset.scroll){ var row = document.getElementById('sc-days'); if(row) row.scrollBy({ left: +t.dataset.scroll * row.clientWidth, behavior: 'smooth' }); return; }
-    if(t.dataset.lg != null){ st.lg = +t.dataset.lg; st.open = null; st.sum = {}; load(); return; }
+    if(t.dataset.lg != null){ st.lg = +t.dataset.lg; if(st.lg < 0) st.mode = 'scores'; st.open = null; window.scrollTo(0, 0); st.sum = {}; load(); return; }
     if(t.dataset.mode){ st.mode = t.dataset.mode; st.open = null; load(); return; }
     if(t.dataset.day != null){ st.day = +t.dataset.day; st.open = null; st.sum = {}; load(); return; }
     if(t.dataset.f){ st.filter = t.dataset.f; if(st.mode === 'stand'){ st.mode = 'scores'; load(); } else paint(true); return; }

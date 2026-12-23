@@ -1061,9 +1061,9 @@ setTimeout(go,7000)})();</script>
 <script src="auth.js?v=20261217p" defer></script>
 <script src="v2.js?v=20261220g" defer></script>
 <script src="live.js?v=20261222d" defer></script>
-<script src="scores.js?v=20261222e" defer></script>
+<script src="scores.js?v=20261222f" defer></script>
 <script src="desk.js?v=20261217n" defer></script>
-<script src="plus.js?v=20261219a" defer></script>
+<script src="plus.js?v=20261222a" defer></script>
 <script src="leagues.js?v=20261105a" defer></script>
 <script src="teams.js?v=20261106h" defer></script>
 
@@ -1108,5 +1108,6 @@ var r=await sb.from("streaks").select("total_points").eq("user_id",u.id).maybeSi
 var h='<div class="lv-row"><span class="lv-b on">'+(i+1)+'</span><div class="lv-mid"><div class="lv-bar"><i style="width:'+pc+'%"></i></div><div class="lv-cap">'+(nx?"<b>"+f(nx[1]-p)+"</b> pts to unlock <b>"+nx[0]+"</b>":"Top level, <b>"+f(p)+"</b> pts")+'</div></div><span class="lv-b nx">'+(nx?"&#128274;":"&#9733;")+'</span></div>';
 if(!ex){ex=document.createElement("div");ex.id="mq-level";ex.className="mq-level";ol.parentNode.insertBefore(ex,ol.nextSibling)}ex.innerHTML=h}catch(e){}}
 setTimeout(go,2500);setTimeout(go,8000);try{window.mqSb&&window.mqSb.auth.onAuthStateChange(function(){setTimeout(go,800)})}catch(e){}})();</script>
+<script src="/wordmark.js?v=20261222a" defer></script>
 </body>
 </html>

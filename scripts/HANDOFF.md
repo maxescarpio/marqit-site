@@ -275,3 +275,8 @@ A slate is three questions for ONE day, and every question must be about an even
 - iOS: NSCameraUsageDescription added to Info.plist; needs the next app build (without it "Take Photo" can crash the app).
 
 Dec 22 late: Scores verified live (dates, day heading, next-games button, NBA cards). A stale scores.js had stuck in cache under one ?v; fixed with a new ?v and no-cache in _headers. Any new versioned script needs a no-cache line there too. Profile still not checked signed in; iPhone app not checked on a device.
+
+## Dec 22 late night
+- wordmark.js draws every visible "Marqit" as the logo (public pages). Menu, sign-in, game pop-up, Challenge button, profile made so nothing is cut off (v3.css "v3ai").
+- Scores redesigned (scores.js): "Top" tab = every league for the day, one card per league, score column + status column.
+- Owner has not yet seen these on his phone. Not tested on a real iPhone.

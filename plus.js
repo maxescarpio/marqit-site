@@ -345,12 +345,13 @@
   }
 
   // ---------- Your Marqit recap (own numbers only; the image carries no name or email) ----------
+  var recapLogo = new Image(); recapLogo.src = '/marqit-logo-white.svg';
   function recapImage(d){
     var W = 1080, H = 1350, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
     var x = cv.getContext('2d');
     x.fillStyle = '#121F45'; x.fillRect(0, 0, W, H);
     x.fillStyle = '#ffffff'; x.textAlign = 'left';
-    x.font = '700 88px Georgia, "Times New Roman", serif'; x.fillText('Marqit', 80, 150);
+    if(recapLogo.complete && recapLogo.naturalWidth) x.drawImage(recapLogo, 80, 58, 290, 100);
     x.fillStyle = '#B8C4E8'; x.font = '400 36px Arial, Helvetica, sans-serif'; x.fillText('My year in calls', 80, 210);
     function stat(label, value, y){
       x.fillStyle = '#B8C4E8'; x.font = '400 34px Arial, Helvetica, sans-serif'; x.fillText(label, 80, y);

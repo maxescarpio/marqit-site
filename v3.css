@@ -704,3 +704,60 @@ html body #profile-modal-backdrop #profile-modal.mq-pf #profile-modal-stats > di
 html body #profile-modal-backdrop #profile-modal.mq-pf #profile-modal-stats > div.mq-v2-gone{display:none !important}
 html body #profile-modal-backdrop #profile-modal.mq-pf > .mq-pf-acts{margin-top:22px !important}
 html body #profile-modal-backdrop #profile-modal.mq-pf #profile-modal-since{margin-bottom:0 !important}
+
+/* ===== v3ai (Dec 22 night): nothing gets cut off ===== */
+/* menu sits above the profile page and the scores strip, and scrolls if the screen is short */
+html body > #hamburger-menu{z-index:1200 !important}
+@media(min-width:900px){
+  html body > #hamburger-menu{position:fixed !important;top:var(--mq-menu-top,110px) !important;right:var(--mq-menu-right,20px) !important;margin:0 !important;width:230px !important;max-height:calc(100dvh - var(--mq-menu-top,110px) - 12px) !important;overflow-y:auto !important}
+}
+/* sign in / sign up: always centered, always below the scores strip */
+html body #auth-panel{position:fixed !important;z-index:1100 !important;margin:0 !important;box-sizing:border-box;overflow-y:auto !important;overflow-x:hidden !important}
+html body #auth-panel > *{flex:none;width:100%;max-width:400px;margin-left:auto !important;margin-right:auto !important;box-sizing:border-box}
+html body #auth-panel #auth-choice button{min-height:50px;flex:none}
+@media(max-width:899px){
+  html body #auth-panel{top:var(--mq-auth-top,0px) !important;left:0 !important;right:0 !important;bottom:0 !important;padding:20px 22px calc(env(safe-area-inset-bottom,0px) + 24px) !important}
+  html body #auth-panel[style*="block"]{display:flex !important;flex-direction:column}
+  html body #auth-panel > :first-child{margin-top:auto !important}
+  html body #auth-panel > :last-child{margin-bottom:auto !important}
+}
+@media(min-width:900px){
+  html body #auth-panel{top:50% !important;left:50% !important;right:auto !important;bottom:auto !important;transform:translate(-50%,-50%);width:400px !important;max-width:calc(100vw - 32px) !important;max-height:calc(100dvh - 32px);padding:26px !important;box-shadow:0 0 0 200vmax rgba(0,0,0,.6) !important}
+}
+/* game pop-up: middle of the screen both ways, X in the top right with its own space */
+html body .evp-back{display:flex;align-items:center !important;justify-content:center !important;padding:calc(env(safe-area-inset-top,0px) + 16px) 12px calc(env(safe-area-inset-bottom,0px) + 16px) !important}
+html body .evp{margin:auto !important;max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 32px) !important;width:min(440px,100%)}
+html body .evp .evp-x,html body .evp-back > .evp-x{position:absolute !important;top:10px !important;right:10px !important;width:36px !important;height:36px !important;font-size:24px !important}
+html body .evp .evp-kicker{display:flex;align-items:center;min-height:36px;margin:10px 0 4px !important;padding-right:48px !important}
+/* challenge a friend: same green, much quieter */
+html body .mq-challenge{display:flex;width:max-content;max-width:100%;min-height:36px;margin:10px auto 2px;padding:0 16px;gap:7px;border:0;border-radius:999px;background:rgba(62,155,95,.13);color:#58C494;font:600 14px 'Barlow',sans-serif}
+html body .mq-challenge::before{content:"";width:15px;height:15px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 2 11 13M22 2l-7 20-4-9-9-4z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 2 11 13M22 2l-7 20-4-9-9-4z'/%3E%3C/svg%3E") center/contain no-repeat}
+/* v3ai profile: compact, the whole card fits one screen and Profile Settings clears the bottom bar */
+html body #profile-modal-backdrop #profile-modal.mq-pf{padding:12px 16px calc(env(safe-area-inset-bottom,0px) + 110px) !important}
+html body #profile-modal-backdrop #profile-modal.mq-pf > .mq-pf-cover{height:60px !important;border-radius:14px 14px 0 0}
+html body #profile-modal-backdrop #profile-modal.mq-pf > div:first-of-type + div{margin-top:-28px !important;margin-bottom:0 !important}
+html body #profile-modal-backdrop #profile-modal.mq-pf > div:first-of-type + div > div:first-child{flex-direction:row !important;align-items:flex-end !important;gap:12px !important;margin:0 0 0 14px !important;padding:0 !important}
+html body #profile-modal-backdrop #profile-modal.mq-pf #profile-modal-avatar{width:68px !important;height:68px !important;font-size:30px !important;border-width:4px !important;flex:none}
+html body #profile-modal-backdrop #profile-modal.mq-pf .mq-pf-cam{left:46px !important;top:42px !important;width:28px !important;height:28px !important}
+html body #profile-modal-backdrop #profile-modal.mq-pf .mq-pf-cam svg{width:15px;height:15px}
+html body #profile-modal-backdrop #profile-modal.mq-pf #profile-modal-username{font-size:21px !important;line-height:1.15 !important}
+html body #profile-modal-backdrop #profile-modal.mq-pf #profile-modal-since{font-size:12.5px !important;margin-top:1px !important}
+html body #profile-modal-backdrop #profile-modal.mq-pf > .mq-pf-acts{margin:12px 0 0 !important}
+html body #profile-modal-backdrop #profile-modal.mq-pf .mq-pf-btn{min-height:38px;font-size:14px}
+html body #profile-modal-backdrop #profile-modal.mq-pf #profile-modal-stats{margin:10px 0 0 !important;padding:0 !important}
+html body #profile-modal-backdrop #profile-modal.mq-pf #profile-modal-stats > div{padding:9px 4px !important}
+html body #profile-modal-backdrop #profile-modal.mq-pf #profile-modal-stats > div > :first-child{font-size:19px !important}
+html body #profile-modal-backdrop #profile-modal.mq-pf > div[style*="border-top"]{padding:12px 0 !important}
+html body #profile-modal-backdrop #profile-modal.mq-pf details.pm-settings{padding:12px 0 !important;margin:0 !important}
+html body .evp .evp-body{margin-top:0 !important;padding-top:0 !important;border-top:0 !important}
+html body .evp .gh-name{white-space:normal !important;overflow:visible !important;text-overflow:clip !important}
+/* v3ai scores on phones: every league and tab fully visible, no sideways clipping */
+@media(max-width:560px){
+  html body #mq-sc #sc-lg{display:grid !important;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 !important;overflow:visible !important}
+  html body #mq-sc #sc-lg .sc-chip{padding:9px 0 8px !important;justify-self:center}
+  html body #mq-sc .sc-tabs{gap:6px !important;justify-content:space-between;padding:0 !important}
+  html body #mq-sc .sc-tab{font-size:13px !important;white-space:nowrap}
+}
+@media(min-width:900px){
+  html body > #hamburger-menu > div[style*="text-transform"],html body > #hamburger-menu > div[style*="padding:2px"],html body > #hamburger-menu #notify-push-btn,html body > #hamburger-menu #notify-resolve-msg{display:block !important}
+}

@@ -826,3 +826,27 @@
   function tint(){ var c = av.style.backgroundColor; if(c) cover.style.setProperty('--pf', c); }
   new MutationObserver(tint).observe(av, { attributes: true, attributeFilter: ['style'] }); tint();
 })();
+
+/* v3ai: tell the styles where the header ends, so the menu and the sign-in box never hide behind it */
+(function(){
+  if(window.__mqPlace) return; window.__mqPlace = true;
+  function place(){
+    var root = document.documentElement.style;
+    var strip = document.getElementById('sched-today'), top = 0;
+    if(strip && strip.offsetHeight){ var r = strip.getBoundingClientRect(); top = Math.max(0, Math.round(r.bottom)); }
+    root.setProperty('--mq-auth-top', top + 'px');
+    var menu = document.getElementById('hamburger-menu');
+    if(menu && menu.parentNode !== document.body) document.body.appendChild(menu);
+    var btn = document.getElementById('hamburger-btn');
+    if(btn && btn.offsetHeight){
+      var b = btn.getBoundingClientRect();
+      root.setProperty('--mq-menu-top', Math.max(top, Math.round(b.bottom)) + 8 + 'px');
+      root.setProperty('--mq-menu-right', Math.max(12, Math.round(document.documentElement.clientWidth - b.right)) + 'px');
+    }
+  }
+  ['hamburger-menu', 'auth-panel'].forEach(function(id){
+    var el = document.getElementById(id); if(el) new MutationObserver(place).observe(el, { attributes: true, attributeFilter: ['style'] });
+  });
+  window.addEventListener('resize', place); window.addEventListener('scroll', place, { passive: true });
+  place();
+})();
