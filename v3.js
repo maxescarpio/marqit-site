@@ -756,11 +756,9 @@
     [].forEach.call(document.querySelectorAll('.predict-card[data-question-id]'), function(c){
       var side = c.classList.contains('pick-yes') ? 'YES' : (c.classList.contains('pick-no') ? 'NO' : null);
       if(!side) return;
-      var pct = null;
-      [].forEach.call(c.querySelectorAll('button'), function(btn){
-        var t = btn.textContent.replace(/\s+/g, ' ').trim(), hit = t.match(/(\d+)\s*%/);
-        if(hit && t.toUpperCase().indexOf(side) === 0) pct = +hit[1];
-      });
+      /* after a pick the card shows "Yes 64%" (the buttons are gone) */
+      var yes = c.textContent.match(/Yes\s*(\d+)\s*%/);
+      var pct = yes ? (side === 'YES' ? +yes[1] : 100 - yes[1]) : null;
       out.push({ side: side, pct: pct });
     });
     return out;
