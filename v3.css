@@ -831,7 +831,6 @@ html body #mq-lk-top span{color:#9097A3;font-size:14px}
 
 /* One share design: a slim bar */
 .mq-sh{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px;margin:0 auto 12px;padding:0 12px 0 14px;background:#1D2026;border:1px solid #2C2F37;border-radius:12px;box-sizing:border-box;width:100%;max-width:460px;text-align:left}
-#mq-sharecalls.mq-sh{margin:12px auto 0}
 .mq-sh .sh-k{display:block;font:600 12px/16px 'Barlow',sans-serif;color:#9aa0ab;margin-bottom:5px}
 .mq-sh .sh-r{display:flex;align-items:center;gap:5px;height:18px}
 .mq-sh i{width:18px;height:18px;border-radius:4px;background:#3E9B5F}
@@ -896,7 +895,6 @@ html body .mq-sh i{width:14px;height:14px;border-radius:3px;box-shadow:0 0 0 1px
 html body .mq-sh i.w{background:#CFF3DF}
 html body .mq-sh .sh-r b{font-size:16px}
 html body .mq-sh .sh-b{height:34px;min-width:76px;padding:0 14px;font-size:14px}
-html:has(#mq-grid) #mq-sharecalls:not(.mq-float){display:none !important}
 .mq-code{background:#58C494 !important}
 .mq-challenge:focus:not(:focus-visible),#mq-points summary:focus:not(:focus-visible){outline:none !important;box-shadow:none !important}
 /* request box fills its row */
@@ -961,3 +959,11 @@ html body #daily-questions-container:not(:has(.mq-chips)){min-height:520px;align
 /* With an opened game the whole box is one narrow column: no empty sides inside it. */
 html body .sc-card:is(.sc-card,#_a#_b):has(.sc-body[aria-expanded="true"]){grid-template-columns:minmax(0,1fr) !important}
 html body .sc-card:has(.sc-body[aria-expanded="true"]) > *{grid-column:1/-1}
+
+/* Today's calls bar: same spot and shape the results bar had. */
+html body #mq-sharecalls.mq-sh:not(.mq-float){max-width:none !important;width:100% !important;margin:0 0 8px !important;border-radius:12px;justify-content:center;gap:24px}
+html body #mq-sharecalls .sh-r b{font-size:15px;white-space:nowrap}
+.wrap:not(:has(> #mq-players)) > #mq-sharecalls:not(.mq-float){margin-top:120px !important}
+.wrap:not(:has(> #mq-players)):has(> #mq-sharecalls) > #daily-questions-container{--rp:0px !important}
+@media (min-width:900px){.wrap:not(:has(> #mq-players)) > #mq-sharecalls:not(.mq-float){margin-top:77px !important}}
+@media (max-width:480px){html body #mq-sharecalls.mq-sh:not(.mq-float){gap:10px}html body #mq-sharecalls .sh-l{gap:7px}html body #mq-sharecalls .sh-r b{font-size:13px}}

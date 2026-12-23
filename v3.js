@@ -721,8 +721,8 @@
     var sheet = document.getElementById('results-sheet'), inSheet = document.getElementById('mq-grid-sheet');
     if(!data || data.who !== (uidNow() || 'guest')){ if(card) card.remove(); if(inSheet) inSheet.remove(); return; }
     if(box){
-      if(!card){ card = document.createElement('section'); card.id = 'mq-grid'; card.setAttribute('aria-label', 'Your last result'); box.parentNode.insertBefore(card, box); }
-      fill(card);
+      /* owner, Dec 23: today's calls are shared here (v3aa), not yesterday's results */
+      if(card) card.remove();
       document.documentElement.classList.add('mq-grid-in');
     }
     if(sheet && !sheet.hidden){
@@ -755,10 +755,20 @@
     var out = [];
     [].forEach.call(document.querySelectorAll('.predict-card[data-question-id]'), function(c){
       var side = c.classList.contains('pick-yes') ? 'YES' : (c.classList.contains('pick-no') ? 'NO' : null);
-      var q = c.querySelector('.ticket-q');
-      if(side && q) out.push({ side: side, q: q.textContent.replace(/\s+/g, ' ').trim() });
+      if(!side) return;
+      var pct = null;
+      [].forEach.call(c.querySelectorAll('button'), function(btn){
+        var t = btn.textContent.replace(/\s+/g, ' ').trim(), hit = t.match(/(\d+)\s*%/);
+        if(hit && t.toUpperCase().indexOf(side) === 0) pct = +hit[1];
+      });
+      out.push({ side: side, pct: pct });
     });
     return out;
+  }
+  /* share of the other calls that match yours, averaged over the three */
+  function crowd(list){
+    if(list.length < 3 || list.some(function(x){ return x.pct === null; })) return null;
+    return Math.round(list.reduce(function(s, x){ return s + x.pct; }, 0) / list.length);
   }
   function day(){
     try{ return new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'America/New_York' }); }catch(e){ return ''; }
@@ -768,31 +778,46 @@
     var s = document.createElement('section');
     s.id = 'mq-sharecalls';
     s.setAttribute('aria-label', 'Share my calls');
-    var b = window.mqShareCard(s, 'Calls are in', '<i class="w"></i><i class="w"></i><i class="w"></i>');
+    return s;
+  }
+  function fill(s, list){
+    var pc = crowd(list), sig = day() + list.map(function(x){ return x.side; }).join() + pc;
+    if(s.getAttribute('data-sig') === sig) return;
+    s.setAttribute('data-sig', sig);
+    var sq = list.map(function(x){ return '<i class="' + (x.side === 'YES' ? 'y' : 'n') + '" role="img" aria-label="' + x.side + '"></i>'; }).join('');
+    var b = window.mqShareCard(s, day(), sq + (pc === null ? '' : '<b>' + pc + '% with crowd</b>'));
     b.onclick = function(){
-      if(!calls().length) return;
+      var now = calls(); if(now.length < 3) return;
       try{ if(window.mqTrack) window.mqTrack('share_calls'); }catch(e){}
-      window.mqShare('Marqit \u00b7 ' + day() + '\n\uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6 My 3 calls are in. Your turn.\n' + url(), b);
+      var p = crowd(now);
+      window.mqShare('Marqit \u00b7 ' + day() + '\n' + now.map(function(x){ return x.side === 'YES' ? '\uD83D\uDFE9' : '\uD83D\uDFE5'; }).join('') +
+        (p === null ? '' : '\n' + p + '% with the crowd') + '\n' + url(), b);
       setTimeout(function(){ s.classList.remove('mq-float'); }, 2500);
     };
     var x = document.createElement('button'); x.type = 'button'; x.className = 'sh-x'; x.setAttribute('aria-label', 'Close'); x.textContent = '\u00d7';
     x.onclick = function(){ s.classList.remove('mq-float'); }; s.appendChild(x);
-    return s;
   }
   var picking = false; /* true once the player taps an answer on this visit, so returning players aren't interrupted */
   document.addEventListener('click', function(e){ if(e.target.closest && e.target.closest('.predict-card[data-question-id] button:not(.mq-challenge)')) picking = true; }, true);
   function float(){
-    if(!uid) return;
     var dock = document.querySelector('.pick-dock'), r = dock && dock.offsetHeight ? dock.getBoundingClientRect() : null;
     var up = r && r.top > window.innerHeight / 2 && r.top < window.innerHeight ? window.innerHeight - r.top + 8 : 88;
     el.style.setProperty('--fl', up + 'px');
     el.classList.add('mq-float');
   }
+  /* hold the bar's place on reload so the questions do not jump */
+  try{ if(localStorage.getItem('mq_calls') === day()) box.style.setProperty('--rr', '56px', 'important'); }catch(e){}
   function tick(){
-    var n = calls().length, want = n >= 3;
-    if(want && !el){ el = build(); box.parentNode.insertBefore(el, box.nextSibling); if(picking) float(); }
-    else if(!want && el){ el.remove(); el = null; }
-    else if(el && el.previousElementSibling !== box && box.nextSibling !== el){ box.parentNode.insertBefore(el, box.nextSibling); }
+    var list = calls(), want = list.length >= 3;
+    if(want){
+      var fresh = !el;
+      if(fresh){ el = build(); }
+      fill(el, list);
+      if(el.parentNode !== box.parentNode) box.parentNode.insertBefore(el, box);
+      box.style.removeProperty('--rr');
+      try{ localStorage.setItem('mq_calls', day()); }catch(e){}
+      if(fresh && picking) float();
+    } else if(el){ el.remove(); el = null; }
   }
   (function start(){
     var sb = window.mqSb;
@@ -803,6 +828,7 @@
     }
   })();
   setInterval(function(){ if(!got && window.mqSb) { var s = window.mqSb; if(s.auth){ got = true; s.auth.getSession().then(function(r){ uid = r && r.data && r.data.session && r.data.session.user ? r.data.session.user.id : null; }, function(){}); s.auth.onAuthStateChange(function(_e, ss){ uid = ss && ss.user ? ss.user.id : null; }); } } tick(); }, 1000);
+  setInterval(tick, 700);
   tick();
 })();
 
