@@ -954,3 +954,6 @@ html body #daily-questions-container:not(:has(.mq-chips)) ~ #mq-invite-card{disp
 .wrap:not(:has(> #mq-players)) > #mq-grid{margin-top:120px !important}
 .wrap:not(:has(> #mq-players)):has(> #mq-grid) > #daily-questions-container{--rp:0px !important}
 @media (min-width:900px){.wrap:not(:has(> #mq-players)) > #mq-grid{margin-top:77px !important}}
+/* Calendar fits on one screen; the questions' space is held while they load. */
+html body #mq-caltop{width:min(380px,100% - 32px)}
+html body #daily-questions-container:not(:has(.mq-chips)){min-height:520px;align-content:start}
