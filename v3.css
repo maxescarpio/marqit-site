@@ -901,7 +901,7 @@ html:has(#mq-grid) #mq-sharecalls:not(.mq-float){display:none !important}
 /* request box fills its row */
 html body .play-extras #play-suggest{flex:1 1 100% !important;width:100% !important;max-width:none !important}
 /* calendar + rankings first */
-#mq-lbtop{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;max-width:960px;margin:10px auto;padding:0 16px;box-sizing:border-box;width:100%}
+#mq-lbtop{grid-column:1/-1;min-width:0;align-self:stretch;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;max-width:960px;margin:10px auto;padding:0 16px;box-sizing:border-box;width:100%}
 #mq-lbtop .lt-rank{order:-1;background:#1D2026;border:1px solid #2C2F37;border-radius:16px;padding:12px 14px;font:600 14px 'Barlow',sans-serif;color:#fff;align-self:start}
 #mq-lbtop .lt-rank[hidden]{display:none}
 #mq-lbtop h3{margin:0 0 4px;font:700 20px/1.2 'Big Shoulders Display',sans-serif}
@@ -931,3 +931,5 @@ html:root body .mqp-details summary,html:root body .mqp-details summary *{color:
 /* gold to green, last word */
 html:root body .has-frame{box-shadow:0 0 0 2.5px #58C494,0 0 0 4.5px var(--paper) !important}
 html:root body .scope-tab.active,html:root body .pagenav-tab.active{border-bottom-color:#58C494}
+#mq-lbtop .reveal,#mq-lbtop #record-card{opacity:1 !important;transform:none !important;margin:0 !important;width:100% !important;max-width:none !important;min-width:0}
+html body #mq-lbtop{margin:10px auto !important;width:min(960px,100%) !important;justify-self:center}

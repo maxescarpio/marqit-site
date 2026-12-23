@@ -1106,8 +1106,8 @@
     var rows = document.getElementById('big-board-rows'), rank = top.lastChild; if(!rows) return;
     var list = [].map.call(rows.querySelectorAll('.lb-name-text'), function(n, i){
       var row = n; while(row.parentNode && row.parentNode !== rows) row = row.parentNode;
-      var m = row.textContent.match(/([\d,]+)\s*pts/);
-      return { i: i + 1, name: n.textContent.trim(), pts: m ? m[1] : '', you: /\bYou\b/.test(row.innerText) && /You/.test(row.textContent.replace(n.textContent, '')) };
+      var m = [].filter.call(row.querySelectorAll('*'), function(e){ return /^\s*[\d,]+\s*pts\s*$/.test(e.textContent); })[0];
+      return { i: i + 1, name: n.textContent.trim(), pts: m ? m.textContent.replace(/[^\d,]/g, '') : '', you: /\bYou\b/.test(row.innerText) && /You/.test(row.textContent.replace(n.textContent, '')) };
     });
     if(!list.length){ rank.hidden = true; return; }
     var show = list.slice(0, 5); list.slice(5).forEach(function(r){ if(r.you) show.push(r); });
