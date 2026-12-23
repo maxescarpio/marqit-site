@@ -627,32 +627,31 @@
 (function(){
   if(window.mqShare) return;
   var touch = !!(window.matchMedia && window.matchMedia('(pointer:coarse)').matches);
-  window.mqShareHow = touch ? 'Tap Share, then pick your group chat.' : 'Click Share to copy it, then paste it in your group chat.';
   window.mqShare = function(msg, btn){
     var old = btn.getAttribute('data-label') || btn.textContent; btn.setAttribute('data-label', old);
     function said(t){ btn.textContent = t; setTimeout(function(){ btn.textContent = old; }, 2500); }
     function copy(){
-      if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(msg).then(function(){ said('Copied. Now paste it'); }, function(){ window.prompt('Copy this', msg); });
+      if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(msg).then(function(){ said('Copied'); }, function(){ window.prompt('Copy this', msg); });
       else window.prompt('Copy this', msg);
     }
     var app = document.documentElement.classList.contains('mq-in-app');
     if(navigator.share && (touch || app)) navigator.share({ text: msg }).catch(function(e){ if(!e || e.name !== 'AbortError') copy(); });
     else copy();
   };
-  window.mqShareCard = function(el, title, squares, note){
+  window.mqShareCard = function(el, title, squares){
     el.classList.add('mq-sh');
-    el.innerHTML = '<span class="sh-k">' + title + '</span><div class="sh-r">' + squares + '</div><button type="button" class="sh-b" data-label="Share">Share</button><p class="sh-h">' + window.mqShareHow + (note ? ' ' + note : '') + '</p>';
+    el.innerHTML = '<div class="sh-l"><span class="sh-k">' + title + '</span><div class="sh-r">' + squares + '</div></div><button type="button" class="sh-b" data-label="Share">Share</button>';
     return el.querySelector('.sh-b');
   };
 })();
 
-/* Points, spelled out under the questions */
+/* Points: a small link under the questions, closed until tapped */
 (function(){
   if(window.__mqPoints) return; window.__mqPoints = true;
   var box = document.getElementById('daily-questions-container'); if(!box) return;
-  var s = document.createElement('section'); s.id = 'mq-points'; s.setAttribute('aria-label', 'How points work');
-  s.innerHTML = '<h3>How points work</h3>' + [['Each right call', '+100'], ['All 3 right', '+100 bonus'], ['Each buddy who also makes all 3 (up to 5)', '+25'], ['A friend you invite makes all 3 on 2 days', '+200 each']]
-    .map(function(r){ return '<div><span>' + r[0] + '</span><b>' + r[1] + '</b></div>'; }).join('') + '<p>Points are added when the day is scored. Sign in to keep them.</p>';
+  var s = document.createElement('details'); s.id = 'mq-points';
+  s.innerHTML = '<summary>How points work</summary>' + [['Right call', '+100'], ['All 3 right', '+100'], ['Buddy also plays all 3 (up to 5)', '+25'], ['Invited friend plays all 3 on 2 days', '+200 each']]
+    .map(function(r){ return '<div><span>' + r[0] + '</span><b>' + r[1] + '</b></div>'; }).join('');
   box.parentNode.insertBefore(s, box.nextSibling);
 })();
 
@@ -694,6 +693,7 @@
     }).then(function(d){
       busy = false; data = d || null;
       try{ if(data) localStorage.setItem(KEY, JSON.stringify(data)); else localStorage.removeItem(KEY); }catch(e){}
+      if(!data) document.documentElement.classList.remove('mq-has-result');
       draw();
     }, function(){ busy = false; });
   }
@@ -712,7 +712,7 @@
     if(el.getAttribute('data-sig') === sig) return;
     el.setAttribute('data-sig', sig);
     var sq = data.ok.map(function(k){ return '<i class="' + (k ? 'y' : 'n') + '" role="img" aria-label="' + (k ? 'right' : 'wrong') + '"></i>'; }).join('');
-    var b = window.mqShareCard(el, 'Your result \u00b7 ' + dayLabel(data.date), sq + '<b>' + right(data) + '/' + data.ok.length + '</b>', '');
+    var b = window.mqShareCard(el, dayLabel(data.date), sq + '<b>' + right(data) + '/' + data.ok.length + '</b>');
     b.onclick = function(){ share(b); };
   }
 
@@ -768,7 +768,7 @@
     var s = document.createElement('section');
     s.id = 'mq-sharecalls';
     s.setAttribute('aria-label', 'Share my calls');
-    var b = window.mqShareCard(s, 'Your calls are in \u00b7 ' + day(), '<i class="w"></i><i class="w"></i><i class="w"></i>', 'Your picks stay hidden.');
+    var b = window.mqShareCard(s, 'Calls are in', '<i class="w"></i><i class="w"></i><i class="w"></i>');
     b.onclick = function(){
       if(!calls().length) return;
       try{ if(window.mqTrack) window.mqTrack('share_calls'); }catch(e){}
