@@ -759,6 +759,8 @@
       /* after a pick the card shows "Yes 64%" (the buttons are gone) */
       var yes = c.textContent.match(/Yes\s*(\d+)\s*%/);
       var pct = yes ? (side === 'YES' ? +yes[1] : 100 - yes[1]) : null;
+      /* other card states say it in words */
+      if(pct === null){ var w = c.textContent.match(/with (\d+)% of players|only (\d+)% agree/); if(w) pct = +(w[1] || w[2]); }
       out.push({ side: side, pct: pct });
     });
     return out;
@@ -796,7 +798,7 @@
     x.onclick = function(){ s.classList.remove('mq-float'); }; s.appendChild(x);
   }
   var picking = false; /* true once the player taps an answer on this visit, so returning players aren't interrupted */
-  document.addEventListener('click', function(e){ if(e.target.closest && e.target.closest('.predict-card[data-question-id] button:not(.mq-challenge)')) picking = true; }, true);
+  document.addEventListener('click', function(e){ if(e.target.closest && e.target.closest('#daily-questions-container .opt, .pick-dock')) picking = true; }, true);
   function float(){
     var dock = document.querySelector('.pick-dock'), r = dock && dock.offsetHeight ? dock.getBoundingClientRect() : null;
     var up = r && r.top > window.innerHeight / 2 && r.top < window.innerHeight ? window.innerHeight - r.top + 8 : 88;
