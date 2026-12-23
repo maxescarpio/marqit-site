@@ -940,3 +940,6 @@ html body .sc-game .sc-tab{font-size:12px !important;padding:8px 2px !important}
 html body .sc-game .sc-det td,html body .sc-game .sc-det th{padding-top:5px !important;padding-bottom:5px !important}
 html body .sc-game .sc-det{max-height:260px;overflow-y:auto}
 html body .sc-game .sc-play{font-size:11px !important}
+/* A box holding only the opened game shrinks around it, so no empty sides. */
+html body .sc-card:has(.sc-body[aria-expanded="true"]):not(:has(.sc-game ~ .sc-game)){width:min(442px,100%) !important;margin-left:auto !important;margin-right:auto !important}
+html body .sc-card:has(.sc-body[aria-expanded="true"]):not(:has(.sc-game ~ .sc-game)) .sc-game{margin:0 auto !important;border:0}
