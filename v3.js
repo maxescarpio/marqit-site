@@ -499,6 +499,7 @@
   function track(n){ try{ if(window.mqTrack) window.mqTrack(n); }catch(e){} }
   function qText(card){ var p = card.querySelector('.ticket-q'); return p ? p.textContent.trim() : ''; }
   function mount(){
+    if(!uidCache) uid(function(){});
     [].forEach.call(document.querySelectorAll('.predict-card[data-question-id]'), function(card){
       var yes = card.classList.contains('pick-yes'), no = card.classList.contains('pick-no');
       var has = card.querySelector('.mq-challenge');
@@ -771,7 +772,7 @@
     b.onclick = function(){
       if(!calls().length) return;
       try{ if(window.mqTrack) window.mqTrack('share_calls'); }catch(e){}
-      window.mqShare('Marqit \u00b7 ' + day() + '\n\uD83D\uDFE8\uD83D\uDFE8\uD83D\uDFE8 My 3 calls are in. Your turn.\n' + url(), b);
+      window.mqShare('Marqit \u00b7 ' + day() + '\n\uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6 My 3 calls are in. Your turn.\n' + url(), b);
       setTimeout(function(){ s.classList.remove('mq-float'); }, 2500);
     };
     var x = document.createElement('button'); x.type = 'button'; x.className = 'sh-x'; x.setAttribute('aria-label', 'Close'); x.textContent = '\u00d7';
@@ -781,6 +782,7 @@
   var picking = false; /* true once the player taps an answer on this visit, so returning players aren't interrupted */
   document.addEventListener('click', function(e){ if(e.target.closest && e.target.closest('.predict-card[data-question-id] button:not(.mq-challenge)')) picking = true; }, true);
   function float(){
+    if(!uid) return;
     var dock = document.querySelector('.pick-dock'), r = dock && dock.offsetHeight ? dock.getBoundingClientRect() : null;
     var up = r && r.top > window.innerHeight / 2 && r.top < window.innerHeight ? window.innerHeight - r.top + 8 : 88;
     el.style.setProperty('--fl', up + 'px');
@@ -1036,4 +1038,104 @@
     }
   }
   setInterval(tick, 900); setTimeout(tick, 300);
+})();
+
+/* v3af2 (Dec 23): guests get a sign-up pop-up after their three picks. It only presses the site's own sign-in buttons. */
+(function(){
+  if(window.__mqTrackPop) return; window.__mqTrackPop = true;
+  var picked = false, done = false;
+  document.addEventListener('click', function(e){ if(e.target.closest && e.target.closest('#daily-questions-container .opt')) picked = true; }, true);
+  function press(id){ var b = document.getElementById(id); if(b) b.click(); }
+  function show(){
+    var o = document.createElement('div'); o.id = 'mq-track'; o.className = 'mq-pp'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'Sign up to track your score');
+    o.innerHTML = '<div class="mq-pp-c"><div class="mq-pp-t">Track your score</div><button type="button" class="mq-pp-b t-g">Continue with Google</button>' +
+      (window.mqAuth && window.mqAuth.apple ? '<button type="button" class="mq-pp-b t-a">Continue with Apple</button>' : '') +
+      '<button type="button" class="mq-pp-b t-e">Sign up free</button><button type="button" class="t-x">Not now</button></div>';
+    document.body.appendChild(o);
+    o.addEventListener('click', function(e){
+      var t = e.target; if(t !== o && !t.closest('button')) return;
+      e.stopPropagation(); o.remove();
+      if(t.closest('.t-g')){ press('nav-signup-btn'); press('google-auth-btn'); }
+      else if(t.closest('.t-a')){ press('nav-signup-btn'); press('apple-auth-btn'); }
+      else if(t.closest('.t-e')) press('nav-signup-btn');
+    });
+  }
+  setInterval(function(){
+    if(done || !picked || !document.getElementById('guest-signup-btn') || document.querySelector('#mq-pp')) return;
+    done = true; setTimeout(show, 700);
+  }, 500);
+})();
+
+/* v3ag (Dec 23): the browser's back button walks back through the screens you opened. The first screen still leaves the site. */
+(function(){
+  if(window.__mqHistory) return; window.__mqHistory = true;
+  var last = null, going = false, opener = {}, clicked = null;
+  function cur(){ var p = [].filter.call(document.querySelectorAll('.page'), function(x){ return x.offsetParent !== null; })[0]; return p ? p.id : null; }
+  document.addEventListener('click', function(e){ clicked = e.target.closest ? e.target.closest('a,button,[data-page]') : null; setTimeout(check, 60); }, true);
+  function check(){
+    var id = cur(); if(!id || id === last) return;
+    if(clicked) opener[id] = clicked;
+    if(last === null){ try{ history.replaceState({ mq: id }, ''); }catch(e){} }
+    else if(!going){ try{ history.pushState({ mq: id }, ''); }catch(e){} }
+    last = id; going = false;
+  }
+  window.addEventListener('popstate', function(e){
+    var id = e.state && e.state.mq; if(!id || id === cur()) return;
+    var key = id.replace('page-', ''); if(key === 'home') key = 'home';
+    var b = document.querySelector('.pagenav-tab[data-page="' + key + '"]') || document.querySelector('[data-page="' + key + '"]') || (opener[id] && opener[id].isConnected ? opener[id] : null);
+    if(!b) return;
+    going = true; b.click(); setTimeout(function(){ last = cur(); going = false; window.scrollTo(0, 0); }, 120);
+  });
+  setTimeout(check, 500); setInterval(check, 400);
+})();
+
+/* v3ah (Dec 23): the top three sit above everything on the Leaderboard; one tap jumps to the full rankings. */
+(function(){
+  if(window.__mqPeek) return; window.__mqPeek = true;
+  setInterval(function(){
+    var page = document.getElementById('page-leaderboard'), rows = document.getElementById('big-board-rows');
+    if(!page || !rows || page.offsetParent === null) return;
+    var names = [].slice.call(rows.querySelectorAll('.lb-name-text'), 0, 3).map(function(n){ return n.textContent.trim(); });
+    var el = document.getElementById('mq-peek');
+    if(names.length < 3){ if(el) el.remove(); return; }
+    if(!el){
+      el = document.createElement('button'); el.type = 'button'; el.id = 'mq-peek';
+      el.onclick = function(){ var t = document.getElementById('big-board-rows'); if(t) window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - 170, behavior: 'smooth' }); };
+      page.insertBefore(el, page.firstChild);
+    }
+    var sig = names.join('|'); if(el.getAttribute('data-sig') === sig) return;
+    el.setAttribute('data-sig', sig); el.textContent = '';
+    names.forEach(function(n, i){ var s = document.createElement('span'), b = document.createElement('b'); b.textContent = i + 1; s.appendChild(b); s.appendChild(document.createTextNode(n)); el.appendChild(s); });
+    var a = document.createElement('em'); a.textContent = 'Rankings \u2193'; el.appendChild(a);
+  }, 800);
+})();
+
+/* v3ai (Dec 23): the crown is named on Play, and whoever holds it sees their site turn gold. */
+(function(){
+  if(window.__mqRoyal) return; window.__mqRoyal = true;
+  var holder = '', me = '', meId = null;
+  function draw(){
+    document.documentElement.classList.toggle('mq-royal', !!holder && !!me && holder.toLowerCase() === me.toLowerCase());
+    var box = document.getElementById('daily-questions-container'); if(!box) return;
+    var el = document.getElementById('mq-king');
+    if(!holder){ if(el) el.remove(); return; }
+    if(!el){
+      el = document.createElement('div'); el.id = 'mq-king';
+      el.innerHTML = '<svg viewBox="0 0 26 16" width="20" height="13" aria-hidden="true"><path d="M1 15L0 3l7 5 6-7 6 7 7-5-1 12z" fill="#F2B705"/></svg><b></b><span>holds the crown</span>';
+      box.parentNode.insertBefore(el, box);
+    }
+    var b = el.querySelector('b'); if(b.textContent !== holder) b.textContent = holder;
+  }
+  function refresh(){
+    var sb = window.mqSb; if(!sb || !sb.rpc){ setTimeout(refresh, 800); return; }
+    sb.rpc('get_crown_holder').then(function(r){ if(r && !r.error){ holder = String(r.data || '').trim(); draw(); } }, function(){});
+    sb.auth.getSession().then(function(r){
+      var id = r && r.data && r.data.session ? r.data.session.user.id : null;
+      if(!id){ me = ''; meId = null; draw(); return; }
+      if(id === meId) return;
+      sb.from('profiles').select('username').eq('id', id).maybeSingle().then(function(p){ meId = id; me = (p && p.data && p.data.username) || ''; draw(); }, function(){});
+    }, function(){});
+  }
+  setTimeout(refresh, 1200); setInterval(refresh, 60000);
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden) refresh(); });
 })();

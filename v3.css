@@ -315,7 +315,7 @@ html body #mq-notif-card .mq-nc-t span{font-size:13px;color:#8d929d}
 /* Achievements: square tiles */
 html body #profile-modal #profile-achievements-grid.mq-achievements-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px;max-width:none}
 html body #profile-modal #profile-achievements-grid .mq-achievement-badge{position:relative;aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:8px !important;background:#171a1f !important;border:1px solid #2a2e37 !important;border-radius:12px !important;box-sizing:border-box;text-align:center}
-html body #profile-modal #profile-achievements-grid .mq-achievement-badge.earned{background:rgba(242,183,5,.07) !important;border-color:rgba(242,183,5,.4) !important}
+html body #profile-modal #profile-achievements-grid .mq-achievement-badge.earned{background:rgba(88,196,148,.07) !important;border-color:rgba(88,196,148,.4) !important}
 html body #profile-modal #profile-achievements-grid .mq-achievement-badge:not(.earned){opacity:.6}
 html body #profile-modal #profile-achievements-grid .mq-ach-badge-label{font-size:11px !important}
 html body #profile-modal #profile-achievements-grid .mq-ach-badge-count{top:6px !important;right:6px !important;border-radius:5px !important}
@@ -411,7 +411,7 @@ html body .site-foot .sf2-row,html body .site-foot .sf2-cols{border-bottom:0 !im
 .mq-achievement-badge{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .mq-ai{position:fixed;inset:0;z-index:100001;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(8,10,14,.72);animation:mqAiIn .16s ease-out}
 .mq-ai-c{width:100%;max-width:330px;text-align:center;padding:26px 22px 20px;border-radius:20px;background:#1B1E24;border:1px solid rgba(255,255,255,.14);box-shadow:0 20px 60px rgba(0,0,0,.5);color:#fff}
-.mq-ai-i{margin:0 auto 12px;width:76px;height:76px;border-radius:50%;background:rgba(245,195,54,.14);border:2px solid #F5C336;display:flex;align-items:center;justify-content:center;font-size:36px;color:#F5C336}
+.mq-ai-i{margin:0 auto 12px;width:76px;height:76px;border-radius:50%;background:rgba(88,196,148,.14);border:2px solid #58C494;display:flex;align-items:center;justify-content:center;font-size:36px;color:#58C494}
 .mq-ai-i.off{background:rgba(255,255,255,.06);border-color:#3a3f49;color:#6e7480}
 .mq-ai-n{font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:28px;line-height:1.05}
 .mq-ai-s{display:inline-block;margin:8px 0 2px;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700}
@@ -423,7 +423,7 @@ html body .site-foot .sf2-row,html body .site-foot .sf2-cols{border-bottom:0 !im
 .mq-pp{animation:mqAiIn .18s ease-out}
 
 /* v3p: invited-friend welcome with a one-tap Play free button */
-html body #mq-invite-welcome{display:flex !important;align-items:center;gap:12px;justify-content:space-between;text-align:left !important;margin:8px 16px 10px !important;padding:12px 14px !important;border-radius:14px !important;background:rgba(246,196,48,.10) !important;border:1px solid rgba(246,196,48,.35) !important}
+html body #mq-invite-welcome{display:flex !important;align-items:center;gap:12px;justify-content:space-between;text-align:left !important;margin:8px 16px 10px !important;padding:12px 14px !important;border-radius:14px !important;background:rgba(88,196,148,.10) !important;border:1px solid rgba(88,196,148,.35) !important}
 html body #mq-invite-welcome p{margin:0 !important;font-size:13.5px !important;line-height:1.35;color:#e8eaee !important;flex:1}
 html body #mq-invite-welcome .iv-join{flex:0 0 auto;border:0;border-radius:10px;background:#F6C430;color:#17191D;font:800 14px 'Barlow',sans-serif;padding:11px 16px;cursor:pointer}
 
@@ -563,7 +563,7 @@ html body .evp .gh-abbr{font:800 40px/1 'Big Shoulders Display',sans-serif !impo
 html body .evp .gh-name{font:700 14px 'Barlow',sans-serif;color:#E6E8EC}
 html body .evp .gh-rec{font:600 13px 'Barlow',sans-serif;color:#7b818c}
 html body .evp .gh-at{font:800 13px 'Barlow',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#F6C430}
-html body .evp .gh-status{display:inline-block;margin:10px auto 6px;padding:6px 14px;border-radius:999px;background:rgba(246,196,48,.12);color:#F6C430;font:800 14px 'Barlow',sans-serif;letter-spacing:.04em;text-align:center}
+html body .evp .gh-status{display:inline-block;margin:10px auto 6px;padding:6px 14px;border-radius:999px;background:rgba(88,196,148,.12);color:#F6C430;font:800 14px 'Barlow',sans-serif;letter-spacing:.04em;text-align:center}
 html body .evp .evp-body{overflow-wrap:anywhere}
 html body .evp .kp-head{color:#58C494 !important}
 html body .evp .cmp-v{font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -862,15 +862,55 @@ html body:has(#mq-sharecalls) #mq-invite-card{display:none !important}
 html body .mq-sh,html body #mq-invite-card{background:linear-gradient(115deg,#14553a 0%,#2f8a57 55%,#46ad74 100%);border-color:#58C494}
 html body .mq-sh .sh-k{color:#e4f7ec}
 html body .mq-sh i{box-shadow:0 0 0 2px rgba(255,255,255,.85)}
-html body .mq-sh i.w{background:#FFC93C}
+html body .mq-sh i.w{background:#58C494}
 html body .mq-sh .sh-b,html body #mq-invite-card .iv-send{background:#fff;color:#14553a}
 html body #mq-invite-card h3,html body #mq-invite-card h3 em{color:#fff}
 html body #mq-sharecalls .sh-x{color:#fff}
-html body .mq-done{background:linear-gradient(160deg,rgba(62,155,95,.38),rgba(255,201,60,.14) 60%,#1D2026) !important;border:1px solid #58C494 !important;border-top:4px solid #FFC93C !important}
-.mq-code{display:inline-block;margin-left:4px;padding:3px 12px;border-radius:8px;background:#FFC93C;color:#191A1E !important;font:800 20px/1.3 'Big Shoulders Display',sans-serif;letter-spacing:.12em;text-transform:uppercase}
+html body .mq-done{background:linear-gradient(160deg,rgba(62,155,95,.38),rgba(88,196,148,.14) 60%,#1D2026) !important;border:1px solid #58C494 !important;border-top:4px solid #58C494 !important}
+.mq-code{display:inline-block;margin-left:4px;padding:3px 12px;border-radius:8px;background:#58C494;color:#191A1E !important;font:800 20px/1.3 'Big Shoulders Display',sans-serif;letter-spacing:.12em;text-transform:uppercase}
 .mq-code *{color:#191A1E !important}
 /* Every game box the same size: a lone last game no longer stretches across */
 html:root body #mq-sc .sc-card{display:grid !important;grid-template-columns:repeat(auto-fill,minmax(min(400px,100%),1fr));flex-direction:initial}
 html:root body #mq-sc .sc-card > *{grid-column:1/-1}
 html:root body #mq-sc .sc-card > .sc-game{grid-column:auto;min-width:0}
 html:root body #mq-sc .sc-card > .sc-game:has([aria-expanded="true"]){grid-column:1/-1}
+
+/* Dec 23 afternoon */
+/* welcome and sign-up: a normal box in the middle */
+html body .mq-pp .mq-pp-c{width:min(340px,calc(100vw - 32px)) !important;max-width:340px !important;height:auto !important;margin:auto !important;left:auto !important;right:auto !important;position:relative !important;box-sizing:border-box;text-align:center}
+html body .mq-pp .mq-pp-c .mq-pp-t{font-size:26px;line-height:1.1}
+html body #mq-track .mq-pp-b{margin-top:8px}
+html body #mq-track .t-g,html body #mq-track .t-a{background:#fff;color:#14161b}
+#mq-track .t-x{display:block;width:100%;margin-top:8px;padding:8px;border:0;background:none;color:#9aa0ab;font:500 13px 'Barlow',sans-serif;cursor:pointer}
+html body .mq-done > h2,html body .mq-done > h3,html body .mq-done > p{display:none !important}
+/* words always inside their box */
+html body .mq-chips{flex-wrap:wrap !important}
+html body .mq-chips > *{flex:0 0 auto !important;min-width:max-content !important;overflow:visible !important}
+/* one small share pill */
+html body .mq-sh{max-width:340px !important;height:48px !important;margin-bottom:10px;padding:0 8px 0 12px;border-radius:24px}
+html body .mq-sh .sh-l{display:flex;align-items:center;gap:10px}
+html body .mq-sh .sh-k{margin:0;white-space:nowrap}
+html body .mq-sh .sh-r{height:14px;gap:4px}
+html body .mq-sh i{width:14px;height:14px;border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.85)}
+html body .mq-sh i.w{background:#CFF3DF}
+html body .mq-sh .sh-r b{font-size:16px}
+html body .mq-sh .sh-b{height:34px;min-width:76px;padding:0 14px;font-size:14px}
+html:has(#mq-grid) #mq-sharecalls:not(.mq-float){display:none !important}
+.mq-code{background:#58C494 !important}
+.mq-challenge:focus:not(:focus-visible),#mq-points summary:focus:not(:focus-visible){outline:none !important;box-shadow:none !important}
+/* request box fills its row */
+html body .play-extras #play-suggest{flex:1 1 100% !important;width:100% !important;max-width:none !important}
+/* rankings in sight */
+#mq-peek{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 16px;width:calc(100% - 32px);max-width:720px;margin:10px auto;padding:10px 14px;border:1px solid #2C2F37;border-radius:12px;background:#1D2026;color:#fff;font:600 14px 'Barlow',sans-serif;cursor:pointer}
+#mq-peek b{color:#58C494;margin-right:5px}
+#mq-peek em{font-style:normal;color:#58C494}
+/* the crown */
+#mq-king{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;grid-column:1/-1;margin:0 0 10px;font:500 13px/18px 'Barlow',sans-serif;color:#9aa0ab}
+#mq-king b{color:#F2C14E}
+html.mq-royal{--gold:#F2C14E}
+html.mq-royal body{background-image:radial-gradient(1200px 420px at 50% 0,rgba(242,183,5,.16),transparent 70%) !important}
+html.mq-royal .pagenav-tab.active{color:#F2C14E !important;border-color:#F2C14E !important}
+html.mq-royal img[src*="marqit-logo"],html.mq-royal .mq-wm{filter:sepia(1) saturate(6) hue-rotate(-8deg)}
+html.mq-royal body .mq-sh{background:linear-gradient(115deg,#7a5a00,#c99a10) !important;border-color:#F2C14E !important}
+html.mq-royal body .mq-sh .sh-b{color:#5a4200}
+html.mq-royal #goal-banner,html.mq-royal .predict-card{border-color:rgba(242,183,5,.7) !important}
