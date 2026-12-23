@@ -857,3 +857,20 @@ html body:has(#mq-sharecalls) #mq-invite-card{display:none !important}
 #mq-sharecalls.mq-float{position:fixed;left:12px;right:12px;bottom:var(--fl,88px);width:auto;margin:0 auto;z-index:900;box-shadow:0 10px 30px rgba(0,0,0,.55);border-color:#3E9B5F}
 #mq-sharecalls.mq-float .sh-l{margin-right:auto}
 #mq-sharecalls.mq-float .sh-x{display:block;flex:none;width:30px;height:38px;padding:0;border:0;background:none;color:#9aa0ab;font:400 24px/1 'Barlow',sans-serif;cursor:pointer}
+
+/* Colour (Dec 23) */
+html body .mq-sh,html body #mq-invite-card{background:linear-gradient(115deg,#14553a 0%,#2f8a57 55%,#46ad74 100%);border-color:#58C494}
+html body .mq-sh .sh-k{color:#e4f7ec}
+html body .mq-sh i{box-shadow:0 0 0 2px rgba(255,255,255,.85)}
+html body .mq-sh i.w{background:#FFC93C}
+html body .mq-sh .sh-b,html body #mq-invite-card .iv-send{background:#fff;color:#14553a}
+html body #mq-invite-card h3,html body #mq-invite-card h3 em{color:#fff}
+html body #mq-sharecalls .sh-x{color:#fff}
+html body .mq-done{background:linear-gradient(160deg,rgba(62,155,95,.38),rgba(255,201,60,.14) 60%,#1D2026) !important;border:1px solid #58C494 !important;border-top:4px solid #FFC93C !important}
+.mq-code{display:inline-block;margin-left:4px;padding:3px 12px;border-radius:8px;background:#FFC93C;color:#191A1E !important;font:800 20px/1.3 'Big Shoulders Display',sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.mq-code *{color:#191A1E !important}
+/* Every game box the same size: a lone last game no longer stretches across */
+html:root body #mq-sc .sc-card{display:grid !important;grid-template-columns:repeat(auto-fill,minmax(min(400px,100%),1fr));flex-direction:initial}
+html:root body #mq-sc .sc-card > *{grid-column:1/-1}
+html:root body #mq-sc .sc-card > .sc-game{grid-column:auto;min-width:0}
+html:root body #mq-sc .sc-card > .sc-game:has([aria-expanded="true"]){grid-column:1/-1}

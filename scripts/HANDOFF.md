@@ -311,3 +311,9 @@ Dec 22 late: Scores verified live (dates, day heading, next-games button, NBA ca
 ## Dec 23 (later) share redesign
 - Owner: share UI must be small; NO instructions or explanations in players faces.
 - Live: one slim 64px bar (mqShareCard / mqShare in v3.js v3ad) for result, calls and invite; points only behind the "How points work" link. Old results card (#share-section) is hidden.
+
+## Dec 23 (noon)
+- Bonuses now: all 3 right +200, buddy +50 (resolve_day patched; how-to-play + v3ae text swaps).
+- Group codes are word+4 digits; old_code still joins.
+- NOT done: harder tiers (owner asked; proposed Analyst 1,000 / Pro 10,000 / Expert 40,000 / Legend 150,000). Thresholds are in the main app file, blocked here by the privacy filter.
+- Odds on schedules: asked, researched, awaiting owner decision. Do not add without his yes.

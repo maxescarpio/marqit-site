@@ -649,7 +649,7 @@
   if(window.__mqPoints) return; window.__mqPoints = true;
   var box = document.getElementById('daily-questions-container'); if(!box) return;
   var s = document.createElement('details'); s.id = 'mq-points';
-  s.innerHTML = '<summary>How points work</summary>' + [['Right call', '+100'], ['All 3 right', '+100'], ['Buddy also plays all 3 (up to 5)', '+25'], ['Invited friend plays all 3 on 2 days', '+200 each']]
+  s.innerHTML = '<summary>How points work</summary>' + [['Right call', '+100'], ['All 3 right', '+200'], ['Buddy also plays all 3 (up to 5)', '+50'], ['Invited friend plays all 3 on 2 days', '+200 each']]
     .map(function(r){ return '<div><span>' + r[0] + '</span><b>' + r[1] + '</b></div>'; }).join('');
   box.parentNode.insertBefore(s, box.nextSibling);
 })();
@@ -771,7 +771,7 @@
     b.onclick = function(){
       if(!calls().length) return;
       try{ if(window.mqTrack) window.mqTrack('share_calls'); }catch(e){}
-      window.mqShare('Marqit \u00b7 ' + day() + '\n\u2B1C\u2B1C\u2B1C My 3 calls are in. Your turn.\n' + url(), b);
+      window.mqShare('Marqit \u00b7 ' + day() + '\n\uD83D\uDFE8\uD83D\uDFE8\uD83D\uDFE8 My 3 calls are in. Your turn.\n' + url(), b);
       setTimeout(function(){ s.classList.remove('mq-float'); }, 2500);
     };
     var x = document.createElement('button'); x.type = 'button'; x.className = 'sh-x'; x.setAttribute('aria-label', 'Close'); x.textContent = '\u00d7';
@@ -1011,4 +1011,29 @@
     if(top.lastChild.textContent !== sub) top.lastChild.textContent = sub;
   }
   setInterval(tick, 1000); setTimeout(tick, 600);
+})();
+
+/* v3ae (Dec 23): bigger bonuses shown everywhere the old numbers were written, colour on "Your calls are in",
+ * and group codes shown as a chip. */
+(function(){
+  if(window.__mqDec23b) return; window.__mqDec23b = true;
+  function swap(root){
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), t;
+    while((t = w.nextNode())){
+      var v = t.nodeValue, n = v.replace(/\+100 bonus/g, '+200 bonus').replace(/\+25(?![\d,])/g, '+50');
+      if(n !== v) t.nodeValue = n;
+    }
+  }
+  function tick(){
+    [].forEach.call(document.querySelectorAll('.pp-bonus, #fold-buddies, .hw-pts, .hw-facts'), swap);
+    [].forEach.call(document.querySelectorAll('h2, h3, h4, strong'), function(h){
+      if(h.textContent.trim() === 'Your calls are in' && h.parentNode && !h.parentNode.classList.contains('mq-done')) h.parentNode.classList.add('mq-done');
+    });
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), t;
+    while((t = w.nextNode())){
+      if(!/^\s*([a-z]{4}\d{4})\s*$/.test(t.nodeValue)) continue;
+      var p = t.parentNode; if(p && !p.classList.contains('mq-code') && /code/i.test((p.parentNode || p).textContent)) p.classList.add('mq-code');
+    }
+  }
+  setInterval(tick, 900); setTimeout(tick, 300);
 })();
