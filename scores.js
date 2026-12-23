@@ -356,7 +356,7 @@
     } else if(posTeam){
       /* between plays there is no yard line: still show who has it */
       var label = ((posTeam.team && posTeam.team.abbreviation) || '') + ' BALL';
-      svg += '<rect x="' + (W / 2 - 48) + '" y="44" width="96" height="30" rx="15" fill="#fff"/><ellipse cx="' + (W / 2 - 30) + '" cy="59" rx="9" ry="5.5" fill="#8a5a2b"/><text x="' + (W / 2 + 10) + '" y="63" fill="#14161b" font-size="12" font-weight="800" text-anchor="middle">' + esc(label) + '</text>';
+      svg += '<rect x="' + (W / 2 - 54) + '" y="44" width="108" height="30" rx="15" fill="#fff"/><ellipse cx="' + (W / 2 - 38) + '" cy="59" rx="9" ry="5.5" fill="#8a5a2b"/><text x="' + (W / 2 + 12) + '" y="63" fill="#14161b" font-size="12" font-weight="800" text-anchor="middle">' + esc(label) + '</text>';
     }
     svg += '</svg>';
     var dd = sit.downDistanceText || sit.shortDownDistanceText || '';
