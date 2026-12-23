@@ -832,4 +832,6 @@ html body #profile-modal-backdrop #profile-modal.mq-pf > .mq-pf-cover{background
 html body #profile-modal-avatar,html body #profile-modal-avatar .av-initial{font-family:'Barlow',sans-serif !important;font-weight:800 !important}
 /* "Calls locked" sits at the very top of Play */
 html body .mq-lk-src{display:none !important}
-html body #mq-lk-top{order:-20 !important;grid-column:1/-1;margin:0 0 12px !important}
+html body #mq-lk-top{order:-20 !important;grid-column:1/-1;align-self:stretch;width:100%;box-sizing:border-box;margin:0 0 12px !important;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:16px;background:#1D2026;border:1px solid #2C2F37;border-radius:14px;font-family:'Barlow',sans-serif}
+html body #mq-lk-top b{color:#fff;font-size:16px}
+html body #mq-lk-top span{color:#9097A3;font-size:14px}

@@ -939,9 +939,13 @@
     if(!show){ if(top) top.remove(); return; }
     src.classList.add('mq-lk-src');
     if(!top){
-      top = src.cloneNode(true); top.classList.remove('mq-lk-src'); top.removeAttribute('id'); top.id = 'mq-lk-top';
+      top = document.createElement('div'); top.id = 'mq-lk-top';
+      top.appendChild(document.createElement('b')); top.appendChild(document.createElement('span'));
       banner.parentNode.insertBefore(top, banner);
     }
+    top.firstChild.textContent = 'Calls locked';
+    var sub = (src.textContent || '').replace('Calls locked', '').trim();
+    if(top.lastChild.textContent !== sub) top.lastChild.textContent = sub;
   }
   setInterval(tick, 1000); setTimeout(tick, 600);
 })();
