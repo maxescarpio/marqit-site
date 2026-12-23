@@ -946,3 +946,11 @@ html body .sc-card:is(.sc-card,#_a#_b):has(.sc-body[aria-expanded="true"]):not(:
 
 /* Signed in, the rankings section carries order:-1; the calendar must still come first. */
 html body #page-leaderboard > #mq-caltop{order:-10 !important;align-self:center}
+
+/* Audit, Dec 23: nothing cut off in the profile's pick list. */
+html body .q-text{white-space:normal !important;overflow:visible !important;text-overflow:clip !important;line-height:1.35}
+/* Loading: the invite card waits for the questions, and the result bar holds the prize box's place. */
+html body #daily-questions-container:not(:has(.mq-chips)) ~ #mq-invite-card{display:none !important}
+.wrap:not(:has(> #mq-players)) > #mq-grid{margin-top:120px !important}
+.wrap:not(:has(> #mq-players)):has(> #mq-grid) > #daily-questions-container{--rp:0px !important}
+@media (min-width:900px){.wrap:not(:has(> #mq-players)) > #mq-grid{margin-top:77px !important}}
