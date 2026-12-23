@@ -927,11 +927,5 @@ html body #mq-players{margin-bottom:8px !important}
 html body #mq-grid.mq-sh{max-width:none !important;width:100% !important;margin:0 0 8px !important;border-radius:12px}
 html body #mq-players .pz-title #mq-king{display:inline-flex;width:auto;margin:0 0 0 10px;gap:5px;vertical-align:middle;white-space:nowrap}
 .wrap > #daily-questions-container{--rk:0px !important}
-/* Computer: prize and last result share one row, same height. */
-@media (min-width:900px){
-  .wrap:has(> #mq-players):has(> #mq-grid){display:grid !important;grid-template-columns:minmax(0,1fr) 300px;column-gap:8px;align-content:start}
-  .wrap:has(> #mq-players):has(> #mq-grid) > *{grid-column:1/-1;min-width:0}
-  .wrap:has(> #mq-players) > #mq-players{grid-column:1}
-  html body .wrap:has(> #mq-players) > #mq-grid.mq-sh{grid-column:2;height:auto !important;align-self:stretch}
-  .wrap > #daily-questions-container{--rr:0px !important}
-}
+/* The share button fills the bar, so there is no empty middle. No page layout is changed. */
+html body #mq-grid.mq-sh .sh-b,html body #mq-grid-sheet.mq-sh .sh-b{flex:1;margin-left:4px}
