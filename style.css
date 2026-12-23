@@ -1833,3 +1833,6 @@ details.cmt,.cmt{display:none !important}
 
 /* The stand-in icon takes exactly the photo's space, so the question never re-wraps when the photo arrives */
 html body .predict-card .mq-qrow .mq-tile{box-sizing:border-box;flex:0 0 54px;width:54px;height:54px;margin-top:2px;border-radius:50%}
+
+/* Hold the news bar's space from the first paint so nothing drops when the headlines arrive */
+@media (max-width:1099px){ html:not(.mq-tk-empty):not(.mq-newscol) body #news-ticker.news-ticker:not(.has-items){display:block;min-height:40px} }

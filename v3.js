@@ -195,7 +195,7 @@
       it.style.display = ok ? '' : 'none';
       if(ok && it.closest('#news-ticker')) shown++;
     });
-    de.classList.toggle('mq-tk-empty', !!$('news-ticker') && shown === 0);
+    de.classList.toggle('mq-tk-empty', !!$('news-ticker') && !!document.querySelector('#news-ticker .news-ticker-item') && shown === 0);
     var a = $('auth-panel');
     var authOpen = !!a && a.style.display !== 'none' && getComputedStyle(a).display !== 'none';
     if(authOpen || !de.classList.contains('mq-profile-open')) de.classList.toggle('mq-lock', authOpen);
