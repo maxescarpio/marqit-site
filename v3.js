@@ -790,7 +790,7 @@
       var now = calls(); if(now.length < 3) return;
       try{ if(window.mqTrack) window.mqTrack('share_calls'); }catch(e){}
       var p = crowd(now);
-      window.mqShare('Marqit \u00b7 ' + day() + '\n' + now.map(function(x){ return x.side === 'YES' ? '\uD83D\uDFE9' : '\uD83D\uDFE5'; }).join('') +
+      window.mqShare('Marqit \u00b7 ' + day() + '\n\n' + now.map(function(x){ return x.side === 'YES' ? '\uD83D\uDFE9' : '\uD83D\uDFE5'; }).join('') +
         (p === null ? '' : '\n' + p + '% with the crowd') + '\n' + url(), b);
       setTimeout(function(){ s.classList.remove('mq-float'); }, 2500);
     };
