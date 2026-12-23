@@ -623,57 +623,97 @@
   setInterval(tick, 1500); tick();
 })();
 
-/* v3ab (Dec 22): "Share my score" on the results sheet. Reads the player's latest settled day straight from the database
- * (own predictions + resolved questions), so it does not depend on how the sheet was drawn. Text pastes into chats and X. */
+/* v3ac (Dec 23): the result grid. One green or red square per call from the player's latest settled day, with one
+ * share button. Shown above today's questions and on the results sheet. Works for guests (their device's picks) and
+ * accounts. The shared text never names the questions or the picks. */
 (function(){
-  if(window.__mqShareScore) return; window.__mqShareScore = true;
-  function esc(s){ return String(s == null ? '' : s); }
+  if(window.__mqGrid) return; window.__mqGrid = true;
+  var box = document.getElementById('daily-questions-container');
+  var KEY = 'mq_grid', data = null, busy = false;
+  function get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function uidNow(){ try{ var s = JSON.parse(get('sb-ivapcztkasjfetntkzxy-auth-token') || 'null'); return (s && s.user && s.user.id) || null; }catch(e){ return null; } }
+  function nyDay(back){ return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(Date.now() - back * 864e5)); }
+  function dayLabel(d){ var p = d.split('-'); return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2], 12)).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' }); }
+  function right(d){ return d.ok.filter(Boolean).length; }
+
   function load(){
-    var sb = window.mqSb; if(!sb || !sb.auth) return Promise.resolve(null);
-    return sb.auth.getSession().then(function(r){
-      var s = r && r.data && r.data.session; if(!s) return null;
-      var uid = s.user.id;
-      return sb.from('predictions').select('question_id,choice,created_at').eq('user_id', uid).order('created_at', { ascending: false }).limit(12).then(function(p){
-        var rows = (p && p.data) || []; if(!rows.length) return null;
-        return sb.from('daily_questions').select('id,question_date,question_text,resolved,correct_answer,voided').in('id', rows.map(function(x){ return x.question_id; })).then(function(q){
-          var qs = (q && q.data) || [], by = {};
-          qs.forEach(function(x){ by[x.id] = x; });
-          var days = {};
-          rows.forEach(function(x){ var d = by[x.question_id]; if(d && d.resolved && !d.voided && d.correct_answer){ (days[d.question_date] = days[d.question_date] || []).push({ ok: String(x.choice).toLowerCase() === String(d.correct_answer).toLowerCase(), q: d.question_text }); } });
-          var keys = Object.keys(days).sort(); if(!keys.length) return null;
-          var date = keys[keys.length - 1];
-          return { uid: uid, date: date, list: days[date] };
+    var sb = window.mqSb; if(!sb || !sb.auth || busy) return;
+    busy = true;
+    var uid = null;
+    sb.auth.getSession().then(function(r){
+      uid = r && r.data && r.data.session ? r.data.session.user.id : null;
+      if(!uid && !get('mq_guest_device')) return null;
+      return sb.from('daily_questions').select('id,question_date,correct_answer,slot,created_at').eq('resolved', true).eq('voided', false).gte('question_date', nyDay(14)).order('question_date', { ascending: false }).limit(60).then(function(q){
+        var qs = ((q && q.data) || []).filter(function(x){ return x.correct_answer; });
+        if(!qs.length) return null;
+        var ids = qs.map(function(x){ return x.id; });
+        var ask = uid ? sb.from('predictions').select('question_id,choice').eq('user_id', uid).in('question_id', ids)
+                      : sb.rpc('get_guest_picks', { p_device_id: get('mq_guest_device'), p_question_ids: ids });
+        return ask.then(function(p){
+          var mine = {}; ((p && p.data) || []).forEach(function(x){ mine[x.question_id] = String(x.choice).toLowerCase(); });
+          var played = qs.filter(function(x){ return mine[x.id]; });
+          if(!played.length) return null;
+          var date = played[0].question_date;
+          var day = played.filter(function(x){ return x.question_date === date; }).sort(function(m, n){ return (m.slot || 0) - (n.slot || 0) || String(m.created_at).localeCompare(String(n.created_at)); });
+          return { who: uid || 'guest', date: date, ok: day.map(function(x){ return mine[x.id] === String(x.correct_answer).toLowerCase(); }) };
         });
       });
-    }, function(){ return null; });
+    }).then(function(d){
+      busy = false; data = d || null;
+      try{ if(data) localStorage.setItem(KEY, JSON.stringify(data)); else localStorage.removeItem(KEY); }catch(e){}
+      draw();
+    }, function(){ busy = false; });
   }
-  function dayLabel(d){
-    try{ var p = d.split('-'); return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2], 12)).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' }); }catch(e){ return d; }
+
+  function share(btn){
+    if(!data) return;
+    try{ if(window.mqTrack) window.mqTrack('share_score'); }catch(e){}
+    var t = 'Marqit \u00b7 ' + dayLabel(data.date) + ' \u00b7 ' + right(data) + '/' + data.ok.length + '\n' +
+      data.ok.map(function(k){ return k ? '\uD83D\uDFE9' : '\uD83D\uDFE5'; }).join('') + '\nCan you beat me?';
+    var u = location.origin + '/?ref=' + (data.who === 'guest' ? 'guest~score' : data.who + '~invite~score');
+    function copy(){
+      var s = t + '\n' + u;
+      if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(s).then(function(){ btn.textContent = 'Copied'; setTimeout(function(){ btn.textContent = 'Share result'; }, 2000); }, function(){ window.prompt('Copy your result', s); });
+      else window.prompt('Copy your result', s);
+    }
+    if(navigator.share) navigator.share({ title: 'My Marqit result', text: t, url: u }).catch(function(e){ if(!e || e.name !== 'AbortError') copy(); });
+    else copy();
   }
-  function add(sheet){
-    if(sheet.querySelector('#mq-sharescore')) return;
-    var go = sheet.querySelector('#results-go'); if(!go) return;
-    var b = document.createElement('button'); b.type = 'button'; b.id = 'mq-sharescore'; b.textContent = 'Share my score'; b.hidden = true;
-    go.parentNode.insertBefore(b, go);
-    var data = null;
-    load().then(function(d){ if(d && d.list.length){ data = d; b.hidden = false; } });
-    b.onclick = function(){
-      if(!data) return;
-      try{ if(window.mqTrack) window.mqTrack('share_score'); }catch(e){}
-      var right = data.list.filter(function(x){ return x.ok; }).length;
-      var t = 'Marqit ' + dayLabel(data.date) + ': ' + right + '/' + data.list.length + '\n';
-      data.list.forEach(function(x){ t += (x.ok ? '\uD83D\uDFE9 ' : '\uD83D\uDFE5 ') + esc(x.q).replace(/\s+/g, ' ').trim() + '\n'; });
-      t += 'Beat my score:';
-      var u = location.origin + '/?ref=' + data.uid + '~invite~score';
-      if(navigator.share){ navigator.share({ title: 'My Marqit score', text: t, url: u }).catch(function(err){ if(!err || err.name !== 'AbortError') cp(t + '\n' + u); }); }
-      else cp(t + '\n' + u);
-      function cp(s){ if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(s).then(function(){ b.textContent = 'Copied'; setTimeout(function(){ b.textContent = 'Share my score'; }, 2000); }, function(){ window.prompt('Copy your score', s); }); else window.prompt('Copy your score', s); }
-    };
+
+  function squares(){ return data.ok.map(function(k){ return '<i class="' + (k ? 'y' : 'n') + '" role="img" aria-label="' + (k ? 'right' : 'wrong') + '"></i>'; }).join(''); }
+
+  function fill(el){
+    var sig = data.date + data.who + data.ok.join();
+    if(el.getAttribute('data-sig') === sig) return;
+    el.setAttribute('data-sig', sig);
+    el.innerHTML = '<div class="gr-t"><span>Your result \u00b7 ' + dayLabel(data.date) + '</span><div class="gr-r">' + squares() + '<b>' + right(data) + '/' + data.ok.length + '</b></div></div><button type="button">Share result</button>';
+    var b = el.querySelector('button'); b.onclick = function(){ share(b); };
   }
-  setInterval(function(){
-    var s = document.getElementById('results-sheet');
-    if(s && !s.hidden) add(s);
-  }, 700);
+
+  function draw(){
+    var card = document.getElementById('mq-grid');
+    var sheet = document.getElementById('results-sheet'), inSheet = document.getElementById('mq-grid-sheet');
+    if(!data || data.who !== (uidNow() || 'guest')){ if(card) card.remove(); if(inSheet) inSheet.remove(); return; }
+    if(box){
+      if(!card){ card = document.createElement('section'); card.id = 'mq-grid'; card.className = 'mq-grid'; card.setAttribute('aria-label', 'Your last result'); box.parentNode.insertBefore(card, box); }
+      fill(card);
+    }
+    if(sheet && !sheet.hidden){
+      var go = sheet.querySelector('#results-go');
+      if(go){
+        if(!inSheet){ inSheet = document.createElement('div'); inSheet.id = 'mq-grid-sheet'; inSheet.className = 'mq-grid'; go.parentNode.insertBefore(inSheet, go); }
+        fill(inSheet);
+      }
+    }
+  }
+
+  try{ data = JSON.parse(get(KEY) || 'null'); }catch(e){ data = null; }
+  draw();
+  var tries = 0;
+  (function first(){ if(window.mqSb && window.mqSb.auth){ load(); window.mqSb.auth.onAuthStateChange(function(){ setTimeout(load, 300); }); } else if(++tries < 40) setTimeout(first, 250); })();
+  setInterval(draw, 700);
+  setInterval(load, 300000);
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden) load(); });
 })();
 
 /* v3aa (Dec 22): "Share my calls". Once all 3 picks are made (guest or signed in) a card sits right under the questions.
@@ -699,7 +739,7 @@
   function url(){ return location.origin + '/?ref=' + (uid ? uid + '~invite~calls' : 'guest~calls'); }
   /* Spoiler-free: never says which way the player went. */
   function text(list){
-    var sq = list.map(function(){ return '\uD83D\uDFE9'; }).join('');
+    var sq = list.map(function(){ return '\u2B1C'; }).join('');
     return 'Marqit, ' + day() + ' ' + sq + '\nMy 3 calls are in. Make yours before I tell you mine:';
   }
   function copy(s, btn){

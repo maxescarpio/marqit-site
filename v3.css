@@ -614,8 +614,14 @@ html body .evp .cmp-v.win{color:#58C494 !important}
 @media (max-width:380px){#mq-sharecalls{flex-direction:column;align-items:stretch}#mq-sharecalls .sc-b{width:100%}}
 
 /* v3ab: Share my score button on the results sheet */
-#mq-sharescore{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin:0 0 10px;padding:0 16px;box-sizing:border-box;background:transparent;border:1px solid #3E9B5F;border-radius:12px;color:#58C494;font:700 17px/1 'Barlow',sans-serif;cursor:pointer}
-#mq-sharescore[hidden]{display:none}
+.mq-grid{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;padding:14px 16px;background:#1D2026;border:1px solid #2C2F37;border-radius:14px;box-sizing:border-box;width:100%;text-align:left}
+.mq-grid .gr-t{min-width:0}
+.mq-grid .gr-t>span{display:block;font:600 13px/1.2 'Barlow',sans-serif;color:#9aa0ab;margin-bottom:8px}
+.mq-grid .gr-r{display:flex;align-items:center;gap:6px}
+.mq-grid i{width:26px;height:26px;border-radius:6px;background:#3E9B5F}
+.mq-grid i.n{background:#C0453B}
+.mq-grid b{margin-left:6px;font:800 24px/1 'Big Shoulders Display',sans-serif;color:#fff}
+.mq-grid button{flex:0 0 auto;min-height:44px;padding:0 18px;border:0;border-radius:10px;background:#3E9B5F;color:#fff;font:700 16px/1 'Barlow',sans-serif;cursor:pointer}
 
 /* v3ad: slate host label */
 #mq-slatehost{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0 0 12px;padding:12px 16px;background:#1D2026;border:1px solid #2C2F37;border-radius:14px;box-sizing:border-box;max-width:100%}
