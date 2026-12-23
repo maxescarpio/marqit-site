@@ -518,7 +518,6 @@
   button:not(:disabled):active{transform:scale(.97);}
 
   /* ---- page + tab transitions ---- */
-  .page{animation:pageIn .4s ease backwards;}
   @keyframes pageIn{from{opacity:0;}}
   .pagenav-row{position:relative;}
   .pagenav-row.has-ind .pagenav-tab{border-bottom-color:transparent !important;}
