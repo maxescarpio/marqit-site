@@ -1830,3 +1830,6 @@ details.cmt,.cmt{display:none !important}
   .sf-badges{margin-top:0 !important;gap:12px 14px !important;}
   .sf-social{gap:22px;padding-top:4px;}
 }
+
+/* The stand-in icon takes exactly the photo's space, so the question never re-wraps when the photo arrives */
+html body .predict-card .mq-qrow .mq-tile{box-sizing:border-box;flex:0 0 54px;width:54px;height:54px;margin-top:2px;border-radius:50%}
