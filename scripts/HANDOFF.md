@@ -339,3 +339,6 @@ Dec 22 late: Scores verified live (dates, day heading, next-games button, NBA ca
 
 ## Dec 23 2:15pm
 - Never restyle the Play .wrap (desk.js puts the News column in it at 1100px+; a grid override made News cover the questions). Prize and share are stacked, not side by side. Always test desktop WITH the News column loaded.
+
+## Dec 23 2:25pm
+- Owner: nothing should take over the screen, even after a tap. Opened game is a small box (440px). Share button is small and white. Calendar is first on Leaderboard (#mq-caltop, 460px). Signed-in view not verified.
