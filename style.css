@@ -1838,4 +1838,10 @@ html body .predict-card .mq-qrow .mq-tile{box-sizing:border-box;flex:0 0 54px;wi
 @media (max-width:1099px){ html:not(.mq-tk-empty):not(.mq-newscol) body #news-ticker.news-ticker:not(.has-items){display:block;min-height:40px} }
 
 /* Returning players: hold the result bar's space so the questions don't jump */
-html.mq-has-result:not(.mq-grid-in) #daily-questions-container{margin-top:58px}
+#daily-questions-container{margin-top:calc(var(--rp,0px) + var(--rk,0px) + var(--rr,0px))}
+/* hold each late arrival's space so nothing jumps on load */
+.wrap:not(:has(#mq-players)) > #daily-questions-container{--rp:98px}
+.wrap:not(:has(#mq-king)) > #daily-questions-container{--rk:28px}
+html.mq-has-result:not(.mq-grid-in) #daily-questions-container{--rr:58px}
+body:not(:has(#sched-today)){padding-top:70px}
+#sched-today{min-height:70px;box-sizing:border-box}
