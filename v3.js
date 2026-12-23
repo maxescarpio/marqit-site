@@ -1132,7 +1132,7 @@
     var box = document.getElementById('daily-questions-container'); if(!box) return;
     var el = document.getElementById('mq-king');
     if(!holder){ if(el) el.remove(); return; }
-    var bar = document.querySelector('#mq-grid .mq-sh'), inBar = !!bar && bar.clientWidth >= 600;
+    var bar = document.querySelector('#mq-grid.mq-sh'), inBar = !!bar && bar.clientWidth >= 600;
     if(el && (inBar ? el.parentNode !== bar : el.parentNode !== box.parentNode)){ el.remove(); el = null; }
     if(!el){
       el = document.createElement('div'); el.id = 'mq-king';

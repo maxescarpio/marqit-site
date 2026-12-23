@@ -937,8 +937,8 @@ html:root body .mq-vs-ico,html:root body .hw-step-n{color:#58C494 !important}
 
 /* Prize, result and crown: one tight full-width stack (owner, Dec 23: no dead space). */
 html body #mq-players{margin-bottom:8px !important}
-html body #mq-grid .mq-sh{max-width:none !important;width:100% !important;margin:0 0 8px !important;border-radius:12px}
-html body #mq-grid .mq-sh #mq-king{width:auto;margin:0;color:#e4f7ec;white-space:nowrap}
+html body #mq-grid.mq-sh{max-width:none !important;width:100% !important;margin:0 0 8px !important;border-radius:12px}
+html body #mq-grid.mq-sh #mq-king{width:auto;margin:0;color:#e4f7ec;white-space:nowrap}
 html body #mq-king{margin:0 0 8px}
 @media (min-width:700px){
   #mq-lbtop .lt-rank{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 12px;align-items:center}
