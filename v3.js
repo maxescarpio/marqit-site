@@ -591,10 +591,31 @@
   }
   function ask(){
     var sb = window.mqSb; if(asked || !sb) return; asked = true;
-    var d = today(); if(!d){ host = null; return; }
-    sb.from('slate_hosts').select('host_name,host_handle,host_url').eq('question_date', d).maybeSingle().then(function(r){ host = r && r.data ? r.data : null; }, function(){ host = null; });
+    /* ?hostday=YYYY-MM-DD previews that day's partner header. */
+    var pv = (location.search.match(/[?&]hostday=(\d{4}-\d\d-\d\d)(&|$)/) || [])[1];
+    var d = pv || today(); if(!d){ host = null; return; }
+    sb.from('slate_hosts').select('host_name,host_handle,host_url,logo_url').eq('question_date', d).maybeSingle().then(function(r){ host = r && r.data ? r.data : null; }, function(){ host = null; });
   }
   function safeUrl(u){ return /^https:\/\//i.test(u || '') ? u : null; }
+  /* Partner day: "Marqit x logo" above the questions, "Created by" banner on top of the first one. */
+  function img(src, alt){ var i = document.createElement('img'); i.src = src; i.alt = alt; return i; }
+  function partner(){
+    if(!el){
+      el = document.createElement('div'); el.id = 'mq-partner';
+      var x = document.createElement('i'); x.textContent = '\u00d7';
+      el.appendChild(img('/marqit-logo-white.svg?v=3', 'Marqit')); el.appendChild(x); el.appendChild(img(host.logo_url, host.host_name));
+    }
+    if(el.nextSibling !== box || el.parentNode !== box.parentNode) box.parentNode.insertBefore(el, box);
+    var c = box.querySelector('.predict-card'); if(!c || c.querySelector('.mq-made')) return;
+    var m = document.createElement('div'); m.className = 'mq-made';
+    var t = document.createElement('span'), k = document.createElement('small'), n = document.createElement('b');
+    k.textContent = 'Created by'; n.textContent = host.host_name; t.appendChild(k); t.appendChild(n);
+    m.appendChild(img(host.logo_url, '')); m.appendChild(t);
+    var cs = getComputedStyle(c);
+    m.style.margin = '-' + cs.paddingTop + ' -' + cs.paddingRight + ' 14px -' + cs.paddingLeft;
+    m.style.borderRadius = cs.borderTopLeftRadius + ' ' + cs.borderTopRightRadius + ' 0 0';
+    c.insertBefore(m, c.firstChild);
+  }
   function tick(){
     if(demo){
       if(!el) el = demoCard();
@@ -608,6 +629,7 @@
       return;
     }
     ask();
+    if(host && safeUrl(host.logo_url)){ partner(); return; }
     if(!host){ if(el){ el.remove(); el = null; } return; }
     if(!el){
       el = document.createElement('div'); el.id = 'mq-slatehost';

@@ -988,3 +988,13 @@ html body #profile-tier-progress-wrap > .mq-lv:last-child,html body #profile-mod
 
 /* safety: the question area itself is never hidden by the locked box */
 html body #daily-questions-container.mq-lk-src{display:block !important}
+
+/* Partner day header (slate_hosts.logo_url) */
+#mq-partner{display:flex;align-items:center;justify-content:center;gap:16px;margin:4px 0 12px}
+#mq-partner img:first-child{height:34px;width:auto}
+#mq-partner img:last-child{width:76px;height:76px;border-radius:50%;background:#000;border:1px solid #3a3e47}
+#mq-partner i{font:800 26px/1 'Big Shoulders Display',sans-serif;font-style:normal;color:#58C494}
+.predict-card .mq-made{display:flex;align-items:center;gap:14px;align-self:stretch;grid-column:1/-1;padding:14px 18px;background:#23262D;border-bottom:1px solid #353944;text-align:left}
+.predict-card .mq-made img{flex:none;width:58px;height:58px;border-radius:50%;background:#000;border:2px solid #58C494}
+.predict-card .mq-made small{display:block;font:700 12px/1.2 'Barlow',sans-serif;letter-spacing:1.6px;text-transform:uppercase;color:#58C494}
+.predict-card .mq-made b{display:block;font:800 28px/1.05 'Big Shoulders Display',sans-serif;text-transform:uppercase;color:#fff}
