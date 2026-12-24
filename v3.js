@@ -261,6 +261,7 @@
   // Tap a player to see their stats (never their picks).
   function esc(t){ var d = document.createElement('div'); d.textContent = t == null ? '' : String(t); return d.innerHTML; }
   function row(k, v){ return v ? '<div class="mq-us-r"><span>' + esc(k) + '</span><span>' + esc(v) + '</span></div>' : ''; }
+  function levelName(p){ var l = [['Rookie',0],['Starter',750],['Analyst',2000],['Scout',4500],['Pro',9000],['All-Star',17000],['Expert',30000],['Master',55000],['Hall of Famer',95000],['Legend',170000]], n = l[0][0]; l.forEach(function(x){ if(p >= x[1]) n = x[0]; }); return n; }
   function openUser(info){
     var old = $('mq-us'); if(old) old.remove();
     var o = document.createElement('div'); o.id = 'mq-us'; o.className = 'mq-us';
@@ -288,11 +289,22 @@
       var fav = p.favorite_category === 'sports' ? 'Sports' : (p.favorite_category === 'pop_culture' ? 'Pop culture' : '');
       var sub = $('mq-us-sub'); if(sub) sub.textContent = [p.state, since ? 'Since ' + since : ''].filter(Boolean).join(' \u00b7 ');
       box.innerHTML = row('Favorite', fav);
-      s.from('streaks').select('current_streak,longest_streak,total_points,golden_stars').eq('user_id', p.id).limit(1).then(function(sr){
-        var st = sr && sr.data && sr.data[0]; var b2 = $('mq-us-rows'); if(!st || !b2) return;
+      s.rpc('public_player_record', { p_username: p.username }).then(function(rr){
+        var d = rr && rr.data; var b2 = $('mq-us-rows'); if(!d || !b2) return;
         var g = $('mq-us-grid');
-        if(g){ var bs = g.querySelectorAll('b'); if(bs[1] && (bs[1].textContent === '-')) bs[1].textContent = String(st.total_points); if(bs[2] && bs[2].textContent === '-') bs[2].textContent = String(st.current_streak); }
-        b2.innerHTML += row('Best streak', st.longest_streak != null ? st.longest_streak + ' days' : '') + row('Golden stars', st.golden_stars ? String(st.golden_stars) : '');
+        if(g){ var bs = g.querySelectorAll('b');
+          bs[0].textContent = d.total_points ? '#' + d.rank : '-';
+          bs[1].textContent = Number(d.total_points || 0).toLocaleString('en-US');
+          bs[2].textContent = String(d.current_streak || 0); }
+        var names = { sports: 'Sports', pop_culture: 'Pop culture', news: 'News' };
+        var h = row('Accuracy', d.calls ? Math.round(d.accuracy_pct) + '%' : 'No results yet') +
+          row('Calls right', d.calls ? d.correct + ' of ' + d.calls : '') +
+          row('Level', levelName(d.total_points || 0)) +
+          row('Best streak', d.longest_streak ? d.longest_streak + (d.longest_streak === 1 ? ' day' : ' days') : '');
+        (d.by_category || []).forEach(function(c){
+          if(c.calls) h += row(names[c.category] || c.category, Math.round(100 * c.correct / c.calls) + '% \u00b7 ' + c.correct + ' of ' + c.calls);
+        });
+        b2.innerHTML = h + b2.innerHTML;
       }, function(){});
       s.from('user_achievements').select('achievement_key').eq('user_id', p.id).then(function(ar){
         var n = ar && ar.data ? ar.data.length : 0; var e = $('mq-us-ach'); if(e) e.textContent = String(n);
@@ -320,7 +332,8 @@
     if(!r || e.target.closest('button, a, input')) return;
     if(r.classList.contains('pv-u')){
       var vav = r.querySelector('.vtr-av');
-      openUser({ name: r.textContent.trim(), uid: '', rank: '', pts: '', streak: '', bg: vav && vav.style ? vav.style.background : '' });
+      var nmc = r.cloneNode(true), ic = nmc.querySelector('.vtr-av'); if(ic) ic.remove();
+      openUser({ name: nmc.textContent.trim(), uid: '', rank: '', pts: '', streak: '', bg: vav && vav.style ? vav.style.background : '' });
       return;
     }
     var nm = r.querySelector('.lb-name-text, .bs-name'); if(!nm) return;
@@ -1151,10 +1164,15 @@
   function tick(){
     var page = document.getElementById('page-leaderboard'), card = document.getElementById('record-card');
     if(!page || !card) return;
+    var row = document.getElementById('mq-lbtop');
+    if(!row){ row = document.createElement('div'); row.id = 'mq-lbtop'; }
     var top = document.getElementById('mq-caltop');
     if(!top){ top = document.createElement('div'); top.id = 'mq-caltop'; }
-    if(page.firstElementChild !== top) page.insertBefore(top, page.firstElementChild);
+    if(page.firstElementChild !== row) page.insertBefore(row, page.firstElementChild);
+    if(row.firstElementChild !== top) row.insertBefore(top, row.firstChild);
     if(card.parentNode !== top) top.appendChild(card);
+    var big = page.querySelector('.boards.lb-big');
+    if(big && big.parentNode !== row) row.appendChild(big);
   }
   setInterval(tick, 400); tick();
 })();

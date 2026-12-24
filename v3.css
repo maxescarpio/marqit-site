@@ -994,20 +994,20 @@ html body #daily-questions-container.mq-lk-src{display:block !important}
 .predict-card .mq-made small{display:block;font:700 12px/1.2 'Barlow',sans-serif;letter-spacing:1.6px;text-transform:uppercase;color:#58C494}
 .predict-card .mq-made b{display:block;font:800 28px/1.05 'Big Shoulders Display',sans-serif;text-transform:uppercase;color:#fff}
 
-/* v3lb (Dec 24): wide screens show the calendar beside the rankings, never alone in empty space. */
-@media(min-width:900px){
-html body #page-leaderboard:not([style*="none"]):has(#mq-caltop #record-card){display:grid !important;grid-template-columns:380px minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:20px;align-items:start;max-width:1120px;margin:0 auto;padding:14px 16px 24px;box-sizing:border-box}
-html body #page-leaderboard:has(#mq-caltop #record-card) > #mq-caltop{grid-column:1;grid-row:1;width:100%}
-html body #page-leaderboard:has(#mq-caltop #record-card) > section:has(#lb-rank-wrap){grid-column:2;grid-row:1 / span 2;margin:0 !important;padding:0 !important}
-html body #page-leaderboard:has(#mq-caltop #record-card) > section:has(#recap-card){grid-column:1;grid-row:2;margin:14px 0 0 !important;padding:0 !important}
-html body #page-leaderboard:has(#mq-caltop #record-card) > section .wrap{padding-left:0 !important;padding-right:0 !important;width:100% !important;max-width:none !important;margin:0 !important}
-html body #page-leaderboard > section:has(#recap-card) .wrap{display:flex !important;flex-direction:column !important;gap:14px}
-html body #page-leaderboard > section:has(#recap-card) .lb-col{width:100% !important}
-html body #page-leaderboard .lb-col summary{text-align:center}
-html body #page-leaderboard .lb-col #recap-card summary{flex-wrap:wrap !important;height:auto !important}
-html body #page-leaderboard .lb-col #recap-card summary .lb-acc-l{display:block !important;flex:1 1 60% !important;min-width:180px}
-html body #page-leaderboard .lb-col #recap-card summary .lb-acc-l > *{display:block}
-html body #page-leaderboard .lb-col #recap-card summary #recap-stats{display:flex;justify-content:center;flex:1 0 100% !important;order:5;margin:8px 0 0 !important}
+/* v3lb2 (Dec 24, owner): only the calendar and the rankings sit side by side; everything else, groups last, goes underneath. */
+html body #page-leaderboard:not([style*="none"]){display:flex !important;flex-direction:column}
+html body #page-leaderboard > #mq-lbtop{order:-10 !important;display:flex;flex-direction:column;gap:14px;width:min(1120px,100% - 24px);margin:12px auto;box-sizing:border-box}
+html body #mq-lbtop > #mq-caltop{width:100%;margin:0}
+html body #mq-lbtop > .boards.lb-big{min-width:0;width:100%;margin:0 !important;grid-column:auto !important;grid-row:auto !important}
+html body #page-leaderboard > section:has(#recap-card){order:-5 !important}
+html body #page-leaderboard > section:has(#recap-card) > .wrap{display:flex !important;flex-direction:column !important;gap:14px}
+html body #page-leaderboard > section:has(#recap-card) > .wrap > .lb-col{width:100% !important;margin:0 !important}
+html body #page-leaderboard > section:has(#lb-rank-wrap) > .wrap{display:flex !important;flex-direction:column !important;align-items:stretch !important;gap:12px}
+html body #page-leaderboard > section{width:100%;max-width:1120px;margin-left:auto !important;margin-right:auto !important}
+@media(min-width:700px){
+html body #page-leaderboard > #mq-lbtop{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);column-gap:16px;align-items:start}
+html body #mq-lbtop > #mq-caltop{position:sticky;top:calc(var(--mq-strip-h,0px) + 64px);grid-column:1 !important;grid-row:1 !important}
+html body #mq-lbtop > .boards.lb-big{grid-column:2 !important;grid-row:1 !important}
 }
 html body #page-leaderboard #lb-scope-tabs{flex-wrap:wrap !important;overflow:visible !important}
 html body .mycall-q{white-space:normal !important;overflow:visible !important;text-overflow:clip !important;line-height:1.3}
