@@ -936,11 +936,8 @@ html body .sc-game:has(> .sc-body[aria-expanded="true"]){width:min(440px,100%) !
 html body .sc-game > .sc-det,html body .sc-game .sc-det{font-size:12px}
 html body .sc-game .sc-tab{font-size:12px !important;padding:8px 2px !important}
 html body .sc-game .sc-det td,html body .sc-game .sc-det th{padding-top:5px !important;padding-bottom:5px !important}
-html body .sc-game .sc-det{max-height:260px;overflow-y:auto}
 html body .sc-game .sc-play{font-size:11px !important}
 /* A box holding only the opened game shrinks around it, so no empty sides. */
-html body .sc-card:is(.sc-card,#_a#_b):has(.sc-body[aria-expanded="true"]){width:min(442px,100%) !important;margin-left:auto !important;margin-right:auto !important}
-html body .sc-card:is(.sc-card,#_a#_b):has(.sc-body[aria-expanded="true"]) .sc-game{margin:0 auto !important;border:0}
 
 /* Signed in, the rankings section carries order:-1; the calendar must still come first. */
 html body #page-leaderboard > #mq-caltop{order:-10 !important;align-self:center}
@@ -957,8 +954,6 @@ html body #mq-caltop{width:min(380px,100% - 32px)}
 html body #daily-questions-container:not(:has(.mq-chips)){min-height:520px;align-content:start}
 
 /* With an opened game the whole box is one narrow column: no empty sides inside it. */
-html body .sc-card:is(.sc-card,#_a#_b):has(.sc-body[aria-expanded="true"]){grid-template-columns:minmax(0,1fr) !important}
-html body .sc-card:has(.sc-body[aria-expanded="true"]) > *{grid-column:1/-1}
 
 /* Today's calls bar: same spot and shape the results bar had. */
 html body #mq-sharecalls.mq-sh:not(.mq-float){max-width:none !important;width:100% !important;margin:0 0 8px !important;border-radius:12px;justify-content:center;gap:24px}
@@ -998,3 +993,28 @@ html body #daily-questions-container.mq-lk-src{display:block !important}
 .predict-card .mq-made img{flex:none;width:58px;height:58px;border-radius:50%;background:#000;border:2px solid #58C494}
 .predict-card .mq-made small{display:block;font:700 12px/1.2 'Barlow',sans-serif;letter-spacing:1.6px;text-transform:uppercase;color:#58C494}
 .predict-card .mq-made b{display:block;font:800 28px/1.05 'Big Shoulders Display',sans-serif;text-transform:uppercase;color:#fff}
+
+/* v3lb (Dec 24): wide screens show the calendar beside the rankings, never alone in empty space. */
+@media(min-width:900px){
+html body #page-leaderboard:not([style*="none"]):has(#mq-caltop #record-card){display:grid !important;grid-template-columns:380px minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:20px;align-items:start;max-width:1120px;margin:0 auto;padding:14px 16px 24px;box-sizing:border-box}
+html body #page-leaderboard:has(#mq-caltop #record-card) > #mq-caltop{grid-column:1;grid-row:1;width:100%}
+html body #page-leaderboard:has(#mq-caltop #record-card) > section:has(#lb-rank-wrap){grid-column:2;grid-row:1 / span 2;margin:0 !important;padding:0 !important}
+html body #page-leaderboard:has(#mq-caltop #record-card) > section:has(#recap-card){grid-column:1;grid-row:2;margin:14px 0 0 !important;padding:0 !important}
+html body #page-leaderboard:has(#mq-caltop #record-card) > section .wrap{padding-left:0 !important;padding-right:0 !important;width:100% !important;max-width:none !important;margin:0 !important}
+html body #page-leaderboard > section:has(#recap-card) .wrap{display:flex !important;flex-direction:column !important;gap:14px}
+html body #page-leaderboard > section:has(#recap-card) .lb-col{width:100% !important}
+html body #page-leaderboard .lb-col summary{text-align:center}
+html body #page-leaderboard .lb-col #recap-card summary{flex-wrap:wrap !important;height:auto !important}
+html body #page-leaderboard .lb-col #recap-card summary .lb-acc-l{display:block !important;flex:1 1 60% !important;min-width:180px}
+html body #page-leaderboard .lb-col #recap-card summary .lb-acc-l > *{display:block}
+html body #page-leaderboard .lb-col #recap-card summary #recap-stats{display:flex;justify-content:center;flex:1 0 100% !important;order:5;margin:8px 0 0 !important}
+}
+html body #page-leaderboard #lb-scope-tabs{flex-wrap:wrap !important;overflow:visible !important}
+html body .mycall-q{white-space:normal !important;overflow:visible !important;text-overflow:clip !important;line-height:1.3}
+
+/* v3sc (Dec 24): an opened game sits in the score box, full width, every stat showing. Page starts higher; no empty half row. */
+html:root body #mq-sc .sc-det,html body .sc-game .sc-det{max-height:none !important;overflow:visible !important}
+html body #mq-sc .sc-det td,html body #mq-sc .sc-det th{overflow:visible !important;text-overflow:clip !important}
+html:root body #mq-sc .sc-card > .sc-game:last-child:nth-child(even){grid-column:1/-1}
+html:root body:has(#page-schedule:not([style*="none"])) > nav{padding-bottom:4px !important}
+html:root body #mq-sc #sc-days .sc-day{padding:4px 0 !important}

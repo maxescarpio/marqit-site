@@ -564,9 +564,24 @@
     (st.mode === 'stand' ? get(BV2 + lgp + '/standings') : fetchDay(st.lg, st.day)).then(function(j){
       if(my !== st.lg + '|' + st.day + '|' + st.mode) return;
       st.data = j; paint(true);
+      if(st.want){
+        var w = st.want; st.want = null;
+        var hit = (j.events || []).filter(function(e){ var names = (comp(e).competitors || []).map(function(c){ return c.team && c.team.abbreviation; }); return w.teams.every(function(a){ return names.indexOf(a) > -1; }); })[0];
+        if(!hit){ w.miss(); return; }
+        st.open = hit.id; st.tab = tabFor(hit.id); paint(true);
+        var el = root.querySelector('[data-open="' + hit.id + '"]'); if(el) el.scrollIntoView({ block: 'center' });
+      }
       if(st.open){ var ev = (j.events || []).filter(function(e){ return e.id === st.open; })[0]; if(ev) loadSummary(ev).then(function(){ paint(true); }); }
     }).catch(function(){ st.data = { events: [], children: [] }; paint(true); });
   }
+
+  /* before a game starts there is no line score, so open on the leaders */
+  function tabFor(id){ var e = ((st.data && st.data.events) || []).filter(function(x){ return x.id === id; })[0]; return e && e.status.type.state === 'pre' ? 'leaders' : 'sum'; }
+  /* the top strip opens its game right here in the list */
+  window.mqScoresOpen = function(teams, miss){
+    if(!build()) return miss();
+    st.mode = 'scores'; st.lg = -1; st.day = 0; st.open = null; st.sum = {}; st.want = { teams: teams, miss: miss }; load();
+  };
 
   function refresh(){
     if(st.mode !== 'scores' || !st.data || document.hidden) return;
@@ -601,7 +616,7 @@
     if(t.dataset.open){
       var id = t.dataset.open;
       if(st.open === id){ st.open = null; paint(true); return; }
-      st.open = id; st.tab = 'sum'; paint(true);
+      st.open = id; st.tab = tabFor(id); paint(true);
       var ev = ((st.data && st.data.events) || []).filter(function(x){ return x.id === id; })[0];
       if(ev && !st.sum[id]) loadSummary(ev).then(function(){ paint(true); });
     }
