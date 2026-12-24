@@ -1163,6 +1163,7 @@
 (function(){
   if(window.__mqRoyal) return; window.__mqRoyal = true;
   var holder = '', me = '', meId = null;
+  try{ holder = localStorage.getItem('mq_king') || ''; }catch(e){}
   function draw(){
     document.documentElement.classList.toggle('mq-royal', !!holder && !!me && holder.toLowerCase() === me.toLowerCase());
     var box = document.getElementById('daily-questions-container'); if(!box) return;
@@ -1179,7 +1180,7 @@
   }
   function refresh(){
     var sb = window.mqSb; if(!sb || !sb.rpc){ setTimeout(refresh, 800); return; }
-    sb.rpc('get_crown_holder').then(function(r){ if(r && !r.error){ holder = String(r.data || '').trim(); draw(); } }, function(){});
+    sb.rpc('get_crown_holder').then(function(r){ if(r && !r.error){ holder = String(r.data || '').trim(); try{ localStorage.setItem('mq_king', holder); }catch(e){} draw(); } }, function(){});
     sb.auth.getSession().then(function(r){
       var id = r && r.data && r.data.session ? r.data.session.user.id : null;
       if(!id){ me = ''; meId = null; draw(); return; }

@@ -1018,3 +1018,8 @@ html body #mq-sc .sc-det td,html body #mq-sc .sc-det th{overflow:visible !import
 html:root body #mq-sc .sc-card > .sc-game:last-child:nth-child(even){grid-column:1/-1}
 html:root body:has(#page-schedule:not([style*="none"])) > nav{padding-bottom:4px !important}
 html:root body #mq-sc #sc-days .sc-day{padding:4px 0 !important}
+
+/* v3st (Dec 24): nothing on the page shakes, slides sideways or pops over it on its own. */
+html body .predict-card.nudge-pick{animation:none !important}
+html body .lb-row,html body [class*="lb-"] li{animation-name:none !important}
+html body #mq-nudge-banner,html body #play-buddy-nudge,html body .buddy-nudge{display:none !important}

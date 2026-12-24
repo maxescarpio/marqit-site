@@ -139,3 +139,17 @@ setInterval(function(){
   var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/v3.css?k=' + k; document.head.appendChild(l);
   var s = document.createElement('script'); s.src = '/v3.js?k=' + k; document.body.appendChild(s);
 })();
+
+/* Dec 24: the Play page appears once, already in order, instead of boxes popping in one by one. Never hidden longer than 2.5s. */
+(function(){
+  if(window.__mqSettle || document.querySelector('#daily-questions-container .predict-card')) return; window.__mqSettle = true;
+  var de = document.documentElement, t0 = Date.now();
+  var s = document.createElement('style');
+  s.textContent = 'html.mq-settle body :is(#mq-players,#daily-questions-container,#mq-sharecalls,#mq-getapp,#mq-invite-card,#mq-points,#play-friends,.play-extras){visibility:hidden !important}';
+  document.head.appendChild(s); de.classList.add('mq-settle');
+  var iv = setInterval(function(){
+    var age = Date.now() - t0;
+    var ready = age > 900 && document.querySelector('#daily-questions-container .predict-card') && document.getElementById('mq-players') && document.getElementById('mq-king');
+    if(ready || age > 2500){ clearInterval(iv); de.classList.remove('mq-settle'); }
+  }, 100);
+})();
