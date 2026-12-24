@@ -1023,3 +1023,8 @@ html:root body #mq-sc #sc-days .sc-day{padding:4px 0 !important}
 html body .predict-card.nudge-pick{animation:none !important}
 html body .lb-row,html body [class*="lb-"] li{animation-name:none !important}
 html body #mq-nudge-banner,html body #play-buddy-nudge,html body .buddy-nudge{display:none !important}
+/* v3sc2 (Dec 24): the opened game fills the score box; the ranking tabs stay on one line. */
+html:root body #mq-sc .sc-card > .sc-game:has([aria-expanded="true"]){grid-column:1/-1 !important;width:100% !important;max-width:none !important;margin:0 !important;justify-self:stretch !important}
+html body #mq-sc .sc-card > .sc-game:has([aria-expanded="true"]) > *{max-width:none !important;width:100% !important;box-sizing:border-box}
+html body #page-leaderboard #lb-scope-tabs{column-gap:14px !important}
+html body #page-leaderboard #lb-scope-tabs > button{flex:0 1 auto !important;min-width:0 !important;padding-left:4px !important;padding-right:4px !important;margin:0 !important}

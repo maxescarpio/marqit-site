@@ -569,7 +569,7 @@
         var hit = (j.events || []).filter(function(e){ var names = (comp(e).competitors || []).map(function(c){ return c.team && c.team.abbreviation; }); return w.teams.every(function(a){ return names.indexOf(a) > -1; }); })[0];
         if(!hit){ w.miss(); return; }
         st.open = hit.id; st.tab = tabFor(hit.id); paint(true);
-        var el = root.querySelector('[data-open="' + hit.id + '"]'); if(el) el.scrollIntoView({ block: 'center' });
+        var el = root.querySelector('[data-open="' + hit.id + '"]'); if(el) el.scrollIntoView({ block: 'nearest' });
       }
       if(st.open){ var ev = (j.events || []).filter(function(e){ return e.id === st.open; })[0]; if(ev) loadSummary(ev).then(function(){ paint(true); }); }
     }).catch(function(){ st.data = { events: [], children: [] }; paint(true); });
