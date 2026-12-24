@@ -1042,7 +1042,7 @@
       banner.parentNode.insertBefore(top, banner);
     }
     top.firstChild.textContent = 'Calls locked';
-    var sub = (src.textContent || '').replace('Calls locked', '').trim();
+    var sub = (src.textContent || '').replace('Calls locked', '').replace(/Invite a friend[\s\S]*$/, '').trim();
     if(top.lastChild.textContent !== sub) top.lastChild.textContent = sub;
   }
   setInterval(tick, 1000); setTimeout(tick, 600);
