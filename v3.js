@@ -1017,14 +1017,18 @@
     while((t = w.nextNode())){
       if(t.nodeValue.trim() !== 'Calls locked') continue;
       var n = t.parentNode; if(n.closest('#mq-lk-top')) continue;
-      while(n.parentNode && n.parentNode !== document.body && squash(n.parentNode).indexOf('Callslocked') === 0 && squash(n.parentNode).length < 70) n = n.parentNode;
+      while(n.parentNode && n.parentNode !== document.body && n.parentNode.id !== 'daily-questions-container' && squash(n.parentNode).indexOf('Callslocked') === 0 && squash(n.parentNode).length < 70) n = n.parentNode;
       return n;
     }
     return null;
   }
   function tick(){
     var top = document.getElementById('mq-lk-top'), banner = document.getElementById('goal-banner');
-    if(!src || !src.isConnected || squash(src).indexOf('Callslocked') !== 0) src = find();
+    /* never hold on to anything bigger than the little locked box: it gets hidden */
+    if(!src || !src.isConnected || squash(src).indexOf('Callslocked') !== 0 || squash(src).length >= 70 || src.id === 'daily-questions-container'){
+      if(src) src.classList.remove('mq-lk-src');
+      src = find();
+    }
     var show = false;
     if(src && banner && src.parentNode && src.parentNode.offsetParent !== null){
       src.classList.remove('mq-lk-src');

@@ -985,3 +985,6 @@ html.mq-has-result #daily-questions-container{--rr:0px}
 .tier-chip-row > .mq-lv-chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;width:100%}
 .tier-chip-row > .mq-lv-chips > .tier-chip{min-width:0;padding:10px 4px;font-size:12px}
 html body #profile-tier-progress-wrap > .mq-lv:last-child,html body #profile-modal-backdrop #profile-tier-progress-wrap > .mq-lv:last-child{height:auto !important;background:none !important;border-radius:0 !important}
+
+/* safety: the question area itself is never hidden by the locked box */
+html body #daily-questions-container.mq-lk-src{display:block !important}
