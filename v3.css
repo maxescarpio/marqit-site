@@ -1031,3 +1031,10 @@ html body #page-leaderboard #lb-scope-tabs > button{flex:0 1 auto !important;min
 
 /* v3sc3 (Dec 24): no chopped-off stat lines in game pop-ups. */
 html body .evp .kp-t em{white-space:normal !important;overflow:visible !important;text-overflow:clip !important}
+
+/* v3us (Dec 24, owner): the player pop-up stays a small card and fits on one screen. */
+html:root body #mq-us .mq-us-c{width:100% !important;max-width:400px !important;margin:0 auto !important;padding:16px 16px 14px !important}
+html:root body #mq-us .mq-us-r{padding:7px 0;font-size:14px}
+html:root body #mq-us .mq-us-av{width:56px !important;height:56px !important;font-size:26px !important}
+html:root body #mq-us .mq-us-h{margin-bottom:10px}
+html:root body #mq-us .mq-us-b{padding:10px}
