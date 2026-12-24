@@ -55,7 +55,7 @@
     return p;
   }
 
-  function has(ev, name){ return ev.competitions[0].competitors.some(function(c){ return c.team.displayName === name; }); }
+  function has(ev, name){ return ev.competitions[0].competitors.some(function(c){ return c.team.displayName === name || c.team.name === name || c.team.shortDisplayName === name; }); }
 
   // Looks through the question's leagues in order and returns the first game that fits.
   function find(p, i){
