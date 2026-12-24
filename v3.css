@@ -1028,3 +1028,6 @@ html:root body #mq-sc .sc-card > .sc-game:has([aria-expanded="true"]){grid-colum
 html body #mq-sc .sc-card > .sc-game:has([aria-expanded="true"]) > *{max-width:none !important;width:100% !important;box-sizing:border-box}
 html body #page-leaderboard #lb-scope-tabs{column-gap:14px !important}
 html body #page-leaderboard #lb-scope-tabs > button{flex:0 1 auto !important;min-width:0 !important;padding-left:4px !important;padding-right:4px !important;margin:0 !important}
+
+/* v3sc3 (Dec 24): no chopped-off stat lines in game pop-ups. */
+html body .evp .kp-t em{white-space:normal !important;overflow:visible !important;text-overflow:clip !important}

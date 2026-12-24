@@ -1248,7 +1248,7 @@
     var cell = e.target.closest && e.target.closest('#sched-today .sstrip-cell.is-click[data-cat="sports"]'); if(!cell) return;
     var teams = (cell.innerText.match(/^[ \t]*[A-Z][A-Z&]{1,4}[ \t]*$/gm) || []).map(function(s){ return s.trim(); }).filter(function(s){ return !/^(PM|AM|TV|ABC|ESPN|FOX|NBC|CBS|TNT|MAX|NFL|NBA|NHL|MLB|MLS|EPL)$/.test(s); });
     if(teams.length !== 2) return;
-    var tab = [].filter.call(document.querySelectorAll('nav a, nav button'), function(b){ return b.textContent.trim() === 'Scores'; })[0]; if(!tab) return;
+    var tab = [].filter.call(document.querySelectorAll('.pagenav-tab, nav a, nav button'), function(b){ return b.textContent.trim() === 'Scores'; })[0]; if(!tab) return;
     e.preventDefault(); e.stopImmediatePropagation();
     tab.click();
     setTimeout(function(){ window.mqScoresOpen(teams, function(){ pass = true; cell.click(); pass = false; }); }, 60);
