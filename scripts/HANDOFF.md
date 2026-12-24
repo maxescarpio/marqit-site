@@ -350,4 +350,5 @@ Dec 22 late: Scores verified live (dates, day heading, next-games button, NBA ca
 ## DEC 24: partner day (Dec 25)
 - Header + "Created by" banner (v3.js/v3.css) show when slate_hosts has a row with logo_url for that day. Preview: /?hostday=YYYY-MM-DD. Dec 25 row, 3 questions and photos are set; prize rule unchanged.
 - Not yet seen on the iPhone app. Live tracker does not cover team sacks.
-- Dec 26 partner header is set the same way (logo question-photos/partner-2026-12-26.png). Questions stay unless the partner sends their own.
+- Dec 26 partner header and the partner's 3 questions are set (photos *-2026-12-26.png).
+- Dec 28 partner header is set (question-photos/partner-2026-12-28.png). Partner has not picked questions yet; current 3 stay until they do.
