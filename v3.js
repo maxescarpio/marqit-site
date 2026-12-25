@@ -1321,3 +1321,72 @@
   }
   setInterval(tick, 500); tick();
 })();
+
+/* Christmas Day 2026 only: snow, a sleigh, a hat on the logo and one Santa hello. Ends by itself Dec 26, 9 AM ET.
+ * Everything floats above the page, ignores taps (except the card's close button) and moves no layout. */
+(function(){
+  if(window.__mqXmas) return; window.__mqXmas = true;
+  var END = Date.parse('2026-12-26T14:00:00Z');
+  var preview = /[?&]xmas=1(&|$)/.test(location.search);
+  if(!preview && (Date.now() >= END || Date.now() < Date.parse('2026-12-25T05:00:00Z'))) return;
+  var root = document.createElement('div'); root.id = 'mq-xmas';
+  var css = document.createElement('style'); css.id = 'mq-xmas-css';
+  css.textContent =
+    '#mq-xmas canvas{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9000}' +
+    '#mq-sleigh{position:fixed;left:0;top:14vh;width:230px;pointer-events:none;z-index:9001;transform:translateX(-260px);animation:mqfly 24s linear 2s infinite}' +
+    '@keyframes mqfly{0%{transform:translate(-260px,20px)}20%{transform:translate(40vw,-12px)}40%{transform:translate(105vw,6px)}100%{transform:translate(105vw,6px)}}' +
+    '#mq-santa{position:fixed;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 96px);z-index:9002;display:flex;align-items:flex-end;gap:8px;animation:mqup .6s ease-out both}' +
+    '@keyframes mqup{from{transform:translateY(160%);opacity:0}to{transform:none;opacity:1}}' +
+    '#mq-santa .say{background:#fff;color:#1D2026;border-radius:14px;padding:10px 34px 10px 14px;font:700 15px/1.3 Barlow,sans-serif;position:relative;margin-bottom:30px;box-shadow:0 8px 24px rgba(0,0,0,.45)}' +
+    '#mq-santa .say b{display:block;font:800 22px/1.1 "Big Shoulders Display",sans-serif;text-transform:uppercase;color:#B5332F}' +
+    '#mq-santa button{position:absolute;top:2px;right:4px;border:0;background:none;color:#6b7280;font-size:20px;line-height:1;padding:6px;cursor:pointer}' +
+    '#mq-santa svg{width:96px;flex:none}' +
+    'nav .logo,nav #nav-home-link{overflow:visible}nav #nav-home-link{position:relative}#mq-hat{position:absolute;left:-9px;top:-11px;width:27px;pointer-events:none;transform:rotate(-18deg)}' +
+    '@media (max-width:899px){#mq-sleigh{width:160px}}' +
+    '@media (prefers-reduced-motion:reduce){#mq-xmas canvas,#mq-sleigh{display:none}#mq-santa{animation:none}}';
+  var HAT = '<path d="M4 26C8 10 18 3 27 6c5 2 8 7 9 13l-6-2 2 9z" fill="#C63D38"/><rect x="1" y="23" width="34" height="8" rx="4" fill="#fff"/><circle cx="36" cy="20" r="4.5" fill="#fff"/>';
+  var SANTA = '<svg viewBox="0 0 100 110" aria-hidden="true"><path d="M14 110c2-26 17-36 36-36s34 10 36 36z" fill="#C63D38"/><rect x="45" y="80" width="10" height="30" fill="#fff"/>' +
+    '<circle cx="50" cy="50" r="23" fill="#F2C6A5"/><path d="M25 54c0 28 14 38 25 38s25-10 25-38c-6 9-13 8-25 3-12 5-19 6-25-3z" fill="#fff"/>' +
+    '<circle cx="41" cy="46" r="2.8" fill="#1D2026"/><circle cx="59" cy="46" r="2.8" fill="#1D2026"/><circle cx="50" cy="54" r="5" fill="#E58F7B"/>' +
+    '<path d="M50 59c-6-3-15 0-16 5 7 3 13 1 16-2 3 3 9 5 16 2-1-5-10-8-16-5z" fill="#fff"/>' +
+    '<path d="M27 37C31 14 49 5 64 11c9 4 15 14 17 26l-10-6 3 8z" fill="#C63D38"/><rect x="23" y="31" width="54" height="11" rx="5.5" fill="#fff"/><circle cx="82" cy="38" r="7" fill="#fff"/></svg>';
+  function deer(x, lead){
+    return '<g transform="translate(' + x + ' 0)" fill="#A9744F"><ellipse cx="18" cy="34" rx="14" ry="7"/><circle cx="32" cy="23" r="6"/><path d="M26 33l4-12 6 3-4 12z"/>' +
+      '<path d="M8 38l-7 10M15 40l-2 11M24 40l5 10M29 37l10 7" stroke="#A9744F" stroke-width="2.6" fill="none" stroke-linecap="round"/>' +
+      '<path d="M31 18l-4-10m1 4l-5-2M34 18l3-11m-1 5l5-3" stroke="#D9B98C" stroke-width="2" fill="none" stroke-linecap="round"/>' + (lead ? '<circle cx="38" cy="25" r="2.6" fill="#FF4B45"/>' : '') + '</g>';
+  }
+  var SLEIGH = '<svg id="mq-sleigh" viewBox="0 0 230 60" aria-hidden="true"><path d="M58 33Q120 24 196 30" stroke="#D9B98C" stroke-width="1.4" fill="none"/>' +
+    '<path d="M6 22c6 0 8 6 14 8h22c6-1 8-6 8-12h10c1 16-6 26-20 26H24C12 44 6 34 6 22z" fill="#C63D38"/>' +
+    '<path d="M10 52h46c8 0 11-6 8-10M20 44v8M42 44v8" stroke="#F2B705" stroke-width="3" fill="none" stroke-linecap="round"/>' +
+    '<circle cx="13" cy="20" r="9" fill="#3E7D5A"/><circle cx="35" cy="17" r="7" fill="#F2C6A5"/><path d="M28 14c1-9 10-12 16-4l5 6-8-2z" fill="#C63D38"/><path d="M29 19c1 9 11 9 13 0-4 3-9 3-13 0z" fill="#fff"/><path d="M27 29c2-7 14-7 17 0z" fill="#C63D38"/>' +
+    deer(98, false) + deer(140, false) + deer(182, true) + '</svg>';
+  function start(){
+    document.head.appendChild(css); document.body.appendChild(root);
+    var cv = document.createElement('canvas'); root.appendChild(cv);
+    var g = cv.getContext('2d'), flakes = [], W = 0, H = 0, last = 0;
+    function size(){ W = cv.width = innerWidth; H = cv.height = innerHeight; var n = W < 700 ? 45 : 90; flakes = [];
+      for(var i = 0; i < n; i++) flakes.push({ x: Math.random() * W, y: Math.random() * H, r: 1 + Math.random() * 2.2, v: 18 + Math.random() * 34, p: Math.random() * 6 }); }
+    function draw(t){
+      if(!root.isConnected) return;
+      var dt = Math.min((t - last) / 1000 || 0, .05); last = t;
+      g.clearRect(0, 0, W, H); g.fillStyle = 'rgba(255,255,255,.7)';
+      flakes.forEach(function(f){ f.y += f.v * dt; f.p += dt; f.x += Math.sin(f.p) * 12 * dt; if(f.y > H + 4){ f.y = -4; f.x = Math.random() * W; } g.beginPath(); g.arc(f.x, f.y, f.r, 0, 6.3); g.fill(); });
+      requestAnimationFrame(draw);
+    }
+    size(); addEventListener('resize', size); requestAnimationFrame(draw);
+    root.insertAdjacentHTML('beforeend', SLEIGH);
+    var home = document.getElementById('nav-home-link');
+    if(home) home.insertAdjacentHTML('beforeend', '<svg id="mq-hat" viewBox="0 0 42 32" aria-hidden="true">' + HAT + '</svg>');
+    var seen = false; try{ seen = localStorage.getItem('mq_santa_2026') === '1'; }catch(e){}
+    if(!seen || preview) setTimeout(function(){
+      var s = document.createElement('div'); s.id = 'mq-santa';
+      s.innerHTML = '<div class="say"><button type="button" aria-label="Close">\u00d7</button><b>Merry Christmas!</b>Make your three calls today.</div>' + SANTA;
+      root.appendChild(s);
+      try{ localStorage.setItem('mq_santa_2026', '1'); }catch(e){}
+      var bye = function(){ s.remove(); };
+      s.querySelector('button').onclick = bye; setTimeout(bye, 9000);
+    }, 2500);
+    var stop = setInterval(function(){ if(!preview && Date.now() >= END){ clearInterval(stop); root.remove(); css.remove(); var h = document.getElementById('mq-hat'); if(h) h.remove(); } }, 30000);
+  }
+  start();
+})();
