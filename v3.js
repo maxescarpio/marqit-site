@@ -1286,3 +1286,29 @@
     setTimeout(function(){ window.mqScoresOpen(teams, function(){ pass = true; cell.click(); pass = false; }); }, 60);
   }, true);
 })();
+
+/* Dec 25 (owner): no "Calls locked" / "New calls" boxes. While waiting for 9 AM, one green countdown sits next to the profile. */
+(function(){
+  if(window.__mqNextClock) return; window.__mqNextClock = true;
+  function left(){
+    try{
+      var p = {}; new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hourCycle: 'h23', hour: '2-digit', minute: '2-digit', second: '2-digit' }).formatToParts(new Date()).forEach(function(x){ p[x.type] = +x.value; });
+      var s = (9 * 3600 - (p.hour * 3600 + p.minute * 60 + p.second) + 86400) % 86400;
+      return [s / 3600, s % 3600 / 60, s % 60].map(function(v){ return ('0' + Math.floor(v)).slice(-2); }).join(':');
+    }catch(e){ return ''; }
+  }
+  function tick(){
+    var el = document.getElementById('mq-nextclock'), top = document.getElementById('top-clock');
+    var waiting = document.getElementById('mq-pre-drop') || document.getElementById('mq-lk-top');
+    var side = top && top.parentNode;
+    if(!waiting || !side || top.offsetParent !== null){ if(el) el.remove(); return; }
+    if(!el){
+      el = document.createElement('div'); el.id = 'mq-nextclock';
+      var k = document.createElement('span'); k.textContent = 'New calls in';
+      el.appendChild(k); el.appendChild(document.createElement('b'));
+      side.insertBefore(el, top);
+    }
+    el.lastChild.textContent = left();
+  }
+  setInterval(tick, 500); tick();
+})();

@@ -1042,3 +1042,13 @@ html:root body #mq-us .mq-us-b{padding:10px}
 /* Partner day: drop the reserved blank space so the header and questions sit together. */
 html body .wrap:has(> #mq-partner) > #daily-questions-container{margin-top:0 !important}
 html body .wrap:has(> #mq-partner) > #mq-sharecalls:not(.mq-float),html body .wrap:has(> #mq-partner) > #mq-grid{margin-top:12px !important}
+
+/* Dec 25 (owner): the two waiting boxes are replaced by the green countdown in the top bar. */
+html body #mq-pre-drop,html body #mq-lk-top{display:none !important}
+#mq-nextclock{display:flex;flex-direction:column;line-height:1.2;margin-right:12px}
+#mq-nextclock span{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#7d828d}
+#mq-nextclock b{font-size:16px;font-weight:700;color:#58C494;font-variant-numeric:tabular-nums}
+@media (max-width:899px){html body nav #mq-nextclock{grid-column:1;grid-row:1;justify-self:start;margin:0}}
+/* No reserved blank space above the questions or the share bar. */
+html body .wrap:not(:has(> #mq-players)) > #daily-questions-container{margin-top:0 !important}
+html body .wrap:not(:has(> #mq-players)) > #mq-sharecalls:not(.mq-float),html body .wrap:not(:has(> #mq-players)) > #mq-grid{margin-top:12px !important}
