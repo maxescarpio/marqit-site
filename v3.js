@@ -1428,7 +1428,7 @@
     var home = document.getElementById('nav-home-link');
     var logo = home && home.querySelector('img');
     if(logo){
-      logo.insertAdjacentHTML('afterend', '<svg id="mq-hat" viewBox="0 0 50 38" aria-hidden="true">' + HAT + '</svg>' + TREE);
+      logo.insertAdjacentHTML('afterend', '<svg id="mq-hat" viewBox="0 0 50 38" aria-hidden="true">' + HAT + '</svg>');
       /* sit on the M wherever this screen size puts the logo */
       var sit = function(){ var h = document.getElementById('mq-hat'); if(h){ h.style.left = (logo.offsetLeft - 11) + 'px'; h.style.top = (logo.offsetTop - 14) + 'px'; }
         var t = document.getElementById('mq-tree'); if(t){ t.style.left = (logo.offsetLeft + logo.offsetWidth + 3) + 'px'; t.style.top = (logo.offsetTop + logo.offsetHeight - t.getBoundingClientRect().height) + 'px'; } };
