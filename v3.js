@@ -1348,7 +1348,7 @@
     '#mq-santa button{position:absolute;top:2px;right:4px;border:0;background:none;color:#6b7280;font-size:20px;line-height:1;padding:6px;cursor:pointer}' +
     '#mq-santa svg{width:96px;flex:none}' +
     'nav #nav-home-link{overflow:visible}#mq-hat{position:absolute;width:33px;pointer-events:none;transform:rotate(-20deg)}' +
-    '@media (max-width:899px){#mq-sleigh{width:270px}#mq-tree{width:19px}#mq-hat{width:29px}}' +
+    '@media (max-width:899px){#mq-sleigh{width:270px}#mq-tree{width:19px}#mq-hat{width:29px}#mq-lights{width:154vw;transform:scale(.65);transform-origin:0 0}}' +
     '@media (prefers-reduced-motion:reduce){#mq-xmas canvas,#mq-sleigh,.mq-pop{display:none}#mq-lights .lb,#mq-tree .tw{animation:none}#mq-santa{animation:none}}';
   var HAT = '<path d="M7 29C9 15 17 5 28 4c9-1 14 7 17 19l-6-1c-2-5-4-8-7-9l5 16z" fill="#D0342F"/><path d="M28 4c9-1 14 7 17 19l-6-1c-2-7-6-12-13-14z" fill="#A82622"/>' +
     '<g fill="#fff"><circle cx="9" cy="31" r="5"/><circle cx="16" cy="30" r="5.4"/><circle cx="24" cy="29.5" r="5.6"/><circle cx="32" cy="30" r="5.4"/><circle cx="38" cy="31" r="4.6"/><circle cx="43" cy="25" r="6"/></g><circle cx="45" cy="23" r="2.5" fill="#E8EEF5"/>';
