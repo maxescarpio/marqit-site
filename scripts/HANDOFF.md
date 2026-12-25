@@ -348,6 +348,7 @@ Dec 22 late: Scores verified live (dates, day heading, next-games button, NBA ca
 - Owner: nothing should take over the screen, even after a tap. Opened game is a small box (440px). Share button is small and white. Calendar is first on Leaderboard (#mq-caltop, 460px). Signed-in view not verified.
 
 ## DEC 24: partner day (Dec 25)
+- Dec 25 1 AM: owner wants NO "Calls locked"/"New calls" boxes and no blank space; while waiting for 9 AM only a green countdown next to the profile (#mq-nextclock in v3.js).
 - Dec 25 1 AM: partner header now follows the date of the questions on screen (shows when that slate goes live at 9 AM), "Created by" banner on all 3 cards, blank space removed (v3.js, v3.css).
 - Header + "Created by" banner (v3.js/v3.css) show when slate_hosts has a row with logo_url for that day. Preview: /?hostday=YYYY-MM-DD. Dec 25 row, 3 questions and photos are set; prize rule unchanged.
 - Not yet seen on the iPhone app. Live tracker does not cover team sacks.
