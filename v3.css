@@ -1052,3 +1052,4 @@ html body #mq-pre-drop,html body #mq-lk-top{display:none !important}
 /* No reserved blank space above the questions or the share bar. */
 html body .wrap:not(:has(> #mq-players)) > #daily-questions-container{margin-top:0 !important}
 html body .wrap:not(:has(> #mq-players)) > #mq-sharecalls:not(.mq-float),html body .wrap:not(:has(> #mq-players)) > #mq-grid{margin-top:12px !important}
+html body nav:has(#mq-nextclock) #top-clock{display:none !important}

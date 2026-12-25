@@ -1301,7 +1301,8 @@
     var el = document.getElementById('mq-nextclock'), top = document.getElementById('top-clock');
     var waiting = document.getElementById('mq-pre-drop') || document.getElementById('mq-lk-top');
     var side = top && top.parentNode;
-    if(!waiting || !side || top.offsetParent !== null){ if(el) el.remove(); return; }
+    var shown = !!top && top.offsetParent !== null && getComputedStyle(top).visibility !== 'hidden'; /* phones keep it in place but invisible */
+    if(!waiting || !side || shown){ if(el) el.remove(); return; }
     if(!el){
       el = document.createElement('div'); el.id = 'mq-nextclock';
       var k = document.createElement('span'); k.textContent = 'New calls in';
