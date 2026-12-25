@@ -1341,7 +1341,7 @@
     '#mq-santa .say b{display:block;font:800 22px/1.1 "Big Shoulders Display",sans-serif;text-transform:uppercase;color:#B5332F}' +
     '#mq-santa button{position:absolute;top:2px;right:4px;border:0;background:none;color:#6b7280;font-size:20px;line-height:1;padding:6px;cursor:pointer}' +
     '#mq-santa svg{width:96px;flex:none}' +
-    'nav .logo,nav #nav-home-link{overflow:visible}nav #nav-home-link{position:relative}#mq-hat{position:absolute;left:-9px;top:-11px;width:27px;pointer-events:none;transform:rotate(-18deg)}' +
+    'nav #nav-home-link{overflow:visible}#mq-hat{position:absolute;width:27px;pointer-events:none;transform:rotate(-18deg)}' +
     '@media (max-width:899px){#mq-sleigh{width:160px}}' +
     '@media (prefers-reduced-motion:reduce){#mq-xmas canvas,#mq-sleigh{display:none}#mq-santa{animation:none}}';
   var HAT = '<path d="M4 26C8 10 18 3 27 6c5 2 8 7 9 13l-6-2 2 9z" fill="#C63D38"/><rect x="1" y="23" width="34" height="8" rx="4" fill="#fff"/><circle cx="36" cy="20" r="4.5" fill="#fff"/>';
@@ -1376,7 +1376,13 @@
     size(); addEventListener('resize', size); requestAnimationFrame(draw);
     root.insertAdjacentHTML('beforeend', SLEIGH);
     var home = document.getElementById('nav-home-link');
-    if(home) home.insertAdjacentHTML('beforeend', '<svg id="mq-hat" viewBox="0 0 42 32" aria-hidden="true">' + HAT + '</svg>');
+    var logo = home && home.querySelector('img');
+    if(logo){
+      logo.insertAdjacentHTML('afterend', '<svg id="mq-hat" viewBox="0 0 42 32" aria-hidden="true">' + HAT + '</svg>');
+      /* sit on the M wherever this screen size puts the logo */
+      var sit = function(){ var h = document.getElementById('mq-hat'); if(h){ h.style.left = (logo.offsetLeft - 9) + 'px'; h.style.top = (logo.offsetTop - 11) + 'px'; } };
+      sit(); addEventListener('resize', sit); addEventListener('load', sit); setTimeout(sit, 1500); setTimeout(sit, 4000);
+    }
     var seen = false; try{ seen = localStorage.getItem('mq_santa_2026') === '1'; }catch(e){}
     if(!seen || preview) setTimeout(function(){
       var s = document.createElement('div'); s.id = 'mq-santa';
