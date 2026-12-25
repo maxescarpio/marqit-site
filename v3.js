@@ -613,9 +613,15 @@
     if(key === seen) return;
     seen = key; host = null; clear();
     if(!key) return;
+    try{ var was = JSON.parse(localStorage.getItem('mq_partner') || 'null'); if(was && was.key === key){ host = was.host; return; } }catch(e){}
     function none(){ if(seen === key) host = null; }
     function forDay(d){
-      sb.from('slate_hosts').select('host_name,host_handle,host_url,logo_url').eq('question_date', d).maybeSingle().then(function(r){ if(seen === key) host = r && r.data ? r.data : null; }, none);
+      sb.from('slate_hosts').select('host_name,host_handle,host_url,logo_url').eq('question_date', d).maybeSingle().then(function(r){
+        if(seen !== key) return;
+        host = r && r.data ? r.data : null;
+        if(host && !pv){ try{ localStorage.setItem('mq_partner', JSON.stringify({ key: key, host: host })); }catch(e){} }
+        tick();
+      }, none);
     }
     if(pv){ forDay(pv); return; }
     sb.from('daily_questions').select('question_date').eq('id', key).maybeSingle().then(function(r){ if(seen === key && r && r.data) forDay(r.data.question_date); }, none);
@@ -668,7 +674,9 @@
     }
     if(el.nextSibling !== box || el.parentNode !== box.parentNode) box.parentNode.insertBefore(el, box);
   }
-  setInterval(tick, 1500); tick();
+  /* Put the header back the moment the cards are drawn or redrawn, before the screen paints, so nothing jumps. */
+  if(window.MutationObserver) new MutationObserver(function(){ tick(); }).observe(box, { childList: true, subtree: true });
+  setInterval(tick, 300); tick();
 })();
 
 /* v3ad (Dec 23): ONE share design and ONE share action for results, today's calls, challenges and invites.

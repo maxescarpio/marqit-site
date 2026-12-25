@@ -1051,6 +1051,7 @@ html body #mq-pre-drop,html body #mq-lk-top{display:none !important}
 @media (max-width:899px){html body nav #mq-nextclock{grid-column:1;grid-row:1;justify-self:start;margin:0}}
 @media (max-width:899px){html body #mq-nextclock span{font-size:11px}html body #mq-nextclock b{font-size:20px}}
 /* No reserved blank space above the questions or the share bar. */
-html body .wrap:not(:has(> #mq-players)) > #daily-questions-container{margin-top:0 !important}
+/* Only while waiting or after picks: otherwise that space holds the prize box's place while it loads. */
+html body .wrap:is(:has(> #mq-pre-drop),:has(> #mq-lk-top),:has(> #mq-sharecalls)):not(:has(> #mq-players)) > #daily-questions-container{margin-top:0 !important}
 html body .wrap:not(:has(> #mq-players)) > #mq-sharecalls:not(.mq-float),html body .wrap:not(:has(> #mq-players)) > #mq-grid{margin-top:12px !important}
 html body nav:has(#mq-nextclock) #top-clock{display:none !important}
