@@ -591,7 +591,7 @@
 (function(){
   if(window.__mqSlateHost) return; window.__mqSlateHost = true;
   var box = document.getElementById('daily-questions-container'); if(!box) return;
-  var el = null, host = undefined, asked = false;
+  var el = null, host = undefined, seen = '';
   /* v3ae: ?demo=creator shows a sample "Marqit x Creator" header, only for people who open that link. No data is read or written. */
   var demo = /[?&]demo=creator(&|$)/.test(location.search);
   function demoCard(){
@@ -599,18 +599,29 @@
     d.innerHTML = '<div class="mq-co-mark"><img src="/marqit-logo-white.svg?v=3" alt="Marqit"><i>\u00d7</i><span class="mq-co-logo">YOUR<br>LOGO</span><b>Creator</b></div><span class="mq-co-sub">All 3 of today\u2019s questions, created by Creator</span>';
     return d;
   }
-  function today(){
-    try{ var p = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); return p; }catch(e){ return null; }
+  /* The header follows the questions on screen, not the clock: a partner's logo appears only when that day's calls are up (9 AM ET). */
+  function clear(){
+    if(el){ el.remove(); el = null; }
+    [].forEach.call(box.querySelectorAll('.mq-made'), function(m){ m.remove(); });
   }
   function ask(){
-    var sb = window.mqSb; if(asked || !sb) return; asked = true;
+    var sb = window.mqSb; if(!sb) return;
     /* ?hostday=YYYY-MM-DD previews that day's partner header. */
     var pv = (location.search.match(/[?&]hostday=(\d{4}-\d\d-\d\d)(&|$)/) || [])[1];
-    var d = pv || today(); if(!d){ host = null; return; }
-    sb.from('slate_hosts').select('host_name,host_handle,host_url,logo_url').eq('question_date', d).maybeSingle().then(function(r){ host = r && r.data ? r.data : null; }, function(){ host = null; });
+    var c = box.querySelector('.predict-card[data-question-id]');
+    var key = pv || (c ? c.getAttribute('data-question-id') : '');
+    if(key === seen) return;
+    seen = key; host = null; clear();
+    if(!key) return;
+    function none(){ if(seen === key) host = null; }
+    function forDay(d){
+      sb.from('slate_hosts').select('host_name,host_handle,host_url,logo_url').eq('question_date', d).maybeSingle().then(function(r){ if(seen === key) host = r && r.data ? r.data : null; }, none);
+    }
+    if(pv){ forDay(pv); return; }
+    sb.from('daily_questions').select('question_date').eq('id', key).maybeSingle().then(function(r){ if(seen === key && r && r.data) forDay(r.data.question_date); }, none);
   }
   function safeUrl(u){ return /^https:\/\//i.test(u || '') ? u : null; }
-  /* Partner day: "Marqit x logo" above the questions, "Created by" banner on top of the first one. */
+  /* Partner day: "Marqit x logo" above the questions, "Created by" banner on top of every one. */
   function img(src, alt){ var i = document.createElement('img'); i.src = src; i.alt = alt; return i; }
   function partner(){
     if(!el){
@@ -619,13 +630,16 @@
       el.appendChild(img('/marqit-logo-white.svg?v=3', 'Marqit')); el.appendChild(x); el.appendChild(img(host.logo_url, host.host_name));
     }
     if(el.nextSibling !== box || el.parentNode !== box.parentNode) box.parentNode.insertBefore(el, box);
-    var c = box.querySelector('.predict-card'); if(!c || c.querySelector('.mq-made')) return;
+    [].forEach.call(box.querySelectorAll('.predict-card'), banner);
+  }
+  function banner(c){
+    if(c.querySelector('.mq-made')) return;
     var m = document.createElement('div'); m.className = 'mq-made';
     var t = document.createElement('span'), k = document.createElement('small'), n = document.createElement('b');
     k.textContent = 'Created by'; n.textContent = host.host_name; t.appendChild(k); t.appendChild(n);
     m.appendChild(img(host.logo_url, '')); m.appendChild(t);
     var cs = getComputedStyle(c);
-    m.style.margin = '-' + cs.paddingTop + ' -' + cs.paddingRight + ' 14px -' + cs.paddingLeft;
+    m.style.margin = '-' + cs.paddingTop + ' -' + cs.paddingRight + ' 12px -' + cs.paddingLeft;
     m.style.borderRadius = cs.borderTopLeftRadius + ' ' + cs.borderTopRightRadius + ' 0 0';
     c.insertBefore(m, c.firstChild);
   }

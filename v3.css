@@ -989,10 +989,10 @@ html body #daily-questions-container.mq-lk-src{display:block !important}
 #mq-partner img:first-child{height:34px;width:auto}
 #mq-partner img:last-child{width:76px;height:76px;border-radius:50%;background:#000;border:1px solid #3a3e47}
 #mq-partner i{font:800 26px/1 'Big Shoulders Display',sans-serif;font-style:normal;color:#58C494}
-.predict-card .mq-made{display:flex;align-items:center;gap:14px;align-self:stretch;grid-column:1/-1;padding:14px 18px;background:#23262D;border-bottom:1px solid #353944;text-align:left}
-.predict-card .mq-made img{flex:none;width:58px;height:58px;border-radius:50%;background:#000;border:2px solid #58C494}
-.predict-card .mq-made small{display:block;font:700 12px/1.2 'Barlow',sans-serif;letter-spacing:1.6px;text-transform:uppercase;color:#58C494}
-.predict-card .mq-made b{display:block;font:800 28px/1.05 'Big Shoulders Display',sans-serif;text-transform:uppercase;color:#fff}
+.predict-card .mq-made{display:flex;align-items:center;gap:10px;align-self:stretch;grid-column:1/-1;padding:10px 16px;background:#23262D;border-bottom:1px solid #353944;text-align:left}
+.predict-card .mq-made img{flex:none;width:42px;height:42px;border-radius:50%;background:#000;border:2px solid #58C494}
+.predict-card .mq-made small{display:block;font:700 11px/1.2 'Barlow',sans-serif;letter-spacing:1.6px;text-transform:uppercase;color:#58C494}
+.predict-card .mq-made b{display:block;font:800 22px/1.05 'Big Shoulders Display',sans-serif;text-transform:uppercase;color:#fff}
 
 /* v3lb2 (Dec 24, owner): only the calendar and the rankings sit side by side; everything else, groups last, goes underneath. */
 html body #page-leaderboard:not([style*="none"]){display:flex !important;flex-direction:column}
@@ -1038,3 +1038,7 @@ html:root body #mq-us .mq-us-r{padding:7px 0;font-size:14px}
 html:root body #mq-us .mq-us-av{width:56px !important;height:56px !important;font-size:26px !important}
 html:root body #mq-us .mq-us-h{margin-bottom:10px}
 html:root body #mq-us .mq-us-b{padding:10px}
+
+/* Partner day: drop the reserved blank space so the header and questions sit together. */
+html body .wrap:has(> #mq-partner) > #daily-questions-container{margin-top:0 !important}
+html body .wrap:has(> #mq-partner) > #mq-sharecalls:not(.mq-float),html body .wrap:has(> #mq-partner) > #mq-grid{margin-top:12px !important}
