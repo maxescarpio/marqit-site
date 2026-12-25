@@ -1410,8 +1410,8 @@
     size(); addEventListener('resize', size); requestAnimationFrame(draw);
     root.insertAdjacentHTML('beforeend', SLEIGH + LIGHTS);
     /* the light string hangs just under the scores strip, wherever that is */
-    var hang = function(){ var l = document.getElementById('mq-lights'), st = document.getElementById('sched-today'); if(l) l.style.top = Math.max(0, st ? Math.round(st.getBoundingClientRect().bottom) : 0) + 'px'; };
-    hang(); addEventListener('scroll', hang, { passive: true }); addEventListener('resize', hang); setTimeout(hang, 1500); setTimeout(hang, 4000);
+    var hang = function(){ var l = document.getElementById('mq-lights'), st = document.getElementById('sched-today'); if(!l) return; l.style.visibility = st && st.offsetHeight ? '' : 'hidden'; /* never draw over the scores strip while it loads */ if(st) l.style.top = Math.max(0, Math.round(st.getBoundingClientRect().bottom)) + 'px'; };
+    hang(); addEventListener('scroll', hang, { passive: true }); addEventListener('resize', hang); var hi = setInterval(function(){ if(root.isConnected) hang(); else clearInterval(hi); }, 250);
     /* a little burst of snow on every Yes or No */
     document.addEventListener('click', function(e){
       if(!root.isConnected || !e.target.closest || !e.target.closest('#daily-questions-container .opt')) return;
