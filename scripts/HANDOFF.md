@@ -355,3 +355,5 @@ Dec 22 late: Scores verified live (dates, day heading, next-games button, NBA ca
 - Not yet seen on the iPhone app. Live tracker does not cover team sacks.
 - Dec 26 partner header and the partner's 3 questions are set (photos *-2026-12-26.png).
 - Dec 28 partner header is set (question-photos/partner-2026-12-28.png). Partner has not picked questions yet; current 3 stay until they do.
+
+- Dec 27 partner day: DC Dynasty (Cowboys page). Header set; their questions in: Lamb over 7.5 rec, Dak 2+ pass TD, Javonte Williams TD. Dec 28 Celts Country still needs questions.
