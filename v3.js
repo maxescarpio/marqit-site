@@ -329,7 +329,7 @@
   }
   document.addEventListener('click', function(e){
     var r = e.target.closest && e.target.closest('#page-leaderboard .brow, .bs-row[data-uid], .pv-u');
-    if(!r || e.target.closest('button, a, input')) return;
+    if(!r || r.classList.contains('mq-guest') || e.target.closest('button, a, input')) return;
     if(r.classList.contains('pv-u')){
       var vav = r.querySelector('.vtr-av');
       var nmc = r.cloneNode(true), ic = nmc.querySelector('.vtr-av'); if(ic) ic.remove();
@@ -1446,4 +1446,30 @@
     var stop = setInterval(function(){ if(!preview && Date.now() >= END){ clearInterval(stop); root.remove(); css.remove(); ['mq-hat', 'mq-tree'].forEach(function(id){ var h = document.getElementById(id); if(h) h.remove(); }); } }, 30000);
   }
   start();
+})();
+
+/* v3gv (Dec 26, owner): guests appear in the voted list. They count in "voted", never toward the prize. */
+(function(){
+  if(window.__mqGuestVoters) return; window.__mqGuestVoters = true;
+  var t = null;
+  function add(card){
+    var id = card.getAttribute('data-question-id'), first = card.querySelector('.pv-u:not(.mq-guest)'), count = card.querySelector('.foot-count');
+    var s = window.mqSb; if(!s || !id || !first || !count) return;
+    var list = first.parentNode, total = parseInt(count.textContent.replace(/[^\d]/g, ''), 10) || 0;
+    if(list.getAttribute('data-mq-guests') === String(total) || list.getAttribute('data-mq-busy')) return;
+    list.setAttribute('data-mq-busy', '1');
+    s.from('predictions').select('question_id', { count: 'exact', head: true }).eq('question_id', id).then(function(r){
+      list.removeAttribute('data-mq-busy');
+      if(!r || r.error || r.count == null) return;
+      list.setAttribute('data-mq-guests', String(total));
+      [].forEach.call(list.querySelectorAll('.mq-guest'), function(g){ g.remove(); });
+      for(var i = 0; i < total - r.count; i++){
+        var el = document.createElement('span'); el.className = 'pv-u mq-guest';
+        el.innerHTML = '<i class="vtr-av" style="background:#3a3e47">G</i>Guest';
+        list.appendChild(el);
+      }
+    }, function(){ list.removeAttribute('data-mq-busy'); });
+  }
+  function run(){ [].forEach.call(document.querySelectorAll('#daily-questions-container .predict-card'), add); }
+  new MutationObserver(function(){ clearTimeout(t); t = setTimeout(run, 200); }).observe(document.body, { childList: true, subtree: true });
 })();
