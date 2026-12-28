@@ -1,5 +1,8 @@
 # Marqit handoff (newest section first)
 
+## New Year theme (built Dec 28)
+- newyear.js: on by itself Dec 31 (countdown, fireworks) and Jan 1 (pop-up, confetti, tap fireworks, "My 2026" share card), off Jan 2, by the player's own clock. Previews: ?ny=eve, ?ny=midnight, ?ny=day. iPhone app not seen on a device.
+
 ## DEC 23 evening: live tracker
 - live.js v=20261223a: tracks questions ending "on <day>" or "in the X Bowl" (they did not before), blocks, steals, three-pointers, team win/spread, Sunday night total points, college football. Tested with mocks only; live-game check scheduled 8:20 PM ET Dec 23. Hockey goal/point questions are not tracked.
 - Owner's direction: better live scoring to bring people back during games. Idea offered, not yet built: "My picks live" section, rank moving live, tense-moment alerts.
