@@ -1056,14 +1056,15 @@ html body .wrap:is(:has(> #mq-pre-drop),:has(> #mq-lk-top),:has(> #mq-sharecalls
 html body .wrap:not(:has(> #mq-players)) > #mq-sharecalls:not(.mq-float),html body .wrap:not(:has(> #mq-players)) > #mq-grid{margin-top:12px !important}
 html body nav:has(#mq-nextclock) #top-clock{display:none !important}
 
-/* v3sp (Dec 29): share pop-up after the three calls */
-#mq-sharepop{overflow:hidden auto}
-html body #mq-sharepop .mq-pp-c{position:relative;width:100%;max-width:320px;box-sizing:border-box;padding:24px 18px 14px;background:#17191D;color:#fff;border:1px solid #2f333c;border-top:4px solid #33B877;border-radius:20px;text-align:center}
-#mq-sharepop .sp-x{position:absolute;top:8px;right:10px;width:34px;height:34px;padding:0;border:0;background:none;color:#9aa0ab;font:400 26px/1 'Barlow',sans-serif;cursor:pointer}
-#mq-sharepop .sp-logo{display:block;height:34px;width:auto;margin:0 auto 16px}
-#mq-sharepop .sp-sq{display:flex;justify-content:center;gap:10px;margin:0 0 20px}
-#mq-sharepop .sp-sq i{width:64px;height:64px;border-radius:14px;background:#33A267}
+/* v3sp (Dec 29): share sheet after the three calls: plain, like the phone's own menu */
+html body #mq-sharepop{flex-direction:column;align-items:center;justify-content:flex-start;padding:0;overflow:hidden auto}
+html body #mq-sharepop.mq-pp .mq-pp-c{flex:none;margin:auto 0 0 !important;width:100% !important;max-width:420px !important;max-height:100% !important;overflow:auto;box-sizing:border-box;padding:0 0 calc(6px + env(safe-area-inset-bottom));background:#fff;color:#111;border:0;border-radius:14px 14px 0 0}
+#mq-sharepop .sp-top{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid #e6e6e6}
+#mq-sharepop .sp-logo{display:block;height:24px;width:auto}
+#mq-sharepop .sp-sq{display:flex;gap:4px}
+#mq-sharepop .sp-sq i{width:26px;height:26px;border-radius:3px;background:#33A267}
 #mq-sharepop .sp-sq i.n{background:#D0503F}
-#mq-sharepop .sp-b{height:44px;border:0;background:none;font:600 15px/1 'Barlow',sans-serif;color:#aab0bb;cursor:pointer}
-#mq-sharepop .sp-send{display:block;width:100%;height:58px;border-radius:29px;background:#33A267;color:#fff;font:800 22px/1 'Barlow',sans-serif}
-#mq-sharepop .sp-row{display:flex;justify-content:center;gap:28px;margin-top:6px}
+#mq-sharepop .sp-b,#mq-sharepop .sp-x{display:block;width:100%;height:48px;padding:0 20px;border:0;border-bottom:1px solid #eee;border-radius:0;background:none;text-align:left;font:500 17px/1 'Barlow',sans-serif;color:#111;cursor:pointer}
+#mq-sharepop .sp-b:active{background:#f0f0f0}
+#mq-sharepop .sp-x{border-bottom:0;text-align:center;color:#777;font-size:15px}
+@media (min-width:700px){html body #mq-sharepop.mq-pp .mq-pp-c{margin:auto !important;max-width:340px !important;border-radius:14px}}

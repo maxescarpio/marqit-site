@@ -850,7 +850,7 @@
         (p === null ? '' : '\n' + p + '% with the crowd'), b);
     };
   }
-  /* v3sp (Dec 29, owner): right after the 3 calls go in, a pop-up with the Marqit logo, the boxes and one Send button. */
+  /* v3sp (Dec 29, owner): right after the 3 calls go in, a pop-up with the Marqit logo, the boxes and a plain list of apps. */
   function squares(list){ return list.map(function(x){ return x.side === 'YES' ? '\uD83D\uDFE9' : '\uD83D\uDFE5'; }).join(''); }
   function text(list){ var p = crowd(list); return 'Marqit \u00b7 ' + day() + '\n\n' + squares(list) + (p === null ? '' : '\n' + p + '% with the crowd'); }
   /* the picture for Instagram and Facebook, drawn ahead of the tap so the phone lets it be shared */
@@ -879,9 +879,11 @@
     var blob = null, msg = text(list), p = crowd(list);
     picture(list, function(b){ blob = b; });
     var o = document.createElement('div'); o.id = 'mq-sharepop'; o.className = 'mq-pp'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', 'Share my calls');
-    o.innerHTML = '<div class="mq-pp-c"><button type="button" class="sp-x" aria-label="Close">\u00d7</button><img class="sp-logo" src="/marqit-logo-white.svg?v=3" alt="Marqit"><div class="sp-sq">' +
-      list.map(function(x){ return '<i class="' + (x.side === 'YES' ? 'y' : 'n') + '" role="img" aria-label="' + x.side + '"></i>'; }).join('') + '</div>' +
-      '<button type="button" class="sp-b sp-send">Send</button><div class="sp-row"><button type="button" class="sp-b sp-tw">X</button><button type="button" class="sp-b sp-ig">Instagram</button></div></div>';
+    var apps = [['ms','Messages'],['tw','X'],['ig','Instagram'],['sc','Snapchat'],['wa','WhatsApp'],['fb','Facebook'],['mo','More']];
+    o.innerHTML = '<div class="mq-pp-c"><div class="sp-top"><img class="sp-logo" src="/marqit-logo-black.svg?v=3" alt="Marqit"><div class="sp-sq">' +
+      list.map(function(x){ return '<i class="' + (x.side === 'YES' ? 'y' : 'n') + '" role="img" aria-label="' + x.side + '"></i>'; }).join('') + '</div></div>' +
+      apps.map(function(a){ return '<button type="button" class="sp-b sp-' + a[0] + '">' + a[1] + '</button>'; }).join('') +
+      '<button type="button" class="sp-x">Not now</button></div>';
     function close(){ o.remove(); document.removeEventListener('keydown', esc); }
     function esc(e){ if(e.key === 'Escape') close(); }
     document.addEventListener('keydown', esc);
@@ -907,10 +909,14 @@
       if(!b) return;
       track();
       /* one tap and done: the pop-up closes itself */
-      if(b.classList.contains('sp-send')) window.mqShare(msg, b);
-      else if(b.classList.contains('sp-tw')) open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(msg));
-      else if(!phoneShare()){ if(document.documentElement.classList.contains('mq-in-app')) window.mqShare(msg, b); else { save(); b.textContent = 'Saved'; } }
-      setTimeout(close, 1200);
+      var app = document.documentElement.classList.contains('mq-in-app'), q = encodeURIComponent(msg);
+      if(b.classList.contains('sp-tw')) open('https://twitter.com/intent/tweet?text=' + q);
+      else if(b.classList.contains('sp-wa')) open('https://wa.me/?text=' + q);
+      else if(b.classList.contains('sp-ms')){ if(app) window.mqShare(msg, b); else window.location.href = 'sms:?&body=' + q; }
+      else if(b.classList.contains('sp-ig') || b.classList.contains('sp-sc')){ if(!phoneShare()){ if(app) window.mqShare(msg, b); else { save(); b.textContent = 'Picture saved'; } } }
+      else if(b.classList.contains('sp-fb')){ if(!phoneShare()){ try{ navigator.clipboard.writeText(msg).then(function(){}, function(){}); }catch(x){} open('https://www.facebook.com/'); b.textContent = 'Copied. Paste it in your post'; } }
+      else window.mqShare(msg, b);
+      setTimeout(close, 1500);
     });
     document.body.appendChild(o);
   }
