@@ -360,3 +360,6 @@ Dec 22 late: Scores verified live (dates, day heading, next-games button, NBA ca
 - Dec 28 partner header is set (question-photos/partner-2026-12-28.png). Partner has not picked questions yet; current 3 stay until they do.
 
 - Dec 27 partner day: Cowboy Feed (replaced DC Dynasty). Header set; questions: Lamb over 85.5 rec yds, Dak 2+ pass TD, Javonte Williams TD. Dec 28 Celts Country questions loaded: Tatum 4+ threes, Queta 10+ reb, White 16+ pts (photos live).
+
+## Dec 29: share pop-up
+- v3.js v3sp: after the 3 calls are sent, a pop-up shows the red/green boxes, Post on X (first), Instagram, Facebook. Phones share a 1080px picture for IG/FB; computers save it (IG) or copy + open Facebook. native.js exposes mqFileShare (v 20261229a). The old floating bar is gone; the slim bar stays. Guest sign-up pop-up now waits until this one closes. Not checked: a real signed-in submit, real iPhone app.

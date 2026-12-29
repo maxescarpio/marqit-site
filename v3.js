@@ -850,31 +850,94 @@
       var p = crowd(now);
       window.mqShare('Marqit \u00b7 ' + day() + '\n\n' + now.map(function(x){ return x.side === 'YES' ? '\uD83D\uDFE9' : '\uD83D\uDFE5'; }).join('') +
         (p === null ? '' : '\n' + p + '% with the crowd') + '\n' + url(), b);
-      setTimeout(function(){ s.classList.remove('mq-float'); }, 2500);
     };
-    var x = document.createElement('button'); x.type = 'button'; x.className = 'sh-x'; x.setAttribute('aria-label', 'Close'); x.textContent = '\u00d7';
-    x.onclick = function(){ s.classList.remove('mq-float'); }; s.appendChild(x);
   }
-  var picking = false; /* true once the player taps an answer on this visit, so returning players aren't interrupted */
-  document.addEventListener('click', function(e){ if(e.target.closest && e.target.closest('#daily-questions-container .opt, .pick-dock')) picking = true; }, true);
-  function float(){
-    var dock = document.querySelector('.pick-dock'), r = dock && dock.offsetHeight ? dock.getBoundingClientRect() : null;
-    var up = r && r.top > window.innerHeight / 2 && r.top < window.innerHeight ? window.innerHeight - r.top + 8 : 88;
-    el.style.setProperty('--fl', up + 'px');
-    el.classList.add('mq-float');
+  /* v3sp (Dec 29, owner): right after the 3 calls go in, a pop-up with the boxes and X first, then Instagram and Facebook. */
+  function squares(list){ return list.map(function(x){ return x.side === 'YES' ? '\uD83D\uDFE9' : '\uD83D\uDFE5'; }).join(''); }
+  function text(list){ var p = crowd(list); return 'Marqit \u00b7 ' + day() + '\n\n' + squares(list) + (p === null ? '' : '\n' + p + '% with the crowd') + '\n' + url(); }
+  /* the picture for Instagram and Facebook, drawn ahead of the tap so the phone lets it be shared */
+  function picture(list, done){
+    try{
+      var cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1080;
+      var g = cv.getContext('2d');
+      var paint = function(logo){
+        g.fillStyle = '#17191D'; g.fillRect(0, 0, 1080, 1080); g.textAlign = 'center';
+        if(logo){ var w = 520, h = w * logo.height / logo.width; g.drawImage(logo, (1080 - w) / 2, 230 - h / 2, w, h); }
+        else { g.fillStyle = '#fff'; g.font = "800 130px 'Big Shoulders Display',sans-serif"; g.fillText('MARQIT', 540, 270); }
+        g.fillStyle = '#9aa0ab'; g.font = "600 46px 'Barlow',sans-serif"; g.fillText(day(), 540, 380);
+        list.forEach(function(x, i){
+          var X = 150 + i * 270, Y = 450, r = 36, S = 240;
+          g.fillStyle = x.side === 'YES' ? '#3E9B5F' : '#C0453B';
+          g.beginPath(); g.moveTo(X + r, Y); g.arcTo(X + S, Y, X + S, Y + S, r); g.arcTo(X + S, Y + S, X, Y + S, r); g.arcTo(X, Y + S, X, Y, r); g.arcTo(X, Y, X + S, Y, r); g.fill();
+        });
+        var p = crowd(list);
+        if(p !== null){ g.fillStyle = '#fff'; g.font = "800 70px 'Big Shoulders Display',sans-serif"; g.fillText(p + '% WITH THE CROWD', 540, 830); }
+        g.fillStyle = '#58C494'; g.font = "700 48px 'Barlow',sans-serif"; g.fillText(url(), 540, 960);
+        cv.toBlob(function(bl){ if(bl) done(bl); }, 'image/png');
+      };
+      var im = new Image(); im.onload = function(){ paint(im); }; im.onerror = function(){ paint(null); }; im.src = '/marqit-logo-white.png';
+    }catch(e){}
   }
+  function pop(list){
+    if(document.getElementById('mq-sharepop')) return;
+    var blob = null, msg = text(list), p = crowd(list);
+    picture(list, function(b){ blob = b; });
+    var o = document.createElement('div'); o.id = 'mq-sharepop'; o.className = 'mq-pp'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', 'Share my calls');
+    o.innerHTML = '<div class="mq-pp-c"><button type="button" class="sp-x" aria-label="Close">\u00d7</button><div class="mq-pp-t">Your calls are in</div><div class="sp-sq">' +
+      list.map(function(x){ return '<i class="' + (x.side === 'YES' ? 'y' : 'n') + '" role="img" aria-label="' + x.side + '"></i>'; }).join('') + '</div>' +
+      (p === null ? '' : '<div class="sp-pc">' + p + '% with the crowd</div>') +
+      '<button type="button" class="sp-b sp-tw">Post on X</button><div class="sp-row"><button type="button" class="sp-b sp-ig">Instagram</button><button type="button" class="sp-b sp-fb">Facebook</button></div><div class="sp-note" aria-live="polite"></div></div>';
+    var note = function(t){ o.querySelector('.sp-note').textContent = t; };
+    function close(){ o.remove(); document.removeEventListener('keydown', esc); }
+    function esc(e){ if(e.key === 'Escape') close(); }
+    document.addEventListener('keydown', esc);
+    function copy(){ try{ navigator.clipboard.writeText(msg).then(function(){}, function(){}); }catch(e){} }
+    function open(u){ window.open(u, '_blank', 'noopener'); }
+    /* phones: the phone's own share menu with the picture, where Instagram and Facebook are listed */
+    function phoneShare(){
+      if(!blob || !window.File || !(window.matchMedia && matchMedia('(pointer:coarse)').matches)) return false;
+      var f; try{ f = new File([blob], 'marqit-calls.png', { type: 'image/png' }); }catch(e){ return false; }
+      var sys = window.mqFileShare || (navigator.share && navigator.canShare && navigator.canShare({ files: [f] }) ? function(d){ return navigator.share(d); } : null);
+      if(!sys) return false;
+      sys({ files: [f] }).catch(function(){});
+      return true;
+    }
+    function save(){
+      if(!blob) return;
+      var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'marqit-calls.png'; document.body.appendChild(a); a.click(); a.remove();
+    }
+    function track(){ try{ if(window.mqTrack) window.mqTrack('share_calls'); }catch(e){} }
+    o.addEventListener('click', function(e){
+      var t = e.target;
+      if(t === o || t.closest('.sp-x')){ close(); return; }
+      if(t.closest('.sp-tw')){ track(); open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(msg)); }
+      else if(t.closest('.sp-ig')){ track(); if(!phoneShare()){ if(document.documentElement.classList.contains('mq-in-app') && navigator.share) navigator.share({ text: msg }).catch(function(){}); else { save(); note('Picture saved'); } } }
+      else if(t.closest('.sp-fb')){ track(); if(!phoneShare()){ copy(); open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent('https://playmarqit.com')); note('Copied. Paste it in your post.'); } }
+    });
+    document.body.appendChild(o);
+  }
+  /* opens once, when this visit's calls are sent (the guest auto-send presses the same button) */
+  var waiting = false;
+  document.addEventListener('click', function(e){
+    if(waiting || !(e.target.closest && e.target.closest('#guest-submit-btn, #submit-all-btn'))) return;
+    var n = 0; waiting = true; window.__mqSharePop = true;
+    var t = setInterval(function(){
+      var list = calls(), sent = list.length >= 3 && !document.querySelector('#guest-submit-btn.is-ready, #submit-all-btn.is-ready');
+      n++;
+      if(sent && n >= 3 && (crowd(list) !== null || n >= 12)){ clearInterval(t); waiting = false; pop(list); window.__mqSharePop = false; }
+      else if(n >= 20){ clearInterval(t); waiting = false; window.__mqSharePop = false; }
+    }, 400);
+  }, true);
   /* hold the bar's place on reload so the questions do not jump */
   try{ if(localStorage.getItem('mq_calls') === day()) box.style.setProperty('--rr', '56px', 'important'); setTimeout(function(){ box.style.removeProperty('--rr'); }, 6000); }catch(e){}
   function tick(){
     var list = calls(), want = list.length >= 3;
     if(want){
-      var fresh = !el;
-      if(fresh){ el = build(); }
+      if(!el) el = build();
       fill(el, list);
       if(el.parentNode !== box.parentNode) box.parentNode.insertBefore(el, box);
       box.style.removeProperty('--rr');
       try{ localStorage.setItem('mq_calls', day()); }catch(e){}
-      if(fresh && picking) float();
     } else if(el){ el.remove(); el = null; }
   }
   (function start(){
@@ -1151,7 +1214,7 @@
     });
   }
   setInterval(function(){
-    if(done || !picked || !document.getElementById('guest-signup-btn') || document.querySelector('#mq-pp')) return;
+    if(done || !picked || !document.getElementById('guest-signup-btn') || document.querySelector('#mq-pp, #mq-sharepop') || window.__mqSharePop) return;
     done = true; setTimeout(show, 700);
   }, 500);
 })();

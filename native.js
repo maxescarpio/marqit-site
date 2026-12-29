@@ -305,6 +305,12 @@
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(addCreditsButton, 600); });
   else setTimeout(addCreditsButton, 600);
 
+  // Keep the system's own picture sharing (iPhone) for the share pop-up; the plugin below only sends text.
+  try{
+    var sysShare = navigator.share, sysCan = navigator.canShare;
+    if(sysShare && sysCan && window.File && sysCan.call(navigator, { files: [new File([''], 'a.png', { type: 'image/png' })] })) window.mqFileShare = function(d){ return sysShare.call(navigator, d); };
+  }catch(e){}
+
   // Native share sheet (the Android WebView has no navigator.share).
   if(P.Share){
     navigator.canShare = function(d){ return !!d && !d.files; }; // text/link only
