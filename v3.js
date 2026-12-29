@@ -759,9 +759,8 @@
     if(!data) return;
     try{ if(window.mqTrack) window.mqTrack('share_score'); }catch(e){}
     if(data.who !== 'guest'){ try{ window.mqSb.from('card_shares').insert({ user_id: data.who, card_type: 'daily_results' }).then(function(){}, function(){}); }catch(x){} }
-    var u = 'playmarqit.com';
     window.mqShare('Marqit \u00b7 ' + dayLabel(data.date) + ' \u00b7 ' + right(data) + '/' + data.ok.length + '\n\n' +
-      data.ok.map(function(k){ return k ? '\uD83D\uDFE9' : '\uD83D\uDFE5'; }).join('') + '\n' + u, btn);
+      data.ok.map(function(k){ return k ? '\uD83D\uDFE9' : '\uD83D\uDFE5'; }).join(''), btn);
   }
 
   function fill(el){
@@ -830,8 +829,7 @@
   function day(){
     try{ return new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'America/New_York' }); }catch(e){ return ''; }
   }
-  /* owner, Dec 23: the plain address only, no tracking tail */
-  function url(){ return 'playmarqit.com'; }
+  /* owner, Dec 29: like Wordle, no address at all, so no link picture appears under the post */
   function build(){
     var s = document.createElement('section');
     s.id = 'mq-sharecalls';
@@ -849,22 +847,20 @@
       try{ if(window.mqTrack) window.mqTrack('share_calls'); }catch(e){}
       var p = crowd(now);
       window.mqShare('Marqit \u00b7 ' + day() + '\n\n' + now.map(function(x){ return x.side === 'YES' ? '\uD83D\uDFE9' : '\uD83D\uDFE5'; }).join('') +
-        (p === null ? '' : '\n' + p + '% with the crowd') + '\n' + url(), b);
+        (p === null ? '' : '\n' + p + '% with the crowd'), b);
     };
   }
   /* v3sp (Dec 29, owner): right after the 3 calls go in, a pop-up with the boxes and X first, then Instagram and Facebook. */
   function squares(list){ return list.map(function(x){ return x.side === 'YES' ? '\uD83D\uDFE9' : '\uD83D\uDFE5'; }).join(''); }
-  function text(list){ var p = crowd(list); return 'Marqit \u00b7 ' + day() + '\n\n' + squares(list) + (p === null ? '' : '\n' + p + '% with the crowd') + '\n' + url(); }
+  function text(list){ var p = crowd(list); return 'Marqit \u00b7 ' + day() + '\n\n' + squares(list) + (p === null ? '' : '\n' + p + '% with the crowd'); }
   /* the picture for Instagram and Facebook, drawn ahead of the tap so the phone lets it be shared */
   function picture(list, done){
     try{
       var cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1080;
       var g = cv.getContext('2d');
-      var paint = function(logo){
+      var paint = function(){
         g.fillStyle = '#17191D'; g.fillRect(0, 0, 1080, 1080); g.textAlign = 'center';
-        if(logo){ var w = 520, h = w * logo.height / logo.width; g.drawImage(logo, (1080 - w) / 2, 230 - h / 2, w, h); }
-        else { g.fillStyle = '#fff'; g.font = "800 130px 'Big Shoulders Display',sans-serif"; g.fillText('MARQIT', 540, 270); }
-        g.fillStyle = '#9aa0ab'; g.font = "600 46px 'Barlow',sans-serif"; g.fillText(day(), 540, 380);
+        g.fillStyle = '#fff'; g.font = "700 56px 'Barlow',sans-serif"; g.fillText('Marqit \u00b7 ' + day(), 540, 340);
         list.forEach(function(x, i){
           var X = 150 + i * 270, Y = 450, r = 36, S = 240;
           g.fillStyle = x.side === 'YES' ? '#3E9B5F' : '#C0453B';
@@ -872,10 +868,9 @@
         });
         var p = crowd(list);
         if(p !== null){ g.fillStyle = '#fff'; g.font = "800 70px 'Big Shoulders Display',sans-serif"; g.fillText(p + '% WITH THE CROWD', 540, 830); }
-        g.fillStyle = '#58C494'; g.font = "700 48px 'Barlow',sans-serif"; g.fillText(url(), 540, 960);
         cv.toBlob(function(bl){ if(bl) done(bl); }, 'image/png');
       };
-      var im = new Image(); im.onload = function(){ paint(im); }; im.onerror = function(){ paint(null); }; im.src = '/marqit-logo-white.png';
+      paint();
     }catch(e){}
   }
   function pop(list){
@@ -912,7 +907,7 @@
       if(t === o || t.closest('.sp-x')){ close(); return; }
       if(t.closest('.sp-tw')){ track(); open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(msg)); }
       else if(t.closest('.sp-ig')){ track(); if(!phoneShare()){ if(document.documentElement.classList.contains('mq-in-app') && navigator.share) navigator.share({ text: msg }).catch(function(){}); else { save(); note('Picture saved'); } } }
-      else if(t.closest('.sp-fb')){ track(); if(!phoneShare()){ copy(); open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent('https://playmarqit.com')); note('Copied. Paste it in your post.'); } }
+      else if(t.closest('.sp-fb')){ track(); if(!phoneShare()){ copy(); open('https://www.facebook.com/'); note('Copied. Paste it in your post.'); } }
     });
     document.body.appendChild(o);
   }
@@ -924,7 +919,7 @@
     var t = setInterval(function(){
       var list = calls(), sent = list.length >= 3 && !document.querySelector('#guest-submit-btn.is-ready, #submit-all-btn.is-ready');
       n++;
-      if(sent && n >= 3 && (crowd(list) !== null || n >= 12)){ clearInterval(t); waiting = false; pop(list); window.__mqSharePop = false; }
+      if(sent && n >= 2 && (crowd(list) !== null || n >= 12)){ clearInterval(t); waiting = false; pop(list); window.__mqSharePop = false; }
       else if(n >= 20){ clearInterval(t); waiting = false; window.__mqSharePop = false; }
     }, 400);
   }, true);

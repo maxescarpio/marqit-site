@@ -363,3 +363,4 @@ Dec 22 late: Scores verified live (dates, day heading, next-games button, NBA ca
 
 ## Dec 29: share pop-up
 - v3.js v3sp: after the 3 calls are sent, a pop-up shows the red/green boxes, Post on X (first), Instagram, Facebook. Phones share a 1080px picture for IG/FB; computers save it (IG) or copy + open Facebook. native.js exposes mqFileShare (v 20261229a). The old floating bar is gone; the slim bar stays. Guest sign-up pop-up now waits until this one closes. Not checked: a real signed-in submit, real iPhone app.
+- Dec 29 (owner): shared text has NO address and no logo, Wordle style, so no link preview. Invite/challenge links still carry the link.
