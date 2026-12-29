@@ -38,5 +38,10 @@
 - Files in `question-photos/` are accepted in the app; never rely on the Wikipedia fallback in `native.js` for people we already have a photo for.
 - Do not tell the owner a fix is done until the app path was checked. Do not ask him questions about these; just fix them.
 
+## Partner creator days (owner rule, Dec 29: no hiccups)
+- Have EVERYTHING changed and checked the day before, before 9 AM go-live: question text and resolution criteria, one photo per question, History & lean, partner header/logo.
+- Swapping or rewording a question does NOT refresh its History & lean (`question_insights`). Reset that row and read the new text for all three questions before saying the day is ready.
+- Check the app path too, and tell the owner right away which photos are still missing.
+
 ## Handoff
 Read scripts/HANDOFF.md at the start of every new chat: it has the current plan, slates and what is next. Update it before the chat ends.
