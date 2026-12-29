@@ -850,7 +850,7 @@
         (p === null ? '' : '\n' + p + '% with the crowd'), b);
     };
   }
-  /* v3sp (Dec 29, owner): right after the 3 calls go in, a playful pop-up with the boxes and a button per app. */
+  /* v3sp (Dec 29, owner): right after the 3 calls go in, a pop-up with the Marqit logo, the boxes and a button per app. */
   function squares(list){ return list.map(function(x){ return x.side === 'YES' ? '\uD83D\uDFE9' : '\uD83D\uDFE5'; }).join(''); }
   function text(list){ var p = crowd(list); return 'Marqit \u00b7 ' + day() + '\n\n' + squares(list) + (p === null ? '' : '\n' + p + '% with the crowd'); }
   /* the picture for Instagram and Facebook, drawn ahead of the tap so the phone lets it be shared */
@@ -879,13 +879,12 @@
     var blob = null, msg = text(list), p = crowd(list);
     picture(list, function(b){ blob = b; });
     var o = document.createElement('div'); o.id = 'mq-sharepop'; o.className = 'mq-pp'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', 'Share my calls');
-    var head = p === null ? 'Locked in!' : (p < 50 ? 'Bold calls!' : 'Locked in!');
-    var sub = p === null ? 'Now make your friends pick' : (p < 50 ? 'Only ' + p + '% of the crowd is with you' : p + '% of the crowd is with you');
-    var bits = ''; for(var k = 0; k < 18; k++) bits += '<s style="left:' + ((k * 61) % 100) + '%;animation-delay:' + ((k % 6) * 0.09) + 's;background:' + ['#F2B705','#33D18B','#F5644F','#4C8DFF'][k % 4] + '"></s>';
+    var head = 'Your calls are in';
+    var sub = p === null ? 'See who agrees with you' : (p < 50 ? 'Only ' + p + '% of the crowd is with you' : p + '% of the crowd is with you');
     var apps = [['tw','X'],['ms','Messages'],['wa','WhatsApp'],['ig','Instagram'],['sc','Snapchat'],['fb','Facebook'],['th','Threads'],['mo','More']];
-    o.innerHTML = '<div class="sp-fun" aria-hidden="true">' + bits + '</div><div class="mq-pp-c"><button type="button" class="sp-x" aria-label="Close">\u00d7</button><div class="sp-h">' + head + '</div><div class="sp-sub">' + sub + '</div><div class="sp-sq">' +
+    o.innerHTML = '<div class="mq-pp-c"><button type="button" class="sp-x" aria-label="Close">\u00d7</button><img class="sp-logo" src="/marqit-logo-white.svg?v=3" alt="Marqit"><div class="sp-h">' + head + '</div><div class="sp-sub">' + sub + '</div><div class="sp-sq">' +
       list.map(function(x){ return '<i class="' + (x.side === 'YES' ? 'y' : 'n') + '">' + x.side + '</i>'; }).join('') + '</div>' +
-      '<div class="sp-k">Send it to the group chat</div><div class="sp-grid">' + apps.map(function(a){ return '<button type="button" class="sp-b sp-' + a[0] + '">' + a[1] + '</button>'; }).join('') + '</div><div class="sp-note" aria-live="polite"></div></div>';
+      '<div class="sp-k">Share your calls</div><div class="sp-grid">' + apps.map(function(a){ return '<button type="button" class="sp-b sp-' + a[0] + '">' + a[1] + '</button>'; }).join('') + '</div><div class="sp-note" aria-live="polite"></div></div>';
     var note = function(t){ o.querySelector('.sp-note').textContent = t; };
     function close(){ o.remove(); document.removeEventListener('keydown', esc); }
     function esc(e){ if(e.key === 'Escape') close(); }
