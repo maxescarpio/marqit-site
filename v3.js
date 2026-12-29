@@ -850,7 +850,7 @@
         (p === null ? '' : '\n' + p + '% with the crowd'), b);
     };
   }
-  /* v3sp (Dec 29, owner): right after the 3 calls go in, a pop-up with the boxes and X first, then Instagram and Facebook. */
+  /* v3sp (Dec 29, owner): right after the 3 calls go in, a playful pop-up with the boxes and a button per app. */
   function squares(list){ return list.map(function(x){ return x.side === 'YES' ? '\uD83D\uDFE9' : '\uD83D\uDFE5'; }).join(''); }
   function text(list){ var p = crowd(list); return 'Marqit \u00b7 ' + day() + '\n\n' + squares(list) + (p === null ? '' : '\n' + p + '% with the crowd'); }
   /* the picture for Instagram and Facebook, drawn ahead of the tap so the phone lets it be shared */
@@ -865,6 +865,7 @@
           var X = 150 + i * 270, Y = 450, r = 36, S = 240;
           g.fillStyle = x.side === 'YES' ? '#3E9B5F' : '#C0453B';
           g.beginPath(); g.moveTo(X + r, Y); g.arcTo(X + S, Y, X + S, Y + S, r); g.arcTo(X + S, Y + S, X, Y + S, r); g.arcTo(X, Y + S, X, Y, r); g.arcTo(X, Y, X + S, Y, r); g.fill();
+          g.fillStyle = '#fff'; g.font = "800 90px 'Big Shoulders Display',sans-serif"; g.fillText(x.side, X + S / 2, Y + 152);
         });
         var p = crowd(list);
         if(p !== null){ g.fillStyle = '#fff'; g.font = "800 70px 'Big Shoulders Display',sans-serif"; g.fillText(p + '% WITH THE CROWD', 540, 830); }
@@ -878,10 +879,13 @@
     var blob = null, msg = text(list), p = crowd(list);
     picture(list, function(b){ blob = b; });
     var o = document.createElement('div'); o.id = 'mq-sharepop'; o.className = 'mq-pp'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', 'Share my calls');
-    o.innerHTML = '<div class="mq-pp-c"><button type="button" class="sp-x" aria-label="Close">\u00d7</button><div class="mq-pp-t">Your calls are in</div><div class="sp-sq">' +
-      list.map(function(x){ return '<i class="' + (x.side === 'YES' ? 'y' : 'n') + '" role="img" aria-label="' + x.side + '"></i>'; }).join('') + '</div>' +
-      (p === null ? '' : '<div class="sp-pc">' + p + '% with the crowd</div>') +
-      '<button type="button" class="sp-b sp-tw">Post on X</button><div class="sp-row"><button type="button" class="sp-b sp-ig">Instagram</button><button type="button" class="sp-b sp-fb">Facebook</button></div><div class="sp-note" aria-live="polite"></div></div>';
+    var head = p === null ? 'Locked in!' : (p < 50 ? 'Bold calls!' : 'Locked in!');
+    var sub = p === null ? 'Now make your friends pick' : (p < 50 ? 'Only ' + p + '% of the crowd is with you' : p + '% of the crowd is with you');
+    var bits = ''; for(var k = 0; k < 18; k++) bits += '<s style="left:' + ((k * 61) % 100) + '%;animation-delay:' + ((k % 6) * 0.09) + 's;background:' + ['#F2B705','#33D18B','#F5644F','#4C8DFF'][k % 4] + '"></s>';
+    var apps = [['tw','X'],['ms','Messages'],['wa','WhatsApp'],['ig','Instagram'],['sc','Snapchat'],['fb','Facebook'],['th','Threads'],['mo','More']];
+    o.innerHTML = '<div class="sp-fun" aria-hidden="true">' + bits + '</div><div class="mq-pp-c"><button type="button" class="sp-x" aria-label="Close">\u00d7</button><div class="sp-h">' + head + '</div><div class="sp-sub">' + sub + '</div><div class="sp-sq">' +
+      list.map(function(x){ return '<i class="' + (x.side === 'YES' ? 'y' : 'n') + '">' + x.side + '</i>'; }).join('') + '</div>' +
+      '<div class="sp-k">Send it to the group chat</div><div class="sp-grid">' + apps.map(function(a){ return '<button type="button" class="sp-b sp-' + a[0] + '">' + a[1] + '</button>'; }).join('') + '</div><div class="sp-note" aria-live="polite"></div></div>';
     var note = function(t){ o.querySelector('.sp-note').textContent = t; };
     function close(){ o.remove(); document.removeEventListener('keydown', esc); }
     function esc(e){ if(e.key === 'Escape') close(); }
@@ -905,9 +909,17 @@
     o.addEventListener('click', function(e){
       var t = e.target;
       if(t === o || t.closest('.sp-x')){ close(); return; }
-      if(t.closest('.sp-tw')){ track(); open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(msg)); }
-      else if(t.closest('.sp-ig')){ track(); if(!phoneShare()){ if(document.documentElement.classList.contains('mq-in-app') && navigator.share) navigator.share({ text: msg }).catch(function(){}); else { save(); note('Picture saved'); } } }
-      else if(t.closest('.sp-fb')){ track(); if(!phoneShare()){ copy(); open('https://www.facebook.com/'); note('Copied. Paste it in your post.'); } }
+      var app = document.documentElement.classList.contains('mq-in-app'), q = encodeURIComponent(msg);
+      function share(){ if(navigator.share) navigator.share({ text: msg }).catch(function(){}); else { copy(); note('Copied. Paste it anywhere.'); } }
+      if(!t.closest('.sp-b')) return;
+      track();
+      if(t.closest('.sp-tw')) open('https://twitter.com/intent/tweet?text=' + q);
+      else if(t.closest('.sp-ms')){ if(app) share(); else window.location.href = 'sms:?&body=' + q; }
+      else if(t.closest('.sp-wa')) open('https://wa.me/?text=' + q);
+      else if(t.closest('.sp-th')) open('https://www.threads.net/intent/post?text=' + q);
+      else if(t.closest('.sp-ig') || t.closest('.sp-sc')){ if(!phoneShare()){ if(app) share(); else { save(); note('Picture saved. Add it to your story.'); } } }
+      else if(t.closest('.sp-fb')){ if(!phoneShare()){ copy(); open('https://www.facebook.com/'); note('Copied. Paste it in your post.'); } }
+      else share();
     });
     document.body.appendChild(o);
   }
