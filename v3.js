@@ -902,18 +902,20 @@
     });
     document.body.appendChild(o);
   }
-  /* opens once, when this visit's calls are sent (the guest auto-send presses the same button) */
-  var waiting = false;
-  document.addEventListener('click', function(e){
-    if(waiting || !(e.target.closest && e.target.closest('#guest-submit-btn, #submit-all-btn'))) return;
-    var n = 0; waiting = true; window.__mqSharePop = true;
-    var t = setInterval(function(){
-      var list = calls(), sent = list.length >= 3 && !document.querySelector('#guest-submit-btn.is-ready, #submit-all-btn.is-ready');
-      n++;
-      if(sent && n >= 2 && (crowd(list) !== null || n >= 12)){ clearInterval(t); waiting = false; pop(list); window.__mqSharePop = false; }
-      else if(n >= 20){ clearInterval(t); waiting = false; window.__mqSharePop = false; }
-    }, 400);
-  }, true);
+  /* Dec 30, owner: the pop-up must come up right away. It watches the cards themselves, not one button, so it works however the calls were sent. Once per set of questions on this device. */
+  var ready = 0;
+  setInterval(function(){
+    var list = calls();
+    if(list.length < 3 || document.querySelector('#guest-submit-btn.is-ready, #submit-all-btn.is-ready')){ ready = 0; window.__mqSharePop = false; return; }
+    var key = [].map.call(document.querySelectorAll('.predict-card[data-question-id]'), function(c){ return c.getAttribute('data-question-id'); }).sort().join();
+    var seen = window.__mqShareSeen; try{ seen = seen || localStorage.getItem('mq_sp_shown'); }catch(e){}
+    if(seen === key){ window.__mqSharePop = false; return; }
+    window.__mqSharePop = true;
+    /* give the crowd number up to 1.5s to arrive, then open with or without it */
+    if(++ready < 2 || (crowd(list) === null && ready < 6)) return;
+    window.__mqShareSeen = key; try{ localStorage.setItem('mq_sp_shown', key); }catch(e){}
+    ready = 0; pop(list); window.__mqSharePop = false;
+  }, 250);
   /* hold the bar's place on reload so the questions do not jump */
   try{ if(localStorage.getItem('mq_calls') === day()) box.style.setProperty('--rr', '56px', 'important'); setTimeout(function(){ box.style.removeProperty('--rr'); }, 6000); }catch(e){}
   function tick(){
