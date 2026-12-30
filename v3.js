@@ -1524,3 +1524,28 @@
   function run(){ [].forEach.call(document.querySelectorAll('#daily-questions-container .predict-card'), add); }
   new MutationObserver(function(){ clearTimeout(t); t = setTimeout(run, 200); }).observe(document.body, { childList: true, subtree: true });
 })();
+
+/* Dec 30, owner: college football calls were tagged NHL / NFL (the tag is guessed from words like "Hurricanes"). If a call names a team that today's strip lists under a college league, show that league. */
+(function(){
+  if(window.__mqCollegeTag) return; window.__mqCollegeTag = true;
+  setInterval(function(){
+    var row = document.querySelector('#sched-today .sstrip-league'); if(!row) return;
+    var league = '', teams = [];
+    [].forEach.call(row.parentNode.children, function(n){
+      if(n.classList.contains('sstrip-league')){ league = n.textContent.trim().toUpperCase(); return; }
+      if(!/^NCAA/.test(league)) return;
+      [].forEach.call(n.querySelectorAll('[title],[aria-label]'), function(t){
+        var name = t.getAttribute('title') || t.getAttribute('aria-label') || '';
+        if(name.indexOf(' ') > 0) teams.push({ name: name, league: league });
+      });
+    });
+    if(!teams.length) return;
+    [].forEach.call(document.querySelectorAll('.predict-card[data-question-id]'), function(c){
+      var q = c.querySelector('.ticket-q'); if(!q) return;
+      var hit = teams.filter(function(t){ return q.textContent.indexOf(t.name) > -1; })[0]; if(!hit) return;
+      [].forEach.call(c.querySelectorAll('span,small,b,em'), function(e){
+        if(!e.children.length && /^(NFL|NHL|NBA|MLB|WNBA)$/.test(e.textContent.trim())) e.textContent = hit.league;
+      });
+    });
+  }, 500);
+})();
