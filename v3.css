@@ -1068,4 +1068,8 @@ html body #mq-sharepop.mq-pp .mq-pp-c{width:100% !important;max-width:340px !imp
 #mq-sharepop .sp-crowd{margin-top:14px;font:500 15px/1 'Barlow',sans-serif}
 #mq-sharepop .sp-share{display:flex;align-items:center;justify-content:center;gap:10px;width:200px;height:52px;margin:24px auto 0;border:0;border-radius:26px;background:#121212;color:#fff;font:700 18px/1 'Barlow',sans-serif;cursor:pointer}
 #mq-sharepop .sp-share svg{width:20px;height:20px;fill:currentColor}
+#mq-sharepop .sp-earn{margin-top:20px;font:600 18px/1.2 'Barlow',sans-serif}
+#mq-sharepop .sp-earn b{color:#1F8A50;font-weight:800}
+#mq-sharepop .sp-earn + .sp-share{margin-top:12px}
+#mq-sharepop .sp-fine{margin-top:4px;font:400 12px/1.3 'Barlow',sans-serif;color:#6b6f76}
 #mq-sharepop .sp-note{min-height:18px;margin-top:10px;font:600 13px/18px 'Barlow',sans-serif}
