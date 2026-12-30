@@ -377,3 +377,4 @@ Dec 22 late: Scores verified live (dates, day heading, next-games button, NBA ca
 - Previews: ?hd=biggame|stpatrick|madness|easter|aprilfools|mothers|memorial|fathers. No league logos or "Super Bowl"/"March Madness" wording. iPhone app not seen on a device.
 - Sharing for the daily prize: owner wants it; proposed "sharing breaks ties" (rules change), waiting for his yes and hashtag choice.
 - Dec 30 1pm: owner disliked the banner/emoji looks. Wants every holiday built like the Christmas theme (end of v3.js): drawn SVG flyer, light string, card topper, logo accessory, greeting character, soft particles, pick burst, share line. Feb 14 (Valentine's only) is rebuilt that way; the other eight still need it once he approves Feb 14.
+- Dec 30 1:30pm: all eight holiday looks now drawn in the Christmas style (holidays.js, theme(k) + start()). Sent him a preview grid; waiting on edits.
