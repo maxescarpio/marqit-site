@@ -371,3 +371,8 @@ Dec 22 late: Scores verified live (dates, day heading, next-games button, NBA ca
 - Dec 29 9:50pm owner: share bonus LIVE, +50 once per slate day, total points only (official rules already exclude bonus points from the prize). DB: share_bonuses table + claim_share_bonus() RPC; client in v3.js pop(). Also raised Dec 30 Toney line to 8.5 receptions (0 votes then).
 - Dec 30 9:45am: share pop-up did not open for the owner (signed in). Now it opens by watching the 3 picked cards (once per slate per device), not a button click. The pop-up matters a lot to him.
 - Dec 30 10am: owner wants more for sharing and a simpler point story. Share bonus is now +100 (same as a right pick). Inline share bar opens the same pop-up. Points wording simplified (v3.js list, how-to-play).
+
+## Holiday looks (built Dec 30)
+- holidays.js: each switches itself on for its own day in 2027: Feb 14 (Big Game + Valentine), Mar 17, Mar 18 (tournament), Mar 28 (egg hunt), Apr 1, May 9, May 31, Jun 20. Owner said no to MLK, Groundhog, Mardi Gras, Jul 4.
+- Previews: ?hd=biggame|stpatrick|madness|easter|aprilfools|mothers|memorial|fathers. No league logos or "Super Bowl"/"March Madness" wording. iPhone app not seen on a device.
+- Sharing for the daily prize: owner wants it; proposed "sharing breaks ties" (rules change), waiting for his yes and hashtag choice.
