@@ -1056,15 +1056,16 @@ html body .wrap:is(:has(> #mq-pre-drop),:has(> #mq-lk-top),:has(> #mq-sharecalls
 html body .wrap:not(:has(> #mq-players)) > #mq-sharecalls:not(.mq-float),html body .wrap:not(:has(> #mq-players)) > #mq-grid{margin-top:12px !important}
 html body nav:has(#mq-nextclock) #top-clock{display:none !important}
 
-/* v3sp (Dec 29): share sheet after the three calls: plain, like the phone's own menu */
-html body #mq-sharepop{flex-direction:column;align-items:center;justify-content:flex-start;padding:0;overflow:hidden auto}
-html body #mq-sharepop.mq-pp .mq-pp-c{flex:none;margin:auto 0 0 !important;width:100% !important;max-width:420px !important;max-height:100% !important;overflow:auto;box-sizing:border-box;padding:0 0 calc(6px + env(safe-area-inset-bottom));background:#fff;color:#111;border:0;border-radius:14px 14px 0 0}
-#mq-sharepop .sp-top{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid #e6e6e6}
-#mq-sharepop .sp-logo{display:block;height:24px;width:auto}
-#mq-sharepop .sp-sq{display:flex;gap:4px}
-#mq-sharepop .sp-sq i{width:26px;height:26px;border-radius:3px;background:#33A267}
+/* v3sp (Dec 29): results pop-up, the Wordle / Connections layout */
+html body #mq-sharepop{align-items:center;justify-content:center;padding:16px}
+html body #mq-sharepop.mq-pp .mq-pp-c{width:100% !important;max-width:340px !important;box-sizing:border-box;padding:32px 24px 14px;background:#fff;color:#121212;border:0;border-radius:8px;text-align:center}
+#mq-sharepop .sp-x{position:absolute;top:6px;right:8px;width:36px;height:36px;padding:0;border:0;background:none;color:#121212;font:300 30px/1 'Barlow',sans-serif;cursor:pointer}
+#mq-sharepop .sp-logo{display:block;height:30px;width:auto;margin:0 auto}
+#mq-sharepop .sp-day{margin-top:8px;font:500 15px/1 'Barlow',sans-serif}
+#mq-sharepop .sp-sq{display:flex;justify-content:center;gap:5px;margin:22px 0 0}
+#mq-sharepop .sp-sq i{width:52px;height:52px;border-radius:4px;background:#33A267}
 #mq-sharepop .sp-sq i.n{background:#D0503F}
-#mq-sharepop .sp-b,#mq-sharepop .sp-x{display:block;width:100%;height:48px;padding:0 20px;border:0;border-bottom:1px solid #eee;border-radius:0;background:none;text-align:left;font:500 17px/1 'Barlow',sans-serif;color:#111;cursor:pointer}
-#mq-sharepop .sp-b:active{background:#f0f0f0}
-#mq-sharepop .sp-x{border-bottom:0;text-align:center;color:#777;font-size:15px}
-@media (min-width:700px){html body #mq-sharepop.mq-pp .mq-pp-c{margin:auto !important;max-width:340px !important;border-radius:14px}}
+#mq-sharepop .sp-crowd{margin-top:14px;font:500 15px/1 'Barlow',sans-serif}
+#mq-sharepop .sp-share{display:flex;align-items:center;justify-content:center;gap:10px;width:200px;height:52px;margin:24px auto 0;border:0;border-radius:26px;background:#121212;color:#fff;font:700 18px/1 'Barlow',sans-serif;cursor:pointer}
+#mq-sharepop .sp-share svg{width:20px;height:20px;fill:currentColor}
+#mq-sharepop .sp-note{min-height:18px;margin-top:10px;font:600 13px/18px 'Barlow',sans-serif}
