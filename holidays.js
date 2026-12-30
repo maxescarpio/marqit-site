@@ -1,5 +1,5 @@
 /* Holiday looks, 2027. Every holiday is its own idea; the one shared piece is the character who says hello bottom right.
- * Each switches itself on for its own day (player's own clock) and off again.
+ * Each goes live at 9:00 AM Eastern on its day and switches off at 9:00 AM the next morning.
  * Preview: ?hd=valentine | stpatrick | madness | easter | aprilfools | mothers | memorial | fathers
  * No league logos or trademarked event names. Decorations ignore taps; the scores strip is never covered. New Year lives in newyear.js. */
 (function(){
@@ -9,8 +9,9 @@
   if(pv === 'biggame') pv = 'valentine';
   var key = pv && DAYS[pv] ? pv : null;
   if(!key){
-    var today = new Date();
-    if(today.getFullYear() === 2027) Object.keys(DAYS).forEach(function(k){ if(DAYS[k][0] === today.getMonth() + 1 && DAYS[k][1] === today.getDate()) key = k; });
+    /* live from 9:00 AM Eastern on the day until 9:00 AM the next morning (14:00 UTC in February, 13:00 UTC after clocks change Mar 14) */
+    var now = Date.now();
+    Object.keys(DAYS).forEach(function(k){ var on = Date.UTC(2027, DAYS[k][0] - 1, DAYS[k][1], DAYS[k][0] < 3 ? 14 : 13); if(now >= on && now < on + 864e5) key = k; });
   }
   if(!key) return;
   var HEART = 'M0 4C-2-1-9-1-9 4c0 4 5 7 9 11 4-4 9-7 9-11 0-5-7-5-9 0z';
