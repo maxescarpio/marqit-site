@@ -376,3 +376,4 @@ Dec 22 late: Scores verified live (dates, day heading, next-games button, NBA ca
 - holidays.js: each switches itself on for its own day in 2027: Feb 14 (Big Game + Valentine), Mar 17, Mar 18 (tournament), Mar 28 (egg hunt), Apr 1, May 9, May 31, Jun 20. Owner said no to MLK, Groundhog, Mardi Gras, Jul 4.
 - Previews: ?hd=biggame|stpatrick|madness|easter|aprilfools|mothers|memorial|fathers. No league logos or "Super Bowl"/"March Madness" wording. iPhone app not seen on a device.
 - Sharing for the daily prize: owner wants it; proposed "sharing breaks ties" (rules change), waiting for his yes and hashtag choice.
+- Dec 30 1pm: owner disliked the banner/emoji looks. Wants every holiday built like the Christmas theme (end of v3.js): drawn SVG flyer, light string, card topper, logo accessory, greeting character, soft particles, pick burst, share line. Feb 14 (Valentine's only) is rebuilt that way; the other eight still need it once he approves Feb 14.
