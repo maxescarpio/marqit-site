@@ -707,8 +707,8 @@
   if(window.__mqPoints) return; window.__mqPoints = true;
   var box = document.getElementById('daily-questions-container'); if(!box) return;
   var s = document.createElement('details'); s.id = 'mq-points';
-  s.innerHTML = '<summary>How points work</summary>' + [['Right call', '+100'], ['All 3 right', '+200'], ['Share your picks (once a day)', '+50'], ['Buddy also plays all 3 (up to 5)', '+50'], ['Invited friend plays all 3 on 2 days', '+200 each']]
-    .map(function(r){ return '<div><span>' + r[0] + '</span><b>' + r[1] + '</b></div>'; }).join('');
+  s.innerHTML = '<summary>How points work</summary>' + [['Each right pick', '+100'], ['Share your picks (once a day)', '+100'], ['All 3 right', '+200 extra'], ['Each buddy who also plays', '+50'], ['Each friend you invite (after 2 days of playing)', '+200']]
+    .map(function(r){ return '<div><span>' + r[0] + '</span><b>' + r[1] + '</b></div>'; }).join('') + '<p>Points move you up the leaderboard. The daily prize goes to the most right picks.</p>';
   box.parentNode.insertBefore(s, box.nextSibling);
 })();
 
@@ -842,19 +842,15 @@
     s.setAttribute('data-sig', sig);
     var sq = list.map(function(x){ return '<i class="' + (x.side === 'YES' ? 'y' : 'n') + '" role="img" aria-label="' + x.side + '"></i>'; }).join('');
     var b = window.mqShareCard(s, day(), sq + (pc === null ? '' : '<b>' + pc + '% with crowd</b>'));
-    b.onclick = function(){
-      var now = calls(); if(now.length < 3) return;
-      try{ if(window.mqTrack) window.mqTrack('share_calls'); }catch(e){}
-      var p = crowd(now);
-      window.mqShare('Marqit \u00b7 ' + day() + '\n\n' + now.map(function(x){ return x.side === 'YES' ? '\uD83D\uDFE9' : '\uD83D\uDFE5'; }).join('') +
-        (p === null ? '' : '\n' + p + '% with the crowd'), b);
-    };
+    /* Dec 30: the bar opens the same pop-up, so sharing from here earns the points too */
+    b.textContent = 'Share +100'; b.setAttribute('data-label', 'Share +100');
+    b.onclick = function(){ var now = calls(); if(now.length >= 3) pop(now); };
   }
   /* v3sp (Dec 29, owner): right after the 3 calls go in, a results pop-up. */
   function squares(list){ return list.map(function(x){ return x.side === 'YES' ? '\uD83D\uDFE9' : '\uD83D\uDFE5'; }).join(''); }
   function text(list){ var p = crowd(list); return 'Marqit \u00b7 ' + day() + '\n\n' + squares(list) + (p === null ? '' : '\n' + p + '% with the crowd'); }
   /* Dec 29 night, owner: exactly like Wordle and Connections. Squares, one Share button. Phone: the phone's own share menu. Computer: copy, with a "Copied" note. Text only, no link. */
-  /* Dec 29 night, owner: sharing is worth +50 points, once a day. Personal points only, never the daily prize. The server checks and pays it (claim_share_bonus). A guest's bonus waits here until they sign up. */
+  /* Dec 29 night, owner: sharing is worth +100 points, once a day. Personal points only, never the daily prize. The server checks and pays it (claim_share_bonus). A guest's bonus waits here until they sign up. */
   var PEND = 'mq_share_pending';
   function pending(){ try{ return +localStorage.getItem(PEND) || 0; }catch(e){ return 0; } }
   function setPending(v){ try{ if(v) localStorage.setItem(PEND, String(v)); else localStorage.removeItem(PEND); }catch(e){} }
@@ -876,7 +872,7 @@
     o.innerHTML = '<div class="mq-pp-c"><button type="button" class="sp-x" aria-label="Close">\u00d7</button><img class="sp-logo" src="/marqit-logo-black.svg?v=3" alt="Marqit"><div class="sp-day">' + day() + '</div><div class="sp-sq">' +
       list.map(function(x){ return '<i class="' + (x.side === 'YES' ? 'y' : 'n') + '" role="img" aria-label="' + x.side + '"></i>'; }).join('') + '</div>' +
       (p === null ? '' : '<div class="sp-crowd">' + p + '% with the crowd</div>') +
-      '<div class="sp-earn">Share and get <b>+50 points</b></div><button type="button" class="sp-share">Share<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.600 10.500l6.800-4M8.600 13.500l6.800 4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><div class="sp-note" role="status"></div><div class="sp-fine">Once a day. Does not count toward the daily prize.</div></div>';
+      '<div class="sp-earn">Share and get <b>+100 points</b></div><button type="button" class="sp-share">Share<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.600 10.500l6.800-4M8.600 13.500l6.800 4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><div class="sp-note" role="status"></div><div class="sp-fine">Once a day. Does not count toward the daily prize.</div></div>';
     function close(){ o.remove(); document.removeEventListener('keydown', esc); }
     function esc(e){ if(e.key === 'Escape') close(); }
     document.addEventListener('keydown', esc);
@@ -884,7 +880,7 @@
     function earn(prefix){
       setPending(Date.now());
       claim(function(r){
-        note(prefix + (r === 'added' ? '+50 points added!' : r === 'already' ? 'Today\u2019s +50 is already yours.' : r === 'signed_out' ? 'Sign up free to collect your +50.' : 'Your +50 is on the way.'));
+        note(prefix + (r === 'added' ? '+100 points added!' : r === 'already' ? 'Today\u2019s +100 is already yours.' : r === 'signed_out' ? 'Sign up free to collect your +100.' : 'Your +100 is on the way.'));
       });
     }
     function copy(){

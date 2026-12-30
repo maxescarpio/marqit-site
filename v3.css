@@ -843,6 +843,7 @@ html body #mq-lk-top span{color:#9097A3;font-size:14px}
 #mq-points summary::-webkit-details-marker{display:none}
 #mq-points div{display:flex;justify-content:space-between;gap:12px;padding:7px 4px;border-top:1px solid #2C2F37}
 #mq-points b{color:#58C494;white-space:nowrap}
+#mq-points p{margin:0;padding:8px 4px;border-top:1px solid #2C2F37;text-align:center;color:#9aa0ab}
 /* invite wears the same slim bar */
 html body #mq-invite-card{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px;min-height:0;margin:12px auto 0;padding:0 12px 0 14px;background:#1D2026;border:1px solid #2C2F37;border-radius:12px;box-shadow:none;box-sizing:border-box;width:100%;max-width:460px}
 html body #mq-invite-card .iv-ic,html body #mq-invite-card .iv-top p,html body #mq-invite-card .iv-stat{display:none}
