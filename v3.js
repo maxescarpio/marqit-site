@@ -1250,9 +1250,40 @@
 (function(){
   if(window.__mqRoyal) return; window.__mqRoyal = true;
   var holder = '', me = '', meId = null;
+  /* ?gold=1 shows the winner's look on this device only. */
+  var PREVIEW = /[?&]gold=1(&|$)/.test(location.search), partied = false;
+  var CROWN_SVG = '<svg viewBox="0 0 26 16" width="54" height="34" aria-hidden="true"><path d="M1 15L0 3l7 5 6-7 6 7 7-5-1 12z" fill="#FFD45E"/></svg>';
+  function champion(){
+    var on = document.documentElement.classList.contains('mq-royal'), card = document.getElementById('mq-champ');
+    if(!on){ if(card) card.remove(); return; }
+    var box = document.getElementById('daily-questions-container'); if(!box || !box.parentNode) return;
+    if(!card){
+      card = document.createElement('div'); card.id = 'mq-champ';
+      card.innerHTML = CROWN_SVG + '<small>You hold the crown</small><b></b><p>You came out on top. Make today\u2019s three calls and keep it.</p>';
+      box.parentNode.insertBefore(card, box);
+    }
+    var n = card.querySelector('b'), name = holder || me || 'Champion'; if(n.textContent !== name) n.textContent = name;
+    if(!partied) party();
+  }
+  /* gold shower, once a day for the holder */
+  function party(){
+    partied = true;
+    var key = 'mq_champ_' + new Date().toDateString();
+    try{ if(!PREVIEW && localStorage.getItem(key)) return; localStorage.setItem(key, '1'); }catch(e){}
+    try{ if(matchMedia('(prefers-reduced-motion: reduce)').matches) return; }catch(e){}
+    var w = document.createElement('div'); w.id = 'mq-goldrain'; w.setAttribute('aria-hidden', 'true');
+    for(var i = 0; i < 70; i++){
+      var p = document.createElement('i');
+      p.style.cssText = 'left:' + Math.random() * 100 + '%;animation-delay:' + Math.random() * 1.8 + 's;animation-duration:' + (2.4 + Math.random() * 1.8) + 's;background:' + ['#FFD45E', '#F6C445', '#FFE9A6', '#D9A52B'][i % 4];
+      w.appendChild(p);
+    }
+    document.body.appendChild(w);
+    setTimeout(function(){ w.remove(); }, 6500);
+  }
   try{ holder = localStorage.getItem('mq_king') || ''; }catch(e){}
   function draw(){
-    document.documentElement.classList.toggle('mq-royal', !!holder && !!me && holder.toLowerCase() === me.toLowerCase());
+    document.documentElement.classList.toggle('mq-royal', PREVIEW || (!!holder && !!me && holder.toLowerCase() === me.toLowerCase()));
+    champion();
     var box = document.getElementById('daily-questions-container'); if(!box) return;
     var el = document.getElementById('mq-king');
     if(!holder){ if(el) el.remove(); return; }
