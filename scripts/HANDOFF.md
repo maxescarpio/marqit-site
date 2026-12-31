@@ -385,3 +385,4 @@ Dec 22 late: Scores verified live (dates, day heading, next-games button, NBA ca
 - Live: Hill over 39.5 rush yds, Higgins over 66.5 rec yds, Bengals defeat Ravens. Header set (partner-2026-12-31.png). History & lean written.
 - Hill and Higgins photos still needed from owner. Old 3 questions moved to 1999-12-31 and voided (early votes kept there, do not count).
 - Dec 31: push sent to the 3 early voters. New Year look toned down (no hat/hello/card glow). Crown holder now gets a gold card, gold cards and a daily gold shower (v3.js/v3.css; preview ?gold=1).
+- Dec 31 later: New Year eve is a one-line countdown; bottom-right friend and confetti react to picks; no looping animation (owner saw lag, not yet rechecked on his phone). Invite card overflow on phones fixed.
