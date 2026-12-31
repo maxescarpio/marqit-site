@@ -83,8 +83,15 @@
 
   /* ---------- page pieces ---------- */
   var CSS = '#mq-ny-bar.eve{display:flex;align-items:center;gap:10px;padding:9px 14px;text-align:left}#mq-ny-bar.eve span{flex:1;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#C9C6E8}#mq-ny-bar.eve .clk{display:inline;font-size:24px}#mq-ny-bar .ball{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF6D2,#D9A52B 55%,#8A6D1D)}' +
-    '#mq-ny-hello{position:fixed;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 176px);z-index:9001;display:flex;align-items:flex-end;gap:6px;cursor:pointer}#mq-ny-hello svg{width:62px;flex:none}' +
-    '#mq-ny-hello .say{max-width:220px;margin-bottom:18px;padding:9px 13px;border-radius:14px;background:#fff;color:#1D2026;font:700 13px/1.3 Barlow,sans-serif;box-shadow:0 6px 16px rgba(0,0,0,.4)}#mq-ny-hello .say b{display:block;font:800 19px/1.1 "Big Shoulders Display",sans-serif;text-transform:uppercase}' +
+    '#mq-ny-hello{position:fixed;right:6px;bottom:calc(env(safe-area-inset-bottom,0px) + 170px);z-index:9001;display:flex;align-items:flex-end;gap:4px;cursor:pointer;animation:nyin .5s cubic-bezier(.2,1.6,.4,1) both}#mq-ny-hello svg{width:108px;flex:none;overflow:visible}' +
+    '#mq-ny-hello .say{position:relative;max-width:205px;margin-bottom:44px;padding:10px 14px;border-radius:16px;border:3px solid #FFD45E;background:#fff;color:#1D2026;font:700 13px/1.3 Barlow,sans-serif;box-shadow:0 8px 20px rgba(0,0,0,.45)}#mq-ny-hello .say b{display:block;font:800 23px/1.05 "Big Shoulders Display",sans-serif;text-transform:uppercase;color:#6B2FB3}' +
+    '#mq-ny-hello .dots{display:flex;gap:5px;margin-top:6px}#mq-ny-hello .dots i{width:18px;height:6px;border-radius:3px;background:#E3E5EA}#mq-ny-hello .dots i.on{background:#2F9E5B}' +
+    /* each move runs a few times and stops, so nothing keeps the phone busy */
+    '#mq-ny-hello .hop{transform-origin:60px 130px;animation:nyhop .7s ease-in-out .3s 3}#mq-ny-hello .p3 .hop{animation:nyjump .6s ease-in-out .2s 5}' +
+    '#mq-ny-hello .wave{transform-origin:90px 80px;animation:nywave .5s ease-in-out .4s 6}#mq-ny-hello .wave.l{transform-origin:30px 80px}#mq-ny-hello .blink{transform-origin:60px 75px;animation:nyblink 1.6s 1.2s 2}' +
+    '#mq-ny-hello .toot{transform-origin:60px 93px;animation:nytoot .9s ease-out .2s 4}#mq-ny-hello .pow{opacity:1}#mq-ny-hello .p2 .pow,#mq-ny-hello .p3 .pow{filter:drop-shadow(0 0 3px #FFD45E)}' +
+    '@keyframes nyin{from{transform:translateY(60px) scale(.6);opacity:0}}@keyframes nyhop{50%{transform:translateY(-6px) scale(.97,1.03)}}@keyframes nyjump{50%{transform:translateY(-16px) rotate(4deg)}}@keyframes nywave{50%{transform:rotate(-18deg)}}@keyframes nyblink{45%,55%{transform:scaleY(1)}50%{transform:scaleY(.1)}}@keyframes nytoot{0%{transform:scaleX(.2)}45%,70%{transform:scaleX(1)}}' +
+    '@media (prefers-reduced-motion:reduce){#mq-ny-hello,#mq-ny-hello *{animation:none !important}}' +
     '#mq-ny-fx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9000}' +
     '#mq-ny-bar{box-sizing:border-box;width:min(560px,calc(100% - 40px));margin:12px auto;padding:12px 16px;border-radius:14px;text-align:center;background:linear-gradient(135deg,#1B1F3A,#2A2140);border:1px solid rgba(255,212,94,.45);color:#fff;font:600 13px/1.3 Barlow,sans-serif}' +
     '#mq-ny-bar b{display:block;font:800 34px/1.05 "Big Shoulders Display",sans-serif;letter-spacing:.04em;color:#FFD45E;font-variant-numeric:tabular-nums;text-transform:uppercase}' +
@@ -118,10 +125,31 @@
   /* ---------- the bottom-right friend: changes with every pick ---------- */
   var LINES = [['Cheers!', 'Make your three before midnight.'], ['1 down', 'Pop! Two more to go.'], ['2 down', 'One more and you are set for 2027.'], ['Locked in!', 'All three are in. Happy New Year!']];
   var lastN = -1, hideAt = 0;
+  /* A new pose for each pick: wave, party blower, sparklers, jumping in 2027 glasses. Moves a few times, then rests. */
   function face(n){
-    var mouth = n >= 3 ? '<path d="M26 68q14 22 28 0z" fill="#1D2026"/>' : '<path d="M28 71q12 ' + (8 + n * 4) + ' 24 0" stroke="#1D2026" stroke-width="3.5" fill="none" stroke-linecap="round"/>';
-    var eyes = n >= 3 ? '<path d="M23 60q6-8 12 0M45 60q6-8 12 0" stroke="#1D2026" stroke-width="3.5" fill="none" stroke-linecap="round"/>' : '<circle cx="29" cy="59" r="4" fill="#1D2026"/><circle cx="51" cy="59" r="4" fill="#1D2026"/>';
-    return '<svg viewBox="0 0 80 100" aria-hidden="true"><path d="M40 2 56 32H24Z" fill="' + ['#C58BFF', '#7CC4FF', '#FF5A52', '#FFD45E'][n] + '"/><circle cx="40" cy="4" r="4" fill="#fff"/><circle cx="40" cy="62" r="33" fill="#FFF6D2" stroke="#FFD45E" stroke-width="6"/>' + eyes + mouth + '</svg>';
+    var INK = '#1D2026', HAT = ['#C58BFF', '#5BC0FF', '#FF5A52', '#FFD45E'][n];
+    function line(d, col, w){ return '<path d="' + d + '" stroke="' + (col || INK) + '" stroke-width="' + (w || 4) + '" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'; }
+    function glove(x, y){ return '<circle cx="' + x + '" cy="' + y + '" r="7.5" fill="#fff" stroke="' + INK + '" stroke-width="2.5"/>'; }
+    function star(x, y, k, col){ return '<path class="pow" transform="translate(' + x + ' ' + y + ') scale(' + k + ')" d="M0-10 2.5-2.5 10 0 2.5 2.5 0 10-2.5 2.5-10 0-2.5-2.5Z" fill="' + (col || '#FFD45E') + '"/>'; }
+    var legs = line('M50 112 46 128M70 112 74 128', '#FFD45E', 6) + '<ellipse cx="43" cy="130" rx="9" ry="5" fill="#FF5A52"/><ellipse cx="77" cy="130" rx="9" ry="5" fill="#FF5A52"/>';
+    var arms;
+    if(n === 0) arms = line('M30 84Q16 92 18 104', '#FFD45E', 6) + glove(18, 105) + '<g class="wave">' + line('M90 80Q104 70 104 54', '#FFD45E', 6) + glove(104, 51) + '</g>';
+    else if(n === 1) arms = line('M30 84Q14 80 14 66', '#FFD45E', 6) + glove(14, 63) + line('M90 86Q100 96 94 104', '#FFD45E', 6) + glove(94, 104);
+    else if(n === 2) arms = '<g class="wave l">' + line('M30 80Q14 70 14 54', '#FFD45E', 6) + line('M14 54 8 34', '#B9BDC7', 2.5) + star(8, 30, 1.3) + glove(14, 55) + '</g><g class="wave">' + line('M90 80Q106 70 106 54', '#FFD45E', 6) + line('M106 54 112 34', '#B9BDC7', 2.5) + star(112, 30, 1.3) + glove(106, 55) + '</g>';
+    else arms = line('M31 76Q14 64 14 44', '#FFD45E', 6) + glove(14, 41) + line('M89 76Q106 64 106 44', '#FFD45E', 6) + glove(106, 41) + star(10, 14, 1, '#FF5A52') + star(112, 18, 1.2) + star(100, 2, .7, '#5BC0FF') + star(24, 36, .6, '#58C494');
+    var body = '<circle cx="60" cy="80" r="35" fill="#FFD45E" stroke="' + INK + '" stroke-width="3"/><circle cx="60" cy="80" r="28" fill="#FFF6D2"/>' +
+      line('M60 56v4M84 80h-4M60 104v-4M36 80h4', '#D9A52B', 2.5) + '<ellipse cx="41" cy="88" rx="6" ry="4" fill="#FF9C8F" opacity=".75"/><ellipse cx="79" cy="88" rx="6" ry="4" fill="#FF9C8F" opacity=".75"/>';
+    var hat = '<path d="M60 8 80 49Q60 56 40 49Z" fill="' + HAT + '" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/>' + line('M52 26 70 33M46 38 76 48', '#fff', 3.5) + '<circle cx="60" cy="8" r="6" fill="#fff" stroke="' + INK + '" stroke-width="2.5"/>';
+    var eyes = '<g class="blink"><ellipse cx="49" cy="75" rx="5.5" ry="7" fill="' + INK + '"/><ellipse cx="71" cy="75" rx="5.5" ry="7" fill="' + INK + '"/><circle cx="51" cy="72" r="2" fill="#fff"/><circle cx="73" cy="72" r="2" fill="#fff"/></g>';
+    var mouth;
+    if(n === 0) mouth = '<path d="M48 90q12 15 24 0z" fill="' + INK + '"/>';
+    else if(n === 1){ eyes = line('M43 76q6-8 12 0') + eyes.replace(/<ellipse cx="49"[^>]*>/, '').replace(/<circle cx="51"[^>]*>/, ''); mouth = '<g class="toot"><path d="M60 93H100q14 0 12 9t-10 4" stroke="#58C494" stroke-width="7" fill="none" stroke-linecap="round"/></g><circle cx="60" cy="93" r="4.5" fill="' + INK + '"/>'; }
+    else if(n === 2) mouth = '<path d="M45 89q15 20 30 0z" fill="' + INK + '"/><path d="M52 97q8-6 16 0-8 7-16 0z" fill="#FF7A70"/>';
+    else {
+      eyes = '<g stroke="' + INK + '" stroke-width="3" fill="#5BC0FF"><rect x="34" y="66" width="23" height="17" rx="6"/><rect x="63" y="66" width="23" height="17" rx="6"/></g>' + line('M57 73h6', INK, 3) + '<text x="45.5" y="79" text-anchor="middle" font-family="Barlow,sans-serif" font-weight="800" font-size="12" fill="#fff">20</text><text x="74.5" y="79" text-anchor="middle" font-family="Barlow,sans-serif" font-weight="800" font-size="12" fill="#fff">27</text>';
+      mouth = '<path d="M44 89q16 23 32 0z" fill="' + INK + '"/><path d="M52 98q8-6 16 0-8 8-16 0z" fill="#FF7A70"/>';
+    }
+    return '<svg class="p' + n + '" viewBox="0 0 120 138" aria-hidden="true"><g class="hop">' + legs + arms + body + hat + eyes + mouth + '</g></svg>';
   }
   function buddy(){
     if(!box || !box.querySelector('.predict-card')) return;
@@ -129,8 +157,8 @@
     if(n === lastN){ if(p && now() > hideAt) p.remove(); return; }
     lastN = n;
     if(!p){ p = el('div', 'mq-ny-hello'); document.body.appendChild(p); p.onclick = function(){ p.remove(); }; }
-    p.innerHTML = '<div class="say"><b>' + LINES[n][0] + '</b>' + LINES[n][1] + '</div>' + face(n);
-    hideAt = now() + 5000;
+    p.innerHTML = '<div class="say"><b>' + LINES[n][0] + '</b>' + LINES[n][1] + '<div class="dots">' + [0, 1, 2].map(function(k){ return '<i' + (k < n ? ' class="on"' : '') + '></i>'; }).join('') + '</div></div>' + face(n);
+    hideAt = now() + 6000;
   }
   function greeting(){ drop('mq-ny-hello'); var b = bar(); if(b) b.className = ''; if(b) b.innerHTML = '<small>Welcome to 2027</small><b>Happy New Year!</b>Tap an empty spot for a firework.'; }
 
