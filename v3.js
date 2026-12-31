@@ -1282,19 +1282,7 @@
     setTimeout(function(){ w.remove(); }, 6500);
   }
   try{ holder = localStorage.getItem('mq_king') || ''; }catch(e){}
-  /* Dec 31 (owner): the first three picks of the day stay on the site after the partner swap. Counts only, no names. */
-  function early(){
-    var el = document.getElementById('mq-early');
-    var day; try{ day = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' }); }catch(e){ return; }
-    if(day !== '2026-12-31'){ if(el) el.remove(); return; }
-    var box = document.getElementById('daily-questions-container'); if(!box || !box.parentNode || el) return;
-    el = document.createElement('div'); el.id = 'mq-early';
-    el.innerHTML = '<h4>Early votes today</h4><small>First questions, not scored</small><table><tr><th></th><th>Lainey 3+ songs</th><th>Chase TD</th><th>Burrow 3+ TDs</th></tr>' +
-      [['MykelG', 'Yes', 'Yes', 'Yes'], ['King', 'Yes', 'No', 'No'], ['Jazcuy', 'Yes', 'No', 'Yes']].map(function(r){ return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td>' + r[3] + '</td></tr>'; }).join('') + '</table>';
-    box.parentNode.insertBefore(el, box);
-  }
   function draw(){
-    early();
     document.documentElement.classList.toggle('mq-royal', PREVIEW || (!!holder && !!me && holder.toLowerCase() === me.toLowerCase()));
     champion();
     var box = document.getElementById('daily-questions-container'); if(!box) return;

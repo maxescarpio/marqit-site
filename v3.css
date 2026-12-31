@@ -1089,12 +1089,3 @@ html.mq-royal body .predict-card{border:2px solid #E8BC45 !important;background-
 
 /* Dec 31: on narrow phones the Invite button stays inside its card (it was spilling over the line below). */
 @media(max-width:420px){html body #mq-invite-card{height:auto;min-height:64px;flex-wrap:nowrap !important;padding-top:10px !important;padding-bottom:10px !important}html body #mq-invite-card button.iv-send{width:auto !important}}
-
-/* Dec 31: the day's first picks, kept on the page */
-#mq-early{box-sizing:border-box;width:min(560px,100% - 40px);margin:14px auto;padding:12px 14px;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:rgba(255,255,255,.04);color:#fff;font-family:'Barlow',sans-serif}
-#mq-early h4{margin:0;font-size:15px}
-#mq-early small{color:#9aa0a6;font-size:12px}
-#mq-early table{width:100%;margin-top:8px;border-collapse:collapse;font-size:13px;text-align:center}
-#mq-early th{font-weight:600;font-size:11px;color:#9aa0a6;padding:2px 4px}
-#mq-early td{padding:5px 4px;border-top:1px solid rgba(255,255,255,.1);color:#F2C14E;font-weight:700}
-#mq-early td:first-child{text-align:left;color:#fff}
