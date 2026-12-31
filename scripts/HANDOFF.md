@@ -390,3 +390,4 @@ Dec 22 late: Scores verified live (dates, day heading, next-games button, NBA ca
 - Owner: no hand-added points for the early voters; the early-votes box was tried and removed at his request.
 - Owner: keep the Jan 5/7/9 hockey questions for now.
 - Dec 31 (owner yes): resolve_day now counts today for the streaks of the 3 early voters (no points, no picks copied). Nothing extra to do when scoring.
+- Dec 31: New Year friend stays bottom right with an X (newyear.js v=20261231e). Owner is moving to a new chat; he has MARQIT_HANDOFF_Dec31.md.
