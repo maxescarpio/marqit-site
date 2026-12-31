@@ -72,13 +72,10 @@
   function show(ms){ if(!calm){ showEnd = now() + ms; nextShow = 0; } }
 
   /* ---------- page pieces ---------- */
-  var CSS = '#mq-ny-bar.eve{padding:0 14px 16px;overflow:hidden;background:radial-gradient(120% 90% at 50% 0,#3B2A6B 0,#171A38 55%,#0E1024 100%);border:2px solid #FFD45E;box-shadow:0 0 28px rgba(255,212,94,.35)}' +
-    '#mq-ny-bar.eve svg{display:block;width:100%;height:auto}#mq-ny-bar .yr{font:800 62px "Big Shoulders Display",sans-serif;fill:#FFD45E}#mq-ny-bar .clk{display:flex;justify-content:center;gap:10px;margin:8px 0}#mq-ny-bar .clk span{min-width:82px;padding:6px 0 8px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,212,94,.4);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#C9C6E8}#mq-ny-bar .clk b{font-size:44px}#mq-ny-bar p{margin:4px 0 0;color:#fff}' +
-    '#daily-questions-container .predict-card{border:2px solid #E8BC45 !important;box-shadow:0 0 18px rgba(255,212,94,.22) !important}' +
+  var CSS = '#mq-ny-bar.eve{padding:0 14px 16px;overflow:hidden;background:radial-gradient(120% 90% at 50% 0,#3B2A6B 0,#171A38 55%,#0E1024 100%);border:1px solid rgba(255,212,94,.5)}' +
+    '#mq-ny-bar.eve svg{display:block;width:100%;height:auto}#mq-ny-bar .yr{font:800 44px "Big Shoulders Display",sans-serif;fill:#FFD45E}#mq-ny-bar .clk{display:flex;justify-content:center;gap:10px;margin:8px 0}#mq-ny-bar .clk span{min-width:68px;padding:6px 0 8px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,212,94,.4);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#C9C6E8}#mq-ny-bar .clk b{font-size:30px}#mq-ny-bar p{margin:4px 0 0;color:#fff}' +
     '.tw{animation:mqnytw 1.6s ease-in-out infinite}@keyframes mqnytw{50%{opacity:.25}}' +
-    '#mq-ny-hello{position:fixed;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 96px);z-index:9001;display:flex;align-items:flex-end;gap:6px;animation:mqnyup .6s ease-out both}@keyframes mqnyup{from{transform:translateY(160%);opacity:0}}#mq-ny-hello svg{width:74px;flex:none}' +
-    '#mq-ny-hello .say{position:relative;max-width:230px;margin-bottom:40px;padding:10px 32px 10px 14px;border-radius:14px;background:#fff;color:#1D2026;font:700 14px/1.3 Barlow,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.45)}#mq-ny-hello .say b{display:block;font:800 22px/1.1 "Big Shoulders Display",sans-serif;text-transform:uppercase}#mq-ny-hello button{position:absolute;top:2px;right:4px;border:0;background:none;color:#6b7280;font-size:20px;padding:6px;cursor:pointer}' +
-    '@media (prefers-reduced-motion:reduce){.tw,#mq-ny-hello{animation:none}}' +
+    '@media (prefers-reduced-motion:reduce){.tw{animation:none}}' +
     '#mq-ny-fx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9000}' +
     '#mq-ny-bar{box-sizing:border-box;width:min(560px,calc(100% - 40px));margin:12px auto;padding:12px 16px;border-radius:14px;text-align:center;background:linear-gradient(135deg,#1B1F3A,#2A2140);border:1px solid rgba(255,212,94,.45);color:#fff;font:600 13px/1.3 Barlow,sans-serif}' +
     '#mq-ny-bar b{display:block;font:800 34px/1.05 "Big Shoulders Display",sans-serif;letter-spacing:.04em;color:#FFD45E;font-variant-numeric:tabular-nums;text-transform:uppercase}' +
@@ -102,14 +99,14 @@
   }
   function hero(){
     var star = '';
-    [[24,30,1],[60,86,.7],[96,22,.55],[318,24,.8],[350,96,.6],[288,70,.45],[40,140,.5],[330,150,.9],[130,12,.4],[262,14,.5]].forEach(function(a, i){
+    [[40,26,.7],[312,20,.6],[336,74,.45],[26,76,.4]].forEach(function(a, i){
       star += '<path class="tw" style="animation-delay:' + (i * .23) + 's" transform="translate(' + a[0] + ' ' + a[1] + ') scale(' + a[2] + ')" d="M0-11 2.6-2.6 11 0 2.6 2.6 0 11-2.6 2.6-11 0-2.6-2.6Z" fill="#FFE9A6"/>';
     });
     var facets = '';
-    for(var r = -3; r <= 3; r++) for(var c = -3; c <= 3; c++) if(r * r + c * c <= 11) facets += '<rect class="tw" style="animation-delay:' + (((r + c + 6) % 5) * .2) + 's" x="' + (180 + c * 8 - 3.5) + '" y="' + (r * 8 - 3.5) + '" width="7" height="7" rx="1.5" fill="' + ((r + c) % 2 ? '#FFD45E' : '#FFF6D2') + '"/>';
-    return '<svg viewBox="0 0 360 170" aria-hidden="true"><defs><radialGradient id="nyg"><stop offset="0" stop-color="#FFE9A6" stop-opacity=".75"/><stop offset="1" stop-color="#FFE9A6" stop-opacity="0"/></radialGradient></defs>' + star +
-      '<rect x="178" y="0" width="4" height="150" rx="2" fill="#6E6A9A"/><g id="mq-ny-ball"><circle cx="180" cy="0" r="54" fill="url(#nyg)"/><circle cx="180" cy="0" r="30" fill="#B8860B"/>' + facets + '</g>' +
-      '<text x="88" y="92" text-anchor="middle" class="yr">20</text><text x="272" y="92" text-anchor="middle" class="yr">27</text></svg>' +
+    for(var r = -3; r <= 3; r++) for(var c = -3; c <= 3; c++) if(r * r + c * c <= 6) facets += '<rect class="tw" style="animation-delay:' + (((r + c + 6) % 5) * .2) + 's" x="' + (180 + c * 8 - 3.5) + '" y="' + (r * 8 - 3.5) + '" width="7" height="7" rx="1.5" fill="' + ((r + c) % 2 ? '#FFD45E' : '#FFF6D2') + '"/>';
+    return '<svg viewBox="0 0 360 104" aria-hidden="true"><defs><radialGradient id="nyg"><stop offset="0" stop-color="#FFE9A6" stop-opacity=".75"/><stop offset="1" stop-color="#FFE9A6" stop-opacity="0"/></radialGradient></defs>' + star +
+      '<rect x="178" y="0" width="4" height="90" rx="2" fill="#6E6A9A"/><g id="mq-ny-ball"><circle cx="180" cy="0" r="34" fill="url(#nyg)"/><circle cx="180" cy="0" r="22" fill="#B8860B"/>' + facets + '</g>' +
+      '<text x="98" y="66" text-anchor="middle" class="yr">20</text><text x="262" y="66" text-anchor="middle" class="yr">27</text></svg>' +
       '<small>New Year\u2019s Eve</small><div class="clk"><span><b></b>hours</span><span><b></b>min</span><span><b></b>sec</span></div><p>The ball drops at midnight. Make your three calls first.</p>';
   }
   function countdown(){
@@ -119,28 +116,9 @@
     if(!b.querySelector('.clk')){ b.className = 'eve'; b.innerHTML = hero(); }
     [].forEach.call(b.querySelectorAll('.clk b'), function(e, i){ e.textContent = t[i]; });
     /* the ball comes down the pole over the whole day */
-    var ball = b.querySelector('#mq-ny-ball'); if(ball) ball.setAttribute('transform', 'translate(0 ' + Math.round(34 + 96 * (1 - Math.min(1, s / 86400))) + ')');
-    hat(); hello();
+    var ball = b.querySelector('#mq-ny-ball'); if(ball) ball.setAttribute('transform', 'translate(0 ' + Math.round(24 + 56 * (1 - Math.min(1, s / 86400))) + ')');
   }
-  function hat(){
-    var home = document.getElementById('nav-home-link'), logo = home && home.querySelector('img'); if(!logo) return;
-    var h = document.getElementById('mq-ny-hat');
-    if(!h){ home.style.position = 'relative'; home.style.overflow = 'visible'; h = el('span', 'mq-ny-hat', '<svg width="24" height="28" viewBox="0 0 24 28" aria-hidden="true"><path d="M12 3 22 26H2Z" fill="#FFD45E"/><path d="M8.5 11 17.5 15M5.5 18 20 24" stroke="#C58BFF" stroke-width="3"/><circle cx="12" cy="3.5" r="3.5" fill="#fff"/></svg>'); home.appendChild(h); }
-    h.style.cssText = 'position:absolute;pointer-events:none;line-height:0;transform:rotate(-22deg);left:' + (logo.offsetLeft - 11) + 'px;top:' + (logo.offsetTop - 15) + 'px';
-  }
-  var greeted = false;
-  function hello(){
-    if(greeted) return; greeted = true;
-    var seen = false; try{ seen = localStorage.getItem('mq_hello_nye') === '1'; }catch(e){}
-    if(seen && !pv) return;
-    var p = el('div', 'mq-ny-hello', '<div class="say"><button type="button" aria-label="Close">\u00d7</button><b>Cheers!</b>Last three calls of 2026. Make them count.</div>' +
-      '<svg viewBox="0 0 80 100" aria-hidden="true"><path d="M40 2 56 32H24Z" fill="#C58BFF"/><path d="M34 14 48 18M29 23 53 28" stroke="#FFD45E" stroke-width="3"/><circle cx="40" cy="4" r="4" fill="#fff"/><circle cx="40" cy="62" r="33" fill="#FFF6D2" stroke="#FFD45E" stroke-width="6"/><path d="M40 62V40M40 62 36 41" stroke="#8A6D1D" stroke-width="3" stroke-linecap="round"/><circle cx="29" cy="62" r="4" fill="#1D2026"/><circle cx="51" cy="62" r="4" fill="#1D2026"/><path d="M28 73q12 13 24 0" stroke="#1D2026" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>');
-    document.body.appendChild(p);
-    try{ localStorage.setItem('mq_hello_nye', '1'); }catch(e){}
-    p.querySelector('button').onclick = function(){ p.remove(); };
-    setTimeout(function(){ p.remove(); }, 12000);
-  }
-  function greeting(){ drop('mq-ny-hello'); var b = bar(); if(b) b.className = ''; if(b) b.innerHTML = '<small>Welcome to 2027</small><b>Happy New Year!</b>Tap an empty spot for a firework.'; }
+  function greeting(){ var b = bar(); if(b) b.className = ''; if(b) b.innerHTML = '<small>Welcome to 2027</small><b>Happy New Year!</b>Tap an empty spot for a firework.'; }
 
   function popup(){
     var seen = false; try{ seen = localStorage.getItem('mq_ny_2027') === '1'; }catch(e){}
@@ -242,7 +220,7 @@
   }
   function end(){
     on = false; phase = null; parts = []; rockets = []; cv = null;
-    ['mq-ny-hat', 'mq-ny-hello', 'mq-ny-css', 'mq-ny-fx', 'mq-ny-bar', 'mq-ny-year', 'mq-ny-pop'].forEach(drop);
+    ['mq-ny-css', 'mq-ny-fx', 'mq-ny-bar', 'mq-ny-year', 'mq-ny-pop'].forEach(drop);
   }
   function tick(){
     var p = which();
@@ -266,10 +244,10 @@
     else if(phase === 'eve' && t > nextAuto){
       /* light in the background; busier in the last minute */
       var soon = target - t < 60000;
-      nextAuto = t + (soon ? 800 : 1800 + Math.random() * 1600);
-      launch(W * (.08 + Math.random() * .84), H * (.1 + Math.random() * .3), soon ? 60 : 46, 230);
+      nextAuto = t + (soon ? 1200 : 6000 + Math.random() * 4000);
+      launch(W * (.08 + Math.random() * .84), H * (.1 + Math.random() * .3), soon ? 42 : 24, 160);
     }
-    if(t > nextFlake){ nextFlake = t + (phase === 'eve' ? 350 : t < confettiEnd ? 100 : 700); flake(); wake(); }
+    if(phase === 'day' && t > nextFlake){ nextFlake = t + ( t < confettiEnd ? 100 : 700); flake(); wake(); }
   }
   addEventListener('resize', size);
   setInterval(tick, 100); tick();
