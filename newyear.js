@@ -83,14 +83,14 @@
 
   /* ---------- page pieces ---------- */
   var CSS = '#mq-ny-bar.eve{display:flex;align-items:center;gap:10px;padding:9px 14px;text-align:left}#mq-ny-bar.eve span{flex:1;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#C9C6E8}#mq-ny-bar.eve .clk{display:inline;font-size:24px}#mq-ny-bar .ball{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF6D2,#D9A52B 55%,#8A6D1D)}' +
-    '#mq-ny-hello{position:fixed;right:6px;bottom:calc(env(safe-area-inset-bottom,0px) + 170px);z-index:9001;display:flex;align-items:flex-end;gap:4px;cursor:pointer;animation:nyin .5s cubic-bezier(.2,1.6,.4,1) both}#mq-ny-hello svg{width:108px;flex:none;overflow:visible}' +
+    '#mq-ny-hello{position:fixed;right:6px;bottom:calc(env(safe-area-inset-bottom,0px) + 170px);z-index:9001;display:flex;align-items:flex-end;gap:4px;pointer-events:none}#mq-ny-hello svg{width:96px;flex:none;overflow:visible}#mq-ny-hello .x{position:absolute;top:-8px;right:0;width:28px;height:28px;border-radius:50%;border:2px solid #FFD45E;background:#1D2026;color:#fff;font:700 18px/1 Barlow,sans-serif;padding:0;cursor:pointer;pointer-events:auto}#mq-ny-hello.quiet .say{display:none}@media(min-width:761px){#mq-ny-hello{right:18px;bottom:18px}}@media(max-width:760px){#mq-ny-hello svg{width:64px}#mq-ny-hello .say{margin-bottom:24px}}' +
     '#mq-ny-hello .say{position:relative;max-width:205px;margin-bottom:44px;padding:10px 14px;border-radius:16px;border:3px solid #FFD45E;background:#fff;color:#1D2026;font:700 13px/1.3 Barlow,sans-serif;box-shadow:0 8px 20px rgba(0,0,0,.45)}#mq-ny-hello .say b{display:block;font:800 23px/1.05 "Big Shoulders Display",sans-serif;text-transform:uppercase;color:#6B2FB3}' +
     '#mq-ny-hello .dots{display:flex;gap:5px;margin-top:6px}#mq-ny-hello .dots i{width:18px;height:6px;border-radius:3px;background:#E3E5EA}#mq-ny-hello .dots i.on{background:#2F9E5B}' +
     /* each move runs a few times and stops, so nothing keeps the phone busy */
-    '#mq-ny-hello .hop{transform-origin:60px 130px;animation:nyhop .7s ease-in-out .3s 3}#mq-ny-hello .p3 .hop{animation:nyjump .6s ease-in-out .2s 5}' +
+    
     '#mq-ny-hello .wave{transform-origin:90px 80px;animation:nywave .5s ease-in-out .4s 6}#mq-ny-hello .wave.l{transform-origin:30px 80px}#mq-ny-hello .blink{transform-origin:60px 75px;animation:nyblink 1.6s 1.2s 2}' +
     '#mq-ny-hello .toot{transform-origin:60px 93px;animation:nytoot .9s ease-out .2s 4}#mq-ny-hello .pow{opacity:1}#mq-ny-hello .p2 .pow,#mq-ny-hello .p3 .pow{filter:drop-shadow(0 0 3px #FFD45E)}' +
-    '@keyframes nyin{from{transform:translateY(60px) scale(.6);opacity:0}}@keyframes nyhop{50%{transform:translateY(-6px) scale(.97,1.03)}}@keyframes nyjump{50%{transform:translateY(-16px) rotate(4deg)}}@keyframes nywave{50%{transform:rotate(-18deg)}}@keyframes nyblink{45%,55%{transform:scaleY(1)}50%{transform:scaleY(.1)}}@keyframes nytoot{0%{transform:scaleX(.2)}45%,70%{transform:scaleX(1)}}' +
+    '@keyframes nywave{50%{transform:rotate(-18deg)}}@keyframes nyblink{45%,55%{transform:scaleY(1)}50%{transform:scaleY(.1)}}@keyframes nytoot{0%{transform:scaleX(.2)}45%,70%{transform:scaleX(1)}}' +
     '@media (prefers-reduced-motion:reduce){#mq-ny-hello,#mq-ny-hello *{animation:none !important}}' +
     '#mq-ny-fx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9000}' +
     '#mq-ny-bar{box-sizing:border-box;width:min(560px,calc(100% - 40px));margin:12px auto;padding:12px 16px;border-radius:14px;text-align:center;background:linear-gradient(135deg,#1B1F3A,#2A2140);border:1px solid rgba(255,212,94,.45);color:#fff;font:600 13px/1.3 Barlow,sans-serif}' +
@@ -124,7 +124,7 @@
 
   /* ---------- the bottom-right friend: changes with every pick ---------- */
   var LINES = [['Cheers!', 'Make your three before midnight.'], ['1 down', 'Pop! Two more to go.'], ['2 down', 'One more and you are set for 2027.'], ['Locked in!', 'All three are in. Happy New Year!']];
-  var lastN = -1, hideAt = 0;
+  var lastN = -1, hideAt = 0, shut = false;
   /* A new pose for each pick: wave, party blower, sparklers, jumping in 2027 glasses. Moves a few times, then rests. */
   function face(n){
     var INK = '#1D2026', HAT = ['#C58BFF', '#5BC0FF', '#FF5A52', '#FFD45E'][n];
@@ -151,14 +151,18 @@
     }
     return '<svg class="p' + n + '" viewBox="0 0 120 138" aria-hidden="true"><g class="hop">' + legs + arms + body + hat + eyes + mouth + '</g></svg>';
   }
+  /* Stays bottom right until the player taps X (then gone for the day). On phones the bubble tucks away so it never covers the buttons. */
+  function closed(){ try{ return localStorage.getItem('mq_ny_x') === new Date().toDateString(); }catch(e){ return shut; } }
   function buddy(){
-    if(!box || !box.querySelector('.predict-card')) return;
+    if(!box || !box.querySelector('.predict-card') || shut || closed()) return;
     var n = Math.min(3, picked()), p = document.getElementById('mq-ny-hello');
-    if(n === lastN){ if(p && now() > hideAt) p.remove(); return; }
+    if(n === lastN && p){ if(now() > hideAt && window.innerWidth <= 760) p.classList.add('quiet'); return; }
     lastN = n;
-    if(!p){ p = el('div', 'mq-ny-hello'); document.body.appendChild(p); p.onclick = function(){ p.remove(); }; }
-    p.innerHTML = '<div class="say"><b>' + LINES[n][0] + '</b>' + LINES[n][1] + '<div class="dots">' + [0, 1, 2].map(function(k){ return '<i' + (k < n ? ' class="on"' : '') + '></i>'; }).join('') + '</div></div>' + face(n);
-    hideAt = now() + 6000;
+    if(!p){ p = el('div', 'mq-ny-hello'); document.body.appendChild(p); }
+    p.classList.remove('quiet');
+    p.innerHTML = '<div class="say"><b>' + LINES[n][0] + '</b>' + LINES[n][1] + '<div class="dots">' + [0, 1, 2].map(function(k){ return '<i' + (k < n ? ' class="on"' : '') + '></i>'; }).join('') + '</div></div>' + face(n) + '<button type="button" class="x" aria-label="Close">\u00d7</button>';
+    p.querySelector('.x').onclick = function(){ shut = true; try{ localStorage.setItem('mq_ny_x', new Date().toDateString()); }catch(e){} p.remove(); };
+    hideAt = now() + 5000;
   }
   function greeting(){ drop('mq-ny-hello'); var b = bar(); if(b) b.className = ''; if(b) b.innerHTML = '<small>Welcome to 2027</small><b>Happy New Year!</b>Tap an empty spot for a firework.'; }
 

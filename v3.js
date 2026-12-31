@@ -1289,12 +1289,9 @@
     if(day !== '2026-12-31'){ if(el) el.remove(); return; }
     var box = document.getElementById('daily-questions-container'); if(!box || !box.parentNode || el) return;
     el = document.createElement('div'); el.id = 'mq-early';
-    el.innerHTML = '<h4>First picks today</h4><small>Original questions, not scored</small>' + [
-      ['Lainey Wilson over 2.5 songs on New Year\u2019s Rockin\u2019 Eve?', 3, 0],
-      ['Ja\u2019Marr Chase touchdown against the Ravens?', 1, 2],
-      ['Joe Burrow over 2.5 touchdown passes against the Ravens?', 2, 1]
-    ].map(function(r){ return '<p><span>' + r[0] + '</span><b>Yes ' + r[1] + ' \u00b7 No ' + r[2] + '</b></p>'; }).join('');
-    box.parentNode.insertBefore(el, box.nextSibling);
+    el.innerHTML = '<h4>Early votes today</h4><small>First questions, not scored</small><table><tr><th></th><th>Lainey 3+ songs</th><th>Chase TD</th><th>Burrow 3+ TDs</th></tr>' +
+      [['MykelG', 'Yes', 'Yes', 'Yes'], ['King', 'Yes', 'No', 'No'], ['Jazcuy', 'Yes', 'No', 'Yes']].map(function(r){ return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td>' + r[3] + '</td></tr>'; }).join('') + '</table>';
+    box.parentNode.insertBefore(el, box);
   }
   function draw(){
     early();

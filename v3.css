@@ -1094,5 +1094,7 @@ html.mq-royal body .predict-card{border:2px solid #E8BC45 !important;background-
 #mq-early{box-sizing:border-box;width:min(560px,100% - 40px);margin:14px auto;padding:12px 14px;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:rgba(255,255,255,.04);color:#fff;font-family:'Barlow',sans-serif}
 #mq-early h4{margin:0;font-size:15px}
 #mq-early small{color:#9aa0a6;font-size:12px}
-#mq-early p{display:flex;justify-content:space-between;gap:12px;margin:8px 0 0;font-size:13px}
-#mq-early b{white-space:nowrap;color:#F2C14E}
+#mq-early table{width:100%;margin-top:8px;border-collapse:collapse;font-size:13px;text-align:center}
+#mq-early th{font-weight:600;font-size:11px;color:#9aa0a6;padding:2px 4px}
+#mq-early td{padding:5px 4px;border-top:1px solid rgba(255,255,255,.1);color:#F2C14E;font-weight:700}
+#mq-early td:first-child{text-align:left;color:#fff}
