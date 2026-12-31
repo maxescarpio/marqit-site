@@ -1075,14 +1075,13 @@ html body #mq-sharepop.mq-pp .mq-pp-c{width:100% !important;max-width:340px !imp
 #mq-sharepop .sp-fine{margin-top:4px;font:400 12px/1.3 'Barlow',sans-serif;color:#6b6f76}
 #mq-sharepop .sp-note{min-height:18px;margin-top:10px;font:600 13px/18px 'Barlow',sans-serif}
 
-/* Dec 31: the crown holder gets a full gold day (owner). */
-#mq-champ{box-sizing:border-box;width:min(560px,100% - 24px);margin:10px auto 14px;padding:18px 16px;border-radius:18px;text-align:center;color:#fff;font-family:'Barlow',sans-serif;border:2px solid #FFD45E;background:linear-gradient(110deg,#3A2A00 0,#6E5200 30%,#B58A10 50%,#6E5200 70%,#3A2A00 100%);background-size:220% 100%;animation:mqsheen 5s ease-in-out infinite;box-shadow:0 0 24px rgba(242,183,5,.35)}
-#mq-champ small{display:block;margin-top:6px;letter-spacing:.18em;text-transform:uppercase;font-size:11px;color:#FFE9A6}
-#mq-champ b{display:block;font:800 34px/1.1 'Big Shoulders Display',sans-serif;text-transform:uppercase;color:#FFE9A6;overflow-wrap:anywhere}
-#mq-champ p{margin:6px 0 0;font-size:13px}
-@keyframes mqsheen{0%,100%{background-position:0 0}50%{background-position:100% 0}}
+/* Dec 31: the crown holder gets a gold day (owner). Slim one-row card, no line under the header. */
+#mq-champ{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:10px;width:min(460px,100% - 40px);margin:8px auto 10px;padding:7px 14px;border-radius:12px;color:#fff;font-family:'Barlow',sans-serif;border:1px solid #FFD45E;background:linear-gradient(110deg,#4A3600,#8A6A08 50%,#4A3600)}
+#mq-champ svg{width:26px;height:17px;flex:none}
+#mq-champ small{letter-spacing:.14em;text-transform:uppercase;font-size:10px;color:#FFE9A6;white-space:nowrap}
+#mq-champ b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:800 20px/1.1 'Big Shoulders Display',sans-serif;text-transform:uppercase;color:#FFE9A6}
+#mq-champ p{display:none}
 html.mq-royal body .predict-card{border:2px solid #E8BC45 !important;background-image:linear-gradient(160deg,rgba(242,183,5,.16),rgba(242,183,5,.03) 55%) !important;box-shadow:0 0 16px rgba(242,183,5,.18)}
-html.mq-royal body nav{border-bottom:2px solid #F2C14E !important}
 #mq-goldrain{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:9003}
 #mq-goldrain i{position:absolute;top:-14px;width:8px;height:12px;border-radius:2px;animation:mqfall linear both}
 @keyframes mqfall{to{transform:translateY(110vh) rotate(540deg)}}
