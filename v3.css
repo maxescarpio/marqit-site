@@ -1089,3 +1089,6 @@ html.mq-royal body .predict-card{border:2px solid #E8BC45 !important;background-
 
 /* Dec 31: on narrow phones the Invite button stays inside its card (it was spilling over the line below). */
 @media(max-width:420px){html body #mq-invite-card{height:auto;min-height:64px;flex-wrap:nowrap !important;padding-top:10px !important;padding-bottom:10px !important}html body #mq-invite-card button.iv-send{width:auto !important}}
+
+/* Dec 31 (owner): no box behind Play / Leaderboard / Scores on computers */
+html.mq-desk body nav .pagenav,html.mq-desk body nav .pagenav .pagenav-row{background:none !important;border:0 !important;box-shadow:none !important}
