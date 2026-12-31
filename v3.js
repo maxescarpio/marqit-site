@@ -865,6 +865,7 @@
     }, function(){ end('error'); });
   }
   setInterval(function(){ var t = pending(); if(!t) return; if(Date.now() - t > 864e5) setPending(0); else claim(); }, 6000);
+  function etDay(){ try{ return new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' }); }catch(e){ return ''; } }
   function pop(list){
     if(document.getElementById('mq-sharepop')) return;
     var msg = text(list), p = crowd(list);
@@ -872,7 +873,7 @@
     o.innerHTML = '<div class="mq-pp-c"><button type="button" class="sp-x" aria-label="Close">\u00d7</button><img class="sp-logo" src="/marqit-logo-black.svg?v=3" alt="Marqit"><div class="sp-day">' + day() + '</div><div class="sp-sq">' +
       list.map(function(x){ return '<i class="' + (x.side === 'YES' ? 'y' : 'n') + '" role="img" aria-label="' + x.side + '"></i>'; }).join('') + '</div>' +
       (p === null ? '' : '<div class="sp-crowd">' + p + '% with the crowd</div>') +
-      '<div class="sp-earn">Share and get <b>+100 points</b></div><button type="button" class="sp-share">Share<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.600 10.500l6.800-4M8.600 13.500l6.800 4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><div class="sp-note" role="status"></div><div class="sp-fine">Once a day. Does not count toward the daily prize.</div></div>';
+      '<div class="sp-earn">Share and get <b>+100 points</b>' + (etDay() >= '2027-01-01' ? ' and win ties' : '') + '</div><button type="button" class="sp-share">Share<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.600 10.500l6.800-4M8.600 13.500l6.800 4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><div class="sp-note" role="status"></div><div class="sp-fine">Once a day. Does not count toward the daily prize.</div></div>';
     function close(){ o.remove(); document.removeEventListener('keydown', esc); }
     function esc(e){ if(e.key === 'Escape') close(); }
     document.addEventListener('keydown', esc);
@@ -1281,7 +1282,22 @@
     setTimeout(function(){ w.remove(); }, 6500);
   }
   try{ holder = localStorage.getItem('mq_king') || ''; }catch(e){}
+  /* Dec 31 (owner): the first three picks of the day stay on the site after the partner swap. Counts only, no names. */
+  function early(){
+    var el = document.getElementById('mq-early');
+    var day; try{ day = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' }); }catch(e){ return; }
+    if(day !== '2026-12-31'){ if(el) el.remove(); return; }
+    var box = document.getElementById('daily-questions-container'); if(!box || !box.parentNode || el) return;
+    el = document.createElement('div'); el.id = 'mq-early';
+    el.innerHTML = '<h4>First picks today</h4><small>Original questions, not scored</small>' + [
+      ['Lainey Wilson over 2.5 songs on New Year\u2019s Rockin\u2019 Eve?', 3, 0],
+      ['Ja\u2019Marr Chase touchdown against the Ravens?', 1, 2],
+      ['Joe Burrow over 2.5 touchdown passes against the Ravens?', 2, 1]
+    ].map(function(r){ return '<p><span>' + r[0] + '</span><b>Yes ' + r[1] + ' \u00b7 No ' + r[2] + '</b></p>'; }).join('');
+    box.parentNode.insertBefore(el, box.nextSibling);
+  }
   function draw(){
+    early();
     document.documentElement.classList.toggle('mq-royal', PREVIEW || (!!holder && !!me && holder.toLowerCase() === me.toLowerCase()));
     champion();
     var box = document.getElementById('daily-questions-container'); if(!box) return;
