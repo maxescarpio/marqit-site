@@ -1087,3 +1087,6 @@ html.mq-royal body nav{border-bottom:2px solid #F2C14E !important}
 #mq-goldrain i{position:absolute;top:-14px;width:8px;height:12px;border-radius:2px;animation:mqfall linear both}
 @keyframes mqfall{to{transform:translateY(110vh) rotate(540deg)}}
 @media (prefers-reduced-motion:reduce){#mq-champ{animation:none}}
+
+/* Dec 31: on narrow phones the Invite button stays inside its card (it was spilling over the line below). */
+@media(max-width:420px){html body #mq-invite-card{height:auto;min-height:64px;flex-wrap:nowrap !important;padding-top:10px !important;padding-bottom:10px !important}html body #mq-invite-card button.iv-send{width:auto !important}}
