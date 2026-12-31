@@ -380,3 +380,7 @@ Dec 22 late: Scores verified live (dates, day heading, next-games button, NBA ca
 - Dec 30 1:30pm: all eight holiday looks now drawn in the Christmas style (holidays.js, theme(k) + start()). Sent him a preview grid; waiting on edits.
 - Dec 30 2pm, owner's correction: each holiday must be its OWN idea; only the character pop-up bottom right is shared. Rebuilt holidays.js with SCENES per holiday (balloons+wax seals, rainbow+pot, hardwood+hoop, meadow+hatching, googly eyes+fake scare, vines, flag+candle, grill). Waiting on his edits.
 - Dec 30, owner: all eight approved for now. Each goes live at 9:00 (AM Eastern) on its day and runs to 9:00 the next morning.
+
+## DEC 31 partner day: Outback To Endzone (O2E)
+- Live: Hill over 39.5 rush yds, Higgins over 66.5 rec yds, Bengals defeat Ravens. Header set (partner-2026-12-31.png). History & lean written.
+- Hill and Higgins photos still needed from owner. Old 3 questions moved to 1999-12-31 and voided (early votes kept there, do not count).
