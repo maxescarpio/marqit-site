@@ -389,3 +389,4 @@ Dec 22 late: Scores verified live (dates, day heading, next-games button, NBA ca
 - Dec 31 (owner yes): share before lock breaks daily-prize ties for slates from 2027-01-01 (compute_daily_winner, get_crown_holder, rules/terms/how-to-play/home copy, share pop-up). Order: correct, rarity, shared, first finished.
 - Owner: no hand-added points for the early voters; the early-votes box was tried and removed at his request.
 - Owner: keep the Jan 5/7/9 hockey questions for now.
+- Dec 31 (owner yes): resolve_day now counts today for the streaks of the 3 early voters (no points, no picks copied). Nothing extra to do when scoring.
