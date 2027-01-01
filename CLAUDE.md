@@ -23,7 +23,7 @@
 - Before adding or editing questions, check that day's real schedule (sports_games table or the web). If a day has no big games, pick other events that day; do not borrow from tomorrow.
 - After any insert or edit, run scripts/check-question-dates.sql and fix every row it returns.
 - Never change a question that already has votes without asking the owner first.
-- Wording: a win/lose question says "defeat", never "beat" (e.g. "Will the Lakers defeat the Timberwolves on Wednesday?"). Add the day ("on Wednesday") for team-game questions when there is no event name. Player over/under questions state the line ("more than 24.5 points").
+- Wording: a win/lose question says "defeat", never "beat" (e.g. "Will the Lakers defeat the Timberwolves on Wednesday?"). Do NOT add the weekday ("on Wednesday"); only event names like "on Sunday Night Football" stay. No city names for pro teams ("the Bulls", not "the Chicago Bulls"). Player over/under questions state the line ("more than 24.5 points").
 - Keep questions SHORT (owner rule, Jan 1): short team names ("Texas", "Wake Forest", "the Jazz"), no nicknames added on top, "touchdowns" not "touchdown passes". Example: "Will Texas defeat Wake Forest by more than 2.5 points in the Rose Bowl?" The exact details stay in resolution_criteria.
 
 ## Question photos (question_visuals) — the owner approved this look on Dec 11
