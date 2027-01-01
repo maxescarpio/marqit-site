@@ -809,7 +809,7 @@ html:root body #mq-sc .sc-card > *{flex:1 1 100%;min-width:0}
 html:root body #mq-sc .sc-ch{border-bottom:1px solid #2C2F37 !important}
 html:root body #mq-sc .sc-card > .sc-game{flex:1 1 400px;background:none !important;border:0 !important;border-bottom:1px solid #2C2F37 !important;box-shadow:1px 0 0 #2C2F37 !important;margin-bottom:-1px !important}
 html:root body #mq-sc .sc-card > .sc-game:has([aria-expanded="true"]){flex-basis:100%}
-html:root body #mq-sc .sc-game svg[aria-label="Field position"]{display:block;max-width:760px;margin-left:auto !important;margin-right:auto !important;border-radius:0 !important}
+html:root body #mq-sc .sc-game svg[aria-label="Field position"]{display:block;max-width:316px;margin-left:auto !important;margin-right:auto !important;border-radius:0 !important}
 html:root body #mq-sc .sc-tabs{background:none !important;border:0 !important;border-bottom:1px solid #2C2F37 !important;border-radius:0 !important;padding:0 !important}
 html:root body #mq-sc .sc-tab{background:none !important;border:0 !important;border-bottom:3px solid transparent !important;border-radius:0 !important}
 html:root body #mq-sc .sc-tab.on{background:none !important;color:#fff !important;border-bottom-color:#3E9B5F !important}

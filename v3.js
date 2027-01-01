@@ -848,7 +848,7 @@
   }
   /* v3sp (Dec 29, owner): right after the 3 calls go in, a results pop-up. */
   function squares(list){ return list.map(function(x){ return x.side === 'YES' ? '\uD83D\uDFE9' : '\uD83D\uDFE5'; }).join(''); }
-  function text(list){ var p = crowd(list); return 'Marqit \u00b7 ' + day() + '\n\n' + squares(list) + (p === null ? '' : '\n' + p + '% with the crowd'); }
+  function text(list){ var p = crowd(list); return 'Marqit \u00b7 ' + day() + '\n' + squares(list) + (p === null ? '' : '\n' + p + '% with the crowd'); }
   /* Dec 29 night, owner: exactly like Wordle and Connections. Squares, one Share button. Phone: the phone's own share menu. Computer: copy, with a "Copied" note. Text only, no link. */
   /* Dec 29 night, owner: sharing is worth +100 points, once a day. Personal points only, never the daily prize. The server checks and pays it (claim_share_bonus). A guest's bonus waits here until they sign up. */
   var PEND = 'mq_share_pending';

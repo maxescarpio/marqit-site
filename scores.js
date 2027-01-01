@@ -110,6 +110,10 @@
       '#mq-sc .sc-sec{color:#9097A3;letter-spacing:.08em;margin:18px 2px 6px}',
       '#mq-sc .sc-det{max-height:300px;overflow-y:auto;-webkit-overflow-scrolling:touch;border-top:1px solid #2C2F37}',
       '#mq-sc .sc-det .sc-empty{padding:14px}',
+      /* Jan 1, owner: stats never stretch across the screen */
+      'html body #mq-sc .sc-det>*{max-width:520px;margin-left:auto!important;margin-right:auto!important}',
+      '#mq-sc .sc-lead .a em{font:500 11px "Barlow",sans-serif;font-style:normal;color:#7b818c}',
+      '#mq-sc .sc-lead .a span b{color:#F4F4F1;font-weight:700}',
       '#mq-sc .sc-t .r .ab{color:#C9CCD2;font-weight:800;letter-spacing:.04em}',
       '#mq-sc .sc-t .lg b{display:none!important}',
       '#mq-sc .sc-t .lg.nologo b{display:block!important}',
@@ -415,9 +419,15 @@
     }
     if(st.tab === 'leaders'){
       if(!sm.leaders || !sm.leaders.length) return h + '<div class="sc-empty">Leaders show once the game starts.</div>';
-      return h + sm.leaders.map(function(x){
+      var who = [], by = {};
+      sm.leaders.forEach(function(x){
+        var k = x.team + '|' + x.name;
+        if(!by[k]){ by[k] = { name: x.name, team: x.team, img: x.img, all: [] }; who.push(by[k]); }
+        by[k].all.push('<b>' + esc(x.val) + '</b> ' + esc(x.cat));
+      });
+      return h + who.map(function(x){
         return '<div class="sc-lead">' + (x.img ? '<img src="' + esc(x.img) + '" alt="" loading="lazy">' : '<img alt="">') +
-          '<div class="a">' + esc(x.name) + '<span>' + esc(x.team) + ' \u00b7 ' + esc(x.cat) + '</span></div><div class="v">' + esc(x.val) + '</div></div>';
+          '<div class="a">' + esc(x.name) + ' <em>' + esc(x.team) + '</em><span>' + x.all.join(' \u00b7 ') + '</span></div></div>';
       }).join('');
     }
     if(st.tab === 'stats'){
