@@ -352,8 +352,8 @@
     if(!st){ st = document.createElement('style'); st.id = 'mq-crown2'; document.head.appendChild(st); }
     st.textContent = '.av-initial[data-u="' + u + '"]{position:relative;display:inline-block}' +
       '.av-initial[data-u="' + u + '"]::before{content:"";position:absolute;left:50%;bottom:calc(100% - 3px);width:16px;height:11px;transform:translateX(-50%);background:' + IMG + ' center/contain no-repeat}' +
-      ':has(> img.av-photo[data-u="' + u + '"]){position:relative}' +
-      ':has(> img.av-photo[data-u="' + u + '"])::after{content:"";position:absolute;left:50%;top:0;width:18px;height:12px;transform:translateX(-50%);background:' + IMG + ' center/contain no-repeat}';
+      '.mq-avw[data-avu="' + u + '"]{position:relative}' +
+      '.mq-avw[data-avu="' + u + '"]::after{content:"";position:absolute;left:50%;top:0;width:18px;height:12px;transform:translateX(-50%);background:' + IMG + ' center/contain no-repeat}';
   }
   function refresh(){
     var s = window.mqSb; if(!s || !s.rpc) return;
@@ -1576,4 +1576,23 @@
       });
     });
   }, 500);
+})();
+
+/* Jan 1 (lag fix): mark the boxes around avatars with a class. Styles that searched the whole page for them made every update slow. */
+(function(){
+  if(window.__mqAvTag) return; window.__mqAvTag = true;
+  var queued = false;
+  function tag(){
+    queued = false;
+    [].forEach.call(document.querySelectorAll('.mq-avw'), function(p){ if(!p.querySelector(':scope > img.av-photo[data-u]')){ p.classList.remove('mq-avw'); p.removeAttribute('data-avu'); } });
+    [].forEach.call(document.querySelectorAll('img.av-photo[data-u]'), function(i){
+      var p = i.parentNode, u = i.getAttribute('data-u'); if(!p || !p.classList) return;
+      if(!p.classList.contains('mq-avw')) p.classList.add('mq-avw');
+      if(p.getAttribute('data-avu') !== u) p.setAttribute('data-avu', u);
+    });
+    [].forEach.call(document.querySelectorAll('.av-initial[data-u]'), function(i){ var p = i.parentNode; if(p && p.classList && !p.classList.contains('mq-avi')) p.classList.add('mq-avi'); });
+  }
+  function queue(){ if(!queued){ queued = true; setTimeout(tag, 60); } }
+  new MutationObserver(queue).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-u'] });
+  tag();
 })();
