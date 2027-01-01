@@ -43,5 +43,9 @@
 - Swapping or rewording a question does NOT refresh its History & lean (`question_insights`). Reset that row and read the new text for all three questions before saying the day is ready.
 - Check the app path too, and tell the owner right away which photos are still missing.
 
+## Questions always in view (owner rule, Jan 1)
+- The three questions must be visible when the page opens. Holiday banners, recap cards and decorations stay small (one slim row above the questions); anything bigger goes below them.
+- Check this on a laptop and a phone, web and app, before shipping any look.
+
 ## Handoff
 Read scripts/HANDOFF.md at the start of every new chat: it has the current plan, slates and what is next. Update it before the chat ends.

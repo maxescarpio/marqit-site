@@ -94,12 +94,13 @@
     '@media (prefers-reduced-motion:reduce){#mq-ny-hello,#mq-ny-hello *{animation:none !important}}' +
     '#mq-ny-fx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9000}' +
     '#mq-ny-bar{box-sizing:border-box;width:min(560px,calc(100% - 40px));margin:12px auto;padding:12px 16px;border-radius:14px;text-align:center;background:linear-gradient(135deg,#1B1F3A,#2A2140);border:1px solid rgba(255,212,94,.45);color:#fff;font:600 13px/1.3 Barlow,sans-serif}' +
+    '#mq-ny-bar.day{padding:6px 12px;margin:8px auto}#mq-ny-bar.day b{font-size:22px}' +
     '#mq-ny-bar b{display:block;font:800 34px/1.05 "Big Shoulders Display",sans-serif;letter-spacing:.04em;color:#FFD45E;font-variant-numeric:tabular-nums;text-transform:uppercase}' +
     '#mq-ny-bar small{display:block;letter-spacing:.14em;text-transform:uppercase;font-size:11px;color:#C9C6E8}' +
-    '#mq-ny-year{box-sizing:border-box;width:min(560px,calc(100% - 40px));margin:0 auto 14px;padding:16px;border-radius:16px;background:#1D2026;border:1px solid rgba(255,212,94,.45);color:#fff;text-align:center;font-family:Barlow,sans-serif}' +
-    '#mq-ny-year h3{margin:0 0 10px;font:800 24px/1.1 "Big Shoulders Display",sans-serif;text-transform:uppercase;color:#FFD45E}' +
-    '#mq-ny-year .st{display:flex;justify-content:space-around;gap:8px;margin-bottom:14px}#mq-ny-year .st span{font-size:12px;color:#aeb4bf}#mq-ny-year .st b{display:block;font:800 30px/1.1 "Big Shoulders Display",sans-serif;color:#fff}' +
-    '#mq-ny-year button,#mq-ny-pop button.go{border:0;border-radius:10px;background:#FFD45E;color:#1D2026;font:800 15px Barlow,sans-serif;padding:12px 22px;cursor:pointer}' +
+    '#mq-ny-year{box-sizing:border-box;width:min(560px,calc(100% - 40px));margin:14px auto;padding:10px 14px;border-radius:14px;background:#1D2026;border:1px solid rgba(255,212,94,.45);color:#fff;text-align:center;font-family:Barlow,sans-serif}' +
+    '#mq-ny-year h3{margin:0 0 6px;font:800 18px/1.1 "Big Shoulders Display",sans-serif;text-transform:uppercase;color:#FFD45E}' +
+    '#mq-ny-year .st{display:flex;justify-content:space-around;gap:8px;margin-bottom:8px}#mq-ny-year .st span{font-size:12px;color:#aeb4bf}#mq-ny-year .st b{display:block;font:800 22px/1.1 "Big Shoulders Display",sans-serif;color:#fff}' +
+    '#mq-ny-year button,#mq-ny-pop button.go{border:0;border-radius:10px;background:#FFD45E;color:#1D2026;font:800 14px Barlow,sans-serif;padding:8px 18px;cursor:pointer}' +
     '#mq-ny-pop{position:fixed;inset:0;z-index:9002;display:flex;align-items:center;justify-content:center;background:rgba(8,9,20,.7);padding:24px}' +
     '#mq-ny-pop div{box-sizing:border-box;width:min(340px,100%);padding:28px 22px;border-radius:20px;text-align:center;background:linear-gradient(160deg,#1B1F3A,#2A2140);border:1px solid rgba(255,212,94,.6);color:#fff;font:600 15px/1.4 Barlow,sans-serif}' +
     '#mq-ny-pop b{display:block;font:800 30px/1.05 "Big Shoulders Display",sans-serif;text-transform:uppercase}#mq-ny-pop em{display:block;font:800 76px/1 "Big Shoulders Display",sans-serif;font-style:normal;color:#FFD45E;margin:4px 0 10px}' +
@@ -164,7 +165,7 @@
     p.querySelector('.x').onclick = function(){ shut = true; try{ localStorage.setItem('mq_ny_x', new Date().toDateString()); }catch(e){} p.remove(); };
     hideAt = now() + 5000;
   }
-  function greeting(){ drop('mq-ny-hello'); var b = bar(); if(b) b.className = ''; if(b) b.innerHTML = '<small>Welcome to 2027</small><b>Happy New Year!</b>Tap an empty spot for a firework.'; }
+  function greeting(){ drop('mq-ny-hello'); var b = bar(); if(b) b.className = 'day'; if(b) b.innerHTML = '<b>Happy New Year!</b>'; }
 
   function popup(){
     var seen = false; try{ seen = localStorage.getItem('mq_ny_2027') === '1'; }catch(e){}
@@ -237,7 +238,7 @@
       if(!d && pv) d = { right: 41, total: 66, best: 7, days: 22 }; /* sample numbers, preview links only */
       if(!d || !on || !box.parentNode || document.getElementById('mq-ny-year')) return;
       var s = el('section', 'mq-ny-year', '<h3>My 2026 on Marqit</h3><div class="st"><span><b>' + d.right + '/' + d.total + '</b>calls right</span><span><b>' + d.best + '</b>best run</span><span><b>' + d.days + '</b>days played</span></div><button type="button">Share my 2026</button>');
-      box.parentNode.insertBefore(s, box);
+      box.parentNode.insertBefore(s, box.nextSibling); /* below the questions: they must stay in view */
       var btn = s.querySelector('button'); btn.onclick = function(){ shareYear(d, btn); };
     }, function(){ yearAsked = false; });
   }
