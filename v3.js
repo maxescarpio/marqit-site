@@ -1596,3 +1596,30 @@
   new MutationObserver(queue).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-u'] });
   tag();
 })();
+
+/* One-off (Jan 2, 2027): Rose Bowl moved a day. One slim row above the questions; goes away when Jan 1 is scored. */
+(function(){
+  if(window.__mqRose) return; window.__mqRose = true;
+  var done = false, end = Date.parse('2027-01-03T14:00:00Z');
+  function draw(){
+    var n = document.getElementById('mq-rose'), q = document.getElementById('daily-questions-container');
+    if(done || Date.now() > end){ if(n) n.remove(); return; }
+    if(!q || !q.parentNode) return;
+    if(!n){
+      n = document.createElement('div'); n.id = 'mq-rose';
+      n.textContent = 'Rose Bowl postponed to Saturday. Friday picks still count. All results post tonight after the game.';
+      n.style.cssText = 'box-sizing:border-box;width:100%;margin:0 auto 10px;padding:8px 12px;border:1px solid rgba(242,183,5,.6);border-radius:12px;background:rgba(242,183,5,.12);font-size:12px;line-height:1.35;text-align:center';
+      q.parentNode.insertBefore(n, q);
+    }
+    var c = q.firstElementChild, w = c ? c.offsetWidth : 0;
+    if(w > 200) n.style.maxWidth = w + 'px';
+  }
+  function check(){
+    var s = window.mqSb; if(!s || !s.from) return;
+    s.from('daily_questions').select('resolved,voided').eq('question_date', '2027-01-01').then(function(r){
+      if(!r || r.error || !r.data || !r.data.length) return;
+      done = r.data.every(function(x){ return x.resolved || x.voided; }); draw();
+    }, function(){});
+  }
+  setTimeout(draw, 800); setTimeout(check, 2500); setInterval(draw, 1500); setInterval(check, 60000);
+})();
